@@ -508,12 +508,12 @@ a `PluginSpec` instead of a `ContainerSpec`.
 @x
 The [`PluginSpec`](/engine/extend/plugin_api/#json-specification)
 is defined by the plugin developer. To add the plugin to all Docker nodes, use
-the [`service/create`](/reference/api/engine/v1.31/#operation/ServiceCreate) API, passing
+the [`service/create`](/reference/api/engine/version/v{{% param latest_engine_api_version %}}/operations/ServiceCreate/) API, passing
 the `PluginSpec` JSON defined in the `TaskTemplate`.
 @y
 The [`PluginSpec`](__SUBDIR__/engine/extend/plugin_api/#json-specification)
 is defined by the plugin developer. To add the plugin to all Docker nodes, use
-the [`service/create`](__SUBDIR__/reference/api/engine/v1.31/#operation/ServiceCreate) API, passing
+the [`service/create`](__SUBDIR__/reference/api/engine/version/v{{% param latest_engine_api_version %}}/operations/ServiceCreate/) API, passing
 the `PluginSpec` JSON defined in the `TaskTemplate`.
 @z
 

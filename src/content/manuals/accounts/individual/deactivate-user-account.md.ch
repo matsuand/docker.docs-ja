@@ -36,6 +36,18 @@ that use your Docker account are inaccessible after deactivation.
 @z
 
 @x
+> [!NOTE]
+>
+> Docker Support doesn't provide a method to deactivate accounts in bulk. Each
+> user deactivates their own account.
+@y
+> [!NOTE]
+>
+> Docker Support doesn't provide a method to deactivate accounts in bulk. Each
+> user deactivates their own account.
+@z
+
+@x
 > [!WARNING]
 >
 > Back up any important data before you continue. Deactivating your account is
