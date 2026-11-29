@@ -251,7 +251,9 @@ EXTRA_DIST = $(changes)
 copyfiles = \
 	render-codeblock-mermaid.html \
 	render-heading.html           \
+	render-image.markdown.md      \
 	render-link.html              \
+	render-link.markdown.md       \
 	render-table.html
 
 all: all-am

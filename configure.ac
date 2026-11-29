@@ -417,6 +417,7 @@ AC_CONFIG_FILES([
 	src/layouts/_partials/admonitions/icons/Makefile
 	src/layouts/_partials/api-reference/Makefile
 	src/layouts/_partials/components/Makefile
+	src/layouts/_partials/markdown/Makefile
 	src/layouts/_partials/navigation/Makefile
 	src/layouts/_partials/utils/Makefile
 	src/layouts/_shortcodes/Makefile

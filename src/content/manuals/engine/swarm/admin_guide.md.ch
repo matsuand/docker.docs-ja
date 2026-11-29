@@ -372,12 +372,12 @@ worker nodes that do not meet these requirements cannot run these tasks.
 @x
 You can monitor the health of manager nodes by querying the docker `nodes` API
 in JSON format through the `/nodes` HTTP endpoint. Refer to the
-[nodes API documentation](/reference/api/engine/version/v1.25/#tag/Node)
+[nodes API documentation](/reference/api/engine/version/v{{% param latest_engine_api_version %}}.md#tag-Node)
 for more information.
 @y
 You can monitor the health of manager nodes by querying the docker `nodes` API
 in JSON format through the `/nodes` HTTP endpoint. Refer to the
-[nodes API documentation](__SUBDIR__/reference/api/engine/version/v1.25/#tag/Node)
+[nodes API documentation](/reference/api/engine/version/v{{% param latest_engine_api_version %}}.md#tag-Node)
 for more information.
 @z
 

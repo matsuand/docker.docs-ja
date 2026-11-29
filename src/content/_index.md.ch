@@ -31,7 +31,7 @@ reference material for everyday development and operations tasks.
 - [Reference](/reference/): Browse CLI, API, and file format documentation.
 @y
 - [Learn](https://docs.docker.com/learn/): Follow tutorials and learning paths for Docker.
-- [Products](__SUBDIR__/c/_index.md): Install, configure, and use Docker products.
+- [Products](/c/_index.md): Install, configure, and use Docker products.
 - [Reference](__SUBDIR__/reference/): Browse CLI, API, and file format documentation.
 @z
 
