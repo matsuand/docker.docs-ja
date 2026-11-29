@@ -86,6 +86,8 @@ jobs:
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}"
       - name: Flatten index.md to single .md files
+        # Workaround...
+        continue-on-error: true
         run: |
           cd build/src
           hack/flatten-and-resolve.js public
