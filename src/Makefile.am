@@ -3,7 +3,7 @@
 ##
 absORIGDIR=@absORIGDIR@
 
-SUBDIRS = _vendor assets content data i18n layouts static
+SUBDIRS = _vendor assets content data hack i18n layouts static
 
 bases = \
 	hugo.yaml    \

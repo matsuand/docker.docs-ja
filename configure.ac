@@ -409,6 +409,7 @@ AC_CONFIG_FILES([
 	src/data/docsarchive/Makefile
 	src/data/navigation/Makefile
 	src/data/sbx_cli/Makefile
+	src/hack/Makefile
 	src/i18n/Makefile
 	src/layouts/Makefile
 	src/layouts/_markup/Makefile
