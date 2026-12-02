@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Accounts and admin release notes
 linkTitle: Release notes
@@ -52,11 +50,11 @@ and subscriptions.
   sandbox runs. Organizations can still subscribe to
   [Docker Offload v1](/manuals/offload/v1/_index.md).
 @y
-- [Docker Offload](manuals/offload/_index.md) is now included with a
-  [Docker Agentic Platform](manuals/subscription-billing/plans/docker-agentic-platform.md)
+- [Docker Offload](/manuals/offload/_index.md) is now included with a
+  [Docker Agentic Platform](/manuals/subscription-billing/plans/docker-agentic-platform.md)
   subscription for individual accounts. You pay for the time the cloud
   sandbox runs. Organizations can still subscribe to
-  [Docker Offload v1](manuals/offload/v1/_index.md).
+  [Docker Offload v1](/manuals/offload/v1/_index.md).
 @z
 
 @x
@@ -75,7 +73,7 @@ and subscriptions.
 - [Converting a user account into an organization](/manuals/accounts/organization/setup/convert-account.md)
   emails the new owner.
 @y
-- [Converting a user account into an organization](manuals/accounts/organization/setup/convert-account.md)
+- [Converting a user account into an organization](/manuals/accounts/organization/setup/convert-account.md)
   emails the new owner.
 @z
 
@@ -129,13 +127,13 @@ and subscriptions.
   show addresses that have no city.
 @y
 - You can
-  [assign a license to a team](manuals/accounts/organization/manage/manage-licenses.md#teams)
+  [assign a license to a team](/manuals/accounts/organization/manage/manage-licenses.md#teams)
  as long as you have sufficient licenses remaining for all team members who do not already hold a license. Docker only assigns a license to
   members who don't already have one.
 - If you add seats without a street address on file, Docker opens the
   address form and asks you to add it, instead of failing with a generic
   error.
-- [Billing details](manuals/subscription-billing/manage/details.md)
+- [Billing details](/manuals/subscription-billing/manage/details.md)
   show addresses that have no city.
 @z
 
@@ -200,7 +198,7 @@ and subscriptions.
 @y
 - Users with a custom role that includes the **Manage repositories** and
   **Manage organization access tokens** permissions can
-  [create an organization access token](manuals/security/access-tokens/organization-access-tokens.md#create-an-organization-access-token)
+  [create an organization access token](/manuals/security/access-tokens/organization-access-tokens.md#create-an-organization-access-token)
   scoped to all repositories in the organization. A role with only **View
   repositories** can't.
 @z
@@ -231,13 +229,13 @@ and subscriptions.
   the token should not access repositories.
 @y
 - Custom roles now include the
-  [Manage licenses](manuals/security/roles-and-permissions/custom-roles/permissions-reference.md#licensing)
+  [Manage licenses](/manuals/security/roles-and-permissions/custom-roles/permissions-reference.md#licensing)
   permission, so owners can delegate assigning and revoking member
   licenses and managing automatic assignment. The permission doesn't
   include changing the organization's license count by buying more,
   dropping some, or otherwise resizing the pool.
 - You can now create a
-  [personal access token](manuals/security/access-tokens/personal-access-tokens.md#create)
+  [personal access token](/manuals/security/access-tokens/personal-access-tokens.md#create)
   with **Allow Cloud Sandboxes access** (`sandbox:use`) on its own, or
   with one repository permission. Select **No repository access** when
   the token should not access repositories.
@@ -261,7 +259,7 @@ and subscriptions.
   checkout.
 @y
 - Accounts that already have cloud sandboxes skip
-  [Docker Agentic Platform](manuals/subscription-billing/plans/docker-agentic-platform.md)
+  [Docker Agentic Platform](/manuals/subscription-billing/plans/docker-agentic-platform.md)
   checkout.
 @z
 
@@ -288,11 +286,11 @@ and subscriptions.
   assigned to teams or to individual members.
 @y
 - Organization owners can now
-  [assign a license to a team](manuals/accounts/organization/manage/manage-licenses.md#teams).
+  [assign a license to a team](/manuals/accounts/organization/manage/manage-licenses.md#teams).
   Every member of the team receives the license, including people who join the
   team later. Each member uses one license per product.
 - The
-  [Licenses page](manuals/accounts/organization/manage/manage-licenses.md#view-licenses)
+  [Licenses page](/manuals/accounts/organization/manage/manage-licenses.md#view-licenses)
   in Docker Home shows how many licenses are available and whether they are
   assigned to teams or to individual members.
 @z
@@ -317,10 +315,10 @@ and subscriptions.
   includes a **Licenses** column when the organization has at least one active
   license pool. The column lists each member's assigned licenses.
 @y
-- [Creating a team](manuals/accounts/organization/manage/manage-a-team.md#create-a-team)
+- [Creating a team](/manuals/accounts/organization/manage/manage-a-team.md#create-a-team)
   in Docker Home opens that team's page.
 - The
-  [member list CSV](manuals/accounts/organization/manage/members.md#export-a-member-list-csv)
+  [member list CSV](/manuals/accounts/organization/manage/members.md#export-a-member-list-csv)
   includes a **Licenses** column when the organization has at least one active
   license pool. The column lists each member's assigned licenses.
 @z
@@ -344,7 +342,7 @@ and subscriptions.
   sandboxes. Compute is metered by the second while a sandbox runs.
 @y
 - You can now subscribe to the
-  [Docker Agentic Platform](manuals/subscription-billing/plans/docker-agentic-platform.md)
+  [Docker Agentic Platform](/manuals/subscription-billing/plans/docker-agentic-platform.md)
   pay-as-you-go plan with an individual account to run agents in cloud
   sandboxes. Compute is metered by the second while a sandbox runs.
 @z
@@ -384,7 +382,7 @@ and subscriptions.
   asynchronously and emails a download link to the owner.
 @y
 - Organization owners can now
-  [export a member list](manuals/accounts/organization/manage/members.md#export-a-member-list-csv)
+  [export a member list](/manuals/accounts/organization/manage/members.md#export-a-member-list-csv)
   from Docker Home and receive the CSV by email. Docker generates the file
   asynchronously and emails a download link to the owner.
 @z
@@ -406,7 +404,7 @@ and subscriptions.
   Starter and Growth plans are now available via self-serve. Organizations
   can apply and subscribe without contacting sales.
 @y
-- [Docker Verified Publisher](manuals/subscription-billing/plans/docker-verified-publisher.md)
+- [Docker Verified Publisher](/manuals/subscription-billing/plans/docker-verified-publisher.md)
   Starter and Growth plans are now available via self-serve. Organizations
   can apply and subscribe without contacting sales.
 @z
@@ -429,7 +427,7 @@ and subscriptions.
   Docker assigns the license when the invitee accepts.
 @y
 - Administrators can now
-  [select a product license when inviting a member](manuals/accounts/organization/manage/manage-licenses.md#licenses-and-invites).
+  [select a product license when inviting a member](/manuals/accounts/organization/manage/manage-licenses.md#licenses-and-invites).
   Docker assigns the license when the invitee accepts.
 @z
 
@@ -454,7 +452,7 @@ and subscriptions.
   Open Source organizations.
 @y
 - Administrators can now create
-  [OIDC connections](manuals/security/authentication/oidc-connections/_index.md)
+  [OIDC connections](/manuals/security/authentication/oidc-connections/_index.md)
   so GitHub Actions workflows authenticate to Docker with short-lived tokens
   instead of stored personal or organization access tokens. Available for
   Docker Team, Docker Business, Docker Hardened Images, and Docker Sponsored
@@ -479,7 +477,7 @@ and subscriptions.
   so owners can delegate policy management to other users and teams.
 @y
 - Custom roles now include
-  [AI Governance permissions](manuals/security/roles-and-permissions/custom-roles/permissions-reference.md#ai-governance)
+  [AI Governance permissions](/manuals/security/roles-and-permissions/custom-roles/permissions-reference.md#ai-governance)
   so owners can delegate policy management to other users and teams.
 @z
 
@@ -503,7 +501,7 @@ and subscriptions.
   first uses a supported product.
 @y
 - Administrators can now provision products to organization members with
-  [licenses](manuals/accounts/organization/manage/manage-licenses.md).
+  [licenses](/manuals/accounts/organization/manage/manage-licenses.md).
   Licenses were introduced with AI Governance. Owners can assign or revoke
   them from the Members page, or turn on automatic assignment when a member
   first uses a supported product.
@@ -523,17 +521,17 @@ and subscriptions.
 
 @x
 - You can now purchase
-  [Gordon Plus, Max, and Ultra plans](/manuals/subscription-billing/plans/gordon.md)
+  [Gordon Plus, Max, and Ultra plans](/manuals/ai/gordon/usage-limits.md)
   for individual accounts from the billing portal in Docker Home.
 - Organizations can now purchase
   [DHI Select](/manuals/subscription-billing/plans/dhi.md) repositories via
   self-serve from the billing portal in Docker Home.
 @y
 - You can now purchase
-  [Gordon Plus, Max, and Ultra plans](manuals/subscription-billing/plans/gordon.md)
+  [Gordon Plus, Max, and Ultra plans](/manuals/ai/gordon/usage-limits.md)
   for individual accounts from the billing portal in Docker Home.
 - Organizations can now purchase
-  [DHI Select](manuals/subscription-billing/plans/dhi.md) repositories via
+  [DHI Select](/manuals/subscription-billing/plans/dhi.md) repositories via
   self-serve from the billing portal in Docker Home.
 @z
 
@@ -557,11 +555,11 @@ and subscriptions.
   [organization policies](/manuals/ai/governance/organization/policies/_index.md) for
   Docker AI products from Docker Home.
 @y
-- [AI Governance](manuals/subscription-billing/plans/ai-governance.md) is
+- [AI Governance](/manuals/subscription-billing/plans/ai-governance.md) is
   now available. Administrators can purchase licenses through sales,
-  [assign them to members](manuals/accounts/organization/manage/manage-licenses.md),
+  [assign them to members](/manuals/accounts/organization/manage/manage-licenses.md),
   and enforce
-  [organization policies](manuals/ai/governance/organization/policies/_index.md) for
+  [organization policies](/manuals/ai/governance/organization/policies/_index.md) for
   Docker AI products from Docker Home.
 @z
 
@@ -582,7 +580,7 @@ and subscriptions.
   as a Docker Hardened Images plan for organizations that need SLA-backed
   patching and compliance-ready images.
 @y
-- [DHI Select](manuals/subscription-billing/plans/dhi.md) is now available
+- [DHI Select](/manuals/subscription-billing/plans/dhi.md) is now available
   as a Docker Hardened Images plan for organizations that need SLA-backed
   patching and compliance-ready images.
 @z
@@ -606,7 +604,7 @@ and subscriptions.
   Console.
 @y
 - Administrators can now
-  [configure DVP analytics settings](manuals/docker-hub/repos/manage/trusted-content/insights-analytics.md#configure-dvp-analytics-settings)
+  [configure DVP analytics settings](/manuals/docker-hub/repos/manage/trusted-content/insights-analytics.md#configure-dvp-analytics-settings)
   for consuming domain and benchmark report allocations in the Admin
   Console.
 @z
@@ -634,10 +632,10 @@ and subscriptions.
 @y
 - Administrators can now control whether organization members can push content
   to their personal namespaces on Docker Hub with
-  [namespace access control](manuals/desktop/enterprise/hardened-desktop/namespace-access.md).
+  [namespace access control](/manuals/desktop/enterprise/hardened-desktop/namespace-access.md).
 - Administrators can now prevent creating public repositories within
   organization namespaces using the
-  [Disable public repositories](manuals/docker-hub/settings.md#disable-creation-of-public-repos)
+  [Disable public repositories](/manuals/docker-hub/settings.md#disable-creation-of-public-repos)
   setting.
 @z
 
@@ -659,7 +657,7 @@ and subscriptions.
   to approve specific repositories that bypass image access controls.
 @y
 - Administrators can now use an allow list with
-  [Image Access Management](manuals/desktop/enterprise/hardened-desktop/image-access-management.md)
+  [Image Access Management](/manuals/desktop/enterprise/hardened-desktop/image-access-management.md)
   to approve specific repositories that bypass image access controls.
 @z
 
@@ -681,7 +679,7 @@ and subscriptions.
   and assign them to members and teams.
 @y
 - Owners can now create
-  [custom roles](manuals/security/roles-and-permissions/custom-roles/_index.md)
+  [custom roles](/manuals/security/roles-and-permissions/custom-roles/_index.md)
   and assign them to members and teams.
 @z
 
@@ -703,7 +701,7 @@ and subscriptions.
   with faster response times and 24/7 availability.
 @y
 - Docker Business subscribers can now add
-  [Premium Support](manuals/support/_index.md#paid-subscription-support),
+  [Premium Support](/manuals/support/_index.md#paid-subscription-support),
   with faster response times and 24/7 availability.
 @z
 
@@ -724,7 +722,7 @@ and subscriptions.
   [pay by invoice](/manuals/subscription-billing/manage/payment-method.md#pay-by-invoice).
 @y
 - Organizations can now
-  [pay by invoice](manuals/subscription-billing/manage/payment-method.md#pay-by-invoice).
+  [pay by invoice](/manuals/subscription-billing/manage/payment-method.md#pay-by-invoice).
 @z
 
 @x
@@ -745,7 +743,7 @@ and subscriptions.
   for 30 days. Use the Docker Hub API to retrieve older events.
 @y
 - Docker Home now keeps
-  [activity logs](manuals/accounts/organization/activity-logs.md#access-activity-logs)
+  [activity logs](/manuals/accounts/organization/activity-logs.md#access-activity-logs)
   for 30 days. Use the Docker Hub API to retrieve older events.
 @z
 
@@ -787,7 +785,7 @@ and subscriptions.
   from Insights as a CSV file.
 @y
 - Organization owners can now
-  [export Docker Desktop user data](manuals/accounts/organization/insights.md#export-docker-desktop-user-data)
+  [export Docker Desktop user data](/manuals/accounts/organization/insights.md#export-docker-desktop-user-data)
   from Insights as a CSV file.
 @z
 
@@ -807,7 +805,7 @@ and subscriptions.
 - [Organization access tokens](/manuals/security/access-tokens/organization-access-tokens.md)
   now work with Docker Scout.
 @y
-- [Organization access tokens](manuals/security/access-tokens/organization-access-tokens.md)
+- [Organization access tokens](/manuals/security/access-tokens/organization-access-tokens.md)
   now work with Docker Scout.
 @z
 
@@ -829,7 +827,7 @@ and subscriptions.
   from the Members page.
 @y
 - Organization owners can now
-  [resend invitations in bulk](manuals/accounts/organization/manage/members.md#manage-invitations)
+  [resend invitations in bulk](/manuals/accounts/organization/manage/members.md#manage-invitations)
   from the Members page.
 @z
 
@@ -850,7 +848,7 @@ and subscriptions.
   single sign-on connection changes, and changes to SCIM and just-in-time
   provisioning.
 @y
-- [Activity logs](manuals/accounts/organization/activity-logs.md) now record
+- [Activity logs](/manuals/accounts/organization/activity-logs.md) now record
   single sign-on connection changes, and changes to SCIM and just-in-time
   provisioning.
 @z
@@ -874,7 +872,7 @@ and subscriptions.
   SSO.
 @y
 - You can now connect
-  [more than one identity provider](manuals/security/authentication/single-sign-on/connect.md#configure-multiple-idps)
+  [more than one identity provider](/manuals/security/authentication/single-sign-on/connect.md#configure-multiple-idps)
   to a single sign-on domain. Users choose a provider when they sign in with
   SSO.
 @z
@@ -896,7 +894,7 @@ and subscriptions.
   [verified US bank account](/manuals/subscription-billing/manage/payment-method.md#verify-a-bank-account).
 @y
 - You can now pay for a subscription with a
-  [verified US bank account](manuals/subscription-billing/manage/payment-method.md#verify-a-bank-account).
+  [verified US bank account](/manuals/subscription-billing/manage/payment-method.md#verify-a-bank-account).
 @z
 
 @x
@@ -916,9 +914,9 @@ and subscriptions.
   now transfer to the organization owners when you
   [convert a user account into an organization](/manuals/accounts/organization/setup/convert-account.md).
 @y
-- [Personal access tokens](manuals/security/access-tokens/personal-access-tokens.md)
+- [Personal access tokens](/manuals/security/access-tokens/personal-access-tokens.md)
   now transfer to the organization owners when you
-  [convert a user account into an organization](manuals/accounts/organization/setup/convert-account.md).
+  [convert a user account into an organization](/manuals/accounts/organization/setup/convert-account.md).
 @z
 
 @x
@@ -939,7 +937,7 @@ and subscriptions.
   in Docker Home.
 @y
 - Organization owners can now onboard an organization with
-  [guided setup](manuals/accounts/organization/setup/onboard.md#onboard-with-guided-setup)
+  [guided setup](/manuals/accounts/organization/setup/onboard.md#onboard-with-guided-setup)
   in Docker Home.
 @z
 
@@ -966,13 +964,13 @@ and subscriptions.
   from Docker Home (Early Access). Compliance status is reported by Docker
   Desktop version 4.40 and later.
 @y
-- [Organization access tokens](manuals/security/access-tokens/organization-access-tokens.md)
+- [Organization access tokens](/manuals/security/access-tokens/organization-access-tokens.md)
   are now generally available.
 - Single sign-on now supports the
-  [`dockerSessionMinutes` attribute](manuals/security/authentication/single-sign-on/connect.md#sso-attributes),
+  [`dockerSessionMinutes` attribute](/manuals/security/authentication/single-sign-on/connect.md#sso-attributes),
   so a session can follow the identity provider timeout.
 - Administrators can now
-  [track whether users comply with Docker Desktop settings policies](manuals/desktop/enterprise/hardened-desktop/settings-management/compliance-reporting.md)
+  [track whether users comply with Docker Desktop settings policies](/manuals/desktop/enterprise/hardened-desktop/settings-management/compliance-reporting.md)
   from Docker Home (Early Access). Compliance status is reported by Docker
   Desktop version 4.40 and later.
 @z
@@ -995,7 +993,7 @@ and subscriptions.
   from Account settings.
 @y
 - You can now
-  [disconnect a linked Google or GitHub account](manuals/accounts/individual/manage-account.md#manage-connected-accounts)
+  [disconnect a linked Google or GitHub account](/manuals/accounts/individual/manage-account.md#manage-connected-accounts)
   from Account settings.
 @z
 
@@ -1016,7 +1014,7 @@ and subscriptions.
   now include repository scopes and organization management scopes for members,
   invites, and groups.
 @y
-- [Organization access tokens](manuals/security/access-tokens/reference.md#organization-access-token-scopes)
+- [Organization access tokens](/manuals/security/access-tokens/reference.md#organization-access-token-scopes)
   now include repository scopes and organization management scopes for members,
   invites, and groups.
 @z
@@ -1076,7 +1074,7 @@ and subscriptions.
   [Sales tax exemption and VAT](/manuals/subscription-billing/manage/tax-certificate.md).
 @y
 - Docker began collecting VAT for all European countries on March 1, 2025. See
-  [Sales tax exemption and VAT](manuals/subscription-billing/manage/tax-certificate.md).
+  [Sales tax exemption and VAT](/manuals/subscription-billing/manage/tax-certificate.md).
 @z
 
 @x
@@ -1115,7 +1113,7 @@ and subscriptions.
 - [Activity logs](/manuals/accounts/organization/activity-logs.md) now record
   when a settings policy is created, updated, deleted, or transferred.
 @y
-- [Activity logs](manuals/accounts/organization/activity-logs.md) now record
+- [Activity logs](/manuals/accounts/organization/activity-logs.md) now record
   when a settings policy is created, updated, deleted, or transferred.
 @z
 
@@ -1169,13 +1167,13 @@ and subscriptions.
 @y
 - Administrators can now:
   - Enforce sign-in with
-    [configuration profiles](manuals/desktop/enterprise/enforce-sign-in/methods.md#configuration-profiles-method-mac-only)
+    [configuration profiles](/manuals/desktop/enterprise/enforce-sign-in/methods.md#configuration-profiles-method-mac-only)
     (Early Access).
   - Enforce sign-in for more than one organization at a time (Early Access).
   - Deploy Docker Desktop for Mac in bulk with the
-    [PKG installer](manuals/desktop/enterprise/enterprise-deployment/pkg-install-and-configure.md)
+    [PKG installer](/manuals/desktop/enterprise/enterprise-deployment/pkg-install-and-configure.md)
     (Early Access).
-  - [Use Desktop Settings Management via the Docker Admin Console](manuals/desktop/enterprise/hardened-desktop/settings-management/configure-admin-console.md)
+  - [Use Desktop Settings Management via the Docker Admin Console](/manuals/desktop/enterprise/hardened-desktop/settings-management/configure-admin-console.md)
     (Early Access).
 @z
 
@@ -1194,9 +1192,9 @@ and subscriptions.
 @y
 - Enhanced Container Isolation (ECI) has been improved to:
   - Permit administrators to
-    [turn off Docker socket mount restrictions](manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/config.md#allowing-all-containers-to-mount-the-docker-socket).
+    [turn off Docker socket mount restrictions](/manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/config.md#allowing-all-containers-to-mount-the-docker-socket).
   - Support wildcard tags when using the
-    [`allowedDerivedImages` setting](manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/config.md#docker-socket-mount-permissions-for-derived-images).
+    [`allowedDerivedImages` setting](/manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/config.md#docker-socket-mount-permissions-for-derived-images).
 @z
 
 @x
@@ -1215,7 +1213,7 @@ and subscriptions.
 - [Personal access tokens](/manuals/security/access-tokens/personal-access-tokens.md)
   (PATs) now support expiration dates.
 @y
-- [Personal access tokens](manuals/security/access-tokens/personal-access-tokens.md)
+- [Personal access tokens](/manuals/security/access-tokens/personal-access-tokens.md)
   (PATs) now support expiration dates.
 @z
 
@@ -1238,7 +1236,7 @@ and subscriptions.
   management for organizations in the Docker Admin Console.
 @y
 - Beta: You can now create
-  [organization access tokens](manuals/security/access-tokens/organization-access-tokens.md)
+  [organization access tokens](/manuals/security/access-tokens/organization-access-tokens.md)
   (OATs) to enhance security for organizations and streamline access
   management for organizations in the Docker Admin Console.
 @z
@@ -1264,10 +1262,10 @@ and subscriptions.
   (Windows registry key and `.plist` file) are now generally available.
 @y
 - Deploying Docker Desktop via the
-  [MSI installer](manuals/desktop/enterprise/enterprise-deployment/msi-install-and-configure.md)
+  [MSI installer](/manuals/desktop/enterprise/enterprise-deployment/msi-install-and-configure.md)
   is now generally available.
 - Two new methods to
-  [enforce sign-in](manuals/desktop/enterprise/enforce-sign-in/_index.md)
+  [enforce sign-in](/manuals/desktop/enterprise/enforce-sign-in/_index.md)
   (Windows registry key and `.plist` file) are now generally available.
 @z
 
@@ -1288,7 +1286,7 @@ and subscriptions.
   [organization Insights](/manuals/accounts/organization/insights.md).
 @y
 - Administrators can now view
-  [organization Insights](manuals/accounts/organization/insights.md).
+  [organization Insights](/manuals/accounts/organization/insights.md).
 @z
 
 @x

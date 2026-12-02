@@ -34,9 +34,9 @@ description: |-
 @z
 
 @x
-usage: sbx template rm TAG|DIGEST|ID|NAME [flags]
+usage: sbx template rm TAG|DIGEST|ID [flags]
 @y
-usage: sbx template rm TAG|DIGEST|ID|NAME [flags]
+usage: sbx template rm TAG|DIGEST|ID [flags]
 @z
 
 %options:

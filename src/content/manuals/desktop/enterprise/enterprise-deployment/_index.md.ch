@@ -76,7 +76,7 @@ keywords: msi, docker desktop, windows, installation, mac, pkg, enterprise
 @y
 - title: Docker Desktop for Microsoft Dev Box
   description: Install Docker Desktop for Microsoft Dev Box via the Microsoft Azure Marketlplace
-  link: __SURDIR__/desktop/enterprise/enterprise-deployment/dev-box/
+  link: __SUBDIR__/desktop/enterprise/enterprise-deployment/dev-box/
 @z
 
 @x

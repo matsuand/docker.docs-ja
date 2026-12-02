@@ -120,6 +120,20 @@ description: |-
 @z
 
 @x
+    With --cloud:
+    Store a service secret for cloud sandboxes. Omit SERVICE to choose one interactively.
+    Read the value from standard input or pass --token. Existing secrets are replaced.
+    Use --sandbox to limit the scope. OpenAI and Anthropic OAuth secrets are account-wide.
+    Available services: anthropic, aws, cursor, droid, github, google, groq, mistral, nebius, openai, xai
+@y
+    With --cloud:
+    Store a service secret for cloud sandboxes. Omit SERVICE to choose one interactively.
+    Read the value from standard input or pass --token. Existing secrets are replaced.
+    Use --sandbox to limit the scope. OpenAI and Anthropic OAuth secrets are account-wide.
+    Available services: anthropic, aws, cursor, droid, github, google, groq, mistral, nebius, openai, xai
+@z
+
+@x
 usage: sbx secret set [SERVICE] [flags]
 @y
 usage: sbx secret set [SERVICE] [flags]

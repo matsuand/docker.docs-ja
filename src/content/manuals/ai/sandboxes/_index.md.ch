@@ -13,6 +13,140 @@ description: Run AI coding agents in isolated environments
 keywords: docker sandboxes, sbx, ai agents, sandboxed agents, microVM
 @z
 
+% grid:
+
+@x
+  - title: "Agents"
+    description: "Choose an agent and configure it for local sandboxes."
+    link: /ai/sandboxes/agents/
+    icon: terminal
+@y
+  - title: "Agents"
+    description: "Choose an agent and configure it for local sandboxes."
+    link: __SUBDIR__/ai/sandboxes/agents/
+    icon: terminal
+@z
+
+@x
+  - title: "Workflows"
+    description: "Use Git, local development tools, authentication, and automation in sandboxes."
+    link: /ai/sandboxes/workflows/
+    icon: code
+@y
+  - title: "Workflows"
+    description: "Use Git, local development tools, authentication, and automation in sandboxes."
+    link: __SUBDIR__/ai/sandboxes/workflows/
+    icon: code
+@z
+
+@x
+  - title: "Configuration"
+    description: "Manage credentials, project environments, GPU passthrough, and upstream proxies."
+    link: /ai/sandboxes/configuration/
+    icon: settings
+@y
+  - title: "Configuration"
+    description: "Manage credentials, project environments, GPU passthrough, and upstream proxies."
+    link: __SUBDIR__/ai/sandboxes/configuration/
+    icon: settings
+@z
+
+@x
+  - title: "Integrations"
+    description: "Connect editors and applications to a sandbox over SSH."
+    link: /ai/sandboxes/integrations/
+    icon: code
+@y
+  - title: "Integrations"
+    description: "Connect editors and applications to a sandbox over SSH."
+    link: __SUBDIR__/ai/sandboxes/integrations/
+    icon: code
+@z
+
+@x
+  - title: "MCP gateway"
+    description: "Register MCP servers and connect them to sandboxed agents."
+    link: /ai/sandboxes/mcp-gateway/
+    icon: box
+@y
+  - title: "MCP gateway"
+    description: "Register MCP servers and connect them to sandboxed agents."
+    link: __SUBDIR__/ai/sandboxes/mcp-gateway/
+    icon: box
+@z
+
+@x
+  - title: "Kits"
+    description: "Package tools and configuration into reusable sandbox environments."
+    link: /ai/sandboxes/customize/
+    icon: box
+@y
+  - title: "Kits"
+    description: "Package tools and configuration into reusable sandbox environments."
+    link: __SUBDIR__/ai/sandboxes/customize/
+    icon: box
+@z
+
+@x
+  - title: "Architecture"
+    description: "Understand microVM isolation, workspace mounting, and networking."
+    link: /ai/sandboxes/architecture/
+    icon: book-open
+@y
+  - title: "Architecture"
+    description: "Understand microVM isolation, workspace mounting, and networking."
+    link: __SUBDIR__/ai/sandboxes/architecture/
+    icon: book-open
+@z
+
+@x
+  - title: "Security"
+    description: "Review isolation, credential handling, and network policies."
+    link: /ai/sandboxes/security/
+    icon: settings
+@y
+  - title: "セキュリティ"
+    description: "Review isolation, credential handling, and network policies."
+    link: __SUBDIR__/ai/sandboxes/security/
+    icon: settings
+@z
+
+@x
+  - title: "CLI reference"
+    description: "Find commands and options for the `sbx` CLI."
+    link: /reference/cli/sbx/
+    icon: terminal
+@y
+  - title: "CLI リファレンス"
+    description: "Find commands and options for the `sbx` CLI."
+    link: __SUBDIR__/reference/cli/sbx/
+    icon: terminal
+@z
+
+@x
+  - title: "Troubleshooting"
+    description: "Diagnose common issues and find fixes."
+    link: /ai/sandboxes/troubleshooting/
+    icon: search
+@y
+  - title: "トラブルシューティング"
+    description: "Diagnose common issues and find fixes."
+    link: __SUBDIR__/ai/sandboxes/troubleshooting/
+    icon: search
+@z
+
+@x
+  - title: "FAQ"
+    description: "Find answers about login requirements, telemetry, and other sandbox behavior."
+    link: /ai/sandboxes/faq/
+    icon: book-open
+@y
+  - title: "FAQ"
+    description: "Find answers about login requirements, telemetry, and other sandbox behavior."
+    link: __SUBDIR__/ai/sandboxes/faq/
+    icon: book-open
+@z
+
 @x
 Docker Sandboxes run AI coding agents in isolated environments on your machine
 or on Docker-managed cloud infrastructure. Use the `sbx` CLI to create and
@@ -92,9 +226,9 @@ To create and manage cloud sandboxes from your application, see
 @z
 
 @x
-## Learn more
+## Explore the docs
 @y
-## Learn more
+## Explore the docs
 @z
 
 @x
@@ -103,46 +237,6 @@ see [Cloud sandboxes](cloud/).
 @y
 The following guides describe local sandbox workflows. For cloud workflows,
 see [Cloud sandboxes](cloud/).
-@z
-
-@x
-- [Agents](agents/) — supported agents and per-agent configuration
-- [Workflows](workflows/) — patterns for Git, local development,
-  authentication, agent skills, and automation
-- [Configuration](configuration/) — manage credentials, declare project
-  environments, turn on GPU passthrough, and configure an upstream proxy
-- [Integrations](integrations/) — connect editors and apps like VS Code and
-  Cursor to a sandbox over SSH
-- [MCP gateway](mcp-gateway.md) — register MCP servers and connect them to
-  sandboxed agents
-- [Kits](customize/) — package tools and configuration into reusable
-  sandbox environments
-- [Architecture](architecture.md) — microVM isolation, workspace mounting,
-  networking
-- [Security](security/) — isolation model, credential handling, and
-  network policies
-- [CLI reference](/reference/cli/sbx/) — full list of `sbx` commands and options
-- [Troubleshooting](troubleshooting.md) — common issues and fixes
-- [FAQ](faq.md) — login requirements, telemetry, etc
-@y
-- [Agents](agents/) — supported agents and per-agent configuration
-- [Workflows](workflows/) — patterns for Git, local development,
-  authentication, agent skills, and automation
-- [Configuration](configuration/) — manage credentials, declare project
-  environments, turn on GPU passthrough, and configure an upstream proxy
-- [Integrations](integrations/) — connect editors and apps like VS Code and
-  Cursor to a sandbox over SSH
-- [MCP gateway](mcp-gateway.md) — register MCP servers and connect them to
-  sandboxed agents
-- [Kits](customize/) — package tools and configuration into reusable
-  sandbox environments
-- [Architecture](architecture.md) — microVM isolation, workspace mounting,
-  networking
-- [Security](security/) — isolation model, credential handling, and
-  network policies
-- [CLI reference](__SUBDIR__/reference/cli/sbx/) — full list of `sbx` commands and options
-- [Troubleshooting](troubleshooting.md) — common issues and fixes
-- [FAQ](faq.md) — login requirements, telemetry, etc
 @z
 
 @x

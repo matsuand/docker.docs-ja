@@ -32,13 +32,23 @@ description: |-
 @z
 
 @x
-    With --cloud, deletes the custom cloud network policy for your account and
-    leaves the local daemon alone. You will be prompted for confirmation unless
-    --force is used. Afterwards the default the server now stores is printed.
+    With --cloud:
+    Remove the custom cloud network policy for your account without restarting
+    the local daemon. Confirm the reset or pass --force. The command then shows
+    the cloud default policy.
 @y
-    With --cloud, deletes the custom cloud network policy for your account and
-    leaves the local daemon alone. You will be prompted for confirmation unless
-    --force is used. Afterwards the default the server now stores is printed.
+    With --cloud:
+    Remove the custom cloud network policy for your account without restarting
+    the local daemon. Confirm the reset or pass --force. The command then shows
+    the cloud default policy.
+@z
+
+@x
+    If your account's network policy is in Docker governance, reset sets that
+    policy to allow every host instead.
+@y
+    If your account's network policy is in Docker governance, reset sets that
+    policy to allow every host instead.
 @z
 
 @x
@@ -93,6 +103,14 @@ example: |4-
 @y
       # Reset and initialize in a script; use balanced, allow-all, or deny-all
       sbx --no-input policy reset --force && sbx policy init balanced
+@z
+
+@x
+      sbx --cloud policy reset
+      sbx --cloud policy reset --force
+@y
+      sbx --cloud policy reset
+      sbx --cloud policy reset --force
 @z
 
 % see_also:

@@ -99,10 +99,22 @@ keywords: Docker, ai, mcp servers, ai agents, extension, docker desktop, llm, do
     icon: shield-check
     link: /ai/mcp-catalog-and-toolkit/faqs/
 @y
-  - title: Security FAQs
+  - title: セキュリティ FAQ
     description: Common questions about MCP security, credentials, and server verification
     icon: shield-check
     link: __SUBDIR__/ai/mcp-catalog-and-toolkit/faqs/
+@z
+
+@x
+  - title: CLI reference
+    description: Find MCP commands and options for managing servers, clients, profiles, and catalogs.
+    icon: terminal
+    link: /reference/cli/docker/mcp/
+@y
+  - title: CLI リファレンス
+    description: Find MCP commands and options for managing servers, clients, profiles, and catalogs.
+    icon: terminal
+    link: __SUBDIR__/reference/cli/docker/mcp/
 @z
 
 @x
@@ -216,13 +228,7 @@ to the right server and handles authentication and lifecycle management.
 @z
 
 @x
-## Learn more
+## Explore the docs
 @y
-## Learn more
-@z
-
-@x
-{{< grid >}}
-@y
-{{< grid >}}
+## Explore the docs
 @z

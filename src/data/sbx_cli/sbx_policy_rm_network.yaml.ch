@@ -44,6 +44,16 @@ description: |-
 @z
 
 @x
+    Use --method to specify HTTP methods for a rule. It accepts comma-separated HTTP
+    methods or ANY; --path defaults to /**. Repeat --query name=value to require
+    query parameters.
+@y
+    Use --method to specify HTTP methods for a rule. It accepts comma-separated HTTP
+    methods or ANY; --path defaults to /**. Repeat --query name=value to require
+    query parameters.
+@z
+
+@x
     HTTP paths, query parameter names, and query values match without regard to
     ASCII letter case. For example, /API/** matches /api/items, and Tag=PROD
     matches tag=prod.
@@ -65,12 +75,14 @@ description: |-
     Cloud rules have no IDs: --resource removes the pattern from both the allow
     and deny lists, and the output names each list it was removed from. The rule
     leaves the account policy by default; use --sandbox to scope the removal to one
-    sandbox. Use "sbx --cloud policy ls" to see the current rules.
+    sandbox. Add --method with the rule's --path and --query to remove an HTTP rule
+    from one sandbox instead. Use "sbx --cloud policy ls" to see the current rules.
 @y
     Cloud rules have no IDs: --resource removes the pattern from both the allow
     and deny lists, and the output names each list it was removed from. The rule
     leaves the account policy by default; use --sandbox to scope the removal to one
-    sandbox. Use "sbx --cloud policy ls" to see the current rules.
+    sandbox. Add --method with the rule's --path and --query to remove an HTTP rule
+    from one sandbox instead. Use "sbx --cloud policy ls" to see the current rules.
 @z
 
 @x
@@ -169,6 +181,14 @@ example: |4-
 @y
       # Remove a pattern from one cloud sandbox's rules
       sbx --cloud policy rm network --sandbox my-sandbox --resource api.example.com
+@z
+
+@x
+      # Remove an HTTP rule from one cloud sandbox
+      sbx --cloud policy rm network --sandbox my-sandbox --resource api.example.com --method GET --path '/v1/**'
+@y
+      # Remove an HTTP rule from one cloud sandbox
+      sbx --cloud policy rm network --sandbox my-sandbox --resource api.example.com --method GET --path '/v1/**'
 @z
 
 % see_also:

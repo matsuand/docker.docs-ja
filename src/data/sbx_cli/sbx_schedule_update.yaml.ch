@@ -18,13 +18,13 @@ description: |-
     Any other flag, or KIT, rebuilds what each run executes from the flags given, so
     restate --prompt or --command and every run flag to keep: --static-mcp, the
     network flags, --max-run-duration, --cpus, --memory, --platform, --env and
-    --working-dir not given again are reset, with a warning. Without KIT, the schedule's current kit is resolved again.
+    --workdir not given again are reset, with a warning. Without KIT, the schedule's current kit is resolved again.
 @y
     --name, --description, --cron, --timezone and --enabled change only those settings.
     Any other flag, or KIT, rebuilds what each run executes from the flags given, so
     restate --prompt or --command and every run flag to keep: --static-mcp, the
     network flags, --max-run-duration, --cpus, --memory, --platform, --env and
-    --working-dir not given again are reset, with a warning. Without KIT, the schedule's current kit is resolved again.
+    --workdir not given again are reset, with a warning. Without KIT, the schedule's current kit is resolved again.
 @z
 
 @x

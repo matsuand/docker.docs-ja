@@ -243,8 +243,7 @@ bases = \
 	dhi.md                       \
 	docker-agentic-platform.md   \
 	docker-verified-publisher.md \
-	docker.md                    \
-	gordon.md
+	docker.md
 
 thisdir = ${shell echo $(subdir) | sed -e "s|^src/||" -e "s|^src|\.|"}
 abs_thisdir = @abs_srcdir@

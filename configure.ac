@@ -280,6 +280,8 @@ AC_CONFIG_FILES([
 	src/content/manuals/desktop/features/mcp-catalog-and-toolkit/Makefile
 	src/content/manuals/desktop/features/mcp-catalog-and-toolkit/images/Makefile
 	src/content/manuals/desktop/features/networking/Makefile
+	src/content/manuals/desktop/features/vmm/Makefile
+	src/content/manuals/desktop/features/vmm/performance-checks/Makefile
 	src/content/manuals/desktop/features/wsl/Makefile
 	src/content/manuals/desktop/images/Makefile
 	src/content/manuals/desktop/previous-versions/Makefile
@@ -420,6 +422,7 @@ AC_CONFIG_FILES([
 	src/layouts/_partials/components/Makefile
 	src/layouts/_partials/markdown/Makefile
 	src/layouts/_partials/navigation/Makefile
+	src/layouts/_partials/reference-directory/Makefile
 	src/layouts/_partials/utils/Makefile
 	src/layouts/_shortcodes/Makefile
 	src/static/Makefile

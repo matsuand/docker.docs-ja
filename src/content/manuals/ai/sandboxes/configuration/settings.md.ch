@@ -271,16 +271,16 @@ where you set it. For example:
 
 @x
 ```console
-$ export DOCKER_SANDBOXES_CLIPBOARD_IMAGE_PASTE=true
+$ export DOCKER_SANDBOXES_TLS_ALLOW_NEGATIVE_SERIAL=true
 $ sbx daemon restart
-$ sbx settings get clipboard.imagePaste
+$ sbx settings get tls.allowNegativeSerial
 true
 ```
 @y
 ```console
-$ export DOCKER_SANDBOXES_CLIPBOARD_IMAGE_PASTE=true
+$ export DOCKER_SANDBOXES_TLS_ALLOW_NEGATIVE_SERIAL=true
 $ sbx daemon restart
-$ sbx settings get clipboard.imagePaste
+$ sbx settings get tls.allowNegativeSerial
 true
 ```
 @z
@@ -297,12 +297,12 @@ return to a stored override or default, remove the variable and restart:
 
 @x
 ```console
-$ unset DOCKER_SANDBOXES_CLIPBOARD_IMAGE_PASTE
+$ unset DOCKER_SANDBOXES_TLS_ALLOW_NEGATIVE_SERIAL
 $ sbx daemon restart
 ```
 @y
 ```console
-$ unset DOCKER_SANDBOXES_CLIPBOARD_IMAGE_PASTE
+$ unset DOCKER_SANDBOXES_TLS_ALLOW_NEGATIVE_SERIAL
 $ sbx daemon restart
 ```
 @z
@@ -317,6 +317,94 @@ CLI operations that read settings locally use their own environment on each
 invocation. Keep the CLI and daemon environments consistent when using these
 variables. A persistent override with `sbx settings set` avoids needing to
 export a variable in each shell.
+@z
+
+@x
+### Migrate retired environment overrides
+@y
+### Migrate retired environment overrides
+@z
+
+@x
+Docker Sandboxes v0.55 ignores the environment overrides in the following table.
+Before upgrading, save any values you need with `sbx settings set`. For example,
+in a Bash or Zsh shell where the variable is still set:
+@y
+Docker Sandboxes v0.55 ignores the environment overrides in the following table.
+Before upgrading, save any values you need with `sbx settings set`. For example,
+in a Bash or Zsh shell where the variable is still set:
+@z
+
+@x
+```console
+$ sbx settings set clipboard.imagePaste "$DOCKER_SANDBOXES_CLIPBOARD_IMAGE_PASTE"
+```
+@y
+```console
+$ sbx settings set clipboard.imagePaste "$DOCKER_SANDBOXES_CLIPBOARD_IMAGE_PASTE"
+```
+@z
+
+@x
+Quote the value to preserve JSON arrays and objects as one argument. Remove the
+retired exports from your shell startup files or service configuration after
+saving their values.
+@y
+Quote the value to preserve JSON arrays and objects as one argument. Remove the
+retired exports from your shell startup files or service configuration after
+saving their values.
+@z
+
+@x
+| Retired environment variable | Setting key |
+| --- | --- |
+| `DOCKER_SANDBOXES_CLIPBOARD_IMAGE_PASTE` | `clipboard.imagePaste` |
+| `DOCKER_SANDBOXES_KIT_ALLOWED_SOURCES` | `kit.allowedSources` |
+| `DOCKER_SANDBOXES_KIT_ALLOW_LOCAL` | `kit.allowLocalKits` |
+| `DOCKER_SANDBOXES_KIT_IGNORE_TLOG` | `kit.ignoreTransparencyLog` |
+| `DOCKER_SANDBOXES_KIT_REQUIRE_SIGNATURE` | `kit.requireSignature` |
+| `DOCKER_SANDBOXES_KIT_TRUSTED_SIGNERS` | `kit.trustedSigners` |
+| `DOCKER_SANDBOXES_MODEL_PROVIDERS` | `model.providers` |
+| `DOCKER_SANDBOXES_SSH_AUTO_CREATE` | `ssh.autoCreate` |
+| `DOCKER_SANDBOXES_SSH_DEFAULT_AGENT` | `ssh.defaultAgent` |
+| `DOCKER_SANDBOXES_SSH_DEFAULT_TEMPLATE` | `ssh.defaultTemplate` |
+| `DOCKER_SANDBOXES_SSH_WORKSPACE_ROOT` | `ssh.workspaceRoot` |
+{aria-label="Retired environment variables and replacement setting keys"}
+@y
+| Retired environment variable | Setting key |
+| --- | --- |
+| `DOCKER_SANDBOXES_CLIPBOARD_IMAGE_PASTE` | `clipboard.imagePaste` |
+| `DOCKER_SANDBOXES_KIT_ALLOWED_SOURCES` | `kit.allowedSources` |
+| `DOCKER_SANDBOXES_KIT_ALLOW_LOCAL` | `kit.allowLocalKits` |
+| `DOCKER_SANDBOXES_KIT_IGNORE_TLOG` | `kit.ignoreTransparencyLog` |
+| `DOCKER_SANDBOXES_KIT_REQUIRE_SIGNATURE` | `kit.requireSignature` |
+| `DOCKER_SANDBOXES_KIT_TRUSTED_SIGNERS` | `kit.trustedSigners` |
+| `DOCKER_SANDBOXES_MODEL_PROVIDERS` | `model.providers` |
+| `DOCKER_SANDBOXES_SSH_AUTO_CREATE` | `ssh.autoCreate` |
+| `DOCKER_SANDBOXES_SSH_DEFAULT_AGENT` | `ssh.defaultAgent` |
+| `DOCKER_SANDBOXES_SSH_DEFAULT_TEMPLATE` | `ssh.defaultTemplate` |
+| `DOCKER_SANDBOXES_SSH_WORKSPACE_ROOT` | `ssh.workspaceRoot` |
+{aria-label="Retired environment variables and replacement setting keys"}
+@z
+
+@x
+Preserve any kit source restrictions, trusted signers, and signature
+requirements before upgrading. Without saved settings or administrator policy,
+local kits are allowed and signatures are optional. Administrator constraints
+remain in effect.
+@y
+Preserve any kit source restrictions, trusted signers, and signature
+requirements before upgrading. Without saved settings or administrator policy,
+local kits are allowed and signatures are optional. Administrator constraints
+remain in effect.
+@z
+
+@x
+Restart the daemon after changing SSH settings with `sbx daemon restart`.
+Other supported environment bindings are unchanged.
+@y
+Restart the daemon after changing SSH settings with `sbx daemon restart`.
+Other supported environment bindings are unchanged.
 @z
 
 @x
@@ -384,11 +472,9 @@ This also prevents in-sandbox OAuth logins that redirect to localhost.
 @z
 
 @x
-{{< setting-metadata type="boolean" default="false"
-  env="DOCKER_SANDBOXES_CLIPBOARD_IMAGE_PASTE" >}}
+{{< setting-metadata type="boolean" default="false" >}}
 @y
-{{< setting-metadata type="boolean" default="false"
-  env="DOCKER_SANDBOXES_CLIPBOARD_IMAGE_PASTE" >}}
+{{< setting-metadata type="boolean" default="false" >}}
 @z
 
 @x
@@ -562,6 +648,86 @@ invocation. See [environment lifecycle commands](environment-files.md#lifecycle)
 @z
 
 @x
+#### mounts.allowSensitiveState {.wrap-anywhere}
+@y
+#### mounts.allowSensitiveState {.wrap-anywhere}
+@z
+
+@x
+{{< setting-metadata type="boolean" default="false" >}}
+@y
+{{< setting-metadata type="boolean" default="false" >}}
+@z
+
+@x
+Local sandboxes reject host mounts whose resolved paths overlap Docker Sandboxes
+configuration, state, or filesystem credential directories. This includes
+read-only mounts and broad workspaces, such as a home directory that contains
+protected directories. Choose a narrower host source to avoid exposing this data.
+@y
+Local sandboxes reject host mounts whose resolved paths overlap Docker Sandboxes
+configuration, state, or filesystem credential directories. This includes
+read-only mounts and broad workspaces, such as a home directory that contains
+protected directories. Choose a narrower host source to avoid exposing this data.
+@z
+
+@x
+If you intend to grant that access, enable the setting before creating the
+sandbox, adding the mount, or introducing a protected mount through a kit change:
+@y
+If you intend to grant that access, enable the setting before creating the
+sandbox, adding the mount, or introducing a protected mount through a kit change:
+@z
+
+@x
+```console
+$ sbx settings set mounts.allowSensitiveState true
+```
+@y
+```console
+$ sbx settings set mounts.allowSensitiveState true
+```
+@z
+
+@x
+[Organization filesystem policy](../../governance/organization/policies/filesystem.md)
+still applies and can block a mount even when this setting is enabled.
+Enabling this setting can expose sensitive host data to sandboxed processes.
+@y
+[Organization filesystem policy](../../governance/organization/policies/filesystem.md)
+still applies and can block a mount even when this setting is enabled.
+Enabling this setting can expose sensitive host data to sandboxed processes.
+@z
+
+@x
+Set it to `false` to block further mounts that overlap protected directories:
+@y
+Set it to `false` to block further mounts that overlap protected directories:
+@z
+
+@x
+```console
+$ sbx settings set mounts.allowSensitiveState false
+```
+@y
+```console
+$ sbx settings set mounts.allowSensitiveState false
+```
+@z
+
+@x
+Disabling the setting doesn't revoke access through mounts already admitted.
+Remove those mounts or remove the sandbox to withdraw that access. Creating or
+recreating a sandbox with protected mounts requires the setting to be enabled
+again.
+@y
+Disabling the setting doesn't revoke access through mounts already admitted.
+Remove those mounts or remove the sandbox to withdraw that access. Creating or
+recreating a sandbox with protected mounts requires the setting to be enabled
+again.
+@z
+
+@x
 #### sandbox.fuse {.wrap-anywhere}
 @y
 #### sandbox.fuse {.wrap-anywhere}
@@ -717,6 +883,58 @@ the daemon to update existing forwarders.
 ### Clone-mode Git remote
 @y
 ### Clone-mode Git remote
+@z
+
+@x
+#### clone.originFromSource {.wrap-anywhere}
+@y
+#### clone.originFromSource {.wrap-anywhere}
+@z
+
+@x
+{{< setting-metadata type="boolean" default="false" >}}
+@y
+{{< setting-metadata type="boolean" default="false" >}}
+@z
+
+@x
+Set this to `true` on the host to point `origin` in local clone-mode sandboxes
+at the read-only host repository at `/run/sandbox/source`:
+@y
+Set this to `true` on the host to point `origin` in local clone-mode sandboxes
+at the read-only host repository at `/run/sandbox/source`:
+@z
+
+@x
+```console
+$ sbx settings set clone.originFromSource true
+```
+@y
+```console
+$ sbx settings set clone.originFromSource true
+```
+@z
+
+@x
+By default, the sandbox inherits the host's `origin` URL. This setting changes
+only `origin`; other propagated remotes stay unchanged. Inside the sandbox,
+`git fetch origin` retrieves committed host changes for you to merge or rebase.
+The sandbox can't push to the read-only host repository.
+@y
+By default, the sandbox inherits the host's `origin` URL. This setting changes
+only `origin`; other propagated remotes stay unchanged. Inside the sandbox,
+`git fetch origin` retrieves committed host changes for you to merge or rebase.
+The sandbox can't push to the read-only host repository.
+@z
+
+@x
+Changes apply the next time the sandbox starts. Set this to `false` and restart
+the sandbox to restore the inherited host `origin` URL. This setting has no
+environment variable override.
+@y
+Changes apply the next time the sandbox starts. Set this to `false` and restart
+the sandbox to restore the inherited host `origin` URL. This setting has no
+environment variable override.
 @z
 
 @x
@@ -954,11 +1172,9 @@ reported by `sbx settings get sandbox.disk.dockerVolume`.
 @z
 
 @x
-{{< setting-metadata type="JSON" default="[\"docker.io/\"]"
-  env="DOCKER_SANDBOXES_KIT_ALLOWED_SOURCES" >}}
+{{< setting-metadata type="JSON" default="[\"docker.io/\"]" >}}
 @y
-{{< setting-metadata type="JSON" default="[\"docker.io/\"]"
-  env="DOCKER_SANDBOXES_KIT_ALLOWED_SOURCES" >}}
+{{< setting-metadata type="JSON" default="[\"docker.io/\"]" >}}
 @z
 
 @x
@@ -1008,11 +1224,9 @@ formats and examples.
 @z
 
 @x
-{{< setting-metadata type="boolean" default="true"
-  env="DOCKER_SANDBOXES_KIT_ALLOW_LOCAL" >}}
+{{< setting-metadata type="boolean" default="true" >}}
 @y
-{{< setting-metadata type="boolean" default="true"
-  env="DOCKER_SANDBOXES_KIT_ALLOW_LOCAL" >}}
+{{< setting-metadata type="boolean" default="true" >}}
 @z
 
 @x
@@ -1052,11 +1266,9 @@ exempt them from signature requirements when
 @z
 
 @x
-{{< setting-metadata type="boolean" default="false"
-  env="DOCKER_SANDBOXES_KIT_REQUIRE_SIGNATURE" >}}
+{{< setting-metadata type="boolean" default="false" >}}
 @y
-{{< setting-metadata type="boolean" default="false"
-  env="DOCKER_SANDBOXES_KIT_REQUIRE_SIGNATURE" >}}
+{{< setting-metadata type="boolean" default="false" >}}
 @z
 
 @x
@@ -1104,11 +1316,9 @@ image tags or verify downloads performed by the kit's commands. See
 @z
 
 @x
-{{< setting-metadata type="JSON" default="Docker employee identities"
-  env="DOCKER_SANDBOXES_KIT_TRUSTED_SIGNERS" >}}
+{{< setting-metadata type="JSON" default="Docker employee identities" >}}
 @y
-{{< setting-metadata type="JSON" default="Docker employee identities"
-  env="DOCKER_SANDBOXES_KIT_TRUSTED_SIGNERS" >}}
+{{< setting-metadata type="JSON" default="Docker employee identities" >}}
 @z
 
 @x
@@ -1176,11 +1386,9 @@ doesn't require signatures: also enable
 @z
 
 @x
-{{< setting-metadata type="boolean" default="false"
-  env="DOCKER_SANDBOXES_KIT_IGNORE_TLOG" >}}
+{{< setting-metadata type="boolean" default="false" >}}
 @y
-{{< setting-metadata type="boolean" default="false"
-  env="DOCKER_SANDBOXES_KIT_IGNORE_TLOG" >}}
+{{< setting-metadata type="boolean" default="false" >}}
 @z
 
 @x
@@ -1213,6 +1421,70 @@ Signature and signer verification still apply. These signatures must provide a
 timestamp from a timestamp authority instead of a transparency log timestamp.
 Leave this at `false` when your signing workflow uses the public transparency
 log. It has no effect on signatures verified with a public key.
+@z
+
+@x
+### Custom secrets
+@y
+### Custom secrets
+@z
+
+@x
+#### secret.custom.defaultHeaders {.wrap-anywhere}
+@y
+#### secret.custom.defaultHeaders {.wrap-anywhere}
+@z
+
+@x
+{{< setting-metadata type="JSON"
+  default="[\"Authorization\",\"X-Api-Key\",\"Api-Key\",\"X-Auth-Token\",\"Private-Token\",\"X-Goog-Api-Key\",\"DD-API-KEY\"]" >}}
+@y
+{{< setting-metadata type="JSON"
+  default="[\"Authorization\",\"X-Api-Key\",\"Api-Key\",\"X-Auth-Token\",\"Private-Token\",\"X-Goog-Api-Key\",\"DD-API-KEY\"]" >}}
+@z
+
+@x
+Choose the request headers into which the proxy substitutes local custom
+secrets stored without explicit header bindings. The value is a JSON array of
+HTTP header names. For example, restrict these secrets to `Authorization`:
+@y
+Choose the request headers into which the proxy substitutes local custom
+secrets stored without explicit header bindings. The value is a JSON array of
+HTTP header names. For example, restrict these secrets to `Authorization`:
+@z
+
+@x
+```console
+$ sbx settings set secret.custom.defaultHeaders '["Authorization"]'
+```
+@y
+```console
+$ sbx settings set secret.custom.defaultHeaders '["Authorization"]'
+```
+@z
+
+@x
+The array replaces the whole list. Set it to `[]` to require explicit
+`sbx secret set-custom --header` bindings: secrets that follow the defaults
+aren't substituted into any header. Explicit bindings and cloud custom secrets
+aren't affected. See [choose request headers](credentials.md#choose-request-headers)
+for binding commands and headers the proxy rejects.
+@y
+The array replaces the whole list. Set it to `[]` to require explicit
+`sbx secret set-custom --header` bindings: secrets that follow the defaults
+aren't substituted into any header. Explicit bindings and cloud custom secrets
+aren't affected. See [choose request headers](credentials.md#choose-request-headers)
+for binding commands and headers the proxy rejects.
+@z
+
+@x
+Changes apply to existing local sandboxes without a restart. If the setting
+can't be read or contains an invalid list, secrets that depend on it aren't
+substituted until a valid setting can be read again.
+@y
+Changes apply to existing local sandboxes without a restart. If the setting
+can't be read or contains an invalid list, secrets that depend on it aren't
+substituted until a valid setting can be read again.
 @z
 
 @x

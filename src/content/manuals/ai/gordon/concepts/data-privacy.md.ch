@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ �Ή�
 
 @x
 title: Data privacy and Gordon
@@ -114,33 +114,33 @@ Gordon has access to your Docker daemon's state, including:
 @z
 
 @x
-Gordon's data retention differs based on your subscription tier:
+Gordon's data retention differs based on your Docker subscription:
 @y
-Gordon's data retention differs based on your subscription tier:
+Gordon's data retention differs based on your Docker subscription:
 @z
 
 @x
-### Paid subscriptions
+### Docker Pro, Team, and Business
 @y
-### Paid subscriptions
+### Docker Pro, Team, and Business
 @z
 
 @x
 Docker and its AI providers do not retain any inputs or outputs from your
 Gordon sessions. Your queries, Gordon's responses, and any code or files
-processed are not stored. This applies to all paid subscriptions: Docker
-Desktop plans (Pro, Team, Business) and Gordon plans (Plus, Max, Ultra).
+processed are not stored. This applies to Docker Pro, Team, and Business
+subscriptions.
 @y
 Docker and its AI providers do not retain any inputs or outputs from your
 Gordon sessions. Your queries, Gordon's responses, and any code or files
-processed are not stored. This applies to all paid subscriptions: Docker
-Desktop plans (Pro, Team, Business) and Gordon plans (Plus, Max, Ultra).
+processed are not stored. This applies to Docker Pro, Team, and Business
+subscriptions.
 @z
 
 @x
-### Base tier (free)
+### Docker Personal
 @y
-### Base tier (free)
+### Docker Personal
 @z
 
 @x
@@ -154,9 +154,9 @@ retained as part of your conversation history.
 @z
 
 @x
-### All subscriptions
+### All Docker subscriptions
 @y
-### All subscriptions
+### All Docker subscriptions
 @z
 
 @x
@@ -218,13 +218,13 @@ processed.
 @z
 
 @x
-Your data is protected through encryption in transit. For paid subscriptions,
-no persistent storage occurs—Gordon processes your requests and discards the
-data immediately.
+Your data is protected through encryption in transit. For Docker Pro, Team,
+and Business subscriptions, no persistent storage occurs—Gordon processes your
+requests and discards the data immediately.
 @y
-Your data is protected through encryption in transit. For paid subscriptions,
-no persistent storage occurs—Gordon processes your requests and discards the
-data immediately.
+Your data is protected through encryption in transit. For Docker Pro, Team,
+and Business subscriptions, no persistent storage occurs—Gordon processes your
+requests and discards the data immediately.
 @z
 
 @x
@@ -247,7 +247,7 @@ handling requirements before enabling Gordon.
 See [Settings Management](/manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md)
 for configuration details.
 @y
-See [Settings Management](manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md)
+See [Settings Management](/manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md)
 for configuration details.
 @z
 

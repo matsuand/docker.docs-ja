@@ -40,6 +40,7 @@ usage: sbx daemon COMMAND
 @x
     - sbx - Manage AI coding agent sandboxes.
     - sbx daemon log-level - Show or change sandboxd's per-category log levels
+    - sbx daemon logs - Show the sandboxd daemon log
     - sbx daemon restart - Restart the sandboxd daemon
     - sbx daemon start - Start the sandboxd daemon
     - sbx daemon status - Show sandboxd daemon status
@@ -47,6 +48,7 @@ usage: sbx daemon COMMAND
 @y
     - sbx - Manage AI coding agent sandboxes.
     - sbx daemon log-level - Show or change sandboxd's per-category log levels
+    - sbx daemon logs - Show the sandboxd daemon log
     - sbx daemon restart - Restart the sandboxd daemon
     - sbx daemon start - Start the sandboxd daemon
     - sbx daemon status - Show sandboxd daemon status

@@ -43,6 +43,160 @@ For more frequently asked questions, see the [FAQs](/manuals/desktop/troubleshoo
 @z
 
 @x
+## 4.101.0
+@y
+## 4.101.0
+@z
+
+@x
+{{< release-date date="2026-11-30" >}}
+@y
+{{< release-date date="2026-11-30" >}}
+@z
+
+@x
+{{< desktop-install-v2 all=true win_arm_release="Early Access" version="4.101.0" build_path="/247714/" >}}
+@y
+{{< desktop-install-v2 all=true win_arm_release="早期アクセス" version="4.101.0" build_path="/247714/" >}}
+@z
+
+@x
+### New {#41010-new}
+@y
+### 新機能 {#41010-new}
+@z
+
+@x
+- [Docker VMM](/manuals/desktop/features/vmm.md) is now generally available.
+- Added Kubernetes `kind` support for v1.37+ clusters using the v1beta4 config format.
+@y
+- [Docker VMM](/manuals/desktop/features/vmm.md) is now generally available.
+- Added Kubernetes `kind` support for v1.37+ clusters using the v1beta4 config format.
+@z
+
+@x
+### Updates {#41010-updates}
+@y
+### 機能更新 {#41010-updates}
+@z
+
+@x
+- Docker Offload `v0.7.76`
+- Docker Agent `v1.162.0`
+- [Docker Compose v5.8.1](https://github.com/docker/compose/releases/tag/v5.8.1)
+- [Docker Engine v29.10.1](https://docs.docker.com/engine/release-notes/29/#29101)
+- [Docker Buildx v0.39.0](https://github.com/docker/buildx/releases/tag/v0.39.0)
+- [runc v1.5.3](https://github.com/opencontainers/runc/releases/tag/v1.5.3)
+- [Credential helpers v0.9.13](https://github.com/docker/docker-credential-helpers/releases/tag/v0.9.13) 
+@y
+- Docker Offload `v0.7.76`
+- Docker Agent `v1.162.0`
+- [Docker Compose v5.8.1](https://github.com/docker/compose/releases/tag/v5.8.1)
+- [Docker Engine v29.10.1](https://docs.docker.com/engine/release-notes/29/#29101)
+- [Docker Buildx v0.39.0](https://github.com/docker/buildx/releases/tag/v0.39.0)
+- [runc v1.5.3](https://github.com/opencontainers/runc/releases/tag/v1.5.3)
+- [Credential helpers v0.9.13](https://github.com/docker/docker-credential-helpers/releases/tag/v0.9.13) 
+@z
+
+@x
+### Bug fixes and enhancements {#41010-bug-fixes-and-enhancements}
+@y
+### バグフィックスと拡張 {#41010-bug-fixes-and-enhancements}
+@z
+
+@x
+#### For all platforms {#41010-for-all-platforms}
+@y
+#### 全プラットフォーム向け {#41010-for-all-platforms}
+@z
+
+@x
+- Fixed a bug where containers and images were hidden after updating to Docker Desktop 4.100, because the update switched the installation to the containerd image store.
+- Fixed Gordon continuing to use the Deep model after switching back to Fast. Fixes [docker/desktop-feedback#812](https://github.com/docker/desktop-feedback/issues/812).
+- Removed the misleading "0" badge from the My extensions tab when no extension updates are available. Fixes [docker/desktop-feedback#818](https://github.com/docker/desktop-feedback/issues/818). 
+- Fixed a dashboard crash with a "too far apart with stepSize of 1 second" error after Docker Desktop had been running for more than a day. Fixes [docker/desktop-feedback#386](https://github.com/docker/desktop-feedback/issues/386).
+- Fixed a crash on the **Images** view when an image pull finished or failed.
+- Fixed an issue where Docker Desktop could consume excessive background network connections and eventually crash when Docker Offload was enabled while signed out.
+- Fixed an issue where Docker Desktop could sign users out when a token refresh failed behind a WAF or proxy.
+- Fixed `/initd services` using a full CPU core when the VM's kernel log reader stopped. Fixes [docker/desktop-feedback#502](https://github.com/docker/desktop-feedback/issues/502).
+- Fixed a bug in Enhanced Container Isolation (ECI) that was causing a pre-existing `kind` cluster to fail to come up after a Docker Desktop restart.
+- Fixed Gordon AI chat to display clear, user-friendly error messages instead of exposing AI provider names or generic errors when conversations are too large or requests fail.
+- Fixed a logging issue where oversized subprocess log lines could stop forwarding and block subprocess output. Fixes [docker/desktop-feedback#869](https://github.com/docker/desktop-feedback/issues/869).
+@y
+- Fixed a bug where containers and images were hidden after updating to Docker Desktop 4.100, because the update switched the installation to the containerd image store.
+- Fixed Gordon continuing to use the Deep model after switching back to Fast. Fixes [docker/desktop-feedback#812](https://github.com/docker/desktop-feedback/issues/812).
+- Removed the misleading "0" badge from the My extensions tab when no extension updates are available. Fixes [docker/desktop-feedback#818](https://github.com/docker/desktop-feedback/issues/818). 
+- Fixed a dashboard crash with a "too far apart with stepSize of 1 second" error after Docker Desktop had been running for more than a day. Fixes [docker/desktop-feedback#386](https://github.com/docker/desktop-feedback/issues/386).
+- Fixed a crash on the **Images** view when an image pull finished or failed.
+- Fixed an issue where Docker Desktop could consume excessive background network connections and eventually crash when Docker Offload was enabled while signed out.
+- Fixed an issue where Docker Desktop could sign users out when a token refresh failed behind a WAF or proxy.
+- Fixed `/initd services` using a full CPU core when the VM's kernel log reader stopped. Fixes [docker/desktop-feedback#502](https://github.com/docker/desktop-feedback/issues/502).
+- Fixed a bug in Enhanced Container Isolation (ECI) that was causing a pre-existing `kind` cluster to fail to come up after a Docker Desktop restart.
+- Fixed Gordon AI chat to display clear, user-friendly error messages instead of exposing AI provider names or generic errors when conversations are too large or requests fail.
+- Fixed a logging issue where oversized subprocess log lines could stop forwarding and block subprocess output. Fixes [docker/desktop-feedback#869](https://github.com/docker/desktop-feedback/issues/869).
+@z
+
+@x
+#### For Mac {#41010-for-mac}
+@y
+#### Mac 向け {#41010-for-mac}
+@z
+
+@x
+- Fixed an edge case where Docker Desktop could report stale errors despite analytics being disabled. Fixes [docker/for-mac#7768](https://github.com/docker/for-mac/issues/7768). 
+- Fixed AppleScript quit commands being delivered to the Docker VMM helper instead of Docker Desktop. 
+- Fixed moving the disk image location off an HFS+ volume failing with an "inappropriate ioctl for device" error. Fixes [docker/desktop-feedback#195](https://github.com/docker/desktop-feedback/issues/195).
+@y
+- Fixed an edge case where Docker Desktop could report stale errors despite analytics being disabled. Fixes [docker/for-mac#7768](https://github.com/docker/for-mac/issues/7768). 
+- Fixed AppleScript quit commands being delivered to the Docker VMM helper instead of Docker Desktop. 
+- Fixed moving the disk image location off an HFS+ volume failing with an "inappropriate ioctl for device" error. Fixes [docker/desktop-feedback#195](https://github.com/docker/desktop-feedback/issues/195).
+@z
+
+@x
+#### For Windows {#41010-for-windows}
+@y
+#### Windows 向け {#41010-for-windows}
+@z
+
+@x
+- Fixed a dashboard crash when `ELECTRON_DISABLE_SANDBOX` is set on a Windows system. Fixes [docker/desktop-feedback#851](https://github.com/docker/desktop-feedback/issues/851).
+- Fixed Microsoft Store installs failing when the Virtual Machine Platform Windows feature is not enabled.
+- Fixed Docker Desktop reporting that the user is not in the `docker-users` group, instead of asking them to sign out and back in, after the group was added during install. 
+- Docker Desktop no longer disables proactive memory compaction and watermark boosting in the WSL 2 kernel that all WSL distros share. Before this, host-to-guest connections and Windows interop could fail in other distros. Fixes [docker/desktop-feedback#809](https://github.com/docker/desktop-feedback/issues/809).
+- Added an `nvidia.com/gpu` CDI device on Windows with the WSL 2 backend and an NVIDIA GPU, so `docker run --device nvidia.com/gpu=all` and CDI-based tools can use the GPU.
+@y
+- Fixed a dashboard crash when `ELECTRON_DISABLE_SANDBOX` is set on a Windows system. Fixes [docker/desktop-feedback#851](https://github.com/docker/desktop-feedback/issues/851).
+- Fixed Microsoft Store installs failing when the Virtual Machine Platform Windows feature is not enabled.
+- Fixed Docker Desktop reporting that the user is not in the `docker-users` group, instead of asking them to sign out and back in, after the group was added during install. 
+- Docker Desktop no longer disables proactive memory compaction and watermark boosting in the WSL 2 kernel that all WSL distros share. Before this, host-to-guest connections and Windows interop could fail in other distros. Fixes [docker/desktop-feedback#809](https://github.com/docker/desktop-feedback/issues/809).
+- Added an `nvidia.com/gpu` CDI device on Windows with the WSL 2 backend and an NVIDIA GPU, so `docker run --device nvidia.com/gpu=all` and CDI-based tools can use the GPU.
+@z
+
+@x
+#### For Linux {#41010-for-linux}
+@y
+#### Linux 向け {#41010-for-linux}
+@z
+
+@x
+- Fixed a crash on Linux where the Docker Desktop UI failed to start on systems with unprivileged user namespaces disabled.
+@y
+- Fixed a crash on Linux where the Docker Desktop UI failed to start on systems with unprivileged user namespaces disabled.
+@z
+
+@x
+### Security {#41010-security}
+@y
+### セキュリティ {#41010-security}
+@z
+
+@x
+- Fixed [CVE-2026-133304](https://www.cve.org/cverecord?id=CVE-2026-133304). Docker Desktop now rejects new networks whose subnet overlaps its internal network, such as `192.168.0.0/16`, and new containers given a fixed address inside it.
+@y
+- Fixed [CVE-2026-133304](https://www.cve.org/cverecord?id=CVE-2026-133304). Docker Desktop now rejects new networks whose subnet overlaps its internal network, such as `192.168.0.0/16`, and new containers given a fixed address inside it.
+@z
+
+@x
 ## 4.100.1
 @y
 ## 4.100.1
@@ -85,9 +239,15 @@ For more frequently asked questions, see the [FAQs](/manuals/desktop/troubleshoo
 @z
 
 @x
-- Containers and images are hidden after you update to Docker Desktop 4.100.0 or 4.100.1. On update, installs that never set the containerd image store switch to it, and existing containers and images are hidden, not deleted. As a workaround, go to **Settings** > **General**, clear **Use containerd for pulling and storing images**, and select **Apply**. Your images are then restored. Images pulled or built while the containerd image store was enabled are hidden until you turn the setting back on.
+- Containers and images are hidden after you update to Docker Desktop 4.100.0 or 4.100.1. On update, installs that never set the containerd image store switch to it, and existing containers and images are hidden, not deleted. This issue has been fixed in version [4.101](#41010).
 @y
-- Containers and images are hidden after you update to Docker Desktop 4.100.0 or 4.100.1. On update, installs that never set the containerd image store switch to it, and existing containers and images are hidden, not deleted. As a workaround, go to **Settings** > **General**, clear **Use containerd for pulling and storing images**, and select **Apply**. Your images are then restored. Images pulled or built while the containerd image store was enabled are hidden until you turn the setting back on.
+- Containers and images are hidden after you update to Docker Desktop 4.100.0 or 4.100.1. On update, installs that never set the containerd image store switch to it, and existing containers and images are hidden, not deleted. This issue has been fixed in version [4.101](#41010).
+@z
+
+@x
+Alternatively, as a workaround, go to **Settings** > **General**, clear **Use containerd for pulling and storing images**, and select **Apply**. Your images are then restored. Images pulled or built while the containerd image store was enabled are hidden until you turn the setting back on.
+@y
+Alternatively, as a workaround, go to **Settings** > **General**, clear **Use containerd for pulling and storing images**, and select **Apply**. Your images are then restored. Images pulled or built while the containerd image store was enabled are hidden until you turn the setting back on.
 @z
 
 @x

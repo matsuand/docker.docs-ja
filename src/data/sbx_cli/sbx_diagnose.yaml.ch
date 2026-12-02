@@ -34,9 +34,11 @@ usage: sbx diagnose [flags]
 @z
 
 @x upload
-      usage: Upload diagnostics to Docker support (table format only)
+      usage: |
+        Save a bundle that includes available local diagnostics, even with --cloud, then ask to upload it to Docker support (table format only)
 @y
-      usage: Upload diagnostics to Docker support (table format only)
+      usage: |
+        Save a bundle that includes available local diagnostics, even with --cloud, then ask to upload it to Docker support (table format only)
 @z
 
 % inherited_options:

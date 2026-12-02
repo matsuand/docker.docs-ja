@@ -252,11 +252,15 @@ For lists of identifiers without table headings, use `--quiet` or `-q`:
 @z
 
 @x
-To suppress sandbox creation progress, use `sbx run --no-progress`. Command
-results are still printed, including the sandbox ID when you use `--detach`.
+Use `sbx run --no-progress` to suppress sandbox creation progress. For local
+sandboxes, `--no-progress` with `run` or `exec` also suppresses automatic start
+messages. Warnings, errors, and command results still appear, including the
+sandbox ID from `sbx run --detach`. Cloud `exec` doesn't support `--no-progress`.
 @y
-To suppress sandbox creation progress, use `sbx run --no-progress`. Command
-results are still printed, including the sandbox ID when you use `--detach`.
+Use `sbx run --no-progress` to suppress sandbox creation progress. For local
+sandboxes, `--no-progress` with `run` or `exec` also suppresses automatic start
+messages. Warnings, errors, and command results still appear, including the
+sandbox ID from `sbx run --detach`. Cloud `exec` doesn't support `--no-progress`.
 @z
 
 @x

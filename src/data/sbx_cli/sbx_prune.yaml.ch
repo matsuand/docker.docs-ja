@@ -40,11 +40,11 @@ description: |-
 @z
 
 @x
-    Use --dry-run to list what would be removed without removing anything, and
-    --format json or --format yaml with it for machine-readable output.
+    Use --dry-run to list the sandboxes that would be removed without deleting
+    anything. Add --format json or --format yaml for machine-readable output.
 @y
-    Use --dry-run to list what would be removed without removing anything, and
-    --format json or --format yaml with it for machine-readable output.
+    Use --dry-run to list the sandboxes that would be removed without deleting
+    anything. Add --format json or --format yaml for machine-readable output.
 @z
 
 @x
@@ -58,9 +58,15 @@ description: |-
 @z
 
 @x
-    Secrets scoped to each successfully pruned sandbox are also deleted.
+    When the Runtime backend is off, pruning also removes images from deleted
+    sandboxes if nothing else needs them. Run prune again to retry failed image
+    cleanup. Unrelated images are left alone. Secrets scoped to each deleted
+    sandbox are also removed.
 @y
-    Secrets scoped to each successfully pruned sandbox are also deleted.
+    When the Runtime backend is off, pruning also removes images from deleted
+    sandboxes if nothing else needs them. Run prune again to retry failed image
+    cleanup. Unrelated images are left alone. Secrets scoped to each deleted
+    sandbox are also removed.
 @z
 
 @x

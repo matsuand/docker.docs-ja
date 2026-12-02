@@ -978,10 +978,10 @@ $ sbx settings set kit.allowLocalKits false
 @z
 
 @x
-For defaults and environment variable equivalents, see the
+For defaults, see the
 [kit settings reference](../configuration/settings.md#kits).
 @y
-For defaults and environment variable equivalents, see the
+For defaults, see the
 [kit settings reference](../configuration/settings.md#kits).
 @z
 

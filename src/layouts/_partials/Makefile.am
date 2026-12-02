@@ -2,7 +2,8 @@
 ## This is part of Japanese translation version for Docker's Documantation.
 ##
 
-SUBDIRS = admonitions api-reference components markdown navigation utils
+SUBDIRS = admonitions api-reference components markdown navigation \
+	reference-directory utils
 
 bases = \
 	ask-dock.html        \

@@ -6,14 +6,14 @@ name: sbx exec
 synopsis: Execute a command inside a sandbox
 description: |-
     Execute a command in a sandbox. If the sandbox is stopped, it is started first. Or — with --cloud — the cloud sandbox
-    ID (sbx_*) or name from "sbx --cloud ls". --user is not supported with --cloud.
+    ID (sbx_*) or name from "sbx --cloud ls". --user and --no-progress are not supported with --cloud.
     Exec sessions cannot detach; --detach-keys is not supported.
 @y
 name: sbx exec
 synopsis: Execute a command inside a sandbox
 description: |-
     Execute a command in a sandbox. If the sandbox is stopped, it is started first. Or — with --cloud — the cloud sandbox
-    ID (sbx_*) or name from "sbx --cloud ls". --user is not supported with --cloud.
+    ID (sbx_*) or name from "sbx --cloud ls". --user and --no-progress are not supported with --cloud.
     Exec sessions cannot detach; --detach-keys is not supported.
 @z
 
@@ -57,6 +57,12 @@ usage: sbx exec [flags] SANDBOX COMMAND [ARG...]
       usage: Keep STDIN open even if not attached
 @y
       usage: Keep STDIN open even if not attached
+@z
+
+@x no-progress
+      usage: Suppress progress output
+@y
+      usage: Suppress progress output
 @z
 
 @x tty

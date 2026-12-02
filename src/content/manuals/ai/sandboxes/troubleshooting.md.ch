@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
 title: Troubleshooting
@@ -130,14 +130,42 @@ A measurement shown as `unknown` couldn't be determined.
 @z
 
 @x
-Before cleaning up, [preview which stopped sandboxes would be removed](usage.md#start-stop-and-remove)
-with `sbx prune --dry-run`. The reclaimable estimate covers unused resources of
-each type, so it isn't the amount that `sbx prune` alone removes. Shared storage
+To reclaim space, choose which unused resources to remove:
+@y
+To reclaim space, choose which unused resources to remove:
+@z
+
+@x
+- For stopped sandboxes, [preview the cleanup](usage.md#start-stop-and-remove)
+  with `sbx prune --dry-run`.
+- For unused local images, preview with `sbx template prune --dry-run`, then
+  run `sbx template prune` to remove them. Images used by running or stopped
+  sandboxes are protected.
+@y
+- For stopped sandboxes, [preview the cleanup](usage.md#start-stop-and-remove)
+  with `sbx prune --dry-run`.
+- For unused local images, preview with `sbx template prune --dry-run`, then
+  run `sbx template prune` to remove them. Images used by running or stopped
+  sandboxes are protected.
+@z
+
+@x
+Image pruning selects digest-only and untagged images by default. Add `--all`
+to include unused tagged images, including saved templates. For age filters
+and other options, see the
+[`sbx template prune` reference](/reference/cli/sbx/template/prune/).
+@y
+Image pruning selects digest-only and untagged images by default. Add `--all`
+to include unused tagged images, including saved templates. For age filters
+and other options, see the
+[`sbx template prune` reference](__SUBDIR__/reference/cli/sbx/template/prune/).
+@z
+
+@x
+The reclaimable estimate covers unused resources of each type. Shared storage
 and resources still in use can reduce or delay the space recovered.
 @y
-Before cleaning up, [preview which stopped sandboxes would be removed](usage.md#start-stop-and-remove)
-with `sbx prune --dry-run`. The reclaimable estimate covers unused resources of
-each type, so it isn't the amount that `sbx prune` alone removes. Shared storage
+The reclaimable estimate covers unused resources of each type. Shared storage
 and resources still in use can reduce or delay the space recovered.
 @z
 
@@ -161,6 +189,70 @@ use a filesystem other than eCryptfs for sandbox state.
 @y
 If [`sbx diagnose`](#run-diagnostics) reports `state directory is on eCryptfs`,
 use a filesystem other than eCryptfs for sandbox state.
+@z
+
+@x
+## Builds fail because of unsupported memory page sizes
+@y
+## Builds fail because of unsupported memory page sizes
+@z
+
+@x
+If a build tool fails because it requires 4 KB memory pages, create a local
+sandbox with `--page-size 4k`. Some tools are incompatible with the larger
+pages used by default on arm64 hosts. Without an explicit page size, the guest
+matches the host's page size when the corresponding kernel is installed,
+and falls back to `4k` otherwise.
+@y
+If a build tool fails because it requires 4 KB memory pages, create a local
+sandbox with `--page-size 4k`. Some tools are incompatible with the larger
+pages used by default on arm64 hosts. Without an explicit page size, the guest
+matches the host's page size when the corresponding kernel is installed,
+and falls back to `4k` otherwise.
+@z
+
+@x
+Check the page size in bytes inside the affected sandbox:
+@y
+Check the page size in bytes inside the affected sandbox:
+@z
+
+@x
+```console
+$ sbx exec <SANDBOX_NAME> getconf PAGESIZE
+```
+@y
+```console
+$ sbx exec <SANDBOX_NAME> getconf PAGESIZE
+```
+@z
+
+@x
+If the tool requires 4 KB pages and the sandbox reports a larger value,
+create another sandbox with 4 KB pages and retry the build there:
+@y
+If the tool requires 4 KB pages and the sandbox reports a larger value,
+create another sandbox with 4 KB pages and retry the build there:
+@z
+
+@x
+```console
+$ sbx create --name <NEW_SANDBOX_NAME> --page-size 4k claude .
+```
+@y
+```console
+$ sbx create --name <NEW_SANDBOX_NAME> --page-size 4k claude .
+```
+@z
+
+@x
+You can also pass `--page-size 4k` to `sbx run` when creating a sandbox.
+The page size persists across restarts. Passing the flag when reconnecting to
+an existing sandbox doesn't change its page size.
+@y
+You can also pass `--page-size 4k` to `sbx run` when creating a sandbox.
+The page size persists across restarts. Passing the flag when reconnecting to
+an existing sandbox doesn't change its page size.
 @z
 
 @x
@@ -195,6 +287,66 @@ $ sbx start <SANDBOX_NAME>
 Files saved in the sandbox are kept when you stop and start it.
 @y
 Files saved in the sandbox are kept when you stop and start it.
+@z
+
+@x
+## View daemon logs
+@y
+## View daemon logs
+@z
+
+@x
+To investigate local daemon errors, show the last 100 lines of the daemon log:
+@y
+To investigate local daemon errors, show the last 100 lines of the daemon log:
+@z
+
+@x
+```console
+$ sbx daemon logs
+```
+@y
+```console
+$ sbx daemon logs
+```
+@z
+
+@x
+Use `--tail` to change the number of recent lines shown:
+@y
+Use `--tail` to change the number of recent lines shown:
+@z
+
+@x
+```console
+$ sbx daemon logs --tail 200
+```
+@y
+```console
+$ sbx daemon logs --tail 200
+```
+@z
+
+@x
+To keep printing log lines while you reproduce an issue, use `--follow`:
+@y
+To keep printing log lines while you reproduce an issue, use `--follow`:
+@z
+
+@x
+```console
+$ sbx daemon logs --follow
+```
+@y
+```console
+$ sbx daemon logs --follow
+```
+@z
+
+@x
+Press Ctrl+C to stop following.
+@y
+Press Ctrl+C to stop following.
 @z
 
 @x
@@ -309,11 +461,13 @@ then remove and recreate it with a workspace path:
 
 @x
 ```console
+$ sbx stop <sandbox-name>
 $ sbx rm <sandbox-name>
 $ sbx run --name <sandbox-name> <agent>
 ```
 @y
 ```console
+$ sbx stop <sandbox-name>
 $ sbx rm <sandbox-name>
 $ sbx run --name <sandbox-name> <agent>
 ```
@@ -365,6 +519,38 @@ when you reuse the sandbox include that source.
 Changing a host symlink to point elsewhere doesn't move an existing static
 mount. The sandbox retains the original source, and filesystem policy checks
 when you reuse the sandbox include that source.
+@z
+
+@x
+## Sandbox won't restart after a drive disconnects
+@y
+## Sandbox won't restart after a drive disconnects
+@z
+
+@x
+If an additional workspace uses a mapped SMB drive on Windows, restore the
+original drive mapping before restarting the sandbox. The saved mapped path
+must remain available for filesystem policy checks, even if the network share
+is still reachable. Remapping the drive doesn't change the saved workspace
+source.
+@y
+If an additional workspace uses a mapped SMB drive on Windows, restore the
+original drive mapping before restarting the sandbox. The saved mapped path
+must remain available for filesystem policy checks, even if the network share
+is still reachable. Remapping the drive doesn't change the saved workspace
+source.
+@z
+
+@x
+To use a different mapped path, remove and recreate the sandbox with the
+updated workspace path. Before removing the sandbox,
+[copy out any files you want to keep](usage.md#copy-files-between-host-and-sandbox)
+if it's still accessible. Removing a sandbox deletes its sandbox data.
+@y
+To use a different mapped path, remove and recreate the sandbox with the
+updated workspace path. Before removing the sandbox,
+[copy out any files you want to keep](usage.md#copy-files-between-host-and-sandbox)
+if it's still accessible. Removing a sandbox deletes its sandbox data.
 @z
 
 @x
@@ -474,7 +660,7 @@ Then run the command again. For details, including how to allow local kits or
 any remote source, see [Restrict kit sources](/manuals/ai/sandboxes/customize/use-kits.md#restrict-kit-sources).
 @y
 Then run the command again. For details, including how to allow local kits or
-any remote source, see [Restrict kit sources](manuals/ai/sandboxes/customize/use-kits.md#restrict-kit-sources).
+any remote source, see [Restrict kit sources](/manuals/ai/sandboxes/customize/use-kits.md#restrict-kit-sources).
 @z
 
 @x
@@ -515,7 +701,7 @@ the output and fix the common causes.
 `<n>` is the install command's position in the kit's `install` list, starting
 at 0. To stream every install command's output and the startup log while the
 sandbox is created, run `sbx -D create` or `sbx -D run`. See
-[Debug a kit](manuals/ai/sandboxes/customize/author/debug.md) for how to read
+[Debug a kit](/manuals/ai/sandboxes/customize/author/debug.md) for how to read
 the output and fix the common causes.
 @z
 

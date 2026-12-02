@@ -75,10 +75,10 @@ usage: sbx env plan [PATH...] [flags]
 
 @x clone
       usage: |
-        Override workspace.clone in sbxenv.yaml (see 'sbx create --clone')
+        Override workspace.clone in sbxenv.yaml (--clone=true is local only)
 @y
       usage: |
-        Override workspace.clone in sbxenv.yaml (see 'sbx create --clone')
+        Override workspace.clone in sbxenv.yaml (--clone=true is local only)
 @z
 
 @x env-arg

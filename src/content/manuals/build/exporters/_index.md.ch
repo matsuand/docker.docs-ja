@@ -582,16 +582,26 @@ the same compression output, since both map to the "Default" internal level.
 
 @x
 The `image`, `registry`, `oci` and `docker` exporters create container images.
-These exporters support both Docker media types (default) and OCI media types
+The `image`, `registry`, and `oci` exporters default to OCI media types, while
+the `docker` exporter defaults to Docker media types.
 @y
 The `image`, `registry`, `oci` and `docker` exporters create container images.
-These exporters support both Docker media types (default) and OCI media types
+The `image`, `registry`, and `oci` exporters default to OCI media types, while
+the `docker` exporter defaults to Docker media types.
 @z
 
 @x
-To export images with OCI media types set, use the `oci-mediatypes` property.
+Use `oci-mediatypes=false` to request Docker media types for an image export:
 @y
-To export images with OCI media types set, use the `oci-mediatypes` property.
+Use `oci-mediatypes=false` to request Docker media types for an image export:
+@z
+
+% snip command...
+
+@x
+To explicitly request OCI media types, set `oci-mediatypes=true`.
+@y
+To explicitly request OCI media types, set `oci-mediatypes=true`.
 @z
 
 % snip command...

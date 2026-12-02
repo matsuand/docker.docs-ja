@@ -17,6 +17,8 @@ keywords: Docker, documentation, manual, guide, reference, api, samples
 Docker Documentation helps you learn Docker, install Docker products, and find
 reference material for everyday development and operations tasks.
 @y
+Docker Documentation helps you learn Docker, install Docker products, and find
+reference material for everyday development and operations tasks.
 @z
 
 @x

@@ -5,12 +5,12 @@
 name: sbx template load
 synopsis: Load an image from a tar file into the sandbox runtime
 description: |-
-    Load an image from a tar file into the sandbox runtime's image store.
+    For local sandboxes, load FILE into the sandbox runtime's image store.
 @y
 name: sbx template load
 synopsis: Load an image from a tar file into the sandbox runtime
 description: |-
-    Load an image from a tar file into the sandbox runtime's image store.
+    For local sandboxes, load FILE into the sandbox runtime's image store.
 @z
 
 @x
@@ -32,9 +32,9 @@ description: |-
 @z
 
 @x
-    --cpus and --memory-mib are required and must match a billable sandbox shape:
+    Cloud uploads require --cpus and --memory-mib to match a billable sandbox shape:
 @y
-    --cpus and --memory-mib are required and must match a billable sandbox shape:
+    Cloud uploads require --cpus and --memory-mib to match a billable sandbox shape:
 @z
 
 @x

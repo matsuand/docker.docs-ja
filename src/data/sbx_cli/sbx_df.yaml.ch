@@ -5,24 +5,26 @@
 name: sbx df
 synopsis: Show runtime disk usage
 description: |-
-    Show disk usage for local images, containers, and managed volumes.
+    Show disk usage for local images, containers, managed volumes, and the kit registry cache.
 @y
 name: sbx df
 synopsis: Show runtime disk usage
 description: |-
-    Show disk usage for local images, containers, and managed volumes.
+    Show disk usage for local images, containers, managed volumes, and the kit registry cache.
 @z
 
 @x
     Image totals include stored blobs and snapshots, count shared layers once,
     and include retained data without tags. Active images and volumes are referenced
     by a container, including stopped containers. Active containers are running or
-    paused.
+    paused. The kit registry cache total includes registry metadata. Its reclaimable
+    estimate counts unused blobs and expired uploads, but not registry metadata.
 @y
     Image totals include stored blobs and snapshots, count shared layers once,
     and include retained data without tags. Active images and volumes are referenced
     by a container, including stopped containers. Active containers are running or
-    paused.
+    paused. The kit registry cache total includes registry metadata. Its reclaimable
+    estimate counts unused blobs and expired uploads, but not registry metadata.
 @z
 
 @x
@@ -30,14 +32,16 @@ description: |-
     not the space that "sbx prune" alone removes. Detached writable layers are
     included in the container total. Shared filesystem blocks, leases,
     and concurrent activity can reduce or delay space recovered. Host bind mounts,
-    logs, and caches are excluded. Unavailable measurements show as unknown.
+    logs, and other caches (including Docker build caches) are excluded. Unavailable
+    measurements show as unknown.
     Cloud disk usage is not supported.
 @y
     Reclaimable space is an estimate for removing unused resources of each type,
     not the space that "sbx prune" alone removes. Detached writable layers are
     included in the container total. Shared filesystem blocks, leases,
     and concurrent activity can reduce or delay space recovered. Host bind mounts,
-    logs, and caches are excluded. Unavailable measurements show as unknown.
+    logs, and other caches (including Docker build caches) are excluded. Unavailable
+    measurements show as unknown.
     Cloud disk usage is not supported.
 @z
 
@@ -68,9 +72,11 @@ usage: sbx df [flags]
 @z
 
 @x verbose
-      usage: Show individual images, containers, and volumes
+      usage: |
+        Show individual images, containers, and volumes, plus the cache summary, in table output. JSON and YAML always include details.
 @y
-      usage: Show individual images, containers, and volumes
+      usage: |
+        Show individual images, containers, and volumes, plus the cache summary, in table output. JSON and YAML always include details.
 @z
 
 % inherited_options:
@@ -108,10 +114,10 @@ example: |4-
 @z
 
 @x
-      # Show individual images, containers, and volumes
+      # Show individual images, containers, and volumes, plus the cache summary
       sbx df --verbose
 @y
-      # Show individual images, containers, and volumes
+      # Show individual images, containers, and volumes, plus the cache summary
       sbx df --verbose
 @z
 

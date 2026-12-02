@@ -19,6 +19,92 @@ description: Learn how to use Docker Model Runner to manage and run AI models.
 keywords: Docker, ai, model runner, docker desktop, docker engine, llm, openai, ollama, llama.cpp, vllm, diffusers, cpu, nvidia, cuda, amd, rocm, vulkan, cline, continue, cursor, image generation, stable diffusion
 @z
 
+% grid:
+
+@x
+  - title: "Get started"
+    description: "Turn on Docker Model Runner and run your first model."
+    link: /ai/model-runner/get-started/
+    icon: rocket
+@y
+  - title: "Get started"
+    description: "Turn on Docker Model Runner and run your first model."
+    link: __SUBDIR__/ai/model-runner/get-started/
+    icon: rocket
+@z
+
+@x
+  - title: "API reference"
+    description: "Use the OpenAI and Ollama-compatible APIs."
+    link: /ai/model-runner/api-reference/
+    icon: code
+@y
+  - title: "API reference"
+    description: "Use the OpenAI and Ollama-compatible APIs."
+    link: __SUBDIR__/ai/model-runner/api-reference/
+    icon: code
+@z
+
+@x
+  - title: "Configuration"
+    description: "Set context size and runtime parameters."
+    link: /ai/model-runner/configuration/
+    icon: settings
+@y
+  - title: "Configuration"
+    description: "Set context size and runtime parameters."
+    link: __SUBDIR__/ai/model-runner/configuration/
+    icon: settings
+@z
+
+@x
+  - title: "Inference engines"
+    description: "Compare llama.cpp, vLLM, and Diffusers."
+    link: /ai/model-runner/inference-engines/
+    icon: box
+@y
+  - title: "Inference engines"
+    description: "Compare llama.cpp, vLLM, and Diffusers."
+    link: __SUBDIR__/ai/model-runner/inference-engines/
+    icon: box
+@z
+
+@x
+  - title: "IDE integrations"
+    description: "Connect coding tools such as Cline, Continue, and Cursor."
+    link: /ai/model-runner/ide-integrations/
+    icon: code
+@y
+  - title: "IDE integrations"
+    description: "Connect coding tools such as Cline, Continue, and Cursor."
+    link: __SUBDIR__/ai/model-runner/ide-integrations/
+    icon: code
+@z
+
+@x
+  - title: "Open WebUI integration"
+    description: "Set up a web chat interface for your models."
+    link: /ai/model-runner/openwebui-integration/
+    icon: terminal
+@y
+  - title: "Open WebUI integration"
+    description: "Set up a web chat interface for your models."
+    link: __SUBDIR__/ai/model-runner/openwebui-integration/
+    icon: terminal
+@z
+
+@x
+  - title: CLI reference
+    description: Find Model Runner commands and options for managing and running AI models.
+    icon: terminal
+    link: /reference/cli/docker/model/
+@y
+  - title: CLI リファレンス
+    description: Find Model Runner commands and options for managing and running AI models.
+    icon: terminal
+    link: __SUBDIR__/reference/cli/docker/model/
+@z
+
 @x
 {{< summary-bar feature_name="Docker Model Runner" >}}
 @y
@@ -400,23 +486,7 @@ Thanks for trying out Docker Model Runner. To report bugs or request features, [
 @z
 
 @x
-## Next steps
+## Explore the docs
 @y
-## Next steps
-@z
-
-@x
-- [Get started with DMR](get-started.md) - Enable DMR and run your first model
-- [API reference](api-reference.md) - OpenAI and Ollama-compatible API documentation
-- [Configuration options](configuration.md) - Context size and runtime parameters
-- [Inference engines](inference-engines.md) - llama.cpp, vLLM, and Diffusers details
-- [IDE integrations](ide-integrations.md) - Connect Cline, Continue, Cursor, and more
-- [Open WebUI integration](openwebui-integration.md) - Set up a web chat interface
-@y
-- [Get started with DMR](get-started.md) - Enable DMR and run your first model
-- [API reference](api-reference.md) - OpenAI and Ollama-compatible API documentation
-- [Configuration options](configuration.md) - Context size and runtime parameters
-- [Inference engines](inference-engines.md) - llama.cpp, vLLM, and Diffusers details
-- [IDE integrations](ide-integrations.md) - Connect Cline, Continue, Cursor, and more
-- [Open WebUI integration](openwebui-integration.md) - Set up a web chat interface
+## Explore the docs
 @z

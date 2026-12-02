@@ -6,6 +6,7 @@ SUBDIRS = concepts how-to images
 
 bases = \
 	_index.md       \
+	faq.md          \
 	usage-limits.md \
 	use-cases.md
 

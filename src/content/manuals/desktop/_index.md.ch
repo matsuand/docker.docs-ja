@@ -99,6 +99,18 @@ keywords: how to use docker desktop, what is docker desktop used for, what does 
 @z
 
 @x
+- title: CLI reference
+  description: Find commands and options for managing Docker Desktop from your terminal.
+  icon: terminal
+  link: /reference/cli/docker/desktop/
+@y
+- title: CLI リファレンス
+  description: Find commands and options for managing Docker Desktop from your terminal.
+  icon: terminal
+  link: __SUBDIR__/reference/cli/docker/desktop/
+@z
+
+@x
 Docker Desktop is a one-click-install application for your Mac, Linux, or Windows environment
 that lets you build, share, and run containerized applications and microservices. 
 @y
@@ -183,13 +195,7 @@ Docker Desktop は使い慣れた開発ツールやプログラミング言語�
 @z
 
 @x
-## Next steps
+## Explore the docs
 @y
-## 次のステップ {#next-steps}
-@z
-
-@x
-{{< grid >}}
-@y
-{{< grid >}}
+## Explore the docs
 @z

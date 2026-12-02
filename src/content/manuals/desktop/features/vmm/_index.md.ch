@@ -216,12 +216,6 @@ Docker VMM is available on Linux with Docker Desktop 4.98 and later.
 @z
 
 @x
-If the option is unavailable, turn on **Beta features** in **Settings**.
-@y
-If the option is unavailable, turn on **Beta features** in **Settings**.
-@z
-
-@x
 {{< /tab >}}
 {{< /tabs >}}
 @y

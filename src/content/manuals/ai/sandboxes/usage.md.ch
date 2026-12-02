@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
 title: Usage
@@ -102,23 +102,19 @@ $ sbx rm my-sandbox                 # delete it entirely
 @z
 
 @x
-`sbx rm` asks for confirmation before deleting a sandbox. Use `--force` to
-skip the prompt. This flag also permits removal when the sandbox has an active
-session — an open attach, SSH connection, or in-flight SFTP transfer:
+`sbx rm` asks for confirmation and requires the sandbox to be stopped. Use
+`sbx stop` first, or use `--force` to skip confirmation and remove a running
+sandbox.
 @y
-`sbx rm` asks for confirmation before deleting a sandbox. Use `--force` to
-skip the prompt. This flag also permits removal when the sandbox has an active
-session — an open attach, SSH connection, or in-flight SFTP transfer:
+`sbx rm` asks for confirmation and requires the sandbox to be stopped. Use
+`sbx stop` first, or use `--force` to skip confirmation and remove a running
+sandbox.
 @z
 
 @x
-```console
-$ sbx rm --force my-sandbox
-```
+### Recreate a sandbox
 @y
-```console
-$ sbx rm --force my-sandbox
-```
+### Recreate a sandbox
 @z
 
 @x
@@ -139,6 +135,12 @@ $ sbx stop my-sandbox
 $ sbx rm my-sandbox
 $ sbx run claude
 ```
+@z
+
+@x
+### Remove multiple sandboxes
+@y
+### Remove multiple sandboxes
 @z
 
 @x
@@ -177,6 +179,22 @@ such as `168h`, an RFC 3339 timestamp, or a Unix timestamp. The older
 Run `sbx prune` without flags to confirm and remove all stopped sandboxes.
 @y
 Run `sbx prune` without flags to confirm and remove all stopped sandboxes.
+@z
+
+@x
+To remove all local sandboxes, including running ones, and skip confirmation:
+@y
+To remove all local sandboxes, including running ones, and skip confirmation:
+@z
+
+@x
+```console
+$ sbx rm --all --force
+```
+@y
+```console
+$ sbx rm --all --force
+```
 @z
 
 @x
@@ -1134,13 +1152,13 @@ $ sbx run --publish 8080:3000 --name my-sandbox claude
 @z
 
 @x
-For an existing sandbox, use `sbx port publish` to
-forward traffic from your host. Publishing a port on a stopped local sandbox
-starts it first:
+For an existing sandbox, keep the agent or `sbx exec` session running your
+service open, then use `sbx port publish` from another terminal to forward
+traffic from your host:
 @y
-For an existing sandbox, use `sbx port publish` to
-forward traffic from your host. Publishing a port on a stopped local sandbox
-starts it first:
+For an existing sandbox, keep the agent or `sbx exec` session running your
+service open, then use `sbx port publish` from another terminal to forward
+traffic from your host:
 @z
 
 @x
@@ -1156,35 +1174,43 @@ $ open http://localhost:8080
 @z
 
 @x
-To let the OS pick a free host port instead of choosing one yourself, specify
-only the sandbox port. Then use `sbx port ls` to check which host port was
-assigned:
+Publishing a port saves the mapping but doesn't keep the sandbox running.
+If you publish on a stopped local sandbox, the command starts it and applies
+the mapping. Unless the sandbox is detached or another session attaches, it
+stops again shortly after the command exits.
 @y
-To let the OS pick a free host port instead of choosing one yourself, specify
-only the sandbox port. Then use `sbx port ls` to check which host port was
-assigned:
+Publishing a port saves the mapping but doesn't keep the sandbox running.
+If you publish on a stopped local sandbox, the command starts it and applies
+the mapping. Unless the sandbox is detached or another session attaches, it
+stops again shortly after the command exits.
 @z
 
 @x
-```console
-$ sbx port publish my-sandbox 3000
-$ sbx port ls my-sandbox
-```
+Port mappings persist across stops and restarts. Forwarding stops while the
+sandbox is stopped and resumes when it starts again, without publishing again.
+Your server must also be running inside the sandbox. To keep a service
+accessible after agent and exec sessions end,
+[keep the sandbox running in the background](#keep-a-sandbox-running-in-the-background).
 @y
-```console
-$ sbx port publish my-sandbox 3000
-$ sbx port ls my-sandbox
-```
+Port mappings persist across stops and restarts. Forwarding stops while the
+sandbox is stopped and resumes when it starts again, without publishing again.
+Your server must also be running inside the sandbox. To keep a service
+accessible after agent and exec sessions end,
+[keep the sandbox running in the background](#keep-a-sandbox-running-in-the-background).
 @z
 
 @x
-`sbx ls` shows active port mappings alongside each sandbox. `sbx port ls` lists
-them in detail. The `CREATED` column shows the sandbox age, and the `STATUS`
-column identifies sandboxes kept running in detached mode with `(detached)`.
+For OS-assigned host ports and port mappings across restarts, see
+[Local services](workflows/development.md#accessing-services-in-the-sandbox).
 @y
-`sbx ls` shows active port mappings alongside each sandbox. `sbx port ls` lists
-them in detail. The `CREATED` column shows the sandbox age, and the `STATUS`
-column identifies sandboxes kept running in detached mode with `(detached)`.
+For OS-assigned host ports and port mappings across restarts, see
+[Local services](workflows/development.md#accessing-services-in-the-sandbox).
+@z
+
+@x
+`sbx ls` shows active port mappings alongside each sandbox:
+@y
+`sbx ls` shows active port mappings alongside each sandbox:
 @z
 
 @x
@@ -1219,14 +1245,10 @@ $ sbx port unpublish my-sandbox 8080:3000
 
 @x
 When `sbx run` re-attaches to an existing sandbox, it ignores `--publish`. Use
-`sbx port publish` to publish ports on that sandbox. For dev server and host-service
-recipes, see
-[Local services](workflows/development.md#local-services).
+`sbx port publish` to publish ports on that sandbox.
 @y
 When `sbx run` re-attaches to an existing sandbox, it ignores `--publish`. Use
-`sbx port publish` to publish ports on that sandbox. For dev server and host-service
-recipes, see
-[Local services](workflows/development.md#local-services).
+`sbx port publish` to publish ports on that sandbox.
 @z
 
 @x
@@ -1264,7 +1286,7 @@ For a reproducible environment defined in source,
 To capture changes in the container filesystem,
 [save a template](#saving-a-sandbox-as-a-template).
 For a reproducible environment defined in source,
-[author a kit](manuals/ai/sandboxes/customize/author/_index.md).
+[author a kit](/manuals/ai/sandboxes/customize/author/_index.md).
 @z
 
 @x
@@ -1554,7 +1576,7 @@ workflow, see [Base images](/manuals/ai/sandboxes/customize/author/base-images.m
 @y
 Unlike Docker commands, `sbx` doesn't automatically add the Docker Hub domain
 (`docker.io`) to image references. For available images and the built-in agent
-workflow, see [Base images](manuals/ai/sandboxes/customize/author/base-images.md).
+workflow, see [Base images](/manuals/ai/sandboxes/customize/author/base-images.md).
 @z
 
 @x

@@ -81,10 +81,10 @@ usage: sbx env rm [PATH...] [flags]
 
 @x force
       usage: |
-        Skip confirmation prompts and delete even if in use (e.g. an open SSH connection)
+        Skip confirmation prompts and delete a running sandbox or one in use (e.g. an open SSH connection)
 @y
       usage: |
-        Skip confirmation prompts and delete even if in use (e.g. an open SSH connection)
+        Skip confirmation prompts and delete a running sandbox or one in use (e.g. an open SSH connection)
 @z
 
 @x help

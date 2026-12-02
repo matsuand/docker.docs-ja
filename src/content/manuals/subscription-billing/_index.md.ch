@@ -33,14 +33,14 @@ keywords:
   - title: Plans
     description: >-
       Compare billing models and tiers for Docker, Docker Hardened Images,
-      Gordon, Docker Agentic Platform, AI Governance, and DVP.
+      Docker Agentic Platform, AI Governance, and DVP.
     link: /subscription-billing/plans/
     icon: chart-column
 @y
   - title: Plans
     description: >-
       Compare billing models and tiers for Docker, Docker Hardened Images,
-      Gordon, Docker Agentic Platform, AI Governance, and DVP.
+      Docker Agentic Platform, AI Governance, and DVP.
     link: __SUBDIR__/subscription-billing/plans/
     icon: chart-column
 @z
@@ -162,13 +162,7 @@ Use these docs to:
 @z
 
 @x
-## Next steps
+## Explore the docs
 @y
-## Next steps
-@z
-
-@x
-{{< grid >}}
-@y
-{{< grid >}}
+## Explore the docs
 @z
