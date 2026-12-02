@@ -22,6 +22,54 @@ keywords: docker, docker hub, security, account security, 2FA, access tokens,
 @z
 
 @x
+  - title: "Authentication"
+    description: "Protect sign-in with two-factor authentication, SSO, and OIDC connections."
+    link: /security/authentication/
+    icon: settings
+@y
+  - title: "Authentication"
+    description: "Protect sign-in with two-factor authentication, SSO, and OIDC connections."
+    link: __SUBDIR__/security/authentication/
+    icon: settings
+@z
+
+@x
+  - title: "Access tokens"
+    description: "Choose personal or organization access tokens for CLI and automation access."
+    link: /security/access-tokens/
+    icon: terminal
+@y
+  - title: "Access tokens"
+    description: "Choose personal or organization access tokens for CLI and automation access."
+    link: __SUBDIR__/security/access-tokens/
+    icon: terminal
+@z
+
+@x
+  - title: "Provisioning"
+    description: "Choose how to add users to your organization."
+    link: /security/provisioning/
+    icon: settings
+@y
+  - title: "Provisioning"
+    description: "Choose how to add users to your organization."
+    link: __SUBDIR__/security/provisioning/
+    icon: settings
+@z
+
+@x
+  - title: "Roles and permissions"
+    description: "Control what members can do after they join."
+    link: /security/roles-and-permissions/
+    icon: book-open
+@y
+  - title: "Roles and permissions"
+    description: "Control what members can do after they join."
+    link: __SUBDIR__/security/roles-and-permissions/
+    icon: book-open
+@z
+
+@x
 Use these settings to protect your own sign-in, and to control who can join
 an organization and what they can do. You configure them in
 [Docker Home](https://app.docker.com/).

@@ -117,6 +117,18 @@ description:
 @z
 
 @x
+  - title: CLI reference
+    description: Find Scout commands and options for analyzing images and evaluating policies.
+    icon: terminal
+    link: /reference/cli/docker/scout/
+@y
+  - title: CLI リファレンス
+    description: Find Scout commands and options for analyzing images and evaluating policies.
+    icon: terminal
+    link: __SUBDIR__/reference/cli/docker/scout/
+@z
+
+@x
 Container images consist of layers and software packages, which are susceptible to vulnerabilities.
 These vulnerabilities can compromise the security of containers and applications.
 @y
@@ -140,4 +152,10 @@ using Docker Hub, the Docker CLI, and the Docker Scout Dashboard.
 @y
 Docker Scout is a standalone service and platform that you can interact with
 using Docker Hub, the Docker CLI, and the Docker Scout Dashboard.
+@z
+
+@x
+## Explore the docs
+@y
+## Explore the docs
 @z

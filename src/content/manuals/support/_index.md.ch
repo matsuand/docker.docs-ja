@@ -24,6 +24,30 @@ keywords: docker support, support portal, subscription support, premium
 @z
 
 @x
+  - title: "Support portal"
+    description: "Create and track support cases for your paid subscription."
+    link: /support/portal/
+    icon: book-open
+@y
+  - title: "Support portal"
+    description: "Create and track support cases for your paid subscription."
+    link: __SUBDIR__/support/portal/
+    icon: book-open
+@z
+
+@x
+  - title: "Troubleshoot Docker Desktop"
+    description: "Collect diagnostics and investigate Docker Desktop issues."
+    link: /desktop/troubleshoot-and-support/troubleshoot/
+    icon: search
+@y
+  - title: "Troubleshoot Docker Desktop"
+    description: "Collect diagnostics and investigate Docker Desktop issues."
+    link: __SUBDIR__/desktop/troubleshoot-and-support/troubleshoot/
+    icon: search
+@z
+
+@x
 Docker offers multiple support channels depending on your subscription
 level and needs.
 @y

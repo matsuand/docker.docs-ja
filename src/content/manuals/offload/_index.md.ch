@@ -104,6 +104,18 @@ keywords: build, cloud, cloud build, remote builder, offload
 @z
 
 @x
+- title: CLI reference
+  description: Find Offload commands and options for managing cloud sandboxes.
+  icon: terminal
+  link: /reference/cli/docker/offload/
+@y
+- title: CLI リファレンス
+  description: Find Offload commands and options for managing cloud sandboxes.
+  icon: terminal
+  link: __SUBDIR__/reference/cli/docker/offload/
+@z
+
+@x
 {{< summary-bar feature_name="Docker Offload" >}}
 @y
 {{< summary-bar feature_name="Docker Offload" >}}

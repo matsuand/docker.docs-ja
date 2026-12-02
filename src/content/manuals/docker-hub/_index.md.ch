@@ -160,3 +160,9 @@ the [Docker Hub API](__SUBDIR__/reference/api/hub/latest/), the experimental [Do
 Hub CLI tool](https://github.com/docker/hub-tool#readme), or the [Docker Hub
 MCP server](__SUBDIR__/docker-hub/mcp-server/) for AI agent integrations.
 @z
+
+@x
+## Explore the docs
+@y
+## Explore the docs
+@z

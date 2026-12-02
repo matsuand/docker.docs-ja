@@ -96,6 +96,18 @@ description: Secure, minimal, and production-ready base images
 @z
 
 @x
+    - title: CLI reference
+      description: Find commands and options for browsing, mirroring, and customizing Docker Hardened Images.
+      icon: terminal
+      link: /reference/cli/docker/dhi/
+@y
+    - title: CLI リファレンス
+      description: Find commands and options for browsing, mirroring, and customizing Docker Hardened Images.
+      icon: terminal
+      link: __SUBDIR__/reference/cli/docker/dhi/
+@z
+
+@x
 Docker Hardened Images (DHI) provide minimal, secure, and production-ready
 container images, Helm charts, and system packages maintained by Docker.
 Designed to reduce vulnerabilities and simplify compliance, DHI integrates

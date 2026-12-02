@@ -18,6 +18,54 @@ keywords: docker sandboxes, governance, policy, network access, filesystem acces
 @z
 
 @x
+  - title: "Local policy"
+    description: "Control which network destinations sandboxes on your machine can reach."
+    link: /ai/governance/local/
+    icon: settings
+@y
+  - title: "Local policy"
+    description: "Control which network destinations sandboxes on your machine can reach."
+    link: __SUBDIR__/ai/governance/local/
+    icon: settings
+@z
+
+@x
+  - title: "Organization governance"
+    description: "Manage sandbox policies, audit logs, and licenses for your organization."
+    link: /ai/governance/organization/
+    icon: settings
+@y
+  - title: "Organization governance"
+    description: "Manage sandbox policies, audit logs, and licenses for your organization."
+    link: __SUBDIR__/ai/governance/organization/
+    icon: settings
+@z
+
+@x
+  - title: "Troubleshooting"
+    description: "Diagnose governance and policy issues."
+    link: /ai/governance/troubleshooting/
+    icon: search
+@y
+  - title: "トラブルシューティング"
+    description: "Diagnose governance and policy issues."
+    link: __SUBDIR__/ai/governance/troubleshooting/
+    icon: search
+@z
+
+@x
+  - title: CLI reference
+    description: Find `sbx policy` commands and options for managing local sandbox network rules.
+    icon: terminal
+    link: /reference/cli/sbx/policy/
+@y
+  - title: CLI リファレンス
+    description: Find `sbx policy` commands and options for managing local sandbox network rules.
+    icon: terminal
+    link: __SUBDIR__/reference/cli/sbx/policy/
+@z
+
+@x
 Agents in [Docker Sandboxes](../sandboxes/_index.md) work on their own. They
 install packages, call APIs, and use tools without asking you first.
 Governance lets an agent work freely within rules that limit what it can

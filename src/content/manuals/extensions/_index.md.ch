@@ -18,6 +18,42 @@ keywords: Docker Extensions, Docker Desktop, Linux, Mac, Windows
 @z
 
 @x
+  - title: "Extensions Marketplace"
+    description: "Find and install extensions in Docker Desktop."
+    link: /extensions/marketplace/
+    icon: search
+@y
+  - title: "Extensions Marketplace"
+    description: "Find and install extensions in Docker Desktop."
+    link: __SUBDIR__/extensions/marketplace/
+    icon: search
+@z
+
+@x
+  - title: "Extensions SDK"
+    description: "Build and distribute a Docker Desktop extension."
+    link: /extensions/extensions-sdk/
+    icon: code
+@y
+  - title: "Extensions SDK"
+    description: "Build and distribute a Docker Desktop extension."
+    link: __SUBDIR__/extensions/extensions-sdk/
+    icon: code
+@z
+
+@x
+  - title: "Private marketplace"
+    description: "Control which extensions your organization can install."
+    link: /extensions/private-marketplace/
+    icon: settings
+@y
+  - title: "Private marketplace"
+    description: "Control which extensions your organization can install."
+    link: __SUBDIR__/extensions/private-marketplace/
+    icon: settings
+@z
+
+@x
 Docker Extensions let you use third-party tools within Docker Desktop to extend its functionality.
 @y
 Docker Extensions は Docker Desktop 内において、サードパーティ製ツールを利用することで、機能拡張を行うものです。

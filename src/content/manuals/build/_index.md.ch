@@ -84,6 +84,18 @@ keywords: build, buildx, buildkit
 @z
 
 @x
+- title: Docker Build Cloud
+  description: Run builds on managed cloud builders with a shared cache.
+  icon: /icons/logo-build-cloud.svg
+  link: /build-cloud/
+@y
+- title: Docker Build Cloud
+  description: Run builds on managed cloud builders with a shared cache.
+  icon: /icons/logo-build-cloud.svg
+  link: __SUBDIR__/build-cloud/
+@z
+
+@x
 - title: Exporters
   description: Export any artifact you like, not just Docker images.
   icon: upload
@@ -118,6 +130,18 @@ keywords: build, buildx, buildkit
   description: Bake を使ってビルドをオーケストレートします。
   icon: cake
   link: __SUBDIR__/build/bake/
+@z
+
+@x
+- title: CLI reference
+  description: Find Buildx commands and options for building images and managing builders.
+  icon: terminal
+  link: /reference/cli/docker/buildx/
+@y
+- title: CLI リファレンス
+  description: Find Buildx commands and options for building images and managing builders.
+  icon: terminal
+  link: __SUBDIR__/reference/cli/docker/buildx/
 @z
 
 % snip aliases...

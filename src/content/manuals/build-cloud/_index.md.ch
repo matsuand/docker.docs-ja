@@ -18,6 +18,78 @@ keywords: build, cloud, cloud build, remote builder
 @z
 
 @x
+  - title: "Set up a builder"
+    description: "Connect your local environment to a cloud builder."
+    link: /build-cloud/setup/
+    icon: rocket
+@y
+  - title: "Set up a builder"
+    description: "Connect your local environment to a cloud builder."
+    link: __SUBDIR__/build-cloud/setup/
+    icon: rocket
+@z
+
+@x
+  - title: "Build with Docker Build Cloud"
+    description: "Run builds using your cloud builder."
+    link: /build-cloud/usage/
+    icon: terminal
+@y
+  - title: "Build with Docker Build Cloud"
+    description: "Run builds using your cloud builder."
+    link: __SUBDIR__/build-cloud/usage/
+    icon: terminal
+@z
+
+@x
+  - title: "Continuous integration"
+    description: "Use Docker Build Cloud in your CI pipeline."
+    link: /build-cloud/ci/
+    icon: code
+@y
+  - title: "Continuous integration"
+    description: "Use Docker Build Cloud in your CI pipeline."
+    link: __SUBDIR__/build-cloud/ci/
+    icon: code
+@z
+
+@x
+  - title: "Builder settings"
+    description: "Manage settings for your cloud builder."
+    link: /build-cloud/builder-settings/
+    icon: settings
+@y
+  - title: "Builder settings"
+    description: "Manage settings for your cloud builder."
+    link: __SUBDIR__/build-cloud/builder-settings/
+    icon: settings
+@z
+
+@x
+  - title: "Optimize builds"
+    description: "Improve performance when building in the cloud."
+    link: /build-cloud/optimization/
+    icon: cloud
+@y
+  - title: "Optimize builds"
+    description: "Improve performance when building in the cloud."
+    link: __SUBDIR__/build-cloud/optimization/
+    icon: cloud
+@z
+
+@x
+  - title: "Release notes"
+    description: "Review Docker Build Cloud releases."
+    link: /build-cloud/release-notes/
+    icon: book-open
+@y
+  - title: "Release notes"
+    description: "Review Docker Build Cloud releases."
+    link: __SUBDIR__/build-cloud/release-notes/
+    icon: book-open
+@z
+
+@x
 Docker Build Cloud is a service that lets you build your container images
 faster, both locally and in CI. Builds run on cloud infrastructure optimally
 dimensioned for your workloads, no configuration required. The service uses a
