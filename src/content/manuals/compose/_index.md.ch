@@ -120,6 +120,18 @@ keywords: docker compose, docker-compose, compose.yaml, docker compose command, 
   link: __SUBDIR__/compose/faq
 @z
 
+@x
+- title: CLI reference
+  description: Find Compose commands and options for managing multi-container applications.
+  icon: terminal
+  link: /reference/cli/docker/compose/
+@y
+- title: CLI リファレンス
+  description: Find Compose commands and options for managing multi-container applications.
+  icon: terminal
+  link: __SUBDIR__/reference/cli/docker/compose/
+@z
+
 % snip aliases...
 
 @x

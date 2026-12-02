@@ -128,6 +128,30 @@ keywords: Engine
 @z
 
 @x
+- title: CLI reference
+  description: Find commands and options for managing images, containers, networks, and volumes.
+  icon: terminal
+  link: /reference/cli/docker/
+@y
+- title: CLI リファレンス
+  description: Find commands and options for managing images, containers, networks, and volumes.
+  icon: terminal
+  link: __SUBDIR__/reference/cli/docker/
+@z
+
+@x
+- title: Daemon reference
+  description: Find startup options and configuration settings for `dockerd`.
+  icon: terminal
+  link: /reference/cli/dockerd/
+@y
+- title: Daemon リファレンス
+  description: Find startup options and configuration settings for `dockerd`.
+  icon: terminal
+  link: __SUBDIR__/reference/cli/dockerd/
+@z
+
+@x
 Docker Engine is an open source containerization technology for building and
 containerizing your applications. Docker Engine acts as a client-server
 application with:

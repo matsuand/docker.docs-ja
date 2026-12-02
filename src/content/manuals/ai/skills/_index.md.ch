@@ -12,6 +12,30 @@ keywords: [docker skills, agent skills, ai coding agents, dockerfile, compose]
 @z
 
 @x
+  - title: "Install Docker Skills"
+    description: "Choose an installation method supported by your coding agent."
+    link: /ai/skills/install/
+    icon: download
+@y
+  - title: "Install Docker Skills"
+    description: "Choose an installation method supported by your coding agent."
+    link: __SUBDIR__/ai/skills/install/
+    icon: download
+@z
+
+@x
+  - title: "Skill catalog"
+    description: "Browse available skills and their descriptions in the Docker Skills repository."
+    link: https://github.com/docker/skills#readme
+    icon: book-open
+@y
+  - title: "Skill catalog"
+    description: "Browse available skills and their descriptions in the Docker Skills repository."
+    link: https://github.com/docker/skills#readme
+    icon: book-open
+@z
+
+@x
 Docker Skills are Docker's official, open-source guidance for compatible AI
 coding agents. They help agents with Docker tasks, such as improving a Dockerfile,
 setting up a Compose application, or answering questions using official Docker
