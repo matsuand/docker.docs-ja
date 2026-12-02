@@ -201,10 +201,10 @@ usage: sbx create AGENT|SANDBOX_KIT [PATH...] [flags]
 
 @x name
       usage: |
-        Name for the sandbox (default: <agent>-<workdir>; 2–63 ASCII letters, numbers, hyphens or periods; each dot-separated part must start and end with a letter or number; periods are rejected with --cloud; 'default' is reserved)
+        Name for the sandbox (default: <agent>-<workdir>; 2–63 ASCII letters, numbers, hyphens or periods; each dot-separated part must start and end with a letter or number; periods are rejected with --cloud; 'default' is reserved; on Windows, device names such as 'con' are also reserved)
 @y
       usage: |
-        Name for the sandbox (default: <agent>-<workdir>; 2–63 ASCII letters, numbers, hyphens or periods; each dot-separated part must start and end with a letter or number; periods are rejected with --cloud; 'default' is reserved)
+        Name for the sandbox (default: <agent>-<workdir>; 2–63 ASCII letters, numbers, hyphens or periods; each dot-separated part must start and end with a letter or number; periods are rejected with --cloud; 'default' is reserved; on Windows, device names such as 'con' are also reserved)
 @z
 
 @x no-progress
@@ -219,6 +219,14 @@ usage: sbx create AGENT|SANDBOX_KIT [PATH...] [flags]
 @y
       usage: |
         What happens when --ttl lapses: 'stop' stops the sandbox in place so it can be started again later, 'restart' keeps it running by stopping and immediately starting it, or 'delete' removes it. Omit the flag and the server stops the sandbox when it can be started again later, and deletes it otherwise. With 'restart' a supplied --ttl must be at least 1h (cloud only).
+@z
+
+@x page-size
+      usage: |
+        Guest kernel page size: 4k, 16k or 64k. Default: the host page size when that kernel is installed, else 4k
+@y
+      usage: |
+        Guest kernel page size: 4k, 16k or 64k. Default: the host page size when that kernel is installed, else 4k
 @z
 
 @x platform
@@ -271,10 +279,10 @@ usage: sbx create AGENT|SANDBOX_KIT [PATH...] [flags]
 
 @x ttl
       usage: |
-        Cloud sandbox time-to-live before it times out (e.g. 30m, 2h, 1h30m; units are case-insensitive; cloud only; default: server-side)
+        Cloud sandbox time-to-live before it times out (e.g. 30m, 2h, 1h30m; units are case-insensitive), up to your account's maximum, or 'none' for a sandbox with no deadline. 'none' needs an account that allows it and --on-timeout stop, which it selects when the flag is omitted (cloud only; default: server-side)
 @y
       usage: |
-        Cloud sandbox time-to-live before it times out (e.g. 30m, 2h, 1h30m; units are case-insensitive; cloud only; default: server-side)
+        Cloud sandbox time-to-live before it times out (e.g. 30m, 2h, 1h30m; units are case-insensitive), up to your account's maximum, or 'none' for a sandbox with no deadline. 'none' needs an account that allows it and --on-timeout stop, which it selects when the flag is omitted (cloud only; default: server-side)
 @z
 
 @x volume

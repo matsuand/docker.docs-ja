@@ -136,6 +136,14 @@ starts it first.
 @z
 
 @x
+Unless the sandbox is detached or another session keeps it running, it stops
+shortly after the command exits. See [port publishing and sandbox lifecycle](../usage.md#publish-ports).
+@y
+Unless the sandbox is detached or another session keeps it running, it stops
+shortly after the command exits. See [port publishing and sandbox lifecycle](../usage.md#publish-ports).
+@z
+
+@x
 The common case: an agent has started a dev server or API, and you want to open
 it in your browser or run tests against it.
 @y
@@ -157,12 +165,12 @@ $ open http://localhost:8080
 
 @x
 To let the OS pick a free host port instead of choosing one yourself, specify
-only the sandbox port. Then use `sbx port ls` to check which host port was
-assigned:
+only the sandbox port. While the sandbox is running, use `sbx port ls` to
+check which host port was assigned:
 @y
 To let the OS pick a free host port instead of choosing one yourself, specify
-only the sandbox port. Then use `sbx port ls` to check which host port was
-assigned:
+only the sandbox port. While the sandbox is running, use `sbx port ls` to
+check which host port was assigned:
 @z
 
 @x
@@ -178,11 +186,9 @@ $ sbx port ls my-sandbox
 @z
 
 @x
-`sbx ls` shows active port mappings alongside each sandbox, and `sbx port ls`
-lists them in detail:
+`sbx ls` shows active port mappings alongside each sandbox:
 @y
-`sbx ls` shows active port mappings alongside each sandbox, and `sbx port ls`
-lists them in detail:
+`sbx ls` shows active port mappings alongside each sandbox:
 @z
 
 @x
@@ -248,16 +254,18 @@ reset.
 @z
 
 @x
-Published ports survive restarts: `sbx` re-publishes them when the sandbox or
-the daemon restarts. Explicit host ports are reused, while a port published with
-an OS-assigned host port, such as `--publish 3000`, gets a different host port
+Stopped sandboxes keep their port mappings, listed as `inactive` by
+`sbx port ls`, but forward no traffic. `sbx` re-publishes them when you start
+the sandbox again. Explicit host ports are reused, while a port published
+with an OS-assigned host port, such as `--publish 3000`, gets a different host port
 on each start. Check `sbx port ls my-sandbox` to find it. If an explicit host port
 is already in use at restart, the CLI or the dashboard prompts you to choose
 another. Removing the sandbox releases its ports.
 @y
-Published ports survive restarts: `sbx` re-publishes them when the sandbox or
-the daemon restarts. Explicit host ports are reused, while a port published with
-an OS-assigned host port, such as `--publish 3000`, gets a different host port
+Stopped sandboxes keep their port mappings, listed as `inactive` by
+`sbx port ls`, but forward no traffic. `sbx` re-publishes them when you start
+the sandbox again. Explicit host ports are reused, while a port published
+with an OS-assigned host port, such as `--publish 3000`, gets a different host port
 on each start. Check `sbx port ls my-sandbox` to find it. If an explicit host port
 is already in use at restart, the CLI or the dashboard prompts you to choose
 another. Removing the sandbox releases its ports.

@@ -8,12 +8,6 @@
 @z
 
 @x
-      pagefind ??= import("/pagefind/pagefind.js")
-@y
-      pagefind ??= import("__SUBDIR__/pagefind/pagefind.js")
-@z
-
-@x
         ? `Showing ${this.results.length} of ${this.matches.length} results`
         : "No results. Try another search or ask Docker.";
 @y

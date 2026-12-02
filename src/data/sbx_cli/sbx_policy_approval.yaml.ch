@@ -73,12 +73,12 @@ usage: sbx policy approval COMMAND
 
 @x
     - sbx policy - Manage sandbox policies
-    - sbx policy approval inspect - Inspect a pending approval
+    - sbx policy approval inspect - Show a pending approval
     - sbx policy approval ls - List pending approvals
     - sbx policy approval respond - Respond to a pending approval
 @y
     - sbx policy - Manage sandbox policies
-    - sbx policy approval inspect - Inspect a pending approval
+    - sbx policy approval inspect - Show a pending approval
     - sbx policy approval ls - List pending approvals
     - sbx policy approval respond - Respond to a pending approval
 @z

@@ -238,15 +238,16 @@ top_build_prefix = @top_build_prefix@
 top_builddir = @top_builddir@
 top_srcdir = @top_srcdir@
 bases = \
-	_index.md         \
-	base-images.md    \
-	best-practices.md \
-	cdi.md            \
-	export.md         \
-	multi-platform.md \
-	multi-stage.md    \
-	registry-auth.md  \
-	secrets.md        \
+	_index.md              \
+	base-images.md         \
+	best-practices.md      \
+	cdi.md                 \
+	export.md              \
+	multi-platform.md      \
+	multi-stage.md         \
+	registry-auth.md       \
+	reproducible-builds.md \
+	secrets.md             \
 	variables.md
 
 thisdir = ${shell echo $(subdir) | sed -e "s|^src/||" -e "s|^src|\.|"}

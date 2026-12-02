@@ -7,12 +7,14 @@ synopsis: Update skills added from repositories
 experimental: true
 description: |-
     Download the latest versions of skills installed with 'sbx skills add'.
+    An updated skill is replaced completely, including any local changes to it.
 @y
 name: sbx skills update
 synopsis: Update skills added from repositories
 experimental: true
 description: |-
     Download the latest versions of skills installed with 'sbx skills add'.
+    An updated skill is replaced completely, including any local changes to it.
 @z
 
 @x

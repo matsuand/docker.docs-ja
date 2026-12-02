@@ -2,7 +2,7 @@
 ## This is part of Japanese translation version for Docker's Documantation.
 ##
 
-SUBDIRS = mcp-catalog-and-toolkit networking wsl
+SUBDIRS = mcp-catalog-and-toolkit networking vmm wsl
 
 bases = \
 	_index.md                    \
@@ -11,7 +11,6 @@ bases = \
 	gpu.md                       \
 	synchronized-file-sharing.md \
 	usbip.md                     \
-	vmm.md                       \
 	wasm.md
 
 include $(top_srcdir)/build-aux/common.mk

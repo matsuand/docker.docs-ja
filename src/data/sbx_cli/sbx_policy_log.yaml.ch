@@ -58,11 +58,9 @@ usage: sbx policy log [SANDBOX] [flags]
 @z
 
 @x type
-      usage: |
-        Filter logs by type: "all", "network", or "filesystem" (filesystem logs are not supported yet; default "all")
+      usage: 'Filter logs by type: "all" or "network" (default: "all")'
 @y
-      usage: |
-        Filter logs by type: "all", "network", or "filesystem" (filesystem logs are not supported yet; default "all")
+      usage: 'Filter logs by type: "all" or "network" (default: "all")'
 @z
 
 % inherited_options:

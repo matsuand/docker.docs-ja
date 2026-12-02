@@ -74,9 +74,9 @@ description: |-
 @z
 
 @x
-usage: sbx env exec [flags] [PATH...] -- COMMAND [ARG...]
+usage: sbx env exec [flags] [PATH... --] COMMAND [ARG...]
 @y
-usage: sbx env exec [flags] [PATH...] -- COMMAND [ARG...]
+usage: sbx env exec [flags] [PATH... --] COMMAND [ARG...]
 @z
 
 % options:
@@ -127,6 +127,12 @@ usage: sbx env exec [flags] [PATH...] -- COMMAND [ARG...]
 @y
       usage: |
         Name for the sandbox, overriding 'name:' in sbxenv.yaml and the derived <agent>-<directory> (every 'sbx env' command addressing this environment needs the same value)
+@z
+
+@x no-progress
+      usage: Suppress progress output
+@y
+      usage: Suppress progress output
 @z
 
 @x tty

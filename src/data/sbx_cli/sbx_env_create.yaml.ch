@@ -65,10 +65,10 @@ usage: sbx env create [PATH...] [flags]
 
 @x clone
       usage: |
-        Override workspace.clone in sbxenv.yaml (see 'sbx create --clone')
+        Override workspace.clone in sbxenv.yaml (--clone=true is local only)
 @y
       usage: |
-        Override workspace.clone in sbxenv.yaml (see 'sbx create --clone')
+        Override workspace.clone in sbxenv.yaml (--clone=true is local only)
 @z
 
 @x env-arg
@@ -141,14 +141,12 @@ usage: sbx env create [PATH...] [flags]
         Skip host lifecycle commands and disable environment MCP commands until a later env run without this flag
 @z
 
-@x
-    - name: ttl
+@x ttl
       usage: |
-        Cloud sandbox time-to-live before it times out (e.g. 30m, 2h, 1h30m; units are case-insensitive; cloud only; default: server-side). Only applies when the sandbox is created; 'sbx --cloud env run' refuses it when attaching to an existing one
+        Cloud sandbox time-to-live before it times out (e.g. 30m, 2h, 1h30m; units are case-insensitive), up to your account's maximum, or 'none' for a sandbox with no deadline. 'none' needs an account that allows it and --on-timeout stop, which it selects when the flag is omitted (cloud only; default: server-side). Only applies when the sandbox is created; 'sbx --cloud env run' refuses it when attaching to an existing one
 @y
-    - name: ttl
       usage: |
-        Cloud sandbox time-to-live before it times out (e.g. 30m, 2h, 1h30m; units are case-insensitive; cloud only; default: server-side). Only applies when the sandbox is created; 'sbx --cloud env run' refuses it when attaching to an existing one
+        Cloud sandbox time-to-live before it times out (e.g. 30m, 2h, 1h30m; units are case-insensitive), up to your account's maximum, or 'none' for a sandbox with no deadline. 'none' needs an account that allows it and --on-timeout stop, which it selects when the flag is omitted (cloud only; default: server-side). Only applies when the sandbox is created; 'sbx --cloud env run' refuses it when attaching to an existing one
 @z
 
 % inherited_options:

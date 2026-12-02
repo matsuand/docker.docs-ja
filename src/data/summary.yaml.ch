@@ -999,11 +999,9 @@ USB/IP support:
 
 @x
 VMM:
-  availability: Beta
   requires: "Docker Desktop 4.86 or later"
 @y
 VMM:
-  availability: ベータ
   requires: "Docker Desktop 4.86 またはそれ以降"
 @z
 

@@ -1,6 +1,8 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
+% snip 対応 (一部)
+
 @x
 title: Kiro
 @y
@@ -149,15 +151,7 @@ To trigger the login flow manually in a running sandbox, use `sbx exec` to
 run Kiro directly:
 @z
 
-@x
-```console
-$ sbx exec -it <sandbox-name> kiro login --use-device-flow
-```
-@y
-```console
-$ sbx exec -it <sandbox-name> kiro login --use-device-flow
-```
-@z
+% snip command...
 
 @x
 This command initiates device flow authentication without starting a coding
@@ -225,15 +219,7 @@ Without extra args, the sandbox runs:
 Without extra args, the sandbox runs:
 @z
 
-@x
-```text
-kiro chat --trust-all-tools
-```
-@y
-```text
-kiro chat --trust-all-tools
-```
-@z
+% snip text...
 
 @x
 The Kiro image stores `chat --trust-all-tools` in its `ENTRYPOINT`, so
@@ -256,10 +242,10 @@ $ sbx run kiro -- "explain this project"
 @z
 
 @x
-This runs `kiro chat --trust-all-tools "explain this project"`. You can also
+This runs `kiro-cli chat --trust-all-tools "explain this project"`. You can also
 pass flags, such as `sbx run kiro -- --resume`.
 @y
-This runs `kiro chat --trust-all-tools "explain this project"`. You can also
+This runs `kiro-cli chat --trust-all-tools "explain this project"`. You can also
 pass flags, such as `sbx run kiro -- --resume`.
 @z
 

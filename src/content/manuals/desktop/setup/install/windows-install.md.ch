@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 description: Get started with Docker for Windows. This guide covers system requirements,
   where to download, and instructions on how to install and update.
@@ -10,13 +8,15 @@ keywords: docker for windows, docker windows, docker desktop for windows, docker
   windows, install docker windows, install docker on windows, docker windows 10, docker
   run on windows, installing docker for windows, windows containers, wsl, hyper-v
 title: Install Docker Desktop on Windows
+linkTitle: Windows
 @y
 description: Get started with Docker for Windows. This guide covers system requirements,
   where to download, and instructions on how to install and update.
 keywords: docker for windows, docker windows, docker desktop for windows, docker on
   windows, install docker windows, install docker on windows, docker windows 10, docker
   run on windows, installing docker for windows, windows containers, wsl, hyper-v
-title: Windows への Docker Desktop のインストール
+title: Install Docker Desktop on Windows
+linkTitle: Windows
 @z
 
 @x
@@ -43,62 +43,14 @@ This page provides download links, system requirements, and step-by-step install
 {{< button text="Docker Desktop for Windows - Arm (Early Access)" url="https://desktop.docker.com/win/main/arm64/Docker%20Desktop%20Installer.exe?utm_source=docker&utm_medium=webreferral&utm_campaign=docs-driven-download-win-arm64" marlin_label="download_exe_click" >}}
 @y
 {{< button text="Docker Desktop for Windows - x86_64" url="https://desktop.docker.com/win/main/amd64/Docker%20Desktop%20Installer.exe?utm_source=docker&utm_medium=webreferral&utm_campaign=docs-driven-download-win-amd64" marlin_label="download_exe_click" >}}
-{{< button text="Microsoft Store 上の Docker Desktop for Windows - x86_64" url="https://apps.microsoft.com/detail/xp8cbj40xlbwkx?hl=en-GB&gl=GB" >}}
-{{< button text="Docker Desktop for Windows - Arm (早期アクセス)" url="https://desktop.docker.com/win/main/arm64/Docker%20Desktop%20Installer.exe?utm_source=docker&utm_medium=webreferral&utm_campaign=docs-driven-download-win-arm64" marlin_label="download_exe_click" >}}
+{{< button text="Docker Desktop for Windows - x86_64 on the Microsoft Store" url="https://apps.microsoft.com/detail/xp8cbj40xlbwkx?hl=en-GB&gl=GB" >}}
+{{< button text="Docker Desktop for Windows - Arm (Early Access)" url="https://desktop.docker.com/win/main/arm64/Docker%20Desktop%20Installer.exe?utm_source=docker&utm_medium=webreferral&utm_campaign=docs-driven-download-win-arm64" marlin_label="download_exe_click" >}}
 @z
 
 @x
 _For checksums, see [Release notes](/manuals/desktop/release-notes.md)_
 @y
-チェックサムについては [リリースノート](manuals/desktop/release-notes.md) を参照してください。
-@z
-
-@x
-## Installation modes
-@y
-## Installation modes
-@z
-
-@x
-Docker Desktop supports two installation modes. Per-user installation is recommended for most users and is selected by default in the installer. It does not require administrator privileges to install or update, and the WSL 2 backend it uses covers the needs of the vast majority of Docker Desktop users.
-@y
-Docker Desktop supports two installation modes. Per-user installation is recommended for most users and is selected by default in the installer. It does not require administrator privileges to install or update, and the WSL 2 backend it uses covers the needs of the vast majority of Docker Desktop users.
-@z
-
-@x
-> [!NOTE]
-Per-user installation allows end users to install Docker Desktop without administrator privileges. It should not be used by IT administrators deploying Docker Desktop, because it installs the application under the account running the installer, in %LOCALAPPDATA%\Programs\DockerDesktop.
-@y
-> [!NOTE]
-Per-user installation allows end users to install Docker Desktop without administrator privileges. It should not be used by IT administrators deploying Docker Desktop, because it installs the application under the account running the installer, in %LOCALAPPDATA%\Programs\DockerDesktop.
-@z
-
-@x
-| | Per-user (recommended) | All users |
-|---|---|---|
-| Install location | `%LOCALAPPDATA%\Programs\DockerDesktop` | `C:\Program Files\Docker\Docker` |
-| Registry keys | Current User (HKCU) | Local Machine (HKLM) |
-| Admin rights to install | Not required | Required |
-| Admin rights to update | Not required | Required |
-| Linux containers backend | WSL 2 or Docker VMM (Beta) | WSL 2, Hyper-V, or Docker VMM (Beta) |
-| Windows containers | Not supported | Supported |
-| Security | Smaller attack surface; no privileged system service installed | Requires privileged system service; broader access to host resources |
-@y
-| | Per-user (recommended) | All users |
-|---|---|---|
-| Install location | `%LOCALAPPDATA%\Programs\DockerDesktop` | `C:\Program Files\Docker\Docker` |
-| Registry keys | Current User (HKCU) | Local Machine (HKLM) |
-| Admin rights to install | Not required | Required |
-| Admin rights to update | Not required | Required |
-| Linux containers backend | WSL 2 or Docker VMM (Beta) | WSL 2, Hyper-V, or Docker VMM (Beta) |
-| Windows containers | Not supported | Supported |
-| Security | Smaller attack surface; no privileged system service installed | Requires privileged system service; broader access to host resources |
-@z
-
-@x
-For more information, see [Understand permission requirements for Windows](./windows-permission-requirements.md).
-@y
-For more information, see [Understand permission requirements for Windows](./windows-permission-requirements.md).
+チェックサムについては [リリースノート](/manuals/desktop/release-notes.md) を参照してください。
 @z
 
 @x
@@ -112,13 +64,13 @@ For more information, see [Understand permission requirements for Windows](./win
 >
 > **Which backend should I use?**
 >
-> Docker Desktop for Windows supports three backends: WSL 2, Hyper-V, and Docker VMM (Beta). WSL 2 is the default and works for most users without administrator privileges. Hyper-V is only available with all-users installation. Docker VMM is a container-optimized hypervisor that reclaims idle memory and improves file I/O. For more information, see [Virtual Machine Manager](/manuals/desktop/features/vmm.md).
+> Docker Desktop for Windows supports three backends: WSL 2, Hyper-V, and Docker VMM. WSL 2 is the default and works for most users without administrator privileges. Hyper-V is only available with all-users installation. Docker VMM is a container-optimized hypervisor that reclaims idle memory and improves file I/O. For more information, see [Virtual Machine Manager](/manuals/desktop/features/vmm/_index.md).
 @y
 > [!TIP]
 >
 > **どちらのバックエンドを使うべきか？**
 >
-> Docker Desktop for Windows supports three backends: WSL 2, Hyper-V, and Docker VMM (Beta). WSL 2 is the default and works for most users without administrator privileges. Hyper-V is only available with all-users installation. Docker VMM is a container-optimized hypervisor that reclaims idle memory and improves file I/O. For more information, see [Virtual Machine Manager](manuals/desktop/features/vmm.md).
+> Docker Desktop for Windows supports three backends: WSL 2, Hyper-V, and Docker VMM. WSL 2 is the default and works for most users without administrator privileges. Hyper-V is only available with all-users installation. Docker VMM is a container-optimized hypervisor that reclaims idle memory and improves file I/O. For more information, see [Virtual Machine Manager](/manuals/desktop/features/vmm/_index.md).
 @z
 
 @x
@@ -126,7 +78,7 @@ For more information, see [Understand permission requirements for Windows](./win
 {{< tab name="WSL 2 backend, x86_64" >}}
 @y
 {{< tabs >}}
-{{< tab name="WSL 2 バックエンド、x86_64" >}}
+{{< tab name="WSL 2 backend, x86_64" >}}
 @z
 
 @x
@@ -135,15 +87,6 @@ For more information, see [Understand permission requirements for Windows](./win
 - Windows 10 64-bit: Enterprise, Pro, or Education version 22H2 (build 19045).
 - Windows 11 64-bit: Enterprise, Pro, or Education version 23H2 (build 22631) or higher.
 - The Windows Server service (LanmanServer) must be enabled and its start mode set to **Automatic**.
-@y
-- WSL バージョン 2.1.5 またはそれ以降。バージョンをチェックするには [WSL: Verification and setup](#wsl-verification-and-setup) を参照。
-- If you intend to use Enhanced Container Isolation, ensure you’re using WSL version 2.6 or later. This is required because ECI depends on a Linux kernel version of at least 6.3.0, and WSL 2.6+ bundles Linux kernel version 6.6.
-- Windows 10 64 ビット: Enterprise, Pro, Education バージョン 22H2 (ビルド 19045)。
-- Windows 11 64 ビット: Enterprise, Pro, Education バージョン 23H2 (ビルド22631) またはそれ以降。
-- The Windows Server service (LanmanServer) must be enabled and its start mode set to **Automatic**.
-@z
-
-@x
 - Turn on the WSL 2 feature on Windows. For detailed instructions, refer to the
   [Microsoft documentation](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
 - The following hardware prerequisites are required to successfully run
@@ -153,19 +96,25 @@ For more information, see [Understand permission requirements for Windows](./win
   - Enable hardware virtualization in BIOS/UEFI. For more information, see
     [Virtualization](/manuals/desktop/troubleshoot-and-support/troubleshoot/topics.md#docker-desktop-fails-due-to-virtualization-not-working).
 @y
-- Windows 上での WSL 2 機能を有効化すること。
-  詳しい手順については [Microsoft のドキュメント](https://docs.microsoft.com/en-us/windows/wsl/install-win10) を参照してください。
-- Windows 10 または Windows 11 上の WSL 2 を正常動作させるためには、以下のハードウェア要件が必要。
-  - [第 2 レベルのアドレス変換](https://en.wikipedia.org/wiki/Second_Level_Address_Translation) (Second Level Address Translation; SLAT) に対応した 64 ビットプロセッサー。
-  - 8GB システム RAM
-  - BIOS/UEFI におけるハードウェア仮想機能の有効化。
-    詳しくは [仮想化](manuals/desktop/troubleshoot-and-support/troubleshoot/topics.md#docker-desktop-fails-due-to-virtualization-not-working) を参照してください。
+- WSL version 2.1.5 or later. To check your version, see [WSL: Verification and setup](#wsl-verification-and-setup)
+- If you intend to use Enhanced Container Isolation, ensure you’re using WSL version 2.6 or later. This is required because ECI depends on a Linux kernel version of at least 6.3.0, and WSL 2.6+ bundles Linux kernel version 6.6.
+- Windows 10 64-bit: Enterprise, Pro, or Education version 22H2 (build 19045).
+- Windows 11 64-bit: Enterprise, Pro, or Education version 23H2 (build 22631) or higher.
+- The Windows Server service (LanmanServer) must be enabled and its start mode set to **Automatic**.
+- Turn on the WSL 2 feature on Windows. For detailed instructions, refer to the
+  [Microsoft documentation](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
+- The following hardware prerequisites are required to successfully run
+  WSL 2 on Windows 10 or Windows 11:
+  - 64-bit processor with [Second Level Address Translation (SLAT)](https://en.wikipedia.org/wiki/Second_Level_Address_Translation)
+  - 8GB system RAM
+  - Enable hardware virtualization in BIOS/UEFI. For more information, see
+    [Virtualization](/manuals/desktop/troubleshoot-and-support/troubleshoot/topics.md#docker-desktop-fails-due-to-virtualization-not-working).
 @z
 
 @x
 For more information on setting up WSL 2 with Docker Desktop, see [WSL](/manuals/desktop/features/wsl/_index.md).
 @y
-Docker Desktop を用いる際の WSL 2 の設定に関する詳細は [WSL](manuals/desktop/features/wsl/_index.md) を参照してください。
+For more information on setting up WSL 2 with Docker Desktop, see [WSL](/manuals/desktop/features/wsl/_index.md).
 @z
 
 @x
@@ -175,9 +124,7 @@ Docker Desktop を用いる際の WSL 2 の設定に関する詳細は [WSL](man
 @y
 > [!NOTE]
 >
-> Docker がサポートする Docker Desktop on Windows は、Windows バージョンが [Microsoft のサービスタイムライン](https://support.microsoft.com/en-us/help/13853/windows-lifecycle-fact-sheet) に含まれているもののみです。
-> Docker Desktop は Windows Server 2019 や Windows Server 2022 といったサーバーバージョンに対してはサポートされていません。
-> Windows Server 上においてコンテナーを実行する方法については [Microsoftの公式ドキュメント](https://learn.microsoft.com/virtualization/windowscontainers/quick-start/set-up-environment) を参照してください。
+> Docker only supports Docker Desktop on Windows for those versions of Windows that are still within [Microsoft’s servicing timeline](https://support.microsoft.com/en-us/help/13853/windows-lifecycle-fact-sheet). Docker Desktop is not supported on server versions of Windows, such as Windows Server 2019 or Windows Server 2022. For more information on how to run containers on Windows Server, see [Microsoft's official documentation](https://learn.microsoft.com/virtualization/windowscontainers/quick-start/set-up-environment).
 @z
 
 @x
@@ -188,8 +135,8 @@ Docker Desktop を用いる際の WSL 2 の設定に関する詳細は [WSL](man
 @y
 > [!IMPORTANT]
 >
-> [Windows コンテナー](#windows-containers) を実行する場合は、Windows 10 または Windows 11 の Professional または Enterprise エディションが必要です。
-> Windows Home または Education エディションでは Linux コンテナーしか動作させることはできません。
+> To run [Windows containers](#windows-containers), you need Windows 10 or Windows 11 Professional or Enterprise edition.
+> Windows Home or Education editions only allow you to run Linux containers.
 @z
 
 @x
@@ -197,7 +144,7 @@ Docker Desktop を用いる際の WSL 2 の設定に関する詳細は [WSL](man
 {{< tab name="Hyper-V backend, x86_64" >}}
 @y
 {{< /tab >}}
-{{< tab name="Hyper-V バックエンド, x86_64" >}}
+{{< tab name="Hyper-V backend, x86_64" >}}
 @z
 
 @x
@@ -208,11 +155,12 @@ Docker Desktop を用いる際の WSL 2 の設定に関する詳細は [WSL](man
 - The following hardware prerequisites are required to successfully run Client
   Hyper-V on Windows 10:
 @y
-- Windows 10 64 ビット: Enterprise, Pro, Education バージョンの 22H2 (ビルド 19045)。
-- Windows 11 64 ビット: Enterprise, Pro, Education バージョンの 23H2 (ビルド 22631) またはそれ以降。
+- Windows 10 64-bit: Enterprise, Pro, or Education version 22H2 (build 19045).
+- Windows 11 64-bit: Enterprise, Pro, or Education version 23H2 (build 22631) or higher.
 - The Windows Server service (LanmanServer) must be enabled and its start mode set to **Automatic**.
-- Windows 上での Hyper-V およびコンテナーウィンドウ機能を有効化すること。
-- Windows 10 上のクライアント Hyper-V を正常動作させるためには、以下のハードウェア要件が必要。
+- Turn on Hyper-V and Containers Windows features.
+- The following hardware prerequisites are required to successfully run Client
+  Hyper-V on Windows 10:
 @z
 
 @x
@@ -222,10 +170,11 @@ Docker Desktop を用いる際の WSL 2 の設定に関する詳細は [WSL](man
     BIOS/UEFI settings. For more information, see
     [Virtualization](/manuals/desktop/troubleshoot-and-support/troubleshoot/topics.md#virtualization).
 @y
-  - [第 2 レベルのアドレス変換](https://en.wikipedia.org/wiki/Second_Level_Address_Translation) (Second Level Address Translation; SLAT) に対応した 64 ビットプロセッサー。
-  - 8GB システム RAM
-  - BIOS/UEFI におけるハードウェア仮想機能の有効化。
-    詳しくは [仮想化](manuals/desktop/troubleshoot-and-support/troubleshoot/topics.md#virtualization) を参照してください。
+  - 64 bit processor with [Second Level Address Translation (SLAT)](https://en.wikipedia.org/wiki/Second_Level_Address_Translation)
+  - 8GB system RAM
+  - Turn on BIOS/UEFI-level hardware virtualization support in the
+    BIOS/UEFI settings. For more information, see
+    [Virtualization](/manuals/desktop/troubleshoot-and-support/troubleshoot/topics.md#virtualization).
 @z
 
 @x
@@ -235,9 +184,7 @@ Docker Desktop を用いる際の WSL 2 の設定に関する詳細は [WSL](man
 @y
 > [!NOTE]
 >
-> Docker がサポートする Docker Desktop on Windows は、Windows バージョンが [Microsoft のサービスタイムライン](https://support.microsoft.com/en-us/help/13853/windows-lifecycle-fact-sheet) に含まれているもののみです。
-> Docker Desktop は Windows Server 2019 や Windows Server 2022 といったサーバーバージョンに対してはサポートされていません。
-> Windows Server 上においてコンテナーを実行する方法については [Microsoftの公式ドキュメント](https://learn.microsoft.com/virtualization/windowscontainers/quick-start/set-up-environment) を参照してください。
+> Docker only supports Docker Desktop on Windows for those versions of Windows that are still within [Microsoft’s servicing timeline](https://support.microsoft.com/en-us/help/13853/windows-lifecycle-fact-sheet). Docker Desktop is not supported on server versions of Windows, such as Windows Server 2019 or Windows Server 2022. For more information on how to run containers on Windows Server, see [Microsoft's official documentation](https://learn.microsoft.com/virtualization/windowscontainers/quick-start/set-up-environment).
 @z
 
 @x
@@ -248,16 +195,16 @@ Docker Desktop を用いる際の WSL 2 の設定に関する詳細は [WSL](man
 @y
 > [!IMPORTANT]
 >
-> [Windows コンテナー](#windows-containers) を実行する場合は、Windows 10 または Windows 11 の Professional または Enterprise エディションが必要です。
-> Windows Home または Education エディションでは Linux コンテナーしか動作させることはできません。
+> To run [Windows containers](#windows-containers), you need Windows 10 or Windows 11 Professional or Enterprise edition.
+> Windows Home or Education editions only allow you to run Linux containers.
 @z
 
 @x
 {{< /tab >}}
-{{< tab name="Docker VMM backend, x86_64 (Beta)" >}}
+{{< tab name="Docker VMM backend, x86_64" >}}
 @y
 {{< /tab >}}
-{{< tab name="Docker VMM backend, x86_64 (Beta)" >}}
+{{< tab name="Docker VMM backend, x86_64" >}}
 @z
 
 @x
@@ -283,9 +230,9 @@ Docker Desktop を用いる際の WSL 2 の設定に関する詳細は [WSL](man
 @z
 
 @x
-For more information, see [Virtual Machine Manager](/manuals/desktop/features/vmm.md).
+For more information, see [Virtual Machine Manager](/manuals/desktop/features/vmm/_index.md).
 @y
-For more information, see [Virtual Machine Manager](/manuals/desktop/features/vmm.md).
+For more information, see [Virtual Machine Manager](/manuals/desktop/features/vmm/_index.md).
 @z
 
 @x
@@ -293,7 +240,7 @@ For more information, see [Virtual Machine Manager](/manuals/desktop/features/vm
 {{< tab name="WSL 2 backend, Arm (Early Access)" >}}
 @y
 {{< /tab >}}
-{{< tab name="WSL 2 backend, Arm (早期アクセス)" >}}
+{{< tab name="WSL 2 backend, Arm (Early Access)" >}}
 @z
 
 @x
@@ -301,14 +248,6 @@ For more information, see [Virtual Machine Manager](/manuals/desktop/features/vm
 - Windows 10 64-bit: Enterprise, Pro, or Education version 22H2 (build 19045).
 - Windows 11 64-bit: Enterprise, Pro, or Education version 23H2 (build 22631) or higher.
 - The Windows Server service (LanmanServer) must be enabled and its start mode set to **Automatic**.
-@y
-- WSL バージョン 2.1.5 またはそれ以降。バージョンをチェックするには [WSL: Verification and setup](#wsl-verification-and-setup) を参照。
-- Windows 10 64 ビット: Enterprise, Pro, Education バージョン 22H2 (ビルド 19045)。
-- Windows 11 64 ビット: Enterprise, Pro, Education バージョン 23H2 (ビルド 22631) またはそれ以降。
-- The Windows Server service (LanmanServer) must be enabled and its start mode set to **Automatic**.
-@z
-
-@x
 - Turn on the WSL 2 feature on Windows. For detailed instructions, refer to the
   [Microsoft documentation](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
 - The following hardware prerequisites are required to successfully run
@@ -318,13 +257,18 @@ For more information, see [Virtual Machine Manager](/manuals/desktop/features/vm
   - Enable hardware virtualization in BIOS/UEFI. For more information, see
     [Virtualization](/manuals/desktop/troubleshoot-and-support/troubleshoot/topics.md#virtualization).
 @y
-- Windows 上での WSL 2 機能を有効化すること。
-  詳しい手順については [Microsoft のドキュメント](https://docs.microsoft.com/en-us/windows/wsl/install-win10) を参照してください。
-- Windows 10 または Windows 11 上の WSL 2 を正常動作させるためには、以下のハードウェア要件が必要。
-  - [第 2 レベルのアドレス変換](https://en.wikipedia.org/wiki/Second_Level_Address_Translation) (Second Level Address Translation; SLAT) に対応した 64 ビットプロセッサー。
-  - 8GB システム RAM
-  - BIOS/UEFI におけるハードウェア仮想機能の有効化。
-    詳しくは [仮想化](manuals/desktop/troubleshoot-and-support/troubleshoot/topics.md#virtualization) を参照してください。
+- WSL version 2.1.5 or later. To check your version, see [WSL: Verification and setup](#wsl-verification-and-setup)
+- Windows 10 64-bit: Enterprise, Pro, or Education version 22H2 (build 19045).
+- Windows 11 64-bit: Enterprise, Pro, or Education version 23H2 (build 22631) or higher.
+- The Windows Server service (LanmanServer) must be enabled and its start mode set to **Automatic**.
+- Turn on the WSL 2 feature on Windows. For detailed instructions, refer to the
+  [Microsoft documentation](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
+- The following hardware prerequisites are required to successfully run
+  WSL 2 on Windows 10 or Windows 11:
+  - 64-bit processor with [Second Level Address Translation (SLAT)](https://en.wikipedia.org/wiki/Second_Level_Address_Translation)
+  - 8GB system RAM
+  - Enable hardware virtualization in BIOS/UEFI. For more information, see
+    [Virtualization](/manuals/desktop/troubleshoot-and-support/troubleshoot/topics.md#virtualization).
 @z
 
 @x
@@ -334,7 +278,7 @@ For more information, see [Virtual Machine Manager](/manuals/desktop/features/vm
 @y
 > [!IMPORTANT]
 >
-> Windows コンテナーはサポートされていません。
+> Windows containers are not supported.
 @z
 
 @x
@@ -350,9 +294,9 @@ Containers and images created with Docker Desktop are shared between all
 user accounts on machines where it is installed. This is because all Windows
 accounts use the same VM to build and run containers. Note that it is not possible to share containers and images between user accounts when using the Docker Desktop WSL 2 backend.
 @y
-Docker Desktop を使って生成されたコンテナーやイメージは、Docker Desktop がインストールされているマシン上であれば、全ユーザーアカウントが共有できます。
-これは Windows アカウントが同一の VM を使って、コンテナーのビルドや実行を行うからです。
-ただし Docker Desktop WSL 2 バックエンドを利用している場合は、ユーザーアカウント間でコンテナーやイメージは共有できません。
+Containers and images created with Docker Desktop are shared between all
+user accounts on machines where it is installed. This is because all Windows
+accounts use the same VM to build and run containers. Note that it is not possible to share containers and images between user accounts when using the Docker Desktop WSL 2 backend.
 @z
 
 @x
@@ -360,15 +304,55 @@ Running Docker Desktop inside a VMware ESXi or Azure VM is supported for Docker 
 It requires enabling nested virtualization on the hypervisor first.
 For more information, see [Running Docker Desktop in a VM or VDI environment](/manuals/desktop/setup/vm-vdi.md).
 @y
-Docker Desktop を VMware ESXi あるいは Azure VM において動作させるのは、Docker Business 購入者に対してサポートされています。
-これを利用するには、まずハイパーバイザー内においてネスト化仮想環境を有効にする必要があります。
-詳しくは [VM または VDI 環境での Docker Desktop の実行](manuals/desktop/setup/vm-vdi.md) を参照してください。
+Running Docker Desktop inside a VMware ESXi or Azure VM is supported for Docker Business customers.
+It requires enabling nested virtualization on the hypervisor first.
+For more information, see [Running Docker Desktop in a VM or VDI environment](/manuals/desktop/setup/vm-vdi.md).
 @z
 
 @x
 ## Install Docker Desktop on Windows
 @y
-## Windows への Docker Desktop のインストール {#install-docker-desktop-on-windows}
+## Install Docker Desktop on Windows
+@z
+
+@x
+## Installation modes
+@y
+## Installation modes
+@z
+
+@x
+Docker Desktop supports two installation modes, per-user and all users. Per-user installation is recommended for most users and is selected by default in the installer. It does not require administrator privileges to install or update, and the WSL 2 backend it uses covers the needs of the vast majority of Docker Desktop users.
+@y
+Docker Desktop supports two installation modes, per-user and all users. Per-user installation is recommended for most users and is selected by default in the installer. It does not require administrator privileges to install or update, and the WSL 2 backend it uses covers the needs of the vast majority of Docker Desktop users.
+@z
+
+@x
+| | Per-user (recommended) | All users |
+|---|---|---|
+| Install location | `%LOCALAPPDATA%\Programs\DockerDesktop` | `C:\Program Files\Docker\Docker` |
+| Registry keys | Current User (HKCU) | Local Machine (HKLM) |
+| Admin rights to install | Not required | Required |
+| Admin rights to update | Not required | Required |
+| Linux containers backend | WSL 2 or Docker VMM | WSL 2, Hyper-V, or Docker VMM |
+| Windows containers | Not supported | Supported |
+| Security | Smaller attack surface; no privileged system service installed | Requires privileged system service; broader access to host resources |
+@y
+| | Per-user (recommended) | All users |
+|---|---|---|
+| Install location | `%LOCALAPPDATA%\Programs\DockerDesktop` | `C:\Program Files\Docker\Docker` |
+| Registry keys | Current User (HKCU) | Local Machine (HKLM) |
+| Admin rights to install | Not required | Required |
+| Admin rights to update | Not required | Required |
+| Linux containers backend | WSL 2 or Docker VMM | WSL 2, Hyper-V, or Docker VMM |
+| Windows containers | Not supported | Supported |
+| Security | Smaller attack surface; no privileged system service installed | Requires privileged system service; broader access to host resources |
+@z
+
+@x
+For more information, see [Understand permission requirements for Windows](./windows-permission-requirements.md).
+@y
+For more information, see [Understand permission requirements for Windows](./windows-permission-requirements.md).
 @z
 
 @x
@@ -380,7 +364,7 @@ Docker Desktop を VMware ESXi あるいは Azure VM において動作させる
 @x
 1. Download the installer using the download button at the top of the page, or from the [release notes](/manuals/desktop/release-notes.md).
 @y
-1. ページ最上部にあるダウンロードボタンをクリックしてインストーラーをダウンロードするか、あるいは [リリースノート](manuals/desktop/release-notes.md) ページからダウンロードします。
+1. ページ最上部にあるダウンロードボタンをクリックしてインストーラーをダウンロードするか、あるいは [リリースノート](/manuals/desktop/release-notes.md) ページからダウンロードします。
 @z
 
 @x
@@ -409,9 +393,9 @@ Docker Desktop を VMware ESXi あるいは Azure VM において動作させる
 @z
 
 @x
-    With version 4.97 and later, the **Configuration** page lists the backends as options. Per-user installation offers WSL 2 and Docker VMM (Beta). All-users installation offers WSL 2, Hyper-V, and Docker VMM (Beta).
+    With version 4.97 and later, the **Configuration** page lists the backends as options. Per-user installation offers WSL 2 and Docker VMM. All-users installation offers WSL 2, Hyper-V, and Docker VMM.
 @y
-    With version 4.97 and later, the **Configuration** page lists the backends as options. Per-user installation offers WSL 2 and Docker VMM (Beta). All-users installation offers WSL 2, Hyper-V, and Docker VMM (Beta).
+    With version 4.97 and later, the **Configuration** page lists the backends as options. Per-user installation offers WSL 2 and Docker VMM. All-users installation offers WSL 2, Hyper-V, and Docker VMM.
 @z
 
 @x
@@ -462,7 +446,6 @@ For per-user installation, run:
 To install for all users on the machine (requires administrator privileges):
 @y
 全ユーザー向けのインストールは以下のようにします (管理者権限が必要です)。
-To install for all users on the machine (requires administrator privileges):
 @z
 
 % snip command...
@@ -481,7 +464,16 @@ If using the Windows Command Prompt:
 Windows コマンドプロンプトの利用時は以下を実行します。
 @z
 
-% snip command...
+@x within code
+# Per-user installation (no admin required)
+@y
+# Per-user installation (no admin required)
+@z
+@x
+# All-users installation (run as administrator)
+@y
+# All-users installation (run as administrator)
+@z
 
 @x
 If using all-users installation and your administrator account is different to your user account, you must add the user to the **docker-users** group to access features that require higher privileges, such as creating and managing the Hyper-V VM, or using Windows containers:
@@ -491,6 +483,22 @@ If using all-users installation and your administrator account is different to y
 @z
 
 % snip command...
+
+@x
+> [!WARNING]
+>
+> Membership in `docker-users` grants access to the Docker daemon socket, which is equivalent to granting administrative privileges on the host. Only add users who require access to Windows containers or Hyper-V VM management. For Linux containers using the WSL 2 backend, this group membership is not required. See [Protect the Docker daemon socket](/manuals/engine/security/protect-access.md) for more information.
+@y
+> [!WARNING]
+>
+> Membership in `docker-users` grants access to the Docker daemon socket, which is equivalent to granting administrative privileges on the host. Only add users who require access to Windows containers or Hyper-V VM management. For Linux containers using the WSL 2 backend, this group membership is not required. See [Protect the Docker daemon socket](/manuals/engine/security/protect-access.md) for more information.
+@z
+
+@x
+If you're deploying via MDM (such as Intune) and the `docker-users` group isn't populated automatically, see [Why isn't the `docker-users` group populated when the MSI is installed with Intune or another MDM solution?](/manuals/desktop/enterprise/enterprise-deployment/faq.md#why-isnt-the-docker-users-group-populated-when-the-msi-is-installed-with-intune-or-another-mdm-solution).
+@y
+If you're deploying via MDM (such as Intune) and the `docker-users` group isn't populated automatically, see [Why isn't the `docker-users` group populated when the MSI is installed with Intune or another MDM solution?](/manuals/desktop/enterprise/enterprise-deployment/faq.md#why-isnt-the-docker-users-group-populated-when-the-msi-is-installed-with-intune-or-another-mdm-solution).
+@z
 
 @x
 See the [Installer flags](#installer-flags) section to see what flags the `install` command accepts.
@@ -638,15 +646,11 @@ You can update or install WSL using one of the following methods:
 
 @x
 If Microsoft Store access is blocked due to security policies:
-@y
-If Microsoft Store access is blocked due to security policies:
-@z
-
-@x
 1. Go to the official [WSL GitHub Releases page](https://github.com/microsoft/WSL/releases).
 2. Download the `.msi` installer from the latest stable release (under the Assets drop-down).
 3. Run the downloaded installer and follow the setup instructions.
 @y
+If Microsoft Store access is blocked due to security policies:
 1. Go to the official [WSL GitHub Releases page](https://github.com/microsoft/WSL/releases).
 2. Download the `.msi` installer from the latest stable release (under the Assets drop-down).
 3. Run the downloaded installer and follow the setup instructions.
@@ -663,18 +667,14 @@ If Microsoft Store access is blocked due to security policies:
 >
 > If you're using PowerShell, you need to use the `ArgumentList` parameter before any flags. 
 > For example:
-> ```powershell
-> Start-Process 'Docker Desktop Installer.exe' -Wait -ArgumentList 'install', '--accept-license'
-> ```
 @y
 > [!NOTE]
 >
 > If you're using PowerShell, you need to use the `ArgumentList` parameter before any flags. 
 > For example:
-> ```powershell
-> Start-Process 'Docker Desktop Installer.exe' -Wait -ArgumentList 'install', '--accept-license'
-> ```
 @z
+
+% snip command...
 
 @x
 #### Installation behavior
@@ -687,7 +687,7 @@ If Microsoft Store access is blocked due to security policies:
 - `--quiet`: Suppresses information output when running the installer 
 - `--accept-license`: Accepts the [Docker Subscription Service Agreement](https://www.docker.com/legal/docker-subscription-service-agreement) now, rather than requiring it to be accepted when the application is first run
 - `--installation-dir=<path>`: Changes the default installation location (`C:\Program Files\Docker\Docker`)
-- `--backend=<backend name>`: Selects the default backend to use for Docker Desktop: `wsl-2` (default), `hyper-v`, `windows`, or `docker-vmm` (Beta, x86_64 only). With version 4.97 and later, `docker-vmm` can be combined with the `--user` flag. `hyper-v` and `windows` can't be combined with `--user`.
+- `--backend=<backend name>`: Selects the default backend to use for Docker Desktop: `wsl-2` (default), `hyper-v`, `windows`, or `docker-vmm` (x86_64 only). With version 4.97 and later, `docker-vmm` can be combined with the `--user` flag. `hyper-v` and `windows` can't be combined with `--user`.
 - `--always-run-service`: After installation completes, starts `com.docker.service` and sets the service startup type to Automatic. This circumvents the need for administrator privileges, which are otherwise necessary to start `com.docker.service`. `com.docker.service` is required by Windows containers and Hyper-V backend.
 @y
 - `--user`: Docker Desktop を個別ユーザーモードで `%LOCALAPPDATA%\Programs\DockerDesktop` にインストールします。この場合は管理者権限を必要としません。たいていはこのモードが推奨されます。詳しくは [インストールモード](#installation-modes) を参照してください。
@@ -695,7 +695,7 @@ If Microsoft Store access is blocked due to security policies:
 - `--accept-license`: [Docker サブスクリプションサービス契約](https://www.docker.com/legal/docker-subscription-service-agreement) をここで受け入れます。これを行わない場合は、アプリケーションの初回起動時に行うことになります。
 - `--installation-dir=<パス>`: デフォルトのインストール先 (`C:\Program Files\Docker\Docker`) を変更します。
 - `--backend=<バックエンド名>`: Docker Desktop が利用するデフォルトのバックエンドを指定します。
-  `wsl-2` (デフォルト)、`hyper-v`、`windows`、`docker-vmm` (ベータ、x86_64 のみ) のいずれか。
+  `wsl-2` (デフォルト)、`hyper-v`、`windows`、`docker-vmm` (x86_64 のみ) のいずれか。
   バージョン 4.97 またはそれ以降の場合、`docker-vmm` は `--user` フラグと併用できます。
   また `hyper-v` と `windows` は `--user` フラグと併用できます。
 - `--always-run-service`: インストール完了後に `com.docker.service` を起動し、このサービスの起動タイプを Automatic (自動) に設定します。
@@ -719,17 +719,17 @@ If Microsoft Store access is blocked due to security policies:
 @y
 - `--allowed-org=<組織の名前空間>`: アプリケーションの実行にあたっては、ユーザーがサインインしていること、そして指定された Docker Hub の [組織の名前空間](manuals/accounts/organization/setup/_index.md#names-versus-namespaces) であることを要求します。
   ここにおいては組織の表示名ではなく名前空間を用います。
-  設定の詳細については [Configure sign-in enforcement](manuals/desktop/enterprise/enforce-sign-in/methods.md) を参照してください。
+  設定の詳細については [Configure sign-in enforcement](/manuals/desktop/enterprise/enforce-sign-in/methods.md) を参照してください。
 - `--admin-settings`: admin が利用する `admin-settings.json` ファイルを自動生成します。
   これは組織内にあるクライアントマシン上の Docker Desktop における特定設定項目を制御するものです。
-  詳しくは [設定管理](manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md) を参照してください。
+  詳しくは [設定管理](/manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md) を参照してください。
   - これは `--allowed-org=<組織の名前空間>` フラグとともに用いなければなりません。
   - たとえば以下のとおりです。
     `--allowed-org=<組織の名前空間> --admin-settings="{'configurationFileVersion': 2, 'enhancedContainerIsolation': {'value': true, 'locked': false}}"`
 - `--no-windows-containers`: Windows コンテナー統合機能を無効にします。
   これによってセキュリティを向上させます。
   これは `--backend=windows` と同時に指定することはできません。
-  詳しくは [Windows コンテナー](manuals/desktop/setup/install/windows-permission-requirements.md#windows-containers) を参照してください。
+  詳しくは [Windows コンテナー](/manuals/desktop/setup/install/windows-permission-requirements.md#windows-containers) を参照してください。
 @z
 
 @x
@@ -767,7 +767,7 @@ If Microsoft Store access is blocked due to security policies:
 ##### PAC ファイルの設定例 {#example-of-specifying-pac-file}
 @z
 
-% snip code...
+% snip command...
 
 @x
 ##### Example of specifying PAC script
@@ -775,7 +775,7 @@ If Microsoft Store access is blocked due to security policies:
 ##### PAC スクリプトの設定例 {#example-of-specifying-pac-script}
 @z
 
-% snip code...
+% snip command...
 
 @x
 #### Data root and disk location
@@ -814,7 +814,7 @@ In all-users mode, installing Docker Desktop requires administrator privileges. 
 @x
 See the [FAQs](/manuals/desktop/troubleshoot-and-support/faqs/general.md#how-do-i-run-docker-desktop-without-administrator-privileges) on how to install and run Docker Desktop without needing administrator privileges.
 @y
-See the [FAQs](manuals/desktop/troubleshoot-and-support/faqs/general.md#how-do-i-run-docker-desktop-without-administrator-privileges) on how to install and run Docker Desktop without needing administrator privileges.
+See the [FAQs](/manuals/desktop/troubleshoot-and-support/faqs/general.md#how-do-i-run-docker-desktop-without-administrator-privileges) on how to install and run Docker Desktop without needing administrator privileges.
 @z
 
 @x
@@ -889,7 +889,7 @@ For more information on Windows containers, refer to the following documentation
   [I want to connect to a container from Windows](/manuals/desktop/features/networking.md#i-want-to-connect-to-a-container-from-the-host)
 @y
 - To understand how to connect to Windows containers from the local host, see
-  [I want to connect to a container from Windows](manuals/desktop/features/networking.md#i-want-to-connect-to-a-container-from-the-host)
+  [I want to connect to a container from Windows](/manuals/desktop/features/networking.md#i-want-to-connect-to-a-container-from-the-host)
 @z
 
 @x
@@ -934,10 +934,10 @@ again when you switch back.
 @y
 - Explore [Docker's subscriptions](https://www.docker.com/pricing?ref=Docs&refAction=DocsDesktopWindowsInstall) to see what Docker can offer you.
 - [Build and share a containerized application](https://docs.docker.com/learn/paths/get-started-with-docker-containers/).
-- [Explore Docker Desktop](manuals/desktop/use-desktop/_index.md) and all its features.
-- [Troubleshooting](manuals/desktop/troubleshoot-and-support/troubleshoot/_index.md) describes common problems, workarounds, and
+- [Explore Docker Desktop](/manuals/desktop/use-desktop/_index.md) and all its features.
+- [Troubleshooting](/manuals/desktop/troubleshoot-and-support/troubleshoot/_index.md) describes common problems, workarounds, and
   how to get support.
-- [FAQs](manuals/desktop/troubleshoot-and-support/faqs/general.md) provide answers to frequently asked questions.
-- [Release notes](manuals/desktop/release-notes.md) lists component updates, new features, and improvements associated with Docker Desktop releases.
-- [Back up and restore data](manuals/desktop/settings-and-maintenance/backup-and-restore.md) provides instructions on backing up and restoring data related to Docker.
+- [FAQs](/manuals/desktop/troubleshoot-and-support/faqs/general.md) provide answers to frequently asked questions.
+- [Release notes](/manuals/desktop/release-notes.md) lists component updates, new features, and improvements associated with Docker Desktop releases.
+- [Back up and restore data](/manuals/desktop/settings-and-maintenance/backup-and-restore.md) provides instructions on backing up and restoring data related to Docker.
 @z

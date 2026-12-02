@@ -5,14 +5,12 @@
 name: sbx rm
 synopsis: Remove one or more sandboxes
 description: |-
-    Remove one or more sandboxes. Or — with --cloud — the cloud sandbox
-    ID (sbx_*) or name from "sbx --cloud ls".
+    Remove one or more sandboxes. With --cloud, pass sandbox IDs (sbx_*) or names from "sbx --cloud ls".
 @y
 name: sbx rm
 synopsis: Remove one or more sandboxes
 description: |-
-    Remove one or more sandboxes. Or — with --cloud — the cloud sandbox
-    ID (sbx_*) or name from "sbx --cloud ls".
+    Remove one or more sandboxes. With --cloud, pass sandbox IDs (sbx_*) or names from "sbx --cloud ls".
 @z
 
 @x
@@ -69,10 +67,16 @@ usage: sbx rm [SANDBOX...] [flags]
 
 @x force
       usage: |
-        Skip confirmation prompts and delete even if in use (e.g. an open SSH connection)
+        Skip confirmation prompts and delete a running sandbox or one in use (e.g. an open SSH connection)
 @y
       usage: |
-        Skip confirmation prompts and delete even if in use (e.g. an open SSH connection)
+        Skip confirmation prompts and delete a running sandbox or one in use (e.g. an open SSH connection)
+@z
+
+@x format
+      usage: 'Output format: table, json or yaml'
+@y
+      usage: 'Output format: table, json or yaml'
 @z
 
 @x help

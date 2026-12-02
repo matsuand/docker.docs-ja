@@ -57,11 +57,11 @@ usage: sbx secret rm [SERVICE] [flags]
 
 @x
 example: |4-
-      # Choose an existing secret to remove with the arrow keys
+      # Choose an existing secret to remove by number
       sbx secret rm
 @y
 example: |4-
-      # Choose an existing secret to remove with the arrow keys
+      # Choose an existing secret to remove by number
       sbx secret rm
 @z
 

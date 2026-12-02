@@ -62,15 +62,69 @@ The following table describes the available parameters:
 @z
 
 @x
-| Parameter        | Type    | Default | Description                                                                       |
-| ---------------- | ------- | ------- | --------------------------------------------------------------------------------- |
-| `dest`           | String  |         | Path to copy files to                                                             |
-| `platform-split` | Boolean | `true`  | `local` exporter only. Split multi-platform outputs into platform subdirectories. |
+| Parameter        | Type            | Default | Description                                                                                                     |
+| ---------------- | --------------- | ------- | --------------------------------------------------------------------------------------------------------------- |
+| `dest`           | String          |         | Path to copy files to                                                                                           |
+| `platform-split` | Boolean         | `true`  | `local` exporter only. Split multi-platform outputs into platform subdirectories.                               |
+| `mode`           | `copy`,`delete` | `copy`  | `local` exporter only. See [replacing the output directory](#replace-the-contents-of-a-local-output-directory). |
 @y
-| Parameter        | Type    | Default | Description                                                                       |
-| ---------------- | ------- | ------- | --------------------------------------------------------------------------------- |
-| `dest`           | String  |         | Path to copy files to                                                             |
-| `platform-split` | Boolean | `true`  | `local` exporter only. Split multi-platform outputs into platform subdirectories. |
+| Parameter        | Type            | Default | Description                                                                                                     |
+| ---------------- | --------------- | ------- | --------------------------------------------------------------------------------------------------------------- |
+| `dest`           | String          |         | Path to copy files to                                                                                           |
+| `platform-split` | Boolean         | `true`  | `local` exporter only. Split multi-platform outputs into platform subdirectories.                               |
+| `mode`           | `copy`,`delete` | `copy`  | `local` exporter only. See [replacing the output directory](#replace-the-contents-of-a-local-output-directory). |
+@z
+
+@x
+## Replace the contents of a local output directory
+@y
+## Replace the contents of a local output directory
+@z
+
+@x
+The `local` exporter supports `mode=copy` (default) and `mode=delete`.
+Copy mode preserves destination files that aren't in the build result. Delete
+mode removes those files and directories, so the destination matches the
+exported result. The `mode` option doesn't apply to the `tar` exporter.
+@y
+The `local` exporter supports `mode=copy` (default) and `mode=delete`.
+Copy mode preserves destination files that aren't in the build result. Delete
+mode removes those files and directories, so the destination matches the
+exported result. The `mode` option doesn't apply to the `tar` exporter.
+@z
+
+% snip command...
+
+@x
+> [!WARNING]
+> Delete mode removes existing files under the destination directory. Use a
+> dedicated output directory and check the destination before building.
+@y
+> [!WARNING]
+> Delete mode removes existing files under the destination directory. Use a
+> dedicated output directory and check the destination before building.
+@z
+
+@x
+Buildx permits delete mode without extra permission when the destination
+resolves to a subdirectory of the working directory. For the working directory
+itself or a path outside it, explicitly allow deletion with
+`--allow=buildx.local.delete`. This permission is checked by Buildx, so it
+doesn't require a BuildKit daemon entitlement.
+@y
+Buildx permits delete mode without extra permission when the destination
+resolves to a subdirectory of the working directory. For the working directory
+itself or a path outside it, explicitly allow deletion with
+`--allow=buildx.local.delete`. This permission is checked by Buildx, so it
+doesn't require a BuildKit daemon entitlement.
+@z
+
+@x
+For multi-platform builds with `platform-split=true`, deletion applies to the
+combined output, including all platform subdirectories.
+@y
+For multi-platform builds with `platform-split=true`, deletion applies to the
+combined output, including all platform subdirectories.
 @z
 
 @x

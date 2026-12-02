@@ -239,21 +239,7 @@ Now let's create a Dockerfile to use this device:
 Now let's create a Dockerfile to use this device:
 @z
 
-@x
-```dockerfile
-# syntax=docker/dockerfile:1-labs
-FROM busybox
-RUN --device=vendor1.com/device \
-  env | grep ^FOO=
-```
-@y
-```dockerfile
-# syntax=docker/dockerfile:1-labs
-FROM busybox
-RUN --device=vendor1.com/device \
-  env | grep ^FOO=
-```
-@z
+% snip code...
 
 @x
 Here we use the [`RUN --device` command](/reference/dockerfile.md#run---device)
@@ -269,16 +255,12 @@ specification. In this case it uses `foo`, which is the first device in
 
 @x
 > [!NOTE]
-> [`RUN --device` command](/reference/dockerfile.md#run---device) is only
-> featured in [`labs` channel](../buildkit/frontend.md#labs-channel) since
-> [Dockerfile frontend v1.14.0-labs](https://github.com/moby/buildkit/releases/tag/dockerfile%2F1.14.0-labs)
-> and not yet available in stable syntax.
+> The build logs below show output from the `labs` channel. The examples use
+> the stable Dockerfile syntax, which supports `RUN --device`.
 @y
 > [!NOTE]
-> [`RUN --device` command](reference/dockerfile.md#run---device) is only
-> featured in [`labs` channel](../buildkit/frontend.md#labs-channel) since
-> [Dockerfile frontend v1.14.0-labs](https://github.com/moby/buildkit/releases/tag/dockerfile%2F1.14.0-labs)
-> and not yet available in stable syntax.
+> The build logs below show output from the `labs` channel. The examples use
+> the stable Dockerfile syntax, which supports `RUN --device`.
 @z
 
 @x
@@ -687,19 +669,7 @@ Let's create a simple Dockerfile that will use the GPU device:
 Let's create a simple Dockerfile that will use the GPU device:
 @z
 
-@x
-```dockerfile
-# syntax=docker/dockerfile:1-labs
-FROM ubuntu
-RUN --device=nvidia.com/gpu nvidia-smi -L
-```
-@y
-```dockerfile
-# syntax=docker/dockerfile:1-labs
-FROM ubuntu
-RUN --device=nvidia.com/gpu nvidia-smi -L
-```
-@z
+% snip code...
 
 @x
 Now run the build using the `gpubuilder` builder we created earlier:
@@ -707,57 +677,7 @@ Now run the build using the `gpubuilder` builder we created earlier:
 Now run the build using the `gpubuilder` builder we created earlier:
 @z
 
-@x
-```console
-$ docker buildx --builder gpubuilder build --progress=plain .
-#0 building with "gpubuilder" instance using docker-container driver
-...
-@y
-```console
-$ docker buildx --builder gpubuilder build --progress=plain .
-#0 building with "gpubuilder" instance using docker-container driver
-...
-@z
-
-@x
-#7 preparing device nvidia.com/gpu
-#7 0.000 > apt-get update
-...
-#7 4.872 > apt-get install -y gpg
-...
-#7 10.16 Downloading NVIDIA GPG key
-#7 10.21 > apt-get update
-...
-#7 12.15 > apt-get install -y --no-install-recommends nvidia-container-toolkit-base
-...
-#7 17.80 time="2025-04-15T08:58:16Z" level=info msg="Generated CDI spec with version 0.8.0"
-#7 DONE 17.8s
-@y
-#7 preparing device nvidia.com/gpu
-#7 0.000 > apt-get update
-...
-#7 4.872 > apt-get install -y gpg
-...
-#7 10.16 Downloading NVIDIA GPG key
-#7 10.21 > apt-get update
-...
-#7 12.15 > apt-get install -y --no-install-recommends nvidia-container-toolkit-base
-...
-#7 17.80 time="2025-04-15T08:58:16Z" level=info msg="Generated CDI spec with version 0.8.0"
-#7 DONE 17.8s
-@z
-
-@x
-#8 [2/2] RUN --device=nvidia.com/gpu nvidia-smi -L
-#8 0.527 GPU 0: Tesla T4 (UUID: GPU-6cf00fa7-59ac-16f2-3e83-d24ccdc56f84)
-#8 DONE 1.6s
-```
-@y
-#8 [2/2] RUN --device=nvidia.com/gpu nvidia-smi -L
-#8 0.527 GPU 0: Tesla T4 (UUID: GPU-6cf00fa7-59ac-16f2-3e83-d24ccdc56f84)
-#8 DONE 1.6s
-```
-@z
+% snip command...
 
 @x
 As you might have noticed, the step `#7` is preparing the `nvidia.com/gpu`

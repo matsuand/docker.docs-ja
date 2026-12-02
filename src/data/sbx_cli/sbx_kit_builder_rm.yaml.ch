@@ -16,9 +16,11 @@ usage: sbx kit builder rm [flags]
 % options:
 
 @x force
-      usage: Skip confirmation prompts and delete even if in use
+      usage: |
+        Skip confirmation prompts and delete a running sandbox or one in use
 @y
-      usage: Skip confirmation prompts and delete even if in use
+      usage: |
+        Skip confirmation prompts and delete a running sandbox or one in use
 @z
 
 @x help

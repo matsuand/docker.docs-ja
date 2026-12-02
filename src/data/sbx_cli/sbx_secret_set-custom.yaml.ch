@@ -19,12 +19,26 @@ description: |-
     Custom secrets work via a placeholder: the sandbox sees the placeholder value
     instead of the real secret. When the sandbox makes an outbound request to the
     target host, the proxy replaces the placeholder with the real secret in the
-    request headers — the secret never enters the sandbox directly.
+    request headers named by --header, and in no others — the secret never enters
+    the sandbox directly. Without --header, the proxy uses the headers named by the
+    secret.custom.defaultHeaders setting: by default Authorization, X-Api-Key, Api-Key,
+    X-Auth-Token, Private-Token, X-Goog-Api-Key and DD-API-KEY. Name the header your
+    service reads when it is not one of these. To change the headers of
+    a secret you already stored, give only --placeholder and --header (and --sandbox
+    for a sandbox's secret): its hosts, value and other settings stay as they are.
+    Setting a secret again without --header keeps the headers it already has.
 @y
     Custom secrets work via a placeholder: the sandbox sees the placeholder value
     instead of the real secret. When the sandbox makes an outbound request to the
     target host, the proxy replaces the placeholder with the real secret in the
-    request headers — the secret never enters the sandbox directly.
+    request headers named by --header, and in no others — the secret never enters
+    the sandbox directly. Without --header, the proxy uses the headers named by the
+    secret.custom.defaultHeaders setting: by default Authorization, X-Api-Key, Api-Key,
+    X-Auth-Token, Private-Token, X-Goog-Api-Key and DD-API-KEY. Name the header your
+    service reads when it is not one of these. To change the headers of
+    a secret you already stored, give only --placeholder and --header (and --sandbox
+    for a sandbox's secret): its hosts, value and other settings stay as they are.
+    Setting a secret again without --header keeps the headers it already has.
 @z
 
 @x
@@ -48,13 +62,37 @@ description: |-
 @z
 
 @x
-    With --cloud, --host takes exact DNS names only (no IP addresses or wildcards)
-    and the proxy sets --header on requests to those hosts instead of substituting
-    the placeholder.
+    Without --placeholder, sbx updates the single local secret with the same hosts
+    and environment variable in the same scope, preserving its placeholder. Host order
+    does not matter. If no mapping matches, sbx creates a secret. If multiple mappings
+    match, use --placeholder to select one.
 @y
-    With --cloud, --host takes exact DNS names only (no IP addresses or wildcards)
-    and the proxy sets --header on requests to those hosts instead of substituting
-    the placeholder.
+    Without --placeholder, sbx updates the single local secret with the same hosts
+    and environment variable in the same scope, preserving its placeholder. Host order
+    does not matter. If no mapping matches, sbx creates a secret. If multiple mappings
+    match, use --placeholder to select one.
+@z
+
+@x
+    Use an explicit --placeholder to change a mapping, or --placeholder 'sbx-cs-{rand}'
+    to create another credential for the same host. Each nonempty --env name must
+    remain unique within its scope.
+@y
+    Use an explicit --placeholder to change a mapping, or --placeholder 'sbx-cs-{rand}'
+    to create another credential for the same host. Each nonempty --env name must
+    remain unique within its scope.
+@z
+
+@x
+    With --cloud:
+    Create or update a cloud secret for an exact DNS name. --host is required;
+    IP addresses and wildcards are not supported. The proxy sets --header on
+    requests to those hosts. Use --sandbox to limit the secret to one sandbox.
+@y
+    With --cloud:
+    Create or update a cloud secret for an exact DNS name. --host is required;
+    IP addresses and wildcards are not supported. The proxy sets --header on
+    requests to those hosts. Use --sandbox to limit the secret to one sandbox.
 @z
 
 @x
@@ -87,10 +125,10 @@ usage: sbx secret set-custom [flags]
 
 @x header
       usage: |
-        HTTP header the proxy sets to the secret on requests to --host; default Authorization (with --cloud)
+        Request header the proxy puts the secret in; repeatable. Default: the headers of the secret.custom.defaultHeaders setting. With --cloud, the one header it sets; default Authorization
 @y
       usage: |
-        HTTP header the proxy sets to the secret on requests to --host; default Authorization (with --cloud)
+        Request header the proxy puts the secret in; repeatable. Default: the headers of the secret.custom.defaultHeaders setting. With --cloud, the one header it sets; default Authorization
 @z
 
 @x help
@@ -121,10 +159,10 @@ usage: sbx secret set-custom [flags]
 
 @x placeholder
       usage: |
-        Placeholder value; use {rand} for a random suffix (e.g. sk-{rand})
+        Placeholder or {rand} template for local or cloud secrets; omitted locally matches hosts and env or creates a secret
 @y
       usage: |
-        Placeholder value; use {rand} for a random suffix (e.g. sk-{rand})
+        Placeholder or {rand} template for local or cloud secrets; omitted locally matches hosts and env or creates a secret
 @z
 
 @x ref
@@ -226,11 +264,43 @@ example: |4-
 @z
 
 @x
+      # Name the header the service reads its key from when it is not a common one.
+      sbx secret set-custom --host api.example.com --env API_KEY --header X-Custom-Key --value secret123
+@y
+      # Name the header the service reads its key from when it is not a common one.
+      sbx secret set-custom --host api.example.com --env API_KEY --header X-Custom-Key --value secret123
+@z
+
+@x
+      # Change only the headers of a stored secret; everything else stays as it is.
+      sbx secret set-custom --placeholder sk-abc123 --header X-Custom-Key
+@y
+      # Change only the headers of a stored secret; everything else stays as it is.
+      sbx secret set-custom --placeholder sk-abc123 --header X-Custom-Key
+@z
+
+@x
       # Custom placeholder with {rand} suffix; the CLI prints the generated value.
       sbx secret set-custom --host api.example.com --placeholder sk-{rand} --value secret123
 @y
       # Custom placeholder with {rand} suffix; the CLI prints the generated value.
       sbx secret set-custom --host api.example.com --placeholder sk-{rand} --value secret123
+@z
+
+@x
+      # Rotate a local secret with the same hosts and environment variable.
+      printf '%s' "$API_KEY" | sbx --cloud=false secret set-custom --host api.example.com --env API_KEY --value-stdin
+@y
+      # Rotate a local secret with the same hosts and environment variable.
+      printf '%s' "$API_KEY" | sbx --cloud=false secret set-custom --host api.example.com --env API_KEY --value-stdin
+@z
+
+@x
+      # Store a cloud secret for one host.
+      printf '%s' "$API_KEY" | sbx --cloud secret set-custom --host api.example.com --env API_KEY --value-stdin
+@y
+      # Store a cloud secret for one host.
+      printf '%s' "$API_KEY" | sbx --cloud secret set-custom --host api.example.com --env API_KEY --value-stdin
 @z
 
 % see_also:

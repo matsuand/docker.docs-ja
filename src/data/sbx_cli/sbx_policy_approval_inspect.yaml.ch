@@ -3,12 +3,12 @@
 
 @x
 name: sbx policy approval inspect
-synopsis: Inspect a pending approval
+synopsis: Show a pending approval
 description: |-
     Show the request and available option IDs for a pending approval.
 @y
 name: sbx policy approval inspect
-synopsis: Inspect a pending approval
+synopsis: Show a pending approval
 description: |-
     Show the request and available option IDs for a pending approval.
 @z
@@ -29,10 +29,22 @@ usage: sbx policy approval inspect APPROVAL-ID [flags]
 
 % options:
 
+@x format
+      usage: 'Output format: table, json or yaml'
+@y
+      usage: 'Output format: table, json or yaml'
+@z
+
 @x help
       usage: help for inspect
 @y
       usage: help for inspect
+@z
+
+@x json
+      usage: Output in JSON format
+@y
+      usage: Output in JSON format
 @z
 
 % inherited_options:

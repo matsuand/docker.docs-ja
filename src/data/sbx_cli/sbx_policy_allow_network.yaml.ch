@@ -46,11 +46,11 @@ description: |-
 @z
 
 @x
-    Use --method to add an HTTP rule. --method accepts comma-separated HTTP
+    Use --method to specify HTTP methods for a rule. It accepts comma-separated HTTP
     methods or ANY; --path defaults to /**. Repeat --query name=value to require
     query parameters.
 @y
-    Use --method to add an HTTP rule. --method accepts comma-separated HTTP
+    Use --method to specify HTTP methods for a rule. It accepts comma-separated HTTP
     methods or ANY; --path defaults to /**. Repeat --query name=value to require
     query parameters.
 @z
@@ -87,10 +87,10 @@ usage: sbx policy allow network [--sandbox SANDBOX] RESOURCES [flags]
 
 @x protocol
       usage: |
-        Network protocol: tcp or udp; repeat or comma-separate for both
+        Network protocol: tcp or udp; repeat or comma-separate for both (default tcp)
 @y
       usage: |
-        Network protocol: tcp or udp; repeat or comma-separate for both
+        Network protocol: tcp or udp; repeat or comma-separate for both (default tcp)
 @z
 
 @x query
@@ -165,6 +165,14 @@ example: |4-
 @y
       # Allow GET and HEAD requests to a path
       sbx policy allow network api.example.com --method GET,HEAD --path '/v1/**'
+@z
+
+@x
+      # Allow GET requests to a path for one sandbox
+      sbx --cloud policy allow network --sandbox my-sandbox --method GET --path '/v1/**' api.example.com
+@y
+      # Allow GET requests to a path for one sandbox
+      sbx --cloud policy allow network --sandbox my-sandbox --method GET --path '/v1/**' api.example.com
 @z
 
 % see_also:

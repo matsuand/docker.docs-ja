@@ -89,10 +89,10 @@ usage: sbx env run [PATH...] [-- ARG...] [flags]
 
 @x clone
       usage: |
-        Override workspace.clone in sbxenv.yaml (see 'sbx create --clone')
+        Override workspace.clone in sbxenv.yaml (--clone=true is local only)
 @y
       usage: |
-        Override workspace.clone in sbxenv.yaml (see 'sbx create --clone')
+        Override workspace.clone in sbxenv.yaml (--clone=true is local only)
 @z
 
 @x detach
@@ -153,12 +153,10 @@ usage: sbx env run [PATH...] [-- ARG...] [flags]
         Name for the sandbox, overriding 'name:' in sbxenv.yaml and the derived <agent>-<directory> (every 'sbx env' command addressing this environment needs the same value)
 @z
 
-@x
-    - name: on-timeout
+@x on-timeout
       usage: |
         What happens when --ttl lapses: 'stop' stops the sandbox in place so it can be started again later, 'restart' keeps it running by stopping and immediately starting it, or 'delete' removes it. Omit the flag and the server stops the sandbox when it can be started again later, and deletes it otherwise. With 'restart' a supplied --ttl must be at least 1h (cloud only). Only applies when the sandbox is created; 'sbx --cloud env run' refuses it when attaching to an existing one.
 @y
-    - name: on-timeout
       usage: |
         What happens when --ttl lapses: 'stop' stops the sandbox in place so it can be started again later, 'restart' keeps it running by stopping and immediately starting it, or 'delete' removes it. Omit the flag and the server stops the sandbox when it can be started again later, and deletes it otherwise. With 'restart' a supplied --ttl must be at least 1h (cloud only). Only applies when the sandbox is created; 'sbx --cloud env run' refuses it when attaching to an existing one.
 @z
@@ -171,14 +169,12 @@ usage: sbx env run [PATH...] [-- ARG...] [flags]
         Skip host lifecycle commands and disable environment MCP commands until a later env run without this flag
 @z
 
-@x
-    - name: ttl
+@x ttl
       usage: |
-        Cloud sandbox time-to-live before it times out (e.g. 30m, 2h, 1h30m; units are case-insensitive; cloud only; default: server-side). Only applies when the sandbox is created; 'sbx --cloud env run' refuses it when attaching to an existing one
+        Cloud sandbox time-to-live before it times out (e.g. 30m, 2h, 1h30m; units are case-insensitive), up to your account's maximum, or 'none' for a sandbox with no deadline. 'none' needs an account that allows it and --on-timeout stop, which it selects when the flag is omitted (cloud only; default: server-side). Only applies when the sandbox is created; 'sbx --cloud env run' refuses it when attaching to an existing one
 @y
-    - name: ttl
       usage: |
-        Cloud sandbox time-to-live before it times out (e.g. 30m, 2h, 1h30m; units are case-insensitive; cloud only; default: server-side). Only applies when the sandbox is created; 'sbx --cloud env run' refuses it when attaching to an existing one
+        Cloud sandbox time-to-live before it times out (e.g. 30m, 2h, 1h30m; units are case-insensitive), up to your account's maximum, or 'none' for a sandbox with no deadline. 'none' needs an account that allows it and --on-timeout stop, which it selects when the flag is omitted (cloud only; default: server-side). Only applies when the sandbox is created; 'sbx --cloud env run' refuses it when attaching to an existing one
 @z
 
 % inherited_options:
@@ -227,6 +223,14 @@ example: |4-
 @y
       # Replace cmd while keeping the configured entrypoint
       sbx env run . -- --base HEAD
+@z
+
+@x
+      sbx --cloud env run
+      sbx --cloud env run --detach ./project
+@y
+      sbx --cloud env run
+      sbx --cloud env run --detach ./project
 @z
 
 % see_also:

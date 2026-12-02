@@ -212,6 +212,7 @@
 @x
                       <p>Serialization: <code>{{ . }}</code></p>
 @y
+                      <p>Serialization: <code>{{ . }}</code></p>
 @z
 
 @x

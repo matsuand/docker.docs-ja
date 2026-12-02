@@ -5,10 +5,12 @@
 title: Using Gordon in Docker Desktop
 linkTitle: Docker Desktop
 description: Access and use Gordon through the Docker Desktop graphical interface
+keywords: [gordon, docker desktop, ai assistant, usage]
 @y
 title: Using Gordon in Docker Desktop
 linkTitle: Docker Desktop
 description: Access and use Gordon through the Docker Desktop graphical interface
+keywords: [gordon, docker desktop, ai assistant, usage]
 @z
 
 @x
@@ -103,10 +105,10 @@ logs or build output.
 
 @x
 Docker Desktop shows a usage indicator so you can see how close you are to
-your tier limit. See [Usage limits and tiers](../usage-limits.md) for details.
+your usage limit. See [Usage limits](../usage-limits.md) for details.
 @y
 Docker Desktop shows a usage indicator so you can see how close you are to
-your tier limit. See [Usage limits and tiers](../usage-limits.md) for details.
+your usage limit. See [Usage limits](../usage-limits.md) for details.
 @z
 
 @x

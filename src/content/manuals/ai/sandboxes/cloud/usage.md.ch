@@ -801,9 +801,17 @@ command to remove it.
 
 @x
 Cloud volumes are experimental and preserve data independently of a sandbox.
-Create a volume, then attach it at sandbox creation:
+Each sandbox supports one volume, and each volume can be attached to one sandbox
+at a time.
 @y
 Cloud volumes are experimental and preserve data independently of a sandbox.
+Each sandbox supports one volume, and each volume can be attached to one sandbox
+at a time.
+@z
+
+@x
+Create a volume, then attach it at sandbox creation:
+@y
 Create a volume, then attach it at sandbox creation:
 @z
 
@@ -822,6 +830,14 @@ $ sbx --cloud create --name cloud-project \
 @z
 
 @x
+Use an absolute mount path without `..` components or a trailing slash, such
+as `/workspace/cache`.
+@y
+Use an absolute mount path without `..` components or a trailing slash, such
+as `/workspace/cache`.
+@z
+
+@x
 The root directory of a newly created volume is owned by `root`. Change its
 ownership after attaching it so the agent can write to it:
 @y
@@ -842,13 +858,11 @@ $ sbx --cloud exec cloud-project \
 @z
 
 @x
-Volume data is saved as a snapshot when a sandbox exits, not continuously. If
-multiple sandboxes mount the same volume at the same time, the last sandbox to
-exit overwrites the stored snapshot.
+Volume data is saved as a snapshot when a sandbox exits, not continuously.
+Remove the sandbox to end it and save the snapshot.
 @y
-Volume data is saved as a snapshot when a sandbox exits, not continuously. If
-multiple sandboxes mount the same volume at the same time, the last sandbox to
-exit overwrites the stored snapshot.
+Volume data is saved as a snapshot when a sandbox exits, not continuously.
+Remove the sandbox to end it and save the snapshot.
 @z
 
 @x

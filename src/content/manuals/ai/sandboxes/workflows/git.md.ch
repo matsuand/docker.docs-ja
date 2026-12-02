@@ -246,15 +246,27 @@ to create a separate worktree or clone for each task.
 @z
 
 @x
-The in-sandbox clone receives Git remotes from your host repository, such as
-`origin` and `upstream`. Local-path remotes, such as `file://`
-URLs and filesystem paths, aren't copied because they aren't reachable from
-inside the sandbox.
+By default, the in-sandbox clone receives Git remotes from your host repository,
+such as `origin` and `upstream`. Local-path remotes, such as `file://` URLs and
+filesystem paths, aren't copied because they aren't reachable from inside the
+sandbox.
 @y
-The in-sandbox clone receives Git remotes from your host repository, such as
-`origin` and `upstream`. Local-path remotes, such as `file://`
-URLs and filesystem paths, aren't copied because they aren't reachable from
-inside the sandbox.
+By default, the in-sandbox clone receives Git remotes from your host repository,
+such as `origin` and `upstream`. Local-path remotes, such as `file://` URLs and
+filesystem paths, aren't copied because they aren't reachable from inside the
+sandbox.
+@z
+
+@x
+To fetch committed host changes through `origin` instead, enable
+[`clone.originFromSource`](../configuration/settings.md#cloneoriginfromsource).
+This points `origin` at the read-only host repository at `/run/sandbox/source`.
+Other propagated remotes stay unchanged.
+@y
+To fetch committed host changes through `origin` instead, enable
+[`clone.originFromSource`](../configuration/settings.md#cloneoriginfromsource).
+This points `origin` at the read-only host repository at `/run/sandbox/source`.
+Other propagated remotes stay unchanged.
 @z
 
 @x

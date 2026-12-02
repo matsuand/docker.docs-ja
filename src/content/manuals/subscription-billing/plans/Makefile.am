@@ -8,8 +8,7 @@ bases = \
 	dhi.md                       \
 	docker-agentic-platform.md   \
 	docker-verified-publisher.md \
-	docker.md                    \
-	gordon.md
+	docker.md
 
 include $(top_srcdir)/build-aux/common.mk
 include $(top_srcdir)/build-aux/main.mk

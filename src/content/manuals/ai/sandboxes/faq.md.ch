@@ -168,29 +168,29 @@ Cloud operations also connect to `https://api.sandboxes-cloud.docker.com`.
 @z
 
 @x
-| Domain                                             | Description             |
-| -------------------------------------------------- | ----------------------- |
-| https://login.docker.com                           | Authentication          |
-| https://hub.docker.com                             | Docker Hub              |
-| https://api.docker.com                             | Docker API              |
-| https://marlin-2.docker.com                        | Telemetry               |
-| https://marlin-api.docker.com                      | Telemetry               |
-| https://registry-1.docker.io                       | Docker pull/push        |
-| https://auth.docker.io                             | Registry authentication |
-| https://dhi.io                                     | Docker Hardened Images  |
-| https://sbx-diagnostics.s3.us-east-1.amazonaws.com | Diagnostics upload      |
+| Domain                                               | Description             |
+| ---------------------------------------------------- | ----------------------- |
+| `https://login.docker.com`                           | Authentication          |
+| `https://hub.docker.com`                             | Docker Hub              |
+| `https://api.docker.com`                             | Docker API              |
+| `https://marlin-2.docker.com`                        | Telemetry               |
+| `https://marlin-api.docker.com`                      | Telemetry               |
+| `https://registry-1.docker.io`                       | Docker pull/push        |
+| `https://auth.docker.io`                             | Registry authentication |
+| `https://dhi.io`                                     | Docker Hardened Images  |
+| `https://sbx-diagnostics.s3.us-east-1.amazonaws.com` | Diagnostics upload      |
 @y
-| Domain                                             | Description             |
-| -------------------------------------------------- | ----------------------- |
-| https://login.docker.com                           | Authentication          |
-| https://hub.docker.com                             | Docker Hub              |
-| https://api.docker.com                             | Docker API              |
-| https://marlin-2.docker.com                        | Telemetry               |
-| https://marlin-api.docker.com                      | Telemetry               |
-| https://registry-1.docker.io                       | Docker pull/push        |
-| https://auth.docker.io                             | Registry authentication |
-| https://dhi.io                                     | Docker Hardened Images  |
-| https://sbx-diagnostics.s3.us-east-1.amazonaws.com | Diagnostics upload      |
+| Domain                                               | Description             |
+| ---------------------------------------------------- | ----------------------- |
+| `https://login.docker.com`                           | Authentication          |
+| `https://hub.docker.com`                             | Docker Hub              |
+| `https://api.docker.com`                             | Docker API              |
+| `https://marlin-2.docker.com`                        | Telemetry               |
+| `https://marlin-api.docker.com`                      | Telemetry               |
+| `https://registry-1.docker.io`                       | Docker pull/push        |
+| `https://auth.docker.io`                             | Registry authentication |
+| `https://dhi.io`                                     | Docker Hardened Images  |
+| `https://sbx-diagnostics.s3.us-east-1.amazonaws.com` | Diagnostics upload      |
 @z
 
 @x
@@ -209,11 +209,15 @@ The `sbx` CLI collects basic usage data about CLI invocations:
 - Which command you ran
 - Whether it succeeded or failed
 - How long it took
+- Your host operating system, including the macOS version or Windows version and
+  build number. Linux OS versions are not collected.
 - If you're signed in, your Docker username is included
 @y
 - Which command you ran
 - Whether it succeeded or failed
 - How long it took
+- Your host operating system, including the macOS version or Windows version and
+  build number. Linux OS versions are not collected.
 - If you're signed in, your Docker username is included
 @z
 

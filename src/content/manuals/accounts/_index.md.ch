@@ -122,13 +122,7 @@ organizations or companies you own or belong to.
 @z
 
 @x
-## Next steps
+## Explore the docs
 @y
-## Next steps
-@z
-
-@x
-{{< grid >}}
-@y
-{{< grid >}}
+## Explore the docs
 @z

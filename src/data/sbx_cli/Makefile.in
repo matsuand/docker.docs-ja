@@ -248,6 +248,7 @@ bases = \
 	sbx_cp.yaml                          \
 	sbx_create.yaml                      \
 	sbx_daemon.yaml                      \
+	sbx_daemon_logs.yaml                 \
 	sbx_daemon_log-level.yaml            \
 	sbx_daemon_log-level_set.yaml        \
 	sbx_daemon_restart.yaml              \
@@ -360,6 +361,7 @@ bases = \
 	sbx_template_inspect.yaml            \
 	sbx_template_load.yaml               \
 	sbx_template_ls.yaml                 \
+	sbx_template_prune.yaml              \
 	sbx_template_rm.yaml                 \
 	sbx_template_save.yaml               \
 	sbx_ttl.yaml                         \
