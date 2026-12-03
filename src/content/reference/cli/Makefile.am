@@ -5,12 +5,8 @@
 SUBDIRS = sbx
 
 bases = \
-	_index.md
+	_index.md \
+	_content.gotmpl
 
 include $(top_srcdir)/build-aux/common.mk
 include $(top_srcdir)/build-aux/main.mk
-
-copyfiles = \
-	_content.gotmpl
-
-include $(top_srcdir)/build-aux/copy.mk
