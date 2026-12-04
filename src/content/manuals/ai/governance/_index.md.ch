@@ -6,14 +6,14 @@
 @x
 title: AI governance
 @y
-title: AI governance
+title: AI ガバナンス
 @z
 
 @x
 description: Control what sandboxes can access, from local developer rules to org-wide enforcement.
 keywords: docker sandboxes, governance, policy, network access, filesystem access, mcp policy, organization policy
 @y
-description: Control what sandboxes can access, from local developer rules to org-wide enforcement.
+description: サンドボックスのアクセス対象を制御します。アクセスルールはローカル開発環境から組織レベルの実施要項に至るまでをカバーします。
 keywords: docker sandboxes, governance, policy, network access, filesystem access, mcp policy, organization policy
 @z
 

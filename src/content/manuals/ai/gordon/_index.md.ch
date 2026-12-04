@@ -11,8 +11,8 @@ description:
 @y
 title: Gordon
 description:
-  AI assistant for Docker workflows - execute tasks, debug issues, and
-  manage containers with intelligent assistance
+  Docker ワークフロー向け AI アシスタント。
+  インテリジェントなアシスタント機能を使ってタスク実行、デバッグ、コンテナー管理を行います。
 @z
 
 @x

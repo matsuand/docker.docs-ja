@@ -15,7 +15,7 @@ linkTitle: Model Runner
 description: Learn how to use Docker Model Runner to manage and run AI models.
 keywords: Docker, ai, model runner, docker desktop, docker engine, llm, openai, ollama, llama.cpp, vllm, diffusers, cpu, nvidia, cuda, amd, rocm, vulkan, cline, continue, cursor, image generation, stable diffusion
 @y
-description: Learn how to use Docker Model Runner to manage and run AI models.
+description: Docker Model Runner の利用方法を学んで AI モデルの管理と起動を行います。
 keywords: Docker, ai, model runner, docker desktop, docker engine, llm, openai, ollama, llama.cpp, vllm, diffusers, cpu, nvidia, cuda, amd, rocm, vulkan, cline, continue, cursor, image generation, stable diffusion
 @z
 

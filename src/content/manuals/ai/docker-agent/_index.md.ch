@@ -9,7 +9,7 @@ title: Docker Agent
 description: Docker Agent lets you build, orchestrate, and share AI agents that work together as a team.
 @y
 title: Docker Agent
-description: Docker Agent lets you build, orchestrate, and share AI agents that work together as a team.
+description: Docker Agent では、チームが一体となって AI エージェントをビルドしオーケストレーションを行い、これを共有します。
 @z
 
 @x

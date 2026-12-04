@@ -8,8 +8,8 @@ title: Docker Sandboxes
 description: Run AI coding agents in isolated environments
 keywords: docker sandboxes, sbx, ai agents, sandboxed agents, microVM
 @y
-title: Docker Sandboxes
-description: Run AI coding agents in isolated environments
+title: Docker Sandbox
+description: AI エージェントを隔離されたサンドボックス環境内で実行します。
 keywords: docker sandboxes, sbx, ai agents, sandboxed agents, microVM
 @z
 

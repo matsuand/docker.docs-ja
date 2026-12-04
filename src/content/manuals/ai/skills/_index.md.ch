@@ -6,8 +6,8 @@ title: Docker Skills
 description: Use Docker's official skills to give compatible AI coding agents guidance for Docker tasks.
 keywords: [docker skills, agent skills, ai coding agents, dockerfile, compose]
 @y
-title: Docker Skills
-description: Use Docker's official skills to give compatible AI coding agents guidance for Docker tasks.
+title: Docker Skill
+description: Docker の公式スキルを使い Docker タスクに対して、AI コーディングエージェントガイダンスとの互換性を実現します。
 keywords: [docker skills, agent skills, ai coding agents, dockerfile, compose]
 @z
 

@@ -9,9 +9,9 @@ linkTitle: Sandboxes API and SDK
 description: Use the Docker Sandboxes API and TypeScript SDK to manage cloud sandboxes programmatically.
 keywords: docker sandboxes API, cloud sandboxes API, sandbox SDK, TypeScript SDK, JavaScript
 @y
-title: Docker Sandboxes API and SDK
-linkTitle: Sandboxes API and SDK
-description: Use the Docker Sandboxes API and TypeScript SDK to manage cloud sandboxes programmatically.
+title: Docker Sandbox API と SDK
+linkTitle: Sandbox API と SDK
+description: Docker Sandbox API と TypeScript SDK を使ってクラウドサンドボックスをプログラムを使って管理します。
 keywords: docker sandboxes API, cloud sandboxes API, sandbox SDK, TypeScript SDK, JavaScript
 @z
 
