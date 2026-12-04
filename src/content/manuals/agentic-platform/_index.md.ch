@@ -9,7 +9,7 @@ description: Run agents and tools in isolated cloud sandboxes with Docker Agenti
 keywords: docker agentic platform, agents, kits, sandboxes, mcp, secrets, network policies
 @y
 title: Docker Agentic Platform
-description: Run agents and tools in isolated cloud sandboxes with Docker Agentic Platform.
+description: Docker Agentic Platform を使って、隔離されたクラウドサンドボックス内においてエージェントやツール類を実行します。
 keywords: docker agentic platform, agents, kits, sandboxes, mcp, secrets, network policies
 @z
 

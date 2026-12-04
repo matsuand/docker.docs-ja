@@ -6,7 +6,7 @@ title: "AI & agents"
 description: Run AI agents in isolated sandboxes with security policies and centralized governance.
 keywords: [Docker, documentation, ai]
 @y
-title: "AI & agents"
-description: Run AI agents in isolated sandboxes with security policies and centralized governance.
+title: "AI とエージェント"
+description: AI エージェントをセキュリティポリシーと一元的なガバナンスにより隔離されたサンドボックス内で実行します。
 keywords: [Docker, documentation, ai]
 @z
