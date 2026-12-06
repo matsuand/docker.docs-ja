@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Using lifecycle hooks with Compose
 linkTitle: Use lifecycle hooks
@@ -17,12 +15,6 @@ keywords: docker compose lifecycle hooks, post_start, pre_stop, pre_start, docke
 @y
 description: Learn how to use Docker Compose lifecycle hooks like pre_start, post_start, and pre_stop to customize container behavior.
 keywords: docker compose lifecycle hooks, post_start, pre_stop, pre_start, docker compose entrypoint, docker container stop hooks, compose hook commands
-@z
-
-@x
-{{< summary-bar feature_name="Compose lifecycle hooks" >}}
-@y
-{{< summary-bar feature_name="Compose lifecycle hooks" >}}
 @z
 
 @x
@@ -37,7 +29,7 @@ When Docker Compose runs a container, it uses two elements,
 to manage what happens when the container starts and stops.
 @y
 When Docker Compose runs a container, it uses two elements, 
-[ENTRYPOINT and COMMAND](manuals/engine/containers/run.md#default-command-and-options), 
+[ENTRYPOINT and COMMAND](/manuals/engine/containers/run.md#default-command-and-options), 
 to manage what happens when the container starts and stops.
 @z
 
@@ -189,6 +181,6 @@ volumes:
 - [`post_start`](/reference/compose-file/services.md#post_start)
 - [`pre_stop`](/reference/compose-file/services.md#pre_stop)
 @y
-- [`post_start`](reference/compose-file/services.md#post_start)
-- [`pre_stop`](reference/compose-file/services.md#pre_stop)
+- [`post_start`](/reference/compose-file/services.md#post_start)
+- [`pre_stop`](/reference/compose-file/services.md#pre_stop)
 @z

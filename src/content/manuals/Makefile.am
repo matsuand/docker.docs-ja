@@ -12,7 +12,6 @@ bases = \
 	platform-release-notes.md \
 	release-lifecycle.md      \
 	retired.md                \
-	tcc.md                    \
 	testcontainers.md
 
 include $(top_srcdir)/build-aux/common.mk

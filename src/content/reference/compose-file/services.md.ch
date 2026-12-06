@@ -1,6 +1,8 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
+% __SUBDIR__ 対応
+
 @x
 linkTitle: Services
 title: Define services in Docker Compose
@@ -54,53 +56,15 @@ If not implemented the `deploy` section is ignored and the Compose file is still
 @z
 
 @x
-A service definition supports all attributes defined in the [container specification](container-spec.md)
-and the [workload specification](workload-spec.md), as well as the service-specific attributes on this page.
-@y
-A service definition supports all attributes defined in the [container specification](container-spec.md)
-and the [workload specification](workload-spec.md), as well as the service-specific attributes on this page.
-@z
-
-@x
 ## Where attributes are defined
 @y
 ## Where attributes are defined
 @z
 
 @x
-Services are long-running processes, but Compose also needs to describe tasks that run once and exit, such as database migrations, batch processing, and scheduled cleanups. The [`jobs`](jobs.md) top-level element declares those tasks. To avoid repeating the full container configuration for each element type, Compose defines the shared attributes once, in layers, and splits the reference to match:
+{{% include "compose/attribute-locations.md" %}}
 @y
-Services are long-running processes, but Compose also needs to describe tasks that run once and exit, such as database migrations, batch processing, and scheduled cleanups. The [`jobs`](jobs.md) top-level element declares those tasks. To avoid repeating the full container configuration for each element type, Compose defines the shared attributes once, in layers, and splits the reference to match:
-@z
-
-@x
-- The [container specification](container-spec.md) covers the attributes of a single container. Services, jobs, and the init containers that [`pre_start`](#pre_start) declares all share it.
-- The [workload specification](workload-spec.md) covers the attributes of an orchestrated workload: how Compose builds, connects, checks, and exposes it. Services and jobs share it, but `pre_start` init containers don't.
-- This page covers the attributes that apply only to services.
-@y
-- The [container specification](container-spec.md) covers the attributes of a single container. Services, jobs, and the init containers that [`pre_start`](#pre_start) declares all share it.
-- The [workload specification](workload-spec.md) covers the attributes of an orchestrated workload: how Compose builds, connects, checks, and exposes it. Services and jobs share it, but `pre_start` init containers don't.
-- This page covers the attributes that apply only to services.
-@z
-
-@x
-A service accepts the attributes from all three pages. Use the following table to find the page that documents an attribute.
-@y
-A service accepts the attributes from all three pages. Use the following table to find the page that documents an attribute.
-@z
-
-@x
-| Page | Used by | Attributes |
-| ---- | ------- | ---------- |
-| [Container specification](container-spec.md) | Services, jobs, `pre_start` init containers | [`annotations`](container-spec.md#annotations) [`blkio_config`](container-spec.md#blkio_config) [`cpu_count`](container-spec.md#cpu_count) [`cpu_percent`](container-spec.md#cpu_percent) [`cpu_shares`](container-spec.md#cpu_shares) [`cpu_period`](container-spec.md#cpu_period) [`cpu_quota`](container-spec.md#cpu_quota) [`cpu_rt_runtime`](container-spec.md#cpu_rt_runtime) [`cpu_rt_period`](container-spec.md#cpu_rt_period) [`cpus`](container-spec.md#cpus) [`cpuset`](container-spec.md#cpuset) [`cap_add`](container-spec.md#cap_add) [`cap_drop`](container-spec.md#cap_drop) [`cgroup`](container-spec.md#cgroup) [`cgroup_parent`](container-spec.md#cgroup_parent) [`command`](container-spec.md#command) [`configs`](container-spec.md#configs) [`credential_spec`](container-spec.md#credential_spec) [`device_cgroup_rules`](container-spec.md#device_cgroup_rules) [`devices`](container-spec.md#devices) [`dns`](container-spec.md#dns) [`dns_opt`](container-spec.md#dns_opt) [`dns_search`](container-spec.md#dns_search) [`domainname`](container-spec.md#domainname) [`driver_opts`](container-spec.md#driver_opts) [`entrypoint`](container-spec.md#entrypoint) [`env_file`](container-spec.md#env_file) [`environment`](container-spec.md#environment) [`extra_hosts`](container-spec.md#extra_hosts) [`gpus`](container-spec.md#gpus) [`group_add`](container-spec.md#group_add) [`hostname`](container-spec.md#hostname) [`image`](container-spec.md#image) [`init`](container-spec.md#init) [`ipc`](container-spec.md#ipc) [`isolation`](container-spec.md#isolation) [`labels`](container-spec.md#labels) [`label_file`](container-spec.md#label_file) [`logging`](container-spec.md#logging) [`mac_address`](container-spec.md#mac_address) [`mem_limit`](container-spec.md#mem_limit) [`mem_reservation`](container-spec.md#mem_reservation) [`mem_swappiness`](container-spec.md#mem_swappiness) [`memswap_limit`](container-spec.md#memswap_limit) [`models`](container-spec.md#models) [`network_mode`](container-spec.md#network_mode) [`networks`](container-spec.md#networks) [`oom_kill_disable`](container-spec.md#oom_kill_disable) [`oom_score_adj`](container-spec.md#oom_score_adj) [`pid`](container-spec.md#pid) [`pids_limit`](container-spec.md#pids_limit) [`platform`](container-spec.md#platform) [`privileged`](container-spec.md#privileged) [`pull_policy`](container-spec.md#pull_policy) [`read_only`](container-spec.md#read_only) [`runtime`](container-spec.md#runtime) [`secrets`](container-spec.md#secrets) [`security_opt`](container-spec.md#security_opt) [`shm_size`](container-spec.md#shm_size) [`stop_grace_period`](container-spec.md#stop_grace_period) [`stop_signal`](container-spec.md#stop_signal) [`storage_opt`](container-spec.md#storage_opt) [`sysctls`](container-spec.md#sysctls) [`tmpfs`](container-spec.md#tmpfs) [`ulimits`](container-spec.md#ulimits) [`use_api_socket`](container-spec.md#use_api_socket) [`user`](container-spec.md#user) [`userns_mode`](container-spec.md#userns_mode) [`uts`](container-spec.md#uts) [`volumes`](container-spec.md#volumes) [`volumes_from`](container-spec.md#volumes_from) [`working_dir`](container-spec.md#working_dir) |
-| [Workload specification](workload-spec.md) | Services, jobs | [`build`](workload-spec.md#build) [`depends_on`](workload-spec.md#depends_on) [`expose`](workload-spec.md#expose) [`healthcheck`](workload-spec.md#healthcheck) [`ports`](workload-spec.md#ports) [`stdin_open`](workload-spec.md#stdin_open) [`tty`](workload-spec.md#tty) |
-| Services (this page) | Services | [`attach`](#attach) [`container_name`](#container_name) [`deploy`](#deploy) [`develop`](#develop) [`extends`](#extends) [`external_links`](#external_links) [`links`](#links) [`post_start`](#post_start) [`pre_start`](#pre_start) [`pre_stop`](#pre_stop) [`profiles`](#profiles) [`provider`](#provider) [`restart`](#restart) [`scale`](#scale) |
-@y
-| Page | Used by | Attributes |
-| ---- | ------- | ---------- |
-| [Container specification](container-spec.md) | Services, jobs, `pre_start` init containers | [`annotations`](container-spec.md#annotations) [`blkio_config`](container-spec.md#blkio_config) [`cpu_count`](container-spec.md#cpu_count) [`cpu_percent`](container-spec.md#cpu_percent) [`cpu_shares`](container-spec.md#cpu_shares) [`cpu_period`](container-spec.md#cpu_period) [`cpu_quota`](container-spec.md#cpu_quota) [`cpu_rt_runtime`](container-spec.md#cpu_rt_runtime) [`cpu_rt_period`](container-spec.md#cpu_rt_period) [`cpus`](container-spec.md#cpus) [`cpuset`](container-spec.md#cpuset) [`cap_add`](container-spec.md#cap_add) [`cap_drop`](container-spec.md#cap_drop) [`cgroup`](container-spec.md#cgroup) [`cgroup_parent`](container-spec.md#cgroup_parent) [`command`](container-spec.md#command) [`configs`](container-spec.md#configs) [`credential_spec`](container-spec.md#credential_spec) [`device_cgroup_rules`](container-spec.md#device_cgroup_rules) [`devices`](container-spec.md#devices) [`dns`](container-spec.md#dns) [`dns_opt`](container-spec.md#dns_opt) [`dns_search`](container-spec.md#dns_search) [`domainname`](container-spec.md#domainname) [`driver_opts`](container-spec.md#driver_opts) [`entrypoint`](container-spec.md#entrypoint) [`env_file`](container-spec.md#env_file) [`environment`](container-spec.md#environment) [`extra_hosts`](container-spec.md#extra_hosts) [`gpus`](container-spec.md#gpus) [`group_add`](container-spec.md#group_add) [`hostname`](container-spec.md#hostname) [`image`](container-spec.md#image) [`init`](container-spec.md#init) [`ipc`](container-spec.md#ipc) [`isolation`](container-spec.md#isolation) [`labels`](container-spec.md#labels) [`label_file`](container-spec.md#label_file) [`logging`](container-spec.md#logging) [`mac_address`](container-spec.md#mac_address) [`mem_limit`](container-spec.md#mem_limit) [`mem_reservation`](container-spec.md#mem_reservation) [`mem_swappiness`](container-spec.md#mem_swappiness) [`memswap_limit`](container-spec.md#memswap_limit) [`models`](container-spec.md#models) [`network_mode`](container-spec.md#network_mode) [`networks`](container-spec.md#networks) [`oom_kill_disable`](container-spec.md#oom_kill_disable) [`oom_score_adj`](container-spec.md#oom_score_adj) [`pid`](container-spec.md#pid) [`pids_limit`](container-spec.md#pids_limit) [`platform`](container-spec.md#platform) [`privileged`](container-spec.md#privileged) [`pull_policy`](container-spec.md#pull_policy) [`read_only`](container-spec.md#read_only) [`runtime`](container-spec.md#runtime) [`secrets`](container-spec.md#secrets) [`security_opt`](container-spec.md#security_opt) [`shm_size`](container-spec.md#shm_size) [`stop_grace_period`](container-spec.md#stop_grace_period) [`stop_signal`](container-spec.md#stop_signal) [`storage_opt`](container-spec.md#storage_opt) [`sysctls`](container-spec.md#sysctls) [`tmpfs`](container-spec.md#tmpfs) [`ulimits`](container-spec.md#ulimits) [`use_api_socket`](container-spec.md#use_api_socket) [`user`](container-spec.md#user) [`userns_mode`](container-spec.md#userns_mode) [`uts`](container-spec.md#uts) [`volumes`](container-spec.md#volumes) [`volumes_from`](container-spec.md#volumes_from) [`working_dir`](container-spec.md#working_dir) |
-| [Workload specification](workload-spec.md) | Services, jobs | [`build`](workload-spec.md#build) [`depends_on`](workload-spec.md#depends_on) [`expose`](workload-spec.md#expose) [`healthcheck`](workload-spec.md#healthcheck) [`ports`](workload-spec.md#ports) [`stdin_open`](workload-spec.md#stdin_open) [`tty`](workload-spec.md#tty) |
-| Services (this page) | Services | [`attach`](#attach) [`container_name`](#container_name) [`deploy`](#deploy) [`develop`](#develop) [`extends`](#extends) [`external_links`](#external_links) [`links`](#links) [`post_start`](#post_start) [`pre_start`](#pre_start) [`pre_stop`](#pre_stop) [`profiles`](#profiles) [`provider`](#provider) [`restart`](#restart) [`scale`](#scale) |
+{{% include "compose/attribute-locations.md" %}}
 @z
 
 @x
@@ -240,12 +204,6 @@ For more example Compose files, explore the [Awesome Compose samples](https://gi
 @z
 
 @x
-{{< summary-bar feature_name="Compose attach" >}}
-@y
-{{< summary-bar feature_name="Compose attach" >}}
-@z
-
-@x
 When `attach` is defined and set to `false` Compose does not collect service logs,
 until you explicitly request it to.
 @y
@@ -314,479 +272,9 @@ Compose does not scale a service beyond one container if the Compose file specif
 @z
 
 @x
-{{< summary-bar feature_name="Compose develop" >}}
-@y
-{{< summary-bar feature_name="Compose develop" >}}
-@z
-
-@x
 `develop` specifies the development configuration for maintaining a container in sync with source, as defined in the [Development Section](develop.md).
 @y
 `develop` specifies the development configuration for maintaining a container in sync with source, as defined in the [Development Section](develop.md).
-@z
-
-@x
-### `extends`
-@y
-### `extends`
-@z
-
-@x
-`extends` lets you share common configurations among different files, or even different projects entirely. With `extends` you can define a common set of service options in one place and refer to it from anywhere. You can refer to another Compose file and select a service you want to also use in your own application, with the ability to override some attributes for your own needs.
-@y
-`extends` lets you share common configurations among different files, or even different projects entirely. With `extends` you can define a common set of service options in one place and refer to it from anywhere. You can refer to another Compose file and select a service you want to also use in your own application, with the ability to override some attributes for your own needs.
-@z
-
-@x
-You can use `extends` on any service together with other configuration keys. The `extends` value must be a mapping
-defined with a required `service` and an optional `file` key.
-@y
-You can use `extends` on any service together with other configuration keys. The `extends` value must be a mapping
-defined with a required `service` and an optional `file` key.
-@z
-
-@x
-```yaml
-extends:
-  file: common.yml
-  service: webapp
-```
-@y
-```yaml
-extends:
-  file: common.yml
-  service: webapp
-```
-@z
-
-@x
-- `service`: Defines the name of the service being referenced as a base, for example `web` or `database`.
-- `file`: The location of a Compose configuration file defining that service.
-@y
-- `service`: Defines the name of the service being referenced as a base, for example `web` or `database`.
-- `file`: The location of a Compose configuration file defining that service.
-@z
-
-@x
-`extends` is not supported when deploying with `docker stack deploy`.
-@y
-`extends` is not supported when deploying with `docker stack deploy`.
-@z
-
-@x
-#### Restrictions
-@y
-#### Restrictions
-@z
-
-@x
-When a service is referenced using `extends`, it can declare dependencies on other resources. These dependencies may be explicitly defined through attributes like `volumes`, `networks`, `configs`, `secrets`, `links`, `volumes_from`, or `depends_on`. Alternatively, dependencies can reference another service using the `service:{name}` syntax in namespace declarations such as `ipc`, `pid`, or `network_mode`.
-@y
-When a service is referenced using `extends`, it can declare dependencies on other resources. These dependencies may be explicitly defined through attributes like `volumes`, `networks`, `configs`, `secrets`, `links`, `volumes_from`, or `depends_on`. Alternatively, dependencies can reference another service using the `service:{name}` syntax in namespace declarations such as `ipc`, `pid`, or `network_mode`.
-@z
-
-@x
-Compose does not automatically import these referenced resources into the extended model. It is your responsibility to ensure all required resources are explicitly declared in the model that relies on extends.
-@y
-Compose does not automatically import these referenced resources into the extended model. It is your responsibility to ensure all required resources are explicitly declared in the model that relies on extends.
-@z
-
-@x
-Circular references with `extends` are not supported, Compose returns an error when one is detected.
-@y
-Circular references with `extends` are not supported, Compose returns an error when one is detected.
-@z
-
-@x
-#### Finding referenced service
-@y
-#### Finding referenced service
-@z
-
-@x
-`file` value can be:
-@y
-`file` value can be:
-@z
-
-@x
-- Not present.
-  This indicates that another service within the same Compose file is being referenced.
-- File path, which can be either:
-  - Relative path. This path is considered as relative to the location of the main Compose
-    file.
-  - Absolute path.
-@y
-- Not present.
-  This indicates that another service within the same Compose file is being referenced.
-- File path, which can be either:
-  - Relative path. This path is considered as relative to the location of the main Compose
-    file.
-  - Absolute path.
-@z
-
-@x
-A service denoted by `service` must be present in the identified referenced Compose file.
-Compose returns an error if:
-@y
-A service denoted by `service` must be present in the identified referenced Compose file.
-Compose returns an error if:
-@z
-
-@x
-- The service denoted by `service` is not found.
-- The Compose file denoted by `file` is not found.
-@y
-- The service denoted by `service` is not found.
-- The Compose file denoted by `file` is not found.
-@z
-
-@x
-#### Merging service definitions
-@y
-#### Merging service definitions
-@z
-
-@x
-Two service definitions, the main one in the current Compose file and the referenced one
-specified by `extends`, are merged in the following way:
-@y
-Two service definitions, the main one in the current Compose file and the referenced one
-specified by `extends`, are merged in the following way:
-@z
-
-@x
-- Mappings: Keys in mappings of the main service definition override keys in mappings
-  of the referenced service definition. Keys that aren't overridden are included as is.
-- Sequences: Items are combined together into a new sequence. The order of elements is
-  preserved with the referenced items coming first and main items after.
-- Scalars: Keys in the main service definition take precedence over keys in the
-  referenced one.
-@y
-- Mappings: Keys in mappings of the main service definition override keys in mappings
-  of the referenced service definition. Keys that aren't overridden are included as is.
-- Sequences: Items are combined together into a new sequence. The order of elements is
-  preserved with the referenced items coming first and main items after.
-- Scalars: Keys in the main service definition take precedence over keys in the
-  referenced one.
-@z
-
-@x
-##### Mappings
-@y
-##### Mappings
-@z
-
-@x
-The following keys should be treated as mappings: `annotations`, `build.args`, `build.labels`,
-`build.extra_hosts`, `deploy.labels`, `deploy.update_config`, `deploy.rollback_config`,
-`deploy.restart_policy`, `deploy.resources.limits`, `environment`, `healthcheck`,
-`labels`, `logging.options`, `sysctls`, `storage_opt`, `extra_hosts`, `ulimits`.
-@y
-The following keys should be treated as mappings: `annotations`, `build.args`, `build.labels`,
-`build.extra_hosts`, `deploy.labels`, `deploy.update_config`, `deploy.rollback_config`,
-`deploy.restart_policy`, `deploy.resources.limits`, `environment`, `healthcheck`,
-`labels`, `logging.options`, `sysctls`, `storage_opt`, `extra_hosts`, `ulimits`.
-@z
-
-@x
-One exception that applies to `healthcheck` is that the main mapping cannot specify
-`disable: true` unless the referenced mapping also specifies `disable: true`. Compose returns an error in this case.
-For example, the following input:
-@y
-One exception that applies to `healthcheck` is that the main mapping cannot specify
-`disable: true` unless the referenced mapping also specifies `disable: true`. Compose returns an error in this case.
-For example, the following input:
-@z
-
-@x
-```yaml
-services:
-  common:
-    image: busybox
-    environment:
-      TZ: utc
-      PORT: 80
-  cli:
-    extends:
-      service: common
-    environment:
-      PORT: 8080
-```
-@y
-```yaml
-services:
-  common:
-    image: busybox
-    environment:
-      TZ: utc
-      PORT: 80
-  cli:
-    extends:
-      service: common
-    environment:
-      PORT: 8080
-```
-@z
-
-@x
-Produces the following configuration for the `cli` service. The same output is
-produced if array syntax is used.
-@y
-Produces the following configuration for the `cli` service. The same output is
-produced if array syntax is used.
-@z
-
-@x
-```yaml
-environment:
-  PORT: 8080
-  TZ: utc
-image: busybox
-```
-@y
-```yaml
-environment:
-  PORT: 8080
-  TZ: utc
-image: busybox
-```
-@z
-
-@x
-Items under `blkio_config.device_read_bps`, `blkio_config.device_read_iops`,
-`blkio_config.device_write_bps`, `blkio_config.device_write_iops`, `devices` and
-`volumes` are also treated as mappings where key is the target path inside the
-container.
-@y
-Items under `blkio_config.device_read_bps`, `blkio_config.device_read_iops`,
-`blkio_config.device_write_bps`, `blkio_config.device_write_iops`, `devices` and
-`volumes` are also treated as mappings where key is the target path inside the
-container.
-@z
-
-@x
-For example, the following input:
-@y
-For example, the following input:
-@z
-
-@x
-```yaml
-services:
-  common:
-    image: busybox
-    volumes:
-      - common-volume:/var/lib/backup/data:rw
-  cli:
-    extends:
-      service: common
-    volumes:
-      - cli-volume:/var/lib/backup/data:ro
-```
-@y
-```yaml
-services:
-  common:
-    image: busybox
-    volumes:
-      - common-volume:/var/lib/backup/data:rw
-  cli:
-    extends:
-      service: common
-    volumes:
-      - cli-volume:/var/lib/backup/data:ro
-```
-@z
-
-@x
-Produces the following configuration for the `cli` service. Note that the mounted path
-now points to the new volume name and `ro` flag was applied.
-@y
-Produces the following configuration for the `cli` service. Note that the mounted path
-now points to the new volume name and `ro` flag was applied.
-@z
-
-@x
-```yaml
-image: busybox
-volumes:
-- cli-volume:/var/lib/backup/data:ro
-```
-@y
-```yaml
-image: busybox
-volumes:
-- cli-volume:/var/lib/backup/data:ro
-```
-@z
-
-@x
-If the referenced service definition contains `extends` mapping, the items under it
-are simply copied into the new merged definition. The merging process is then kicked
-off again until no `extends` keys are remaining.
-@y
-If the referenced service definition contains `extends` mapping, the items under it
-are simply copied into the new merged definition. The merging process is then kicked
-off again until no `extends` keys are remaining.
-@z
-
-@x
-For example, the following input:
-@y
-For example, the following input:
-@z
-
-@x
-```yaml
-services:
-  base:
-    image: busybox
-    user: root
-  common:
-    image: busybox
-    extends:
-      service: base
-  cli:
-    extends:
-      service: common
-```
-@y
-```yaml
-services:
-  base:
-    image: busybox
-    user: root
-  common:
-    image: busybox
-    extends:
-      service: base
-  cli:
-    extends:
-      service: common
-```
-@z
-
-@x
-Produces the following configuration for the `cli` service. Here, `cli` services
-gets `user` key from `common` service, which in turn gets this key from `base`
-service.
-@y
-Produces the following configuration for the `cli` service. Here, `cli` services
-gets `user` key from `common` service, which in turn gets this key from `base`
-service.
-@z
-
-@x
-```yaml
-image: busybox
-user: root
-```
-@y
-```yaml
-image: busybox
-user: root
-```
-@z
-
-@x
-##### Sequences
-@y
-##### Sequences
-@z
-
-@x
-The following keys should be treated as sequences: `cap_add`, `cap_drop`, `configs`,
-`deploy.placement.constraints`, `deploy.placement.preferences`,
-`deploy.reservations.generic_resources`, `device_cgroup_rules`, `expose`,
-`external_links`, `ports`, `secrets`, `security_opt`.
-Any duplicates resulting from the merge are removed so that the sequence only
-contains unique elements.
-@y
-The following keys should be treated as sequences: `cap_add`, `cap_drop`, `configs`,
-`deploy.placement.constraints`, `deploy.placement.preferences`,
-`deploy.reservations.generic_resources`, `device_cgroup_rules`, `expose`,
-`external_links`, `ports`, `secrets`, `security_opt`.
-Any duplicates resulting from the merge are removed so that the sequence only
-contains unique elements.
-@z
-
-@x
-For example, the following input:
-@y
-For example, the following input:
-@z
-
-@x
-```yaml
-services:
-  common:
-    image: busybox
-    security_opt:
-      - label=role:ROLE
-  cli:
-    extends:
-      service: common
-    security_opt:
-      - label=user:USER
-```
-@y
-```yaml
-services:
-  common:
-    image: busybox
-    security_opt:
-      - label=role:ROLE
-  cli:
-    extends:
-      service: common
-    security_opt:
-      - label=user:USER
-```
-@z
-
-@x
-Produces the following configuration for the `cli` service.
-@y
-Produces the following configuration for the `cli` service.
-@z
-
-@x
-```yaml
-image: busybox
-security_opt:
-- label=role:ROLE
-- label=user:USER
-```
-@y
-```yaml
-image: busybox
-security_opt:
-- label=role:ROLE
-- label=user:USER
-```
-@z
-
-@x
-In case list syntax is used, the following keys should also be treated as sequences:
-`dns`, `dns_search`, `env_file`, `tmpfs`. Unlike sequence fields mentioned previously,
-duplicates resulting from the merge are not removed.
-@y
-In case list syntax is used, the following keys should also be treated as sequences:
-`dns`, `dns_search`, `env_file`, `tmpfs`. Unlike sequence fields mentioned previously,
-duplicates resulting from the merge are not removed.
-@z
-
-@x
-##### Scalars
-@y
-##### Scalars
-@z
-
-@x
-Any other allowed keys in the service definition should be treated as scalars.
-@y
-Any other allowed keys in the service definition should be treated as scalars.
 @z
 
 @x
@@ -883,12 +371,6 @@ Links also express implicit dependency between services in the same way as
 ### `post_start`
 @y
 ### `post_start`
-@z
-
-@x
-{{< summary-bar feature_name="Compose post start" >}}
-@y
-{{< summary-bar feature_name="Compose post start" >}}
 @z
 
 @x
@@ -938,7 +420,7 @@ services:
 @x
 For more information, see [Use lifecycle hooks](/manuals/compose/how-tos/lifecycle.md).
 @y
-For more information, see [Use lifecycle hooks](manuals/compose/how-tos/lifecycle.md).
+For more information, see [Use lifecycle hooks](/manuals/compose/how-tos/lifecycle.md).
 @z
 
 @x
@@ -1080,12 +562,6 @@ volumes:
 @z
 
 @x
-{{< summary-bar feature_name="Compose pre stop" >}}
-@y
-{{< summary-bar feature_name="Compose pre stop" >}}
-@z
-
-@x
 `pre_stop` defines a sequence of lifecycle hooks to run before the container is stopped. These hooks won't run if the container stops by itself or is terminated suddenly.
 @y
 `pre_stop` defines a sequence of lifecycle hooks to run before the container is stopped. These hooks won't run if the container stops by itself or is terminated suddenly.
@@ -1098,65 +574,9 @@ Configuration is equivalent to [`post_start`](#post_start).
 @z
 
 @x
-### `profiles`
-@y
-### `profiles`
-@z
-
-@x
-`profiles` defines a list of named profiles for the service to be enabled under. If unassigned, the service is always started but if assigned, it is only started if the profile is activated.
-@y
-`profiles` defines a list of named profiles for the service to be enabled under. If unassigned, the service is always started but if assigned, it is only started if the profile is activated.
-@z
-
-@x
-If present, `profiles` follow the regex format of `[a-zA-Z0-9][a-zA-Z0-9_.-]+`.
-@y
-If present, `profiles` follow the regex format of `[a-zA-Z0-9][a-zA-Z0-9_.-]+`.
-@z
-
-@x
-```yaml
-services:
-  frontend:
-    image: frontend
-    profiles: ["frontend"]
-@y
-```yaml
-services:
-  frontend:
-    image: frontend
-    profiles: ["frontend"]
-@z
-
-@x
-  phpmyadmin:
-    image: phpmyadmin
-    depends_on:
-      - db
-    profiles:
-      - debug
-```
-@y
-  phpmyadmin:
-    image: phpmyadmin
-    depends_on:
-      - db
-    profiles:
-      - debug
-```
-@z
-
-@x
 ### `provider`
 @y
 ### `provider`
-@z
-
-@x
-{{< summary-bar feature_name="Compose provider services" >}}
-@y
-{{< summary-bar feature_name="Compose provider services" >}}
 @z
 
 @x
@@ -1224,7 +644,7 @@ The mechanism used by Compose to delegate the service lifecycle to an external b
 @x
 For more information on using the `provider` attribute, see [Use provider services](/manuals/compose/how-tos/provider-services.md).
 @y
-For more information on using the `provider` attribute, see [Use provider services](manuals/compose/how-tos/provider-services.md).
+For more information on using the `provider` attribute, see [Use provider services](/manuals/compose/how-tos/provider-services.md).
 @z
 
 @x

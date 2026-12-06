@@ -1,7 +1,5 @@
-s%This is the change file for the original Docker's Documentation file.
+%This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
-
-% .md リンクへの (no slash) 対応
 
 @x
 title: Get started with organization governance
@@ -66,16 +64,16 @@ You need:
   as an MDM solution or Group Policy, to enforce sign-in.
 @y
 - A Docker
-  [AI Governance plan](manuals/subscription-billing/plans/ai-governance.md)
+  [AI Governance plan](/manuals/subscription-billing/plans/ai-governance.md)
   for your organization.
 - Your developers added as
-  [members of your organization](manuals/accounts/organization/manage/members.md).
+  [members of your organization](/manuals/accounts/organization/manage/members.md).
   To scope policies to groups of developers, such as a pilot team, also
-  [create teams](manuals/accounts/organization/manage/manage-a-team.md) for
+  [create teams](/manuals/accounts/organization/manage/manage-a-team.md) for
   them.
 - The organization
-  [owner](manuals/security/roles-and-permissions/core-roles.md) role, or a
-  [custom role](manuals/security/roles-and-permissions/custom-roles/_index.md)
+  [owner](/manuals/security/roles-and-permissions/core-roles.md) role, or a
+  [custom role](/manuals/security/roles-and-permissions/custom-roles/_index.md)
   with the **Governance** permissions.
 - Access to the endpoint management tooling for your developers' machines, such
   as an MDM solution or Group Policy, to enforce sign-in.
@@ -219,16 +217,16 @@ the first governed request. In Docker Home, go to **AI Platform** >
 
 @x
 Your policies take effect only when AI governance is turned on for your
-organization. In Docker Home, expand **AI Platform**, select **Manage**, and
-turn on **AI governance**. If you haven't created a filesystem policy, Docker
-Home warns you first, because governed developers can't use Docker Sandboxes
-without one.
+organization. In Docker Home, expand **AI Platform**, select **Manage**, select
+**Enable AI governance**, and then select **Save**. If you haven't created a
+filesystem policy, Docker Home warns you first, because governed developers
+can't use Docker Sandboxes without one.
 @y
 Your policies take effect only when AI governance is turned on for your
-organization. In Docker Home, expand **AI Platform**, select **Manage**, and
-turn on **AI governance**. If you haven't created a filesystem policy, Docker
-Home warns you first, because governed developers can't use Docker Sandboxes
-without one.
+organization. In Docker Home, expand **AI Platform**, select **Manage**, select
+**Enable AI governance**, and then select **Save**. If you haven't created a
+filesystem policy, Docker Home warns you first, because governed developers
+can't use Docker Sandboxes without one.
 @z
 
 @x
@@ -242,15 +240,35 @@ only to members who hold an AI Governance license, which you assign in
 @z
 
 @x
+By default, members without an AI Governance license can keep using Docker
+Sandboxes, and your organization policies don't apply to them. Decide whether
+to
+[block Docker Sandboxes for members without a license](policies/create-manage.md#block-members-without-a-license)
+instead. Blocking applies to every member without a license, including members
+outside your pilot team, so you might turn it on only after you roll out
+licenses in [Step 9](#step-9-roll-out-to-more-teams).
+@y
+By default, members without an AI Governance license can keep using Docker
+Sandboxes, and your organization policies don't apply to them. Decide whether
+to
+[block Docker Sandboxes for members without a license](policies/create-manage.md#block-members-without-a-license)
+instead. Blocking applies to every member without a license, including members
+outside your pilot team, so you might turn it on only after you roll out
+licenses in [Step 9](#step-9-roll-out-to-more-teams).
+@z
+
+@x
 After you turn it on, consider also
 [configuring a support message](policies/create-manage.md#configure-a-support-message)
-on the same page. Developers see it when your policy blocks a request, so you
-can tell them how to ask for access.
+on the same page. Developers see it when your policy blocks a request, or when
+they're blocked because they don't have a license, so you can tell them how to
+ask for access.
 @y
 After you turn it on, consider also
 [configuring a support message](policies/create-manage.md#configure-a-support-message)
-on the same page. Developers see it when your policy blocks a request, so you
-can tell them how to ask for access.
+on the same page. Developers see it when your policy blocks a request, or when
+they're blocked because they don't have a license, so you can tell them how to
+ask for access.
 @z
 
 @x
@@ -266,7 +284,7 @@ Assign licenses to the members of your pilot team first. For more details, see
 @y
 Organization policies apply only to members who hold an AI Governance license.
 Assign licenses to the members of your pilot team first. For more details, see
-[Manage licenses](manuals/accounts/organization/manage/manage-licenses.md).
+[Manage licenses](/manuals/accounts/organization/manage/manage-licenses.md).
 @z
 
 @x
@@ -314,7 +332,7 @@ sign-in. For installation options, see
 If your developers don't have Docker Sandboxes yet, deploy it after you assign
 licenses and enforce sign-in, so developers are governed from their first
 sign-in. For installation options, see
-[Install Docker Sandboxes](manuals/ai/sandboxes/install.md).
+[Install Docker Sandboxes](/manuals/ai/sandboxes/install.md).
 @z
 
 @x
@@ -403,6 +421,8 @@ Docker Sandboxes to their machines, and widen the scope of your policies, or
 add team-scoped policies for teams that need different access. As more
 developers are governed, keep reviewing your audit logs for requests your
 policies block, and add allow rules where developers need them. Each change you make reaches developer machines within 5 minutes.
+To stop members without a license from using Docker Sandboxes,
+[block members without a license](policies/create-manage.md#block-members-without-a-license).
 For more details, see
 [When policy changes reach developers](policies/_index.md#when-policy-changes-reach-developers).
 @y
@@ -411,6 +431,8 @@ Docker Sandboxes to their machines, and widen the scope of your policies, or
 add team-scoped policies for teams that need different access. As more
 developers are governed, keep reviewing your audit logs for requests your
 policies block, and add allow rules where developers need them. Each change you make reaches developer machines within 5 minutes.
+To stop members without a license from using Docker Sandboxes,
+[block members without a license](policies/create-manage.md#block-members-without-a-license).
 For more details, see
 [When policy changes reach developers](policies/_index.md#when-policy-changes-reach-developers).
 @z

@@ -250,14 +250,6 @@
 @z
 
 @x
-    "label": "Testcontainers Cloud",
-    "root": "/manuals/tcc",
-@y
-    "label": "Testcontainers Cloud",
-    "root": "/manuals/tcc",
-@z
-
-@x
     "label": "Accounts",
     "root": "/manuals/accounts",
 @y

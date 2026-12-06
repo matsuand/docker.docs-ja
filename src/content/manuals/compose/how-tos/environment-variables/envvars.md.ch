@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
 description: Compose pre-defined environment variables
@@ -76,7 +76,7 @@ This page explains how to set or change the following pre-defined environment va
 @y
 | Method      | Description                                  |
 | ----------- | -------------------------------------------- |
-| [`.env` file](manuals/compose/how-tos/environment-variables/variable-interpolation.md) | Located in the working directory.            |
+| [`.env` file](/manuals/compose/how-tos/environment-variables/variable-interpolation.md) | Located in the working directory.            |
 | [Shell](variable-interpolation.md#substitute-from-the-shell)       | Defined in the host operating system shell.  |
 | CLI         | Passed with `--env` or `-e` flag at runtime. |
 @z
@@ -496,12 +496,6 @@ The default value is false to clearly separate the output streams between Compos
 @z
 
 @x
-{{< summary-bar feature_name="Compose progress" >}}
-@y
-{{< summary-bar feature_name="Compose progress" >}}
-@z
-
-@x
 Defines the type of progress output, if `--progress` isn't used. 
 @y
 Defines the type of progress output, if `--progress` isn't used. 
@@ -525,12 +519,6 @@ Default is `auto`.
 #### COMPOSE\_MENU
 @y
 #### COMPOSE\_MENU
-@z
-
-@x
-{{< summary-bar feature_name="Compose menu" >}}
-@y
-{{< summary-bar feature_name="Compose menu" >}}
 @z
 
 @x

@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
 title: Container specification
@@ -14,23 +14,9 @@ keywords: compose, compose specification, container, services, jobs, compose fil
 @z
 
 @x
-A container specification defines the runtime configuration of a single container. It's the
-common set of attributes shared by anything that runs a container: [services](services.md),
-[jobs](jobs.md), and the init containers that [`pre_start`](services.md#pre_start) declares.
+{{% include "compose/attribute-locations.md" %}}
 @y
-A container specification defines the runtime configuration of a single container. It's the
-common set of attributes shared by anything that runs a container: [services](services.md),
-[jobs](jobs.md), and the init containers that [`pre_start`](services.md#pre_start) declares.
-@z
-
-@x
-Attributes that only apply to an orchestrated workload, such as `build`, `ports`, and
-`healthcheck`, aren't part of the container specification. The
-[workload specification](workload-spec.md) defines them.
-@y
-Attributes that only apply to an orchestrated workload, such as `build`, `ports`, and
-`healthcheck`, aren't part of the container specification. The
-[workload specification](workload-spec.md) defines them.
+{{% include "compose/attribute-locations.md" %}}
 @z
 
 @x
@@ -425,12 +411,6 @@ cap_drop:
 ### `cgroup`
 @y
 ### `cgroup`
-@z
-
-@x
-{{< summary-bar feature_name="Compose cgroup" >}}
-@y
-{{< summary-bar feature_name="Compose cgroup" >}}
 @z
 
 @x
@@ -516,7 +496,7 @@ If the value is `[]` (empty list) or `''` (empty string), the default command de
 @y
 > [!NOTE]
 >
-> Unlike the `CMD` instruction in a Dockerfile, the `command` field doesn't automatically run within the context of the [`SHELL`](reference/dockerfile.md#shell-form) instruction defined in the image. If your `command` relies on shell-specific features, such as environment variable expansion, you need to explicitly run it within a shell. For example:
+> Unlike the `CMD` instruction in a Dockerfile, the `command` field doesn't automatically run within the context of the [`SHELL`](/reference/dockerfile.md#shell-form) instruction defined in the image. If your `command` relies on shell-specific features, such as environment variable expansion, you need to explicitly run it within a shell. For example:
 >
 > ```yaml
 > command: /bin/sh -c 'echo "hello $$HOSTNAME"'
@@ -527,8 +507,8 @@ If the value is `[]` (empty list) or `''` (empty string), the default command de
 The value can also be a list, similar to the [exec-form syntax](/reference/dockerfile.md#exec-form)
 used by the [Dockerfile](/reference/dockerfile.md#exec-form).
 @y
-The value can also be a list, similar to the [exec-form syntax](reference/dockerfile.md#exec-form)
-used by the [Dockerfile](reference/dockerfile.md#exec-form).
+The value can also be a list, similar to the [exec-form syntax](/reference/dockerfile.md#exec-form)
+used by the [Dockerfile](/reference/dockerfile.md#exec-form).
 @z
 
 @x
@@ -1015,12 +995,6 @@ dns_search:
 ### `driver_opts`
 @y
 ### `driver_opts`
-@z
-
-@x
-{{< summary-bar feature_name="Compose driver opts" >}}
-@y
-{{< summary-bar feature_name="Compose driver opts" >}}
 @z
 
 @x
@@ -1054,7 +1028,7 @@ services:
 @x
 Consult the [network drivers documentation](/manuals/engine/network/_index.md) for more information.
 @y
-Consult the [network drivers documentation](manuals/engine/network/_index.md) for more information.
+Consult the [network drivers documentation](/manuals/engine/network/_index.md) for more information.
 @z
 
 @x
@@ -1214,12 +1188,6 @@ attributes.
 @z
 
 @x
-{{< summary-bar feature_name="Compose required" >}}
-@y
-{{< summary-bar feature_name="Compose required" >}}
-@z
-
-@x
 The `required` attribute defaults to `true`. When `required` is set to `false` and the `.env` file is missing, Compose silently ignores the entry.
 @y
 The `required` attribute defaults to `true`. When `required` is set to `false` and the `.env` file is missing, Compose silently ignores the entry.
@@ -1247,12 +1215,6 @@ env_file:
 #### `format`
 @y
 #### `format`
-@z
-
-@x
-{{< summary-bar feature_name="Compose format" >}}
-@y
-{{< summary-bar feature_name="Compose format" >}}
 @z
 
 @x
@@ -1582,12 +1544,6 @@ configuration, which means for Linux `/etc/hosts` get extra lines:
 @z
 
 @x
-{{< summary-bar feature_name="Compose gpus" >}}
-@y
-{{< summary-bar feature_name="Compose gpus" >}}
-@z
-
-@x
 `gpus` specifies GPU devices to be allocated for container usage. This is equivalent to a [device request](deploy.md#devices) with
 an implicit `gpu` capability.
 @y
@@ -1907,12 +1863,6 @@ results in a runtime error.
 ### `label_file`
 @y
 ### `label_file`
-@z
-
-@x
-{{< summary-bar feature_name="Compose label file" >}}
-@y
-{{< summary-bar feature_name="Compose label file" >}}
 @z
 
 @x
@@ -2234,7 +2184,7 @@ If either is omitted, Compose automatically generates the environment variable n
 @x
 For more information container networks, see the [Docker Engine documentation](/manuals/engine/network/_index.md#container-networks).
 @y
-For more information container networks, see the [Docker Engine documentation](manuals/engine/network/_index.md#container-networks).
+For more information container networks, see the [Docker Engine documentation](/manuals/engine/network/_index.md#container-networks).
 @z
 
 @x
@@ -2588,12 +2538,6 @@ are not affected.
 @z
 
 @x
-{{< summary-bar feature_name="Compose interface-name" >}}
-@y
-{{< summary-bar feature_name="Compose interface-name" >}}
-@z
-
-@x
 `interface_name` lets you specify the name of the network interface used to connect a service to a given network. This ensures consistent and predictable interface naming across services and networks.
 @y
 `interface_name` lets you specify the name of the network interface used to connect a service to a given network. This ensures consistent and predictable interface naming across services and networks.
@@ -2758,12 +2702,6 @@ networks:
 @z
 
 @x
-{{< summary-bar feature_name="Compose mac address" >}}
-@y
-{{< summary-bar feature_name="Compose mac address" >}}
-@z
-
-@x
 `mac_address` sets the Mac address used by the service container when connecting to this particular network.
 @y
 `mac_address` sets the Mac address used by the service container when connecting to this particular network.
@@ -2809,12 +2747,6 @@ services:
 #### `gw_priority`
 @y
 #### `gw_priority`
-@z
-
-@x
-{{< summary-bar feature_name="Compose gw priority" >}}
-@y
-{{< summary-bar feature_name="Compose gw priority" >}}
 @z
 
 @x
@@ -3170,7 +3102,7 @@ web:
 @x
 The default is `runc`. To use a different runtime, see [Alternative runtimes](/manuals/engine/daemon/alternative-runtimes.md).
 @y
-The default is `runc`. To use a different runtime, see [Alternative runtimes](manuals/engine/daemon/alternative-runtimes.md).
+The default is `runc`. To use a different runtime, see [Alternative runtimes](/manuals/engine/daemon/alternative-runtimes.md).
 @z
 
 @x
@@ -3708,12 +3640,6 @@ userns_mode: "host"
 @z
 
 @x
-{{< summary-bar feature_name="Compose uts" >}}
-@y
-{{< summary-bar feature_name="Compose uts" >}}
-@z
-
-@x
 `uts` configures the UTS namespace mode set for the service container. When unspecified
 it is the runtime's decision to assign a UTS namespace, if supported. Available values are:
 @y
@@ -3941,7 +3867,7 @@ expressed in the short form.
 > [!TIP]
 >
 > Working with large repositories or monorepos, or with virtual file systems that are no longer scaling with your codebase?
-> Compose now takes advantage of [Synchronized file shares](manuals/desktop/features/synchronized-file-sharing.md) and automatically creates file shares for bind mounts.
+> Compose now takes advantage of [Synchronized file shares](/manuals/desktop/features/synchronized-file-sharing.md) and automatically creates file shares for bind mounts.
 > Ensure you're signed in to Docker with a paid subscription and have enabled both **Access experimental features** and **Manage Synchronized file shares with Compose** in Docker Desktop's settings.
 @z
 

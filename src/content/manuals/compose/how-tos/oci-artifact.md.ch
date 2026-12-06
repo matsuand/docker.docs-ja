@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
 title: Package and deploy Docker Compose applications as OCI artifacts
@@ -17,18 +17,12 @@ keywords: cli, compose, oci, docker hub, artificats, publish, package, distribut
 @y
 description: Learn how to package, publish, and securely run Docker Compose applications from OCI-compliant registries.
 keywords: cli, compose, oci, docker hub, artificats, publish, package, distribute, docker compose oci support
-@z
-
-@x
-{{< summary-bar feature_name="Compose OCI artifact" >}}
-@y
-{{< summary-bar feature_name="Compose OCI artifact" >}}
 @z
 
 @x
 Docker Compose supports working with [OCI artifacts](/manuals/docker-hub/repos/manage/hub-images/oci-artifacts.md), allowing you to package and distribute your Compose applications through container registries. This means you can store your Compose files alongside your container images, making it easier to version, share, and deploy your multi-container applications.
 @y
-Docker Compose supports working with [OCI artifacts](manuals/docker-hub/repos/manage/hub-images/oci-artifacts.md), allowing you to package and distribute your Compose applications through container registries. This means you can store your Compose files alongside your container images, making it easier to version, share, and deploy your multi-container applications.
+Docker Compose supports working with [OCI artifacts](/manuals/docker-hub/repos/manage/hub-images/oci-artifacts.md), allowing you to package and distribute your Compose applications through container registries. This means you can store your Compose files alongside your container images, making it easier to version, share, and deploy your multi-container applications.
 @z
 
 @x
@@ -381,8 +375,8 @@ $ docker compose publish -y username/my-compose-app:latest
 - [Compose publish command](/reference/cli/docker/compose/publish/)
 - [Understand `include`](/reference/compose-file/include.md)
 @y
-- [Familiarize yourself with Compose's trust model](manuals/compose/trust-model.md)
-- [Learn about OCI artifacts in Docker Hub](manuals/docker-hub/repos/manage/hub-images/oci-artifacts.md)
+- [Familiarize yourself with Compose's trust model](/manuals/compose/trust-model.md)
+- [Learn about OCI artifacts in Docker Hub](/manuals/docker-hub/repos/manage/hub-images/oci-artifacts.md)
 - [Compose publish command](__SUBDIR__/reference/cli/docker/compose/publish/)
-- [Understand `include`](reference/compose-file/include.md)
+- [Understand `include`](/reference/compose-file/include.md)
 @z

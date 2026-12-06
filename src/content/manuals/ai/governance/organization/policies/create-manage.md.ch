@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ ‘Î‰ž / .md ƒŠƒ“ƒN‚Ö‚Ì (no slash) ‘Î‰ž
+% __SUBDIR__ ‘Î‰ž
 
 @x
 title: Create and manage organization policies
@@ -52,8 +52,8 @@ You need the organization
 with the **Governance** permissions.
 @y
 You need the organization
-[owner](manuals/security/roles-and-permissions/core-roles.md) role, or a
-[custom role](manuals/security/roles-and-permissions/custom-roles/_index.md)
+[owner](/manuals/security/roles-and-permissions/core-roles.md) role, or a
+[custom role](/manuals/security/roles-and-permissions/custom-roles/_index.md)
 with the **Governance** permissions.
 @z
 
@@ -142,10 +142,10 @@ Create teams and manage their members in one of two ways:
   their membership in step with your IdP groups.
 @y
 - Manually, by
-  [creating teams](manuals/accounts/organization/manage/manage-a-team.md) in
+  [creating teams](/manuals/accounts/organization/manage/manage-a-team.md) in
   Docker Home.
 - Automatically, by using
-  [group mapping](manuals/security/provisioning/scim/group-mapping.md)
+  [group mapping](/manuals/security/provisioning/scim/group-mapping.md)
   to synchronize your identity provider's groups with the teams in your
   organization. Group mapping creates teams that don't already exist and keeps
   their membership in step with your IdP groups.
@@ -213,12 +213,18 @@ details, see
 
 @x
 Administrators can add an optional support message that appears after the policy denial
-details when an organization policy blocks a sandbox action. Use it to
-point members to an internal support channel, ticket queue, or security contact.
+details when an organization policy blocks a sandbox action. If you
+[block members without an AI Governance license](#block-members-without-a-license),
+Docker also shows the support message to those members when it blocks them
+from using Docker Sandboxes. Use it to point members to an internal support
+channel, ticket queue, or security contact.
 @y
 Administrators can add an optional support message that appears after the policy denial
-details when an organization policy blocks a sandbox action. Use it to
-point members to an internal support channel, ticket queue, or security contact.
+details when an organization policy blocks a sandbox action. If you
+[block members without an AI Governance license](#block-members-without-a-license),
+Docker also shows the support message to those members when it blocks them
+from using Docker Sandboxes. Use it to point members to an internal support
+channel, ticket queue, or security contact.
 @z
 
 @x
@@ -240,25 +246,95 @@ To set the message:
 @z
 
 @x
-   The **Support message** field appears only when **AI governance** is turned
-   on. For more details, see
+   You can edit **Support message** only when **Enable AI governance** is
+   selected. For more details, see
    [Turn on AI governance](../get-started.md#step-4-turn-on-ai-governance).
-1. Select **Save changes**.
+1. Select **Save**.
 @y
-   The **Support message** field appears only when **AI governance** is turned
-   on. For more details, see
+   You can edit **Support message** only when **Enable AI governance** is
+   selected. For more details, see
    [Turn on AI governance](../get-started.md#step-4-turn-on-ai-governance).
-1. Select **Save changes**.
+1. Select **Save**.
 @z
 
 @x
-Docker shows the message only for denials caused by an organization policy and
+Docker shows the message only for denials caused by an organization policy,
 for requests an
-[approval-required policy](network.md#approval-required-access) blocks. If you
+[approval-required policy](network.md#approval-required-access) blocks, and
+for members blocked because they don't have a license. If you
 leave it blank, Docker shows the policy denial without additional contact text.
 @y
-Docker shows the message only for denials caused by an organization policy and
+Docker shows the message only for denials caused by an organization policy,
 for requests an
-[approval-required policy](network.md#approval-required-access) blocks. If you
+[approval-required policy](network.md#approval-required-access) blocks, and
+for members blocked because they don't have a license. If you
 leave it blank, Docker shows the policy denial without additional contact text.
+@z
+
+@x
+## Block members without a license
+@y
+## Block members without a license
+@z
+
+@x
+By default, members without an AI Governance license can keep using Docker
+Sandboxes, and your organization policies don't apply to them. You can block
+Docker Sandboxes for these members instead.
+@y
+By default, members without an AI Governance license can keep using Docker
+Sandboxes, and your organization policies don't apply to them. You can block
+Docker Sandboxes for these members instead.
+@z
+
+@x
+To block members without a license:
+@y
+To block members without a license:
+@z
+
+@x
+1. Sign in to [Docker Home](https://app.docker.com) and select your
+   organization.
+1. In the left-hand navigation, expand **AI Platform** and select **Manage**.
+1. Select **Block Docker Sandboxes for members without an AI governance
+   license**.
+@y
+1. Sign in to [Docker Home](https://app.docker.com) and select your
+   organization.
+1. In the left-hand navigation, expand **AI Platform** and select **Manage**.
+1. Select **Block Docker Sandboxes for members without an AI governance
+   license**.
+@z
+
+@x
+   You can select this option only when **Enable AI governance** is selected,
+   and it has no effect while AI governance is off. For more details, see
+   [Turn on AI governance](../get-started.md#step-4-turn-on-ai-governance).
+1. Select **Block members** to confirm.
+1. Select **Save**.
+@y
+   You can select this option only when **Enable AI governance** is selected,
+   and it has no effect while AI governance is off. For more details, see
+   [Turn on AI governance](../get-started.md#step-4-turn-on-ai-governance).
+1. Select **Block members** to confirm.
+1. Select **Save**.
+@z
+
+@x
+Blocked members can't use Docker Sandboxes until they hold an AI Governance
+license. If
+[automatic license assignment](/manuals/accounts/organization/manage/manage-licenses.md#automatic-assignment)
+is on, Docker assigns a license to a member when they use Docker Sandboxes,
+and blocks them only when there are no additional licenses to assign. Blocked
+members see your
+[support message](#configure-a-support-message), if you configured one.
+@y
+Blocked members can't use Docker Sandboxes until they hold an AI Governance
+license. If
+[automatic license assignment](/manuals/accounts/organization/manage/manage-licenses.md#automatic-assignment)
+is on, Docker assigns a license to a member when they use Docker Sandboxes,
+and blocks them only when there are no additional licenses to assign. Blocked
+members see your
+[support message](#configure-a-support-message), if you configured one.
 @z

@@ -1,7 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
 % snip 対応
 
 @x
@@ -17,11 +16,11 @@ linkTitle: Extend
 @z
 
 @x
-Docker Compose's [`extends` attribute](/reference/compose-file/services.md#extends)
+Docker Compose's [`extends` attribute](/reference/compose-file/workload-spec.md#extends)
 lets you share common configurations among different files, or even different
 projects entirely.
 @y
-Docker Compose's [`extends` attribute](reference/compose-file/services.md#extends)
+Docker Compose's [`extends` attribute](/reference/compose-file/workload-spec.md#extends)
 lets you share common configurations among different files, or even different
 projects entirely.
 @z
@@ -239,7 +238,7 @@ which inspects the actual model:
 @z
 
 @x
-- [`extends`](/reference/compose-file/services.md#extends)
+- [`extends`](/reference/compose-file/workload-spec.md#extends)
 @y
-- [`extends`](reference/compose-file/services.md#extends)
+- [`extends`](/reference/compose-file/workload-spec.md#extends)
 @z

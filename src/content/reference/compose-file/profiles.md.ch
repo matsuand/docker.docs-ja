@@ -1,62 +1,64 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
-linkTitle: Profiles
-title: Learn how to use profiles in Docker Compose
-description: Learn about profiles
+title: Profiles
+description: Learn about the profiles attribute
 keywords: compose, compose specification, profiles, compose file reference
 @y
-linkTitle: Profiles
-title: Learn how to use profiles in Docker Compose
-description: Learn about profiles
+title: Profiles
+description: Learn about the profiles attribute
 keywords: compose, compose specification, profiles, compose file reference
 @z
 
 @x
-With profiles you can define a set of active profiles so your Compose application model is adjusted for various usages and environments.
+Profiles let you run only the parts of your Compose application that you need for a given environment or task, such as development, testing, or debugging.
 @y
-With profiles you can define a set of active profiles so your Compose application model is adjusted for various usages and environments.
+Profiles let you run only the parts of your Compose application that you need for a given environment or task, such as development, testing, or debugging.
 @z
 
 @x
-The [services](services.md) and [jobs](jobs.md) top-level elements support a `profiles` attribute to define a list of named profiles.
-Services and jobs without a `profiles` attribute are always enabled.
+To use profiles, add a `profiles` attribute to a [service](services.md) or [job](jobs.md). It takes a list of profile names:
 @y
-The [services](services.md) and [jobs](jobs.md) top-level elements support a `profiles` attribute to define a list of named profiles.
-Services and jobs without a `profiles` attribute are always enabled.
+To use profiles, add a `profiles` attribute to a [service](services.md) or [job](jobs.md). It takes a list of profile names:
 @z
 
 @x
-A service or a job is ignored by Compose when none of the listed `profiles` match the active ones, unless it is
-explicitly targeted by a command. In that case its profile is added to the set of active profiles.
+- No `profiles` attribute: The service or job is always enabled.
+- With `profiles`: The service or job is enabled only when at least one of its profiles is active.
 @y
-A service or a job is ignored by Compose when none of the listed `profiles` match the active ones, unless it is
-explicitly targeted by a command. In that case its profile is added to the set of active profiles.
+- No `profiles` attribute: The service or job is always enabled.
+- With `profiles`: The service or job is enabled only when at least one of its profiles is active.
+@z
+
+@x
+Compose ignores a service or job whose profiles are all inactive. The exception is when you name it in a command, for example `docker compose run <name>`.
+@y
+Compose ignores a service or job whose profiles are all inactive. The exception is when you name it in a command, for example `docker compose run <name>`.
+@z
+
+@x
+Profiles only affect services and jobs. All other top-level elements, such as networks, volumes, configs, and secrets, are always active.
+@y
+Profiles only affect services and jobs. All other top-level elements, such as networks, volumes, configs, and secrets, are always active.
 @z
 
 @x
 > [!NOTE]
 >
-> All other top-level elements, except [jobs](jobs.md), are not affected by
-> `profiles` and are always active.
+> A service can only reference another service in an active profile.
+> References made with `links`, `depends_on`, or `service:<name>` don't activate
+> the profile of the service they point to, and Compose returns an error if that profile is inactive.
+> A `depends_on` entry with `required: false` is ignored instead. With `extends`, the extending service
+> inherits the `profiles` of the service it extends, so it is inactive when none of them is active.
 @y
 > [!NOTE]
 >
-> All other top-level elements, except [jobs](jobs.md), are not affected by
-> `profiles` and are always active.
-@z
-
-@x
-References to other services (by `links`, `extends` or shared resource syntax `service:xxx`) do not
-automatically enable a component that would otherwise have been ignored by active profiles. Instead
-Compose returns an error.
-@y
-References to other services (by `links`, `extends` or shared resource syntax `service:xxx`) do not
-automatically enable a component that would otherwise have been ignored by active profiles. Instead
-Compose returns an error.
+> A service can only reference another service in an active profile.
+> References made with `links`, `depends_on`, or `service:<name>` don't activate
+> the profile of the service they point to, and Compose returns an error if that profile is inactive.
+> A `depends_on` entry with `required: false` is ignored instead. With `extends`, the extending service
+> inherits the `profiles` of the service it extends, so it is inactive when none of them is active.
 @z
 
 @x
@@ -166,5 +168,5 @@ In the above example:
 @x
 Learn how to use `profiles` in [Docker Compose](/manuals/compose/how-tos/profiles.md).
 @y
-Learn how to use `profiles` in [Docker Compose](manuals/compose/how-tos/profiles.md).
+Learn how to use `profiles` in [Docker Compose](/manuals/compose/how-tos/profiles.md).
 @z

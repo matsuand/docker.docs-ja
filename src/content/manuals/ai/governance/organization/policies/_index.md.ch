@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Organization policies
 linkTitle: Policies
@@ -85,10 +83,16 @@ the actions it controls, the resources it matches, and a decision of `allow` or
 
 @x
 Organization policies apply only to members who hold an AI Governance license.
+Members without a license can use Docker Sandboxes without organization
+policies, unless you
+[block Docker Sandboxes for them](create-manage.md#block-members-without-a-license).
 Each policy applies to those members either across the whole organization or
 only on specific teams:
 @y
 Organization policies apply only to members who hold an AI Governance license.
+Members without a license can use Docker Sandboxes without organization
+policies, unless you
+[block Docker Sandboxes for them](create-manage.md#block-members-without-a-license).
 Each policy applies to those members either across the whole organization or
 only on specific teams:
 @z
@@ -113,7 +117,7 @@ team-scoped policies, a single member is often subject to several at once. The
 policies that apply to a given member are their effective policies: every
 org-wide policy, plus every team-scoped policy for a team they belong to.
 @y
-Teams are the same [teams](manuals/accounts/organization/manage/manage-a-team.md)
+Teams are the same [teams](/manuals/accounts/organization/manage/manage-a-team.md)
 you manage for your organization. Docker matches a policy's teams against each
 member's team membership. Because an organization can mix org-wide and
 team-scoped policies, a single member is often subject to several at once. The

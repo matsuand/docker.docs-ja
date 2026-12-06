@@ -195,12 +195,6 @@ Consult the [network drivers documentation](/manuals/engine/network/_index.md) f
 @z
 
 @x
-{{< summary-bar feature_name="Compose enable ipv4" >}}
-@y
-{{< summary-bar feature_name="Compose enable ipv4" >}}
-@z
-
-@x
 `enable_ipv4` can be used to disable IPv4 address assignment.
 @y
 `enable_ipv4` は IPv4 アドレス割り当てを無効にする際に用いられます。

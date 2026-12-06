@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
-
 @x
 title: Using profiles with Compose
 linkTitle: Use service profiles
@@ -33,11 +31,11 @@ keywords: cli, compose, profile, profiles reference
 
 @x
 Services are associated with profiles through the
-[`profiles` attribute](/reference/compose-file/services.md#profiles) which takes an
+[`profiles` attribute](/reference/compose-file/workload-spec.md#profiles) which takes an
 array of profile names:
 @y
 Services are associated with profiles through the
-[`profiles` attribute](reference/compose-file/services.md#profiles) which takes an
+[`profiles` attribute](/reference/compose-file/workload-spec.md#profiles) which takes an
 array of profile names:
 @z
 
@@ -113,12 +111,12 @@ Valid profiles names follow the regex format of `[a-zA-Z0-9][a-zA-Z0-9_.-]+`.
 > [!TIP]
 >
 > The core services of your application shouldn't be assigned `profiles` so
-> they are always enabled and automatically started. Jobs also support the [`profiles` attribute](/reference/compose-file/jobs.md#profiles) and follow the same rules as services: a job with `profiles` is only active when one of its profiles is active, unless you target it with `docker compose run`.
+> they are always enabled and automatically started. Jobs also support the [`profiles` attribute](/reference/compose-file/workload-spec.md#profiles) and follow the same rules as services: a job with `profiles` is only active when one of its profiles is active, unless you target it with `docker compose run`.
 @y
 > [!TIP]
 >
 > The core services of your application shouldn't be assigned `profiles` so
-> they are always enabled and automatically started. Jobs also support the [`profiles` attribute](reference/compose-file/jobs.md#profiles) and follow the same rules as services: a job with `profiles` is only active when one of its profiles is active, unless you target it with `docker compose run`.
+> they are always enabled and automatically started. Jobs also support the [`profiles` attribute](/reference/compose-file/workload-spec.md#profiles) and follow the same rules as services: a job with `profiles` is only active when one of its profiles is active, unless you target it with `docker compose run`.
 @z
 
 @x
@@ -454,7 +452,7 @@ $ docker compose stop phpmyadmin
 @z
 
 @x
-[`profiles`](/reference/compose-file/services.md#profiles)
+[`profiles`](/reference/compose-file/workload-spec.md#profiles)
 @y
-[`profiles`](reference/compose-file/services.md#profiles)
+[`profiles`](/reference/compose-file/workload-spec.md#profiles)
 @z
