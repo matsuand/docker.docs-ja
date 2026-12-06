@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
 title: Workload specification
@@ -14,25 +14,9 @@ keywords: compose, compose specification, workload, services, jobs, compose file
 @z
 
 @x
-A workload specification defines the attributes of an orchestrated workload, which is a
-[service](services.md) or a [job](jobs.md). These attributes go beyond the configuration of the
-workload's containers, which the [container specification](container-spec.md) defines. They cover
-how Compose builds the image, how the workload connects to other workloads, and how the platform
-checks and exposes it.
+{{% include "compose/attribute-locations.md" %}}
 @y
-A workload specification defines the attributes of an orchestrated workload, which is a
-[service](services.md) or a [job](jobs.md). These attributes go beyond the configuration of the
-workload's containers, which the [container specification](container-spec.md) defines. They cover
-how Compose builds the image, how the workload connects to other workloads, and how the platform
-checks and exposes it.
-@z
-
-@x
-These attributes apply to services and jobs, but not to other container-based elements such as
-[`pre_start` init containers](services.md#pre_start).
-@y
-These attributes apply to services and jobs, but not to other container-based elements such as
-[`pre_start` init containers](services.md#pre_start).
+{{% include "compose/attribute-locations.md" %}}
 @z
 
 @x
@@ -72,9 +56,17 @@ These attributes apply to services and jobs, but not to other container-based el
 @z
 
 @x
-A service can only depend on other services. It can't depend on a [job](jobs.md).
+`depends_on` behaves differently for services and jobs:
 @y
-A service can only depend on other services. It can't depend on a [job](jobs.md).
+`depends_on` behaves differently for services and jobs:
+@z
+
+@x
+- A service can only depend on other services. It can't depend on a [job](jobs.md).
+- A job can depend on services and on other jobs. `docker compose run` starts the services and runs the jobs that a job depends on first. A job that another job depends on runs as a regular container and has no run record. Docker Engine doesn't evaluate `depends_on` when it starts a scheduled job.
+@y
+- A service can only depend on other services. It can't depend on a [job](jobs.md).
+- A job can depend on services and on other jobs. `docker compose run` starts the services and runs the jobs that a job depends on first. A job that another job depends on runs as a regular container and has no run record. Docker Engine doesn't evaluate `depends_on` when it starts a scheduled job.
 @z
 
 @x
@@ -170,14 +162,19 @@ expressed in the short form.
 @x
 - `restart`: When set to `true` Compose restarts this service after it updates the dependency service.
   This applies to an explicit restart controlled by a Compose operation, and excludes automated restart by the container runtime
-  after the container dies. Introduced in Docker Compose version [2.17.0](https://github.com/docker/compose/releases/tag/v2.17.0).
+  after the container dies.
+- `condition`: Sets the condition under which dependency is considered satisfied
+  - `service_started`: An equivalent of the short syntax described previously
+  - `service_healthy`: Specifies that a dependency is expected to be "healthy"
+    (as indicated by [`healthcheck`](#healthcheck)) before starting a dependent
+    service.
+  - `service_completed_successfully`: Specifies that a dependency is expected to run
+    to successful completion before starting a dependent service.
+- `required`: When set to `false` Compose only warns you when the dependency service isn't started or available. If it's not defined the default value of `required` is `true`. 
 @y
 - `restart`: When set to `true` Compose restarts this service after it updates the dependency service.
   This applies to an explicit restart controlled by a Compose operation, and excludes automated restart by the container runtime
-  after the container dies. Introduced in Docker Compose version [2.17.0](https://github.com/docker/compose/releases/tag/v2.17.0).
-@z
-
-@x
+  after the container dies.
 - `condition`: Sets the condition under which dependency is considered satisfied
   - `service_started`: An equivalent of the short syntax described previously
   - `service_healthy`: Specifies that a dependency is expected to be "healthy"
@@ -185,18 +182,7 @@ expressed in the short form.
     service.
   - `service_completed_successfully`: Specifies that a dependency is expected to run
     to successful completion before starting a dependent service.
-- `required`: When set to `false` Compose only warns you when the dependency service isn't started or available. If it's not defined
-    the default value of `required` is `true`. Introduced in Docker Compose version [2.20.0](https://github.com/docker/compose/releases/tag/v2.20.0).
-@y
-- `condition`: Sets the condition under which dependency is considered satisfied
-  - `service_started`: An equivalent of the short syntax described previously
-  - `service_healthy`: Specifies that a dependency is expected to be "healthy"
-    (as indicated by [`healthcheck`](#healthcheck)) before starting a dependent
-    service.
-  - `service_completed_successfully`: Specifies that a dependency is expected to run
-    to successful completion before starting a dependent service.
-- `required`: When set to `false` Compose only warns you when the dependency service isn't started or available. If it's not defined
-    the default value of `required` is `true`. Introduced in Docker Compose version [2.20.0](https://github.com/docker/compose/releases/tag/v2.20.0).
+- `required`: When set to `false` Compose only warns you when the dependency service isn't started or available. If it's not defined the default value of `required` is `true`. 
 @z
 
 @x
@@ -325,6 +311,524 @@ expose:
 > [!NOTE]
 >
 > If the Dockerfile for the image already exposes ports, it is visible to other containers on the network even if `expose` is not set in your Compose file.
+@z
+
+@x
+### `extends`
+@y
+### `extends`
+@z
+
+@x
+`extends` lets you share a common configuration among different files or projects. Define a set of options once, then reference it from a service or job and override the attributes you need.
+@y
+`extends` lets you share a common configuration among different files or projects. Define a set of options once, then reference it from a service or job and override the attributes you need.
+@z
+
+@x
+A service can only extend another service, and a job can only extend another job. The `extends` value is a mapping with a required `service` key and an optional `file` key:
+@y
+A service can only extend another service, and a job can only extend another job. The `extends` value is a mapping with a required `service` key and an optional `file` key:
+@z
+
+@x
+- `service`: The name of the service or job to use as a base, for example `web` or `database`.
+- `file`: The location of a Compose configuration file defining that service or job. A job's file must be declared under the `jobs` top-level element.
+@y
+- `service`: The name of the service or job to use as a base, for example `web` or `database`.
+- `file`: The location of a Compose configuration file defining that service or job. A job's file must be declared under the `jobs` top-level element.
+@z
+
+@x
+```yaml
+extends:
+  file: common.yml
+  service: webapp
+```
+@y
+```yaml
+extends:
+  file: common.yml
+  service: webapp
+```
+@z
+
+@x
+When `file` isn't set, the referenced job or service is declared in the same Compose file.
+@y
+When `file` isn't set, the referenced job or service is declared in the same Compose file.
+@z
+
+@x
+```yaml
+jobs:
+  base-task:
+    image: myapp:latest
+    environment:
+      LOG_LEVEL: info
+    triggers:
+      manual: true
+@y
+```yaml
+jobs:
+  base-task:
+    image: myapp:latest
+    environment:
+      LOG_LEVEL: info
+    triggers:
+      manual: true
+@z
+
+@x
+  nightly-report:
+    extends:
+      service: base-task
+    command: ./generate-report.sh
+    triggers:
+      schedule:
+        - "0 3 * * *"
+```
+@y
+  nightly-report:
+    extends:
+      service: base-task
+    command: ./generate-report.sh
+    triggers:
+      schedule:
+        - "0 3 * * *"
+```
+@z
+
+@x
+`extends` isn't supported when deploying with `docker stack deploy`.
+@y
+`extends` isn't supported when deploying with `docker stack deploy`.
+@z
+
+@x
+The restrictions, lookup rules, and circular reference handling in the following sections apply to both services and jobs.
+@y
+The restrictions, lookup rules, and circular reference handling in the following sections apply to both services and jobs.
+@z
+
+@x
+#### Restrictions
+@y
+#### Restrictions
+@z
+
+@x
+A service you pull in with `extends` can depend on other resources. Those dependencies come in two forms:
+- Explicit attributes. The service lists the resource directly, using `volumes`, `networks`, `configs`, `secrets`, `links`, `volumes_from`, or `depends_on`.
+- A `service:{name}` reference. The service shares another service's namespace using `ipc`, `pid`, or `network_mode`, for example `network_mode: "service:vpn"`.
+@y
+A service you pull in with `extends` can depend on other resources. Those dependencies come in two forms:
+- Explicit attributes. The service lists the resource directly, using `volumes`, `networks`, `configs`, `secrets`, `links`, `volumes_from`, or `depends_on`.
+- A `service:{name}` reference. The service shares another service's namespace using `ipc`, `pid`, or `network_mode`, for example `network_mode: "service:vpn"`.
+@z
+
+@x
+Compose does not automatically import these referenced resources into the extended Compose file. It is your responsibility to ensure all required resources are explicitly declared in the Compose file that relies on extends.
+@y
+Compose does not automatically import these referenced resources into the extended Compose file. It is your responsibility to ensure all required resources are explicitly declared in the Compose file that relies on extends.
+@z
+
+@x
+Circular references with `extends` are not supported, Compose returns an error when one is detected.
+@y
+Circular references with `extends` are not supported, Compose returns an error when one is detected.
+@z
+
+@x
+#### Finding referenced service
+@y
+#### Finding referenced service
+@z
+
+@x
+`file` value can be:
+@y
+`file` value can be:
+@z
+
+@x
+- Omitted.
+  This indicates that another service within the same Compose file is being referenced.
+- File path, which can be either:
+  - Relative path. This path is considered as relative to the location of the main Compose
+    file.
+  - Absolute path.
+@y
+- Omitted.
+  This indicates that another service within the same Compose file is being referenced.
+- File path, which can be either:
+  - Relative path. This path is considered as relative to the location of the main Compose
+    file.
+  - Absolute path.
+@z
+
+@x
+A service denoted by `service` must be present in the identified referenced Compose file.
+Compose returns an error if:
+@y
+A service denoted by `service` must be present in the identified referenced Compose file.
+Compose returns an error if:
+@z
+
+@x
+- The service denoted by `service` is not found.
+- The Compose file denoted by `file` is not found.
+@y
+- The service denoted by `service` is not found.
+- The Compose file denoted by `file` is not found.
+@z
+
+@x
+#### Merging service definitions
+@y
+#### Merging service definitions
+@z
+
+@x
+Two service definitions, the main one in the current Compose file and the referenced one
+specified by `extends`, are merged in the following way:
+@y
+Two service definitions, the main one in the current Compose file and the referenced one
+specified by `extends`, are merged in the following way:
+@z
+
+@x
+- Mappings: Keys in mappings of the main service definition override keys in mappings
+  of the referenced service definition. Keys that aren't overridden are included as is.
+- Sequences: Items are combined together into a new sequence. The order of elements is
+  preserved with the referenced items coming first and main items after.
+- Scalars: Keys in the main service definition take precedence over keys in the
+  referenced one.
+@y
+- Mappings: Keys in mappings of the main service definition override keys in mappings
+  of the referenced service definition. Keys that aren't overridden are included as is.
+- Sequences: Items are combined together into a new sequence. The order of elements is
+  preserved with the referenced items coming first and main items after.
+- Scalars: Keys in the main service definition take precedence over keys in the
+  referenced one.
+@z
+
+@x
+##### Mappings
+@y
+##### Mappings
+@z
+
+@x
+The following keys should be treated as mappings: `annotations`, `build.args`, `build.labels`,
+`build.extra_hosts`, `deploy.labels`, `deploy.update_config`, `deploy.rollback_config`,
+`deploy.restart_policy`, `deploy.resources.limits`, `environment`, `healthcheck`,
+`labels`, `logging.options`, `sysctls`, `storage_opt`, `extra_hosts`, `ulimits`.
+@y
+The following keys should be treated as mappings: `annotations`, `build.args`, `build.labels`,
+`build.extra_hosts`, `deploy.labels`, `deploy.update_config`, `deploy.rollback_config`,
+`deploy.restart_policy`, `deploy.resources.limits`, `environment`, `healthcheck`,
+`labels`, `logging.options`, `sysctls`, `storage_opt`, `extra_hosts`, `ulimits`.
+@z
+
+@x
+One exception that applies to `healthcheck` is that the main mapping cannot specify
+`disable: true` unless the referenced mapping also specifies `disable: true`. Compose returns an error in this case.
+For example, the following input:
+@y
+One exception that applies to `healthcheck` is that the main mapping cannot specify
+`disable: true` unless the referenced mapping also specifies `disable: true`. Compose returns an error in this case.
+For example, the following input:
+@z
+
+@x
+```yaml
+services:
+  common:
+    image: busybox
+    environment:
+      TZ: utc
+      PORT: 80
+  cli:
+    extends:
+      service: common
+    environment:
+      PORT: 8080
+```
+@y
+```yaml
+services:
+  common:
+    image: busybox
+    environment:
+      TZ: utc
+      PORT: 80
+  cli:
+    extends:
+      service: common
+    environment:
+      PORT: 8080
+```
+@z
+
+@x
+Produces the following configuration for the `cli` service. The same output is
+produced if array syntax is used.
+@y
+Produces the following configuration for the `cli` service. The same output is
+produced if array syntax is used.
+@z
+
+@x
+```yaml
+environment:
+  PORT: 8080
+  TZ: utc
+image: busybox
+```
+@y
+```yaml
+environment:
+  PORT: 8080
+  TZ: utc
+image: busybox
+```
+@z
+
+@x
+Items under `blkio_config.device_read_bps`, `blkio_config.device_read_iops`,
+`blkio_config.device_write_bps`, `blkio_config.device_write_iops`, `devices` and
+`volumes` are also treated as mappings where key is the target path inside the
+container.
+@y
+Items under `blkio_config.device_read_bps`, `blkio_config.device_read_iops`,
+`blkio_config.device_write_bps`, `blkio_config.device_write_iops`, `devices` and
+`volumes` are also treated as mappings where key is the target path inside the
+container.
+@z
+
+@x
+For example, the following input:
+@y
+For example, the following input:
+@z
+
+@x
+```yaml
+services:
+  common:
+    image: busybox
+    volumes:
+      - common-volume:/var/lib/backup/data:rw
+  cli:
+    extends:
+      service: common
+    volumes:
+      - cli-volume:/var/lib/backup/data:ro
+```
+@y
+```yaml
+services:
+  common:
+    image: busybox
+    volumes:
+      - common-volume:/var/lib/backup/data:rw
+  cli:
+    extends:
+      service: common
+    volumes:
+      - cli-volume:/var/lib/backup/data:ro
+```
+@z
+
+@x
+Produces the following configuration for the `cli` service. Note that the mounted path
+now points to the new volume name and `ro` flag was applied.
+@y
+Produces the following configuration for the `cli` service. Note that the mounted path
+now points to the new volume name and `ro` flag was applied.
+@z
+
+@x
+```yaml
+image: busybox
+volumes:
+- cli-volume:/var/lib/backup/data:ro
+```
+@y
+```yaml
+image: busybox
+volumes:
+- cli-volume:/var/lib/backup/data:ro
+```
+@z
+
+@x
+If the referenced service definition contains `extends` mapping, the items under it
+are copied into the new merged definition. The merging process is then kicked
+off again until no `extends` keys are remaining.
+@y
+If the referenced service definition contains `extends` mapping, the items under it
+are copied into the new merged definition. The merging process is then kicked
+off again until no `extends` keys are remaining.
+@z
+
+@x
+For example, the following input:
+@y
+For example, the following input:
+@z
+
+@x
+```yaml
+services:
+  base:
+    image: busybox
+    user: root
+  common:
+    image: busybox
+    extends:
+      service: base
+  cli:
+    extends:
+      service: common
+```
+@y
+```yaml
+services:
+  base:
+    image: busybox
+    user: root
+  common:
+    image: busybox
+    extends:
+      service: base
+  cli:
+    extends:
+      service: common
+```
+@z
+
+@x
+Produces the following configuration for the `cli` service. Here, `cli` services
+gets `user` key from `common` service, which in turn gets this key from `base`
+service.
+@y
+Produces the following configuration for the `cli` service. Here, `cli` services
+gets `user` key from `common` service, which in turn gets this key from `base`
+service.
+@z
+
+@x
+```yaml
+image: busybox
+user: root
+```
+@y
+```yaml
+image: busybox
+user: root
+```
+@z
+
+@x
+##### Sequences
+@y
+##### Sequences
+@z
+
+@x
+The following keys should be treated as sequences: `cap_add`, `cap_drop`, `configs`,
+`deploy.placement.constraints`, `deploy.placement.preferences`,
+`deploy.reservations.generic_resources`, `device_cgroup_rules`, `expose`,
+`external_links`, `ports`, `secrets`, `security_opt`.
+Any duplicates resulting from the merge are removed so that the sequence only
+contains unique elements.
+@y
+The following keys should be treated as sequences: `cap_add`, `cap_drop`, `configs`,
+`deploy.placement.constraints`, `deploy.placement.preferences`,
+`deploy.reservations.generic_resources`, `device_cgroup_rules`, `expose`,
+`external_links`, `ports`, `secrets`, `security_opt`.
+Any duplicates resulting from the merge are removed so that the sequence only
+contains unique elements.
+@z
+
+@x
+For example, the following input:
+@y
+For example, the following input:
+@z
+
+@x
+```yaml
+services:
+  common:
+    image: busybox
+    security_opt:
+      - label=role:ROLE
+  cli:
+    extends:
+      service: common
+    security_opt:
+      - label=user:USER
+```
+@y
+```yaml
+services:
+  common:
+    image: busybox
+    security_opt:
+      - label=role:ROLE
+  cli:
+    extends:
+      service: common
+    security_opt:
+      - label=user:USER
+```
+@z
+
+@x
+Produces the following configuration for the `cli` service.
+@y
+Produces the following configuration for the `cli` service.
+@z
+
+@x
+```yaml
+image: busybox
+security_opt:
+- label=role:ROLE
+- label=user:USER
+```
+@y
+```yaml
+image: busybox
+security_opt:
+- label=role:ROLE
+- label=user:USER
+```
+@z
+
+@x
+In case list syntax is used, the following keys should also be treated as sequences:
+`dns`, `dns_search`, `env_file`, `tmpfs`. Unlike sequence fields mentioned previously,
+duplicates resulting from the merge are not removed.
+@y
+In case list syntax is used, the following keys should also be treated as sequences:
+`dns`, `dns_search`, `env_file`, `tmpfs`. Unlike sequence fields mentioned previously,
+duplicates resulting from the merge are not removed.
+@z
+
+@x
+##### Scalars
+@y
+##### Scalars
+@z
+
+@x
+Any other allowed keys in the service definition should be treated as scalars.
+@y
+Any other allowed keys in the service definition should be treated as scalars.
 @z
 
 @x
@@ -342,7 +846,7 @@ expose:
 @x
 For more information on `HEALTHCHECK`, see the [Dockerfile reference](/reference/dockerfile.md#healthcheck).
 @y
-For more information on `HEALTHCHECK`, see the [Dockerfile reference](reference/dockerfile.md#healthcheck).
+For more information on `HEALTHCHECK`, see the [Dockerfile reference](/reference/dockerfile.md#healthcheck).
 @z
 
 @x
@@ -368,9 +872,9 @@ healthcheck:
 @z
 
 @x
-`interval`, `timeout`, `start_period`, and `start_interval` are [specified as durations](extension.md#specifying-durations). Introduced in Docker Compose version [2.20.2](https://github.com/docker/compose/releases/tag/v2.20.2)
+`interval`, `timeout`, `start_period`, and `start_interval` are [specified as durations](extension.md#specifying-durations).
 @y
-`interval`, `timeout`, `start_period`, and `start_interval` are [specified as durations](extension.md#specifying-durations). Introduced in Docker Compose version [2.20.2](https://github.com/docker/compose/releases/tag/v2.20.2)
+`interval`, `timeout`, `start_period`, and `start_interval` are [specified as durations](extension.md#specifying-durations).
 @z
 
 @x
@@ -502,7 +1006,7 @@ in the form:
 @y
 > [!WARNING]
 >
-> If you do not specify a host IP (such as `127.0.0.1`), Docker binds to all interfaces (`0.0.0.0`), bypassing host firewall rules. This can expose the container directly to the internet if the host has a public IP address. For more information, see [Port publishing and mapping](manuals/engine/network/port-publishing.md).
+> If you do not specify a host IP (such as `127.0.0.1`), Docker binds to all interfaces (`0.0.0.0`), bypassing host firewall rules. This can expose the container directly to the internet if the host has a public IP address. For more information, see [Port publishing and mapping](/manuals/engine/network/port-publishing.md).
 @z
 
 @x
@@ -602,7 +1106,7 @@ expressed in the short form.
 - `published`: The publicly exposed port. It is defined as a string and can be set as a range using syntax `start-end`. It means the actual port is assigned a remaining available port, within the set range.
 - `host_ip`: The host IP mapping. If it is not set, it binds to all network interfaces (`0.0.0.0`).
 - `protocol`: The port protocol (`tcp` or `udp`). Defaults to `tcp`.
-- `app_protocol`: The application protocol (TCP/IP level 4 / OSI level 7) this port is used for. This is optional and can be used as a hint for Compose to offer richer behavior for protocols that it understands. Introduced in Docker Compose version [2.26.0](https://github.com/docker/compose/releases/tag/v2.26.0).
+- `app_protocol`: The application protocol (TCP/IP level 4 / OSI level 7) this port is used for. This is optional and can be used as a hint for Compose to offer richer behavior for protocols that it understands.
 - `mode`: Specifies how the port is published in a Swarm setup. If set to `host`, it publishes the port on every node in Swarm. If set to `ingress`, it allows load balancing across the nodes in Swarm. Defaults to `ingress`.
 - `name`: A human-readable name for the port, used to document its usage within the service.
 @y
@@ -610,7 +1114,7 @@ expressed in the short form.
 - `published`: The publicly exposed port. It is defined as a string and can be set as a range using syntax `start-end`. It means the actual port is assigned a remaining available port, within the set range.
 - `host_ip`: The host IP mapping. If it is not set, it binds to all network interfaces (`0.0.0.0`).
 - `protocol`: The port protocol (`tcp` or `udp`). Defaults to `tcp`.
-- `app_protocol`: The application protocol (TCP/IP level 4 / OSI level 7) this port is used for. This is optional and can be used as a hint for Compose to offer richer behavior for protocols that it understands. Introduced in Docker Compose version [2.26.0](https://github.com/docker/compose/releases/tag/v2.26.0).
+- `app_protocol`: The application protocol (TCP/IP level 4 / OSI level 7) this port is used for. This is optional and can be used as a hint for Compose to offer richer behavior for protocols that it understands.
 - `mode`: Specifies how the port is published in a Swarm setup. If set to `host`, it publishes the port on every node in Swarm. If set to `ingress`, it allows load balancing across the nodes in Swarm. Defaults to `ingress`.
 - `name`: A human-readable name for the port, used to document its usage within the service.
 @z
@@ -655,6 +1159,62 @@ ports:
     app_protocol: https
     mode: host
 ```
+@z
+
+@x
+### `profiles`
+@y
+### `profiles`
+@z
+
+@x
+`profiles` defines a list of named profiles for the service or job to be enabled under. A service or job with `profiles` is enabled only when at least one of its profiles is active, unless you name it in a command such as `docker compose run`. In that case, Compose activates its profiles.
+@y
+`profiles` defines a list of named profiles for the service or job to be enabled under. A service or job with `profiles` is enabled only when at least one of its profiles is active, unless you name it in a command such as `docker compose run`. In that case, Compose activates its profiles.
+@z
+
+@x
+If present, `profiles` follow the regex format of `[a-zA-Z0-9][a-zA-Z0-9_.-]+`.
+@y
+If present, `profiles` follow the regex format of `[a-zA-Z0-9][a-zA-Z0-9_.-]+`.
+@z
+
+@x
+```yaml
+services:
+  frontend:
+    image: frontend
+    profiles: ["frontend"]
+@y
+```yaml
+services:
+  frontend:
+    image: frontend
+    profiles: ["frontend"]
+@z
+
+@x
+  phpmyadmin:
+    image: phpmyadmin
+    depends_on:
+      - db
+    profiles:
+      - debug
+```
+@y
+  phpmyadmin:
+    image: phpmyadmin
+    depends_on:
+      - db
+    profiles:
+      - debug
+```
+@z
+
+@x
+For more information, see [Profiles](profiles.md) and [Using profiles with Compose](/manuals/compose/how-tos/profiles.md).
+@y
+For more information, see [Profiles](profiles.md) and [Using profiles with Compose](/manuals/compose/how-tos/profiles.md).
 @z
 
 @x

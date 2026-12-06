@@ -7,10 +7,12 @@
 linktitle: Explore
 title: Explore Docker Hardened Images
 description: Learn about Docker Hardened Images, their purpose, how they are built and tested, and the shared responsibility model for security.
+keywords: docker hardened images, hardened system packages, build process, security, image testing
 @y
 linktitle: イメージの確認
 title: Explore Docker Hardened Images
 description: Learn about Docker Hardened Images, their purpose, how they are built and tested, and the shared responsibility model for security.
+keywords: docker hardened images, hardened system packages, build process, security, image testing
 @z
 
 % grid_about:
@@ -25,6 +27,18 @@ description: Learn about Docker Hardened Images, their purpose, how they are bui
       description: Learn what a hardened image is, how Docker Hardened Images are built, what sets them apart from typical base and application images, and why you should use them.
       icon: info
       link: __SUBDIR__/dhi/explore/what/
+@z
+
+@x
+    - title: Hardened system packages
+      description: Learn how Docker builds system packages from source, applies security fixes, and provides verifiable build provenance.
+      icon: box
+      link: /dhi/explore/hardened-packages/
+@y
+    - title: Hardened system packages
+      description: Learn how Docker builds system packages from source, applies security fixes, and provides verifiable build provenance.
+      icon: box
+      link: __SUBDIR__/dhi/explore/hardened-packages/
 @z
 
 @x

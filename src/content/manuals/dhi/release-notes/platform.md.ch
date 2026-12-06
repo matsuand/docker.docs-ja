@@ -38,6 +38,38 @@ New features and enhancements released in the fourth quarter of 2026.
 @z
 
 @x
+- Docker Hardened Images on AWS: Docker Hardened Images are available as
+  premium content in the [Amazon ECR Public
+  Gallery](https://gallery.ecr.aws/docker). You can buy images with your AWS
+  account and pull them directly from Amazon ECR. Helm charts, ELS images, and
+  customizations in Docker Hub aren't available through Amazon ECR.
+@y
+- Docker Hardened Images on AWS: Docker Hardened Images are available as
+  premium content in the [Amazon ECR Public
+  Gallery](https://gallery.ecr.aws/docker). You can buy images with your AWS
+  account and pull them directly from Amazon ECR. Helm charts, ELS images, and
+  customizations in Docker Hub aren't available through Amazon ECR.
+@z
+
+@x
+- DHI advisory feed: Docker publishes vulnerability data for DHI OS packages
+  as an OSV feed. Docker moves images to the feed in phases, and images that
+  use the feed report `ID=dhi` in `/etc/os-release`. Scanners that read the
+  feed, such as Docker Scout and Grype, don't need to apply VEX to report OS
+  package vulnerabilities. Images that don't report `ID=dhi` continue to use
+  VEX. For more information, see [DHI advisory
+  feed](../explore/scanner-integrations.md#dhi-advisory-feed).
+@y
+- DHI advisory feed: Docker publishes vulnerability data for DHI OS packages
+  as an OSV feed. Docker moves images to the feed in phases, and images that
+  use the feed report `ID=dhi` in `/etc/os-release`. Scanners that read the
+  feed, such as Docker Scout and Grype, don't need to apply VEX to report OS
+  package vulnerabilities. Images that don't report `ID=dhi` continue to use
+  VEX. For more information, see [DHI advisory
+  feed](../explore/scanner-integrations.md#dhi-advisory-feed).
+@z
+
+@x
 - EU data residency (early access): Docker can provision your DHI
   subscription in the EU region. When your subscription is in the EU region,
   Docker stores your mirrored and customized images in the EU. For more

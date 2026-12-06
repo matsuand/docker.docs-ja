@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Use provider services
 description: Learn how to use provider services in Docker Compose to integrate external capabilities into your applications
@@ -11,12 +9,6 @@ keywords: compose, docker compose, provider, services, platform capabilities, in
 title: Use provider services
 description: Learn how to use provider services in Docker Compose to integrate external capabilities into your applications
 keywords: compose, docker compose, provider, services, platform capabilities, integration, model runner, ai
-@z
-
-@x
-{{< summary-bar feature_name="Compose provider services" >}}
-@y
-{{< summary-bar feature_name="Compose provider services" >}}
 @z
 
 @x
@@ -264,7 +256,7 @@ This information is then passed to dependent services as environment variables.
 @y
 > [!TIP]
 >
-> If you're working with AI models in Compose, use the [`models` top-level element](manuals/compose/how-tos/models-and-compose.md) instead.
+> If you're working with AI models in Compose, use the [`models` top-level element](/manuals/compose/how-tos/models-and-compose.md) instead.
 @z
 
 @x
@@ -319,6 +311,6 @@ This guide explains the extension mechanism that allows you to add new provider 
 - [Docker Model Runner documentation](/manuals/ai/model-runner.md)
 - [Compose Extensions documentation](https://github.com/docker/compose/blob/main/docs/extension.md)
 @y
-- [Docker Model Runner documentation](manuals/ai/model-runner.md)
+- [Docker Model Runner documentation](/manuals/ai/model-runner.md)
 - [Compose Extensions documentation](https://github.com/docker/compose/blob/main/docs/extension.md)
 @z

@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Manage licenses
 linkTitle: Licenses
@@ -46,7 +44,7 @@ organization.
 > [!TIP]
 > To learn more about product licenses, Docker Team and Business seats, and
 > other Docker add-ons, see
-> [Docker plans](manuals/subscription-billing/plans/_index.md), or
+> [Docker plans](/manuals/subscription-billing/plans/_index.md), or
 > <a href="https://www.docker.com/pricing/contact-sales/" id="dkr_docs_cs_admin_licenses" class="link" rel="noopener">contact sales</a>
 > to purchase licenses.
 @z
@@ -235,7 +233,7 @@ To select licenses through invitations:
 1. Select **Emails or usernames**.
 1. Enter the email addresses or Docker IDs of the people you want to invite,
    then assign their
-   [role](manuals/security/roles-and-permissions/_index.md).
+   [role](/manuals/security/roles-and-permissions/_index.md).
 1. Under **Licenses (optional)**, select one or more licenses that are
    available to your organization.
 1. Select **Invite** to send the invite.
@@ -250,7 +248,7 @@ invitations, including CSV file limits, see
 A user can accept from the link in their invitation email or from their
 **Notifications Center**. For more about sending, resending, and removing
 invitations, including CSV file limits, see
-[Manage organization members](manuals/accounts/organization/manage/members.md).
+[Manage organization members](/manuals/accounts/organization/manage/members.md).
 @z
 
 @x
@@ -288,8 +286,14 @@ When the toggle is on:
 - Licenses are assigned until exhausted.
   - Once the available licenses are exhausted, automatic license assignment
     stops until more licenses are available.
-  - Members can still use Docker Sandboxes or Docker Desktop, but
-    organization policies for those products won't affect their usage.
+  - Members can still use Docker Desktop, but organization policies for
+    Docker Desktop won't affect their usage.
+  - Unless you
+    [block Docker Sandboxes for members without an AI Governance license](/manuals/ai/governance/organization/policies/create-manage.md#block-members-without-a-license),
+    members can still use Docker Sandboxes. Organization policies for
+    Docker Sandboxes won't affect their usage. Only the
+    [local policies](/manuals/ai/governance/local/_index.md) on their own
+    machines apply.
 @y
 - Docker Team or Business: members receive a license when they use
   Docker Desktop.
@@ -299,8 +303,14 @@ When the toggle is on:
 - Licenses are assigned until exhausted.
   - Once the available licenses are exhausted, automatic license assignment
     stops until more licenses are available.
-  - Members can still use Docker Sandboxes or Docker Desktop, but
-    organization policies for those products won't affect their usage.
+  - Members can still use Docker Desktop, but organization policies for
+    Docker Desktop won't affect their usage.
+  - Unless you
+    [block Docker Sandboxes for members without an AI Governance license](/manuals/ai/governance/organization/policies/create-manage.md#block-members-without-a-license),
+    members can still use Docker Sandboxes. Organization policies for
+    Docker Sandboxes won't affect their usage. Only the
+    [local policies](/manuals/ai/governance/local/_index.md) on their own
+    machines apply.
 @z
 
 @x
@@ -316,7 +326,7 @@ System for Cross-domain Identity Management (SCIM) or Just-in-Time (JIT),
 even if your organization doesn't have a Docker Business subscription.
 Members who join through SSO can receive an automatically assigned license
 when they use Docker Sandboxes, the same as members you invite. See
-[Authentication](manuals/security/authentication/_index.md).
+[Authentication](/manuals/security/authentication/_index.md).
 @z
 
 @x
@@ -384,7 +394,7 @@ the available pool. The same applies when a member leaves a team. Revoking a
 license from one member returns that license to the available pool.
 @y
 Removing a license from a team, or
-[deleting a team](manuals/accounts/organization/manage/manage-a-team.md#delete-a-team),
+[deleting a team](/manuals/accounts/organization/manage/manage-a-team.md#delete-a-team),
 removes that license from every member of the team, unless they hold it from a
 direct assignment or through membership in another team. The license returns to
 the available pool. The same applies when a member leaves a team. Revoking a

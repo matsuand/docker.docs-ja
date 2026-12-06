@@ -3,6 +3,7 @@
 ##
 
 bases = \
+	attribute-locations.md  \
 	build.md                \
 	configs.md              \
 	configure-watch.md      \

@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 description: How to use Docker Compose's include top-level element
 keywords: compose, docker, include, compose file
@@ -11,12 +9,6 @@ title: Include
 description: How to use Docker Compose's include top-level element
 keywords: compose, docker, include, compose file
 title: Include
-@z
-
-@x
-{{< summary-bar feature_name="Compose include" >}}
-@y
-{{< summary-bar feature_name="Compose include" >}}
 @z
 
 @x
@@ -28,7 +20,7 @@ title: Include
 @x
 The [`include` top-level element](/reference/compose-file/include.md) helps to reflect the engineering team responsible for the code directly in the config file's organization. It also solves the relative path problem that [`extends`](extends.md) and [merge](merge.md) present. 
 @y
-The [`include` top-level element](reference/compose-file/include.md) helps to reflect the engineering team responsible for the code directly in the config file's organization. It also solves the relative path problem that [`extends`](extends.md) and [merge](merge.md) present. 
+The [`include` top-level element](/reference/compose-file/include.md) helps to reflect the engineering team responsible for the code directly in the config file's organization. It also solves the relative path problem that [`extends`](extends.md) and [merge](merge.md) present. 
 @z
 
 @x
@@ -230,5 +222,5 @@ Combined together, this allows you to benefit from third-party reusable componen
 @x
 [`include` top-level element](/reference/compose-file/include.md)
 @y
-[`include` top-level element](reference/compose-file/include.md)
+[`include` top-level element](/reference/compose-file/include.md)
 @z

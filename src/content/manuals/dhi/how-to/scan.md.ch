@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 % snip 対応
 
 @x
@@ -27,35 +27,27 @@ vulnerability management process.
 @z
 
 @x
-## Scan with OpenVEX-compliant scanners
+## Choose a scanner
 @y
-## Scan with OpenVEX-compliant scanners
+## Choose a scanner
 @z
 
 @x
-To get accurate vulnerability assessments, use scanners that support
-[VEX](/manuals/dhi/explore/security-concepts/vex.md) attestations. The following scanners can
-read and apply the VEX statements included with Docker Hardened Images:
+To get accurate vulnerability assessments, use a scanner that supports Docker
+Hardened Images. This page shows how to scan with [Docker Scout](#docker-scout),
+[Grype](#grype), and [Trivy](#trivy). Docker Scout and Grype work with all
+Docker Hardened Images. Trivy works only with images that don't use the [DHI
+advisory feed](/manuals/dhi/explore/scanner-integrations.md#dhi-advisory-feed).
+For more supported scanners, see [Scanner
+integrations](/manuals/dhi/explore/scanner-integrations.md).
 @y
-To get accurate vulnerability assessments, use scanners that support
-[VEX](manuals/dhi/explore/security-concepts/vex.md) attestations. The following scanners can
-read and apply the VEX statements included with Docker Hardened Images:
-@z
-
-@x
-- [Docker Scout](#docker-scout): Automatically applies VEX statements with zero configuration
-- [Trivy](#trivy): Supports VEX through VEX Hub or local VEX files
-- [Grype](#grype): Supports VEX via the `--vex` flag
-@y
-- [Docker Scout](#docker-scout): Automatically applies VEX statements with zero configuration
-- [Trivy](#trivy): Supports VEX through VEX Hub or local VEX files
-- [Grype](#grype): Supports VEX via the `--vex` flag
-@z
-
-@x
-For a full list of supported scanners, see [Scanner integrations](/manuals/dhi/explore/scanner-integrations.md).
-@y
-For a full list of supported scanners, see [Scanner integrations](manuals/dhi/explore/scanner-integrations.md).
+To get accurate vulnerability assessments, use a scanner that supports Docker
+Hardened Images. This page shows how to scan with [Docker Scout](#docker-scout),
+[Grype](#grype), and [Trivy](#trivy). Docker Scout and Grype work with all
+Docker Hardened Images. Trivy works only with images that don't use the [DHI
+advisory feed](/manuals/dhi/explore/scanner-integrations.md#dhi-advisory-feed).
+For more supported scanners, see [Scanner
+integrations](/manuals/dhi/explore/scanner-integrations.md).
 @z
 
 @x
@@ -299,7 +291,7 @@ For more details on using Docker Scout in CI, see [Integrating Docker
 Scout with other systems](/manuals/scout/integrations/_index.md).
 @y
 For more details on using Docker Scout in CI, see [Integrating Docker
-Scout with other systems](manuals/scout/integrations/_index.md).
+Scout with other systems](/manuals/scout/integrations/_index.md).
 @z
 
 @x
@@ -325,11 +317,37 @@ advisories.
 @z
 
 @x
-To scan a Docker Hardened Image using Grype with VEX filtering, first export
-the VEX attestation and then scan with the `--vex` flag:
+For images that report `ID=dhi`, Grype reads the [DHI advisory
+feed](/manuals/dhi/explore/scanner-integrations.md#dhi-advisory-feed). Scan
+the image directly:
 @y
-To scan a Docker Hardened Image using Grype with VEX filtering, first export
-the VEX attestation and then scan with the `--vex` flag:
+For images that report `ID=dhi`, Grype reads the [DHI advisory
+feed](/manuals/dhi/explore/scanner-integrations.md#dhi-advisory-feed). Scan
+the image directly:
+@z
+
+% snip command...
+
+@x
+> [!NOTE]
+>
+> Use Grype 0.122.0 or later with a current vulnerability database. Earlier
+> versions scan images that report `ID=dhi` without errors, but can return
+> inaccurate results for OS packages.
+@y
+> [!NOTE]
+>
+> Use Grype 0.122.0 or later with a current vulnerability database. Earlier
+> versions scan images that report `ID=dhi` without errors, but can return
+> inaccurate results for OS packages.
+@z
+
+@x
+For other images, first export the VEX attestation and then scan with the
+`--vex` flag:
+@y
+For other images, first export the VEX attestation and then scan with the
+`--vex` flag:
 @z
 
 % snip command...
@@ -364,6 +382,18 @@ packages and application dependencies.
 [Trivy](https://github.com/aquasecurity/trivy) is an open-source vulnerability
 scanner for containers and other artifacts. It detects vulnerabilities in OS
 packages and application dependencies.
+@z
+
+@x
+Trivy doesn't read the [DHI advisory
+feed](/manuals/dhi/explore/scanner-integrations.md#dhi-advisory-feed). For
+images that use the feed, Docker recommends [Docker Scout](#docker-scout) or
+[Grype](#grype).
+@y
+Trivy doesn't read the [DHI advisory
+feed](/manuals/dhi/explore/scanner-integrations.md#dhi-advisory-feed). For
+images that use the feed, Docker recommends [Docker Scout](#docker-scout) or
+[Grype](#grype).
 @z
 
 @x
@@ -417,22 +447,6 @@ After setting up VEX Hub, you can scan a Docker Hardened Image with VEX filterin
 @z
 
 % snip command...
-
-@x
-For example, scanning the `dhi.io/python:3.13` image:
-@y
-For example, scanning the `dhi.io/python:3.13` image:
-@z
-
-% snip command...
-
-@x
-Example output:
-@y
-Example output:
-@z
-
-% snip output...
 
 @x
 The `--vex repo` flag applies VEX statements from the configured repository during the scan,

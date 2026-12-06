@@ -1,7 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応
 % snip 対応
 
 @x
@@ -138,143 +137,19 @@ CVE mitigation:
 
 @x
 Regularly scanning Docker images for CVEs is essential for maintaining a secure
-containerized environment. While Docker Scout is integrated into Docker Desktop
-and the Docker CLI, tools like Grype and Trivy offer alternative scanning
-capabilities. The following are instructions for using each tool to scan Docker
-images for CVEs.
+containerized environment. To scan Docker Hardened Images with Docker Scout,
+Grype, or Trivy, see [Scan Docker Hardened
+Images](/manuals/dhi/how-to/scan.md). For other scanners that work with Docker
+Hardened Images, see [Scanner
+integrations](/manuals/dhi/explore/scanner-integrations.md).
 @y
 Regularly scanning Docker images for CVEs is essential for maintaining a secure
-containerized environment. While Docker Scout is integrated into Docker Desktop
-and the Docker CLI, tools like Grype and Trivy offer alternative scanning
-capabilities. The following are instructions for using each tool to scan Docker
-images for CVEs.
+containerized environment. To scan Docker Hardened Images with Docker Scout,
+Grype, or Trivy, see [Scan Docker Hardened
+Images](/manuals/dhi/how-to/scan.md). For other scanners that work with Docker
+Hardened Images, see [Scanner
+integrations](/manuals/dhi/explore/scanner-integrations.md).
 @z
-
-@x
-### Docker Scout
-@y
-### Docker Scout
-@z
-
-@x
-Docker Scout is integrated into Docker Desktop and the Docker CLI. It provides
-vulnerability insights, CVE summaries, and direct links to remediation guidance.
-@y
-Docker Scout is integrated into Docker Desktop and the Docker CLI. It provides
-vulnerability insights, CVE summaries, and direct links to remediation guidance.
-@z
-
-@x
-#### Scan a DHI using Docker Scout
-@y
-#### Scan a DHI using Docker Scout
-@z
-
-@x
-To scan a Docker Hardened Image using Docker Scout, run the following
-command:
-@y
-To scan a Docker Hardened Image using Docker Scout, run the following
-command:
-@z
-
-% snip command...
-
-@x
-Example output:
-@y
-Example output:
-@z
-
-% snip output...
-
-@x
-For more detailed filtering and JSON output, see [Docker Scout CLI reference](/reference/cli/docker/scout/).
-@y
-For more detailed filtering and JSON output, see [Docker Scout CLI reference](__SUBDIR__/reference/cli/docker/scout/).
-@z
-
-@x
-### Grype
-@y
-### Grype
-@z
-
-@x
-[Grype](https://github.com/anchore/grype) is an open-source scanner that checks
-container images against vulnerability databases like the NVD and distro
-advisories.
-@y
-[Grype](https://github.com/anchore/grype) is an open-source scanner that checks
-container images against vulnerability databases like the NVD and distro
-advisories.
-@z
-
-@x
-#### Scan a DHI using Grype
-@y
-#### Scan a DHI using Grype
-@z
-
-@x
-After installing Grype, you can scan a Docker Hardened Image by pulling
-the image and running the scan command. Grype requires you to export the VEX
-attestation to a file first:
-@y
-After installing Grype, you can scan a Docker Hardened Image by pulling
-the image and running the scan command. Grype requires you to export the VEX
-attestation to a file first:
-@z
-
-% snip command...
-
-@x
-Example output:
-@y
-Example output:
-@z
-
-% snip output...
-
-@x
-### Trivy
-@y
-### Trivy
-@z
-
-@x
-[Trivy](https://github.com/aquasecurity/trivy) is an open-source vulnerability
-scanner for containers and other artifacts. It detects vulnerabilities in OS
-packages and application dependencies.
-@y
-[Trivy](https://github.com/aquasecurity/trivy) is an open-source vulnerability
-scanner for containers and other artifacts. It detects vulnerabilities in OS
-packages and application dependencies.
-@z
-
-@x
-#### Scan a DHI using Trivy
-@y
-#### Scan a DHI using Trivy
-@z
-
-@x
-After installing Trivy, you can scan a Docker Hardened Image by pulling
-the image and running the scan command:
-@y
-After installing Trivy, you can scan a Docker Hardened Image by pulling
-the image and running the scan command:
-@z
-
-% snip command...
-
-@x
-Example output:
-@y
-Example output:
-@z
-
-% snip output...
 
 @x
 ## Use VEX to filter known non-exploitable CVEs
@@ -293,11 +168,23 @@ runtime behavior.
 @z
 
 @x
-When using Docker Scout or Trivy, these VEX statements are automatically
-applied using the previous examples, and no manual configuration needed.
+For images that use the [DHI advisory
+feed](/manuals/dhi/explore/scanner-integrations.md#dhi-advisory-feed),
+scanners that read the feed don't need to apply VEX to report OS package
+vulnerabilities. Docker still publishes VEX attestations for these images.
 @y
-When using Docker Scout or Trivy, these VEX statements are automatically
-applied using the previous examples, and no manual configuration needed.
+For images that use the [DHI advisory
+feed](/manuals/dhi/explore/scanner-integrations.md#dhi-advisory-feed),
+scanners that read the feed don't need to apply VEX to report OS package
+vulnerabilities. Docker still publishes VEX attestations for these images.
+@z
+
+@x
+Docker Scout applies these VEX statements automatically, with no manual
+configuration needed.
+@y
+Docker Scout applies these VEX statements automatically, with no manual
+configuration needed.
 @z
 
 @x

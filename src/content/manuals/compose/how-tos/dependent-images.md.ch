@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 % snip 対応
 
 @x
@@ -12,12 +12,6 @@ title: Build dependent images
 description: サービスにおいて共通の定義を用いたイメージをビルドします。
 keywords: compose, build
 title: 依存イメージのビルド
-@z
-
-@x
-{{< summary-bar feature_name="Compose dependent images" >}}
-@y
-{{< summary-bar feature_name="Compose dependent images" >}}
 @z
 
 @x
@@ -194,7 +188,7 @@ Compose ファイル:
 Using [Bake](/manuals/build/bake/_index.md) let you pass the complete build definition for all services
 and to orchestrate build execution in the most efficient way. 
 @y
-[Bake](manuals/build/bake/_index.md) を利用すると、全サービスに対する完全なビルド定義を受け渡せるようになり、ビルド実行を最も効率的にオーケストレーションできるようになります。
+[Bake](/manuals/build/bake/_index.md) を利用すると、全サービスに対する完全なビルド定義を受け渡せるようになり、ビルド実行を最も効率的にオーケストレーションできるようになります。
 @z
 
 @x
@@ -224,5 +218,5 @@ Bake can also be selected as the default builder by editing your `$HOME/.docker/
 - [Learn about multi-stage Dockerfiles](/manuals/build/building/multi-stage.md)
 @y
 - [Docker Compose ビルドリファレンス](__SUBDIR__/reference/cli/docker/compose/build/)
-- [マルチステージ Dockerfile について学ぼう](manuals/build/building/multi-stage.md)
+- [マルチステージ Dockerfile について学ぼう](/manuals/build/building/multi-stage.md)
 @z

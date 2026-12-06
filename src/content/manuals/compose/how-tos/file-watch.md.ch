@@ -15,12 +15,6 @@ title: Use Compose Watch
 @z
 
 @x
-{{< summary-bar feature_name="Compose file watch" >}}
-@y
-{{< summary-bar feature_name="Compose file watch" >}}
-@z
-
-@x
 {{% include "compose/watch.md" %}}
 @y
 {{% include "compose/watch.md" %}}

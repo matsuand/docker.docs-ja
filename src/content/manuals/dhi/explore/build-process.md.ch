@@ -52,6 +52,14 @@ publicly available definitions and verifiable attestations.
 @z
 
 @x
+For details about how Docker builds and patches individual packages, see
+[Hardened system packages](hardened-packages.md).
+@y
+For details about how Docker builds and patches individual packages, see
+[Hardened system packages](hardened-packages.md).
+@z
+
+@x
 ### Image definitions
 @y
 ### Image definitions
