@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Single sign-on overview
 linkTitle: Single sign-on
@@ -49,8 +47,22 @@ Microsoft Entra ID (formerly Azure AD) for OpenID Connect (OIDC). You can
 configure SSO for an entire company, including all associated organizations,
 or for a single organization. SSO requires a Docker Business subscription or
 an
-[AI Governance](manuals/accounts/organization/manage/manage-licenses.md)
+[AI Governance](/manuals/accounts/organization/manage/manage-licenses.md)
 license.
+@z
+
+@x
+> [!NOTE]
+>
+> With SSO, your identity provider manages passwords. Docker's
+> [password requirements](/manuals/accounts/individual/create-account.md#password-requirements)
+> apply only to Docker accounts that use an email address and password.
+@y
+> [!NOTE]
+>
+> With SSO, your identity provider manages passwords. Docker's
+> [password requirements](/manuals/accounts/individual/create-account.md#password-requirements)
+> apply only to Docker accounts that use an email address and password.
 @z
 
 @x
@@ -192,7 +204,7 @@ user to your organization and team on first sign-in.
 @y
 After you finish the setup, users sign in to Docker services with their
 company email address. When
-[Just-in-Time provisioning](manuals/security/provisioning/just-in-time.md)
+[Just-in-Time provisioning](/manuals/security/provisioning/just-in-time.md)
 is turned on, which is the default for an SSO connection, Docker adds each
 user to your organization and team on first sign-in.
 @z
@@ -221,6 +233,6 @@ user to your organization and team on first sign-in.
 - [Troubleshoot SSO issues](troubleshoot-sso.md).
 @y
 - Start [configuring SSO](connect.md).
-- Read the [FAQs](manuals/faqs/security.md).
+- Read the [FAQs](/manuals/faqs/security.md).
 - [Troubleshoot SSO issues](troubleshoot-sso.md).
 @z

@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Manage a Docker account
 linkTitle: Manage
@@ -119,10 +117,18 @@ single sign-on (SSO) or System for Cross-domain Identity Management
 
 @x
 If your account uses single sign-on (SSO), contact your administrator to
-change your password.
+change your password. Your identity provider controls SSO passwords.
 @y
 If your account uses single sign-on (SSO), contact your administrator to
-change your password.
+change your password. Your identity provider controls SSO passwords.
+@z
+
+@x
+Your new password must meet the
+[password requirements](create-account.md#password-requirements).
+@y
+Your new password must meet the
+[password requirements](create-account.md#password-requirements).
 @z
 
 @x
@@ -152,9 +158,9 @@ and
 [update your two-factor authentication](/manuals/security/authentication/2fa/manage.md#disable-two-factor-authentication).
 @y
 You can also
-[update or delete personal access tokens](manuals/security/access-tokens/personal-access-tokens.md#update-or-delete)
+[update or delete personal access tokens](/manuals/security/access-tokens/personal-access-tokens.md#update-or-delete)
 and
-[update your two-factor authentication](manuals/security/authentication/2fa/manage.md#disable-two-factor-authentication).
+[update your two-factor authentication](/manuals/security/authentication/2fa/manage.md#disable-two-factor-authentication).
 @z
 
 @x
@@ -284,7 +290,7 @@ documentation:
 - [Create and manage personal access tokens](/manuals/security/access-tokens/personal-access-tokens.md)
 - [Convert a Docker account to an organization](/manuals/accounts/organization/setup/convert-account.md)
 @y
-- [Manage two-factor authentication](manuals/security/authentication/2fa/manage.md)
-- [Create and manage personal access tokens](manuals/security/access-tokens/personal-access-tokens.md)
-- [Convert a Docker account to an organization](manuals/accounts/organization/setup/convert-account.md)
+- [Manage two-factor authentication](/manuals/security/authentication/2fa/manage.md)
+- [Create and manage personal access tokens](/manuals/security/access-tokens/personal-access-tokens.md)
+- [Convert a Docker account to an organization](/manuals/accounts/organization/setup/convert-account.md)
 @z

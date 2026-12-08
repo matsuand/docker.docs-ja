@@ -1,20 +1,58 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: FAQ
+weight: 140
+description: Frequently asked questions about Docker Sandboxes.
 @y
 title: FAQ
+weight: 140
+description: Frequently asked questions about Docker Sandboxes.
 @z
 
 @x
-description: Frequently asked questions about Docker Sandboxes.
-keywords: docker sandboxes, sbx, faq, sign in, telemetry, clipboard, image paste, pricing, commercial use, allowlist, firewall, domains, proxy
+keywords:
+  - docker sandboxes
+  - sbx
+  - faq
+  - sign in
+  - telemetry
+  - clipboard
+  - image paste
+  - pricing
+  - commercial use
+  - allowlist
+  - firewall
+  - domains
+  - proxy
 @y
-description: Frequently asked questions about Docker Sandboxes.
-keywords: docker sandboxes, sbx, faq, sign in, telemetry, clipboard, image paste, pricing, commercial use, allowlist, firewall, domains, proxy
+keywords:
+  - docker sandboxes
+  - sbx
+  - faq
+  - sign in
+  - telemetry
+  - clipboard
+  - image paste
+  - pricing
+  - commercial use
+  - allowlist
+  - firewall
+  - domains
+  - proxy
+@z
+
+@x
+schema:
+  type: FAQPage
+  name: Docker Sandboxes FAQ
+  about: sandboxes
+@y
+schema:
+  type: FAQPage
+  name: Docker Sandboxes FAQ
+  about: sandboxes
 @z
 
 @x
@@ -28,9 +66,9 @@ adapting those workflows to the cloud.
 @z
 
 @x
-## Is Docker Sandboxes free? Can I use it commercially?
+{{% question title="Is Docker Sandboxes free? Can I use it commercially?" %}}
 @y
-## Is Docker Sandboxes free? Can I use it commercially?
+{{% question title="Is Docker Sandboxes free? Can I use it commercially?" %}}
 @z
 
 @x
@@ -41,7 +79,7 @@ Model-provider charges are separate from sandbox compute.
 @y
 The `sbx` CLI and local sandbox compute are free to use, including for
 commercial and professional work. Cloud sandbox compute uses a
-[pay-as-you-go subscription](manuals/agentic-platform/signup.md#billing).
+[pay-as-you-go subscription](/manuals/agentic-platform/signup.md#billing).
 Model-provider charges are separate from sandbox compute.
 @z
 
@@ -66,9 +104,15 @@ to get started.
 @z
 
 @x
-## Why do I need to sign in?
+{{% /question %}}
 @y
-## Why do I need to sign in?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why do I need to sign in?" %}}
+@y
+{{% question title="Why do I need to sign in?" %}}
 @z
 
 @x
@@ -108,9 +152,15 @@ Your Docker account email is only used for authentication, not marketing.
 @z
 
 @x
-## Can I enforce sandbox policies across my organization?
+{{% /question %}}
 @y
-## Can I enforce sandbox policies across my organization?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I enforce sandbox policies across my organization?" %}}
+@y
+{{% question title="Can I enforce sandbox policies across my organization?" %}}
 @z
 
 @x
@@ -150,9 +200,15 @@ See [Cloud network policy](cloud/network-policy.md) for cloud controls.
 @z
 
 @x
-## Which domains do I need to allow for Docker Sandboxes to work?
+{{% /question %}}
 @y
-## Which domains do I need to allow for Docker Sandboxes to work?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Which domains do I need to allow for Docker Sandboxes to work?" %}}
+@y
+{{% question title="Which domains do I need to allow for Docker Sandboxes to work?" %}}
 @z
 
 @x
@@ -194,9 +250,15 @@ Cloud operations also connect to `https://api.sandboxes-cloud.docker.com`.
 @z
 
 @x
-## Does the CLI collect telemetry?
+{{% /question %}}
 @y
-## Does the CLI collect telemetry?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Does the CLI collect telemetry?" %}}
+@y
+{{% question title="Does the CLI collect telemetry?" %}}
 @z
 
 @x
@@ -278,9 +340,15 @@ $ export SBX_NO_TELEMETRY=1
 @z
 
 @x
-## How do I set custom environment variables inside a sandbox?
+{{% /question %}}
 @y
-## How do I set custom environment variables inside a sandbox?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How do I set custom environment variables inside a sandbox?" %}}
+@y
+{{% question title="How do I set custom environment variables inside a sandbox?" %}}
 @z
 
 @x
@@ -310,9 +378,15 @@ the sandbox, to pick up the new value.
 @z
 
 @x
-## Why do agents run without approval prompts?
+{{% /question %}}
 @y
-## Why do agents run without approval prompts?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why do agents run without approval prompts?" %}}
+@y
+{{% question title="Why do agents run without approval prompts?" %}}
 @z
 
 @x
@@ -352,13 +426,19 @@ or in your workload's Dockerfile. See
 To make approval prompts the default for every session, set the launch command
 in an [environment file](configuration/environment-files.md#set-the-launch-command)
 or in your workload's Dockerfile. See
-[Build an agent kit](manuals/ai/sandboxes/customize/author/build-an-agent.md).
+[Build an agent kit](/manuals/ai/sandboxes/customize/author/build-an-agent.md).
 @z
 
 @x
-## How do I know if my agent is running in a sandbox?
+{{% /question %}}
 @y
-## How do I know if my agent is running in a sandbox?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How do I know if my agent is running in a sandbox?" %}}
+@y
+{{% question title="How do I know if my agent is running in a sandbox?" %}}
 @z
 
 @x
@@ -382,9 +462,15 @@ in-progress task:
 @z
 
 @x
-## Why doesn't the sandbox use my user-level agent configuration?
+{{% /question %}}
 @y
-## Why doesn't the sandbox use my user-level agent configuration?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why doesn't the sandbox use my user-level agent configuration?" %}}
+@y
+{{% question title="Why doesn't the sandbox use my user-level agent configuration?" %}}
 @z
 
 @x
@@ -426,9 +512,15 @@ to host paths because a sandboxed agent can't follow them outside the sandbox.
 @z
 
 @x
-## Can I paste images into an agent?
+{{% /question %}}
 @y
-## Can I paste images into an agent?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I paste images into an agent?" %}}
+@y
+{{% question title="Can I paste images into an agent?" %}}
 @z
 
 @x
@@ -508,9 +600,15 @@ $ sbx settings set clipboard.imagePaste false
 @z
 
 @x
-## Which storage paths are used when running as root?
+{{% /question %}}
 @y
-## Which storage paths are used when running as root?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Which storage paths are used when running as root?" %}}
+@y
+{{% question title="Which storage paths are used when running as root?" %}}
 @z
 
 @x
@@ -538,9 +636,15 @@ custom storage data is left untouched.
 @z
 
 @x
-## Can I use Docker Sandboxes on headless Linux?
+{{% /question %}}
 @y
-## Can I use Docker Sandboxes on headless Linux?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I use Docker Sandboxes on headless Linux?" %}}
+@y
+{{% question title="Can I use Docker Sandboxes on headless Linux?" %}}
 @z
 
 @x
@@ -565,4 +669,10 @@ To keep secrets in a keyring instead, run a Secret Service on the host before
 storing them: install `gnome-keyring` and start `dbus-run-session`, or run the
 keyring daemon under a login session that unlocks it. Once a working Secret
 Service is available, `sbx` stores new secrets in the keychain again.
+@z
+
+@x
+{{% /question %}}
+@y
+{{% /question %}}
 @z

@@ -11,10 +11,10 @@ title: Troubleshooting
 
 @x
 description: Resolve common issues when using Docker Sandboxes.
-keywords: docker sandboxes, sbx, troubleshooting, diagnostics, reset, network policy, git, ssh
+keywords: docker sandboxes, sbx, troubleshooting, diagnostics, reset, network policy, dns, git, ssh
 @y
 description: Resolve common issues when using Docker Sandboxes.
-keywords: docker sandboxes, sbx, troubleshooting, diagnostics, reset, network policy, git, ssh
+keywords: docker sandboxes, sbx, troubleshooting, diagnostics, reset, network policy, dns, git, ssh
 @z
 
 @x
@@ -775,6 +775,148 @@ $ git clone https://github.com/owner/repo.git
 ```console
 $ git clone https://github.com/owner/repo.git
 ```
+@z
+
+@x
+## Short hostnames don't resolve
+@y
+## Short hostnames don't resolve
+@z
+
+@x
+If a short hostname such as `myhost` resolves on your host but not inside a
+sandbox, the sandbox isn't using your host's DNS search domains. License
+managers such as FlexLM can hit this when a license server returns an
+unqualified hostname.
+@y
+If a short hostname such as `myhost` resolves on your host but not inside a
+sandbox, the sandbox isn't using your host's DNS search domains. License
+managers such as FlexLM can hit this when a license server returns an
+unqualified hostname.
+@z
+
+@x
+The sandbox's `/etc/resolv.conf` is read-only and lists only the sandbox's own
+search domain. For a short name, the resolver tries that domain first, then the
+name on its own. The sandbox checks every DNS lookup against your network
+policy, so unless the policy allows the bare name, the lookup is blocked.
+`sbx policy log` lists the short name as a blocked host.
+@y
+The sandbox's `/etc/resolv.conf` is read-only and lists only the sandbox's own
+search domain. For a short name, the resolver tries that domain first, then the
+name on its own. The sandbox checks every DNS lookup against your network
+policy, so unless the policy allows the bare name, the lookup is blocked.
+`sbx policy log` lists the short name as a blocked host.
+@z
+
+@x
+To add your organization's domain to the search list:
+@y
+To add your organization's domain to the search list:
+@z
+
+@x
+1. Allow the full hostname. A rule without a port allows every port on that
+   host:
+@y
+1. Allow the full hostname. A rule without a port allows every port on that
+   host:
+@z
+
+@x
+   ```console
+   $ sbx policy allow network myhost.example.com
+   ```
+@y
+   ```console
+   $ sbx policy allow network myhost.example.com
+   ```
+@z
+
+@x
+2. Open a shell in the sandbox:
+@y
+2. Open a shell in the sandbox:
+@z
+
+@x
+   ```console
+   $ sbx exec -it <sandbox-name> bash
+   ```
+@y
+   ```console
+   $ sbx exec -it <sandbox-name> bash
+   ```
+@z
+
+@x
+3. Add a `LOCALDOMAIN` export to `/etc/sandbox-persistent.sh`, replacing
+   `example.com` with your domain:
+@y
+3. Add a `LOCALDOMAIN` export to `/etc/sandbox-persistent.sh`, replacing
+   `example.com` with your domain:
+@z
+
+@x
+   ```bash
+   cat >> /etc/sandbox-persistent.sh <<'EOF'
+   export LOCALDOMAIN="$(awk '$1 == "search" { $1 = ""; print }' /etc/resolv.conf) example.com"
+   EOF
+   ```
+@y
+   ```bash
+   cat >> /etc/sandbox-persistent.sh <<'EOF'
+   export LOCALDOMAIN="$(awk '$1 == "search" { $1 = ""; print }' /etc/resolv.conf) example.com"
+   EOF
+   ```
+@z
+
+@x
+   Bash reads this file at startup, so the agent and the programs it starts
+   see the variable. The line keeps the sandbox's own domain first, which the
+   sandbox needs to resolve its own hostname, and rebuilds the value each time
+   instead of appending to it.
+@y
+   Bash reads this file at startup, so the agent and the programs it starts
+   see the variable. The line keeps the sandbox's own domain first, which the
+   sandbox needs to resolve its own hostname, and rebuilds the value each time
+   instead of appending to it.
+@z
+
+@x
+4. Restart a running agent, or stop and start the sandbox, to pick up the
+   variable.
+@y
+4. Restart a running agent, or stop and start the sandbox, to pick up the
+   variable.
+@z
+
+@x
+This workaround has limits:
+@y
+This workaround has limits:
+@z
+
+@x
+- Only programs that use glibc's resolver read `LOCALDOMAIN`. Programs in
+  Alpine-based images and statically linked Go binaries ignore it.
+- Only processes started from Bash inherit the variable. A program run
+  directly with `sbx exec`, without a shell, doesn't.
+- The file belongs to the sandbox, so add the line again in each new sandbox.
+@y
+- Only programs that use glibc's resolver read `LOCALDOMAIN`. Programs in
+  Alpine-based images and statically linked Go binaries ignore it.
+- Only processes started from Bash inherit the variable. A program run
+  directly with `sbx exec`, without a shell, doesn't.
+- The file belongs to the sandbox, so add the line again in each new sandbox.
+@z
+
+@x
+If you can, configure the license server to return fully qualified
+hostnames instead.
+@y
+If you can, configure the license server to return fully qualified
+hostnames instead.
 @z
 
 @x

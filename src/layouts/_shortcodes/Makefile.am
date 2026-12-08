@@ -32,6 +32,8 @@ copyfiles = \
 	inline-image.html               \
 	inline-image.markdown.md        \
 	interactive-diagram.markdown.md \
+	question.html                   \
+	question.markdown.md            \
 	recipe-list.html                \
 	recipe-list.markdown.md         \
 	release-date.html               \

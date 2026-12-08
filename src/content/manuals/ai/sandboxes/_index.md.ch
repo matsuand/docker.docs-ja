@@ -1,16 +1,50 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
 title: Docker Sandboxes
 description: Run AI coding agents in isolated environments
-keywords: docker sandboxes, sbx, ai agents, sandboxed agents, microVM
 @y
 title: Docker Sandbox
 description: AI エージェントを隔離されたサンドボックス環境内で実行します。
-keywords: docker sandboxes, sbx, ai agents, sandboxed agents, microVM
+@z
+
+@x
+keywords:
+  - Docker Sandboxes
+  - sbx CLI
+  - AI coding agents
+  - microVM
+  - local sandboxes
+  - cloud sandboxes
+@y
+keywords:
+  - Docker Sandboxes
+  - sbx CLI
+  - AI coding agents
+  - microVM
+  - local sandboxes
+  - cloud sandboxes
+@z
+
+@x
+schema:
+  type: CollectionPage
+  about: sandboxes
+  article: true
+  itemList:
+    source: grid
+    name: Explore the docs
+@y
+schema:
+  type: CollectionPage
+  about: sandboxes
+  article: true
+  itemList:
+    source: grid
+    name: Explore the docs
 @z
 
 % grid:
@@ -165,7 +199,7 @@ Model-provider charges are separate.
 @y
 The `sbx` CLI and local sandbox compute are free to use, including for commercial
 work. Cloud compute uses a
-[pay-as-you-go subscription](manuals/agentic-platform/signup.md#billing).
+[pay-as-you-go subscription](/manuals/agentic-platform/signup.md#billing).
 Model-provider charges are separate.
 @z
 

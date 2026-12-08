@@ -178,9 +178,29 @@ No. This change affects Gordon in Docker Desktop, not Gordon on Docker Hub or Do
 @z
 
 @x
-Organization administrators can continue to control access to Gordon.
+No. Organization administrators can continue to control access to Gordon
+through Settings Management.
 @y
-Organization administrators can continue to control access to Gordon.
+No. Organization administrators can continue to control access to Gordon
+through Settings Management.
+@z
+
+@x
+For Docker Business organizations, Gordon in Docker Desktop and the CLI is
+disabled by default. Access requires Docker Support to activate Gordon and an
+organization administrator to enable it through Settings Management. See the [Gordon
+prerequisites](/manuals/ai/gordon/_index.md#prerequisites).
+@y
+For Docker Business organizations, Gordon in Docker Desktop and the CLI is
+disabled by default. Access requires Docker Support to activate Gordon and an
+organization administrator to enable it through Settings Management. See the [Gordon
+prerequisites](/manuals/ai/gordon/_index.md#prerequisites).
+@z
+
+@x
+These controls do not disable Gordon on Docker Hub or Docker Docs.
+@y
+These controls do not disable Gordon on Docker Hub or Docker Docs.
 @z
 
 @x

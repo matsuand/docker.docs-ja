@@ -5,17 +5,21 @@
 command: docker pass run
 short: Run a command with `se://` environment references resolved.
 long: |-
-    Scans the current environment (plus any `--env-file` inputs) for variables
-    whose value is exactly `se://<ID|pattern>`. Each reference is resolved through the
-    secrets-engine daemon and the resolved value is passed to the child process.
+    Scans the current environment (plus any `--env-file` and `--env` inputs) for
+    variables whose value is exactly `se://<ID|pattern>`. Each reference is resolved
+    through the secrets-engine daemon and the resolved value is passed to the child
+    process. When several secrets match, the first match is used.
+    `--env` overrides `--env-file`; both override the process environment.
     The child inherits stdin, stdout, and stderr.
 @y
 command: docker pass run
 short: Run a command with `se://` environment references resolved.
 long: |-
-    Scans the current environment (plus any `--env-file` inputs) for variables
-    whose value is exactly `se://<ID|pattern>`. Each reference is resolved through the
-    secrets-engine daemon and the resolved value is passed to the child process.
+    Scans the current environment (plus any `--env-file` and `--env` inputs) for
+    variables whose value is exactly `se://<ID|pattern>`. Each reference is resolved
+    through the secrets-engine daemon and the resolved value is passed to the child
+    process. When several secrets match, the first match is used.
+    `--env` overrides `--env-file`; both override the process environment.
     The child inherits stdin, stdout, and stderr.
 @z
 
@@ -28,80 +32,48 @@ long: |-
 @x
     If any reference cannot be resolved, the command fails before the child is
     started and exits non-zero.
-usage: docker pass run -- CMD [ARGS...] [flags]
-pname: docker pass
-plink: docker_pass.yaml
-options:
-    - option: env-file
-      value_type: stringArray
-      default_value: '[]'
-      description: Read environment variables from a dotenv-formatted file. Repeatable; later files override earlier files and the process environment.
-      deprecated: false
-      hidden: false
-      experimental: false
-      experimentalcli: false
-      kubernetes: false
-      swarm: false
-deprecated: false
-hidden: false
-experimental: true
-experimentalcli: true
-kubernetes: false
-swarm: false
-examples: |-
-    ### Run a command with one secret in its environment:
 @y
     If any reference cannot be resolved, the command fails before the child is
     started and exits non-zero.
+@z
+
+@x
 usage: docker pass run -- CMD [ARGS...] [flags]
-pname: docker pass
-plink: docker_pass.yaml
-options:
-    - option: env-file
-      value_type: stringArray
-      default_value: '[]'
+@y
+usage: docker pass run -- CMD [ARGS...] [flags]
+@z
+
+% options:
+
+@x env
+      description: Set an environment variable as `KEY=VALUE`; the value may be an se:// reference. Repeatable; overrides --env-file and the process environment.
+@y
+      description: Set an environment variable as `KEY=VALUE`; the value may be an se:// reference. Repeatable; overrides --env-file and the process environment.
+@z
+
+@x env-file
       description: Read environment variables from a dotenv-formatted file. Repeatable; later files override earlier files and the process environment.
-      deprecated: false
-      hidden: false
-      experimental: false
-      experimentalcli: false
-      kubernetes: false
-      swarm: false
-deprecated: false
-hidden: false
-experimental: true
-experimentalcli: true
-kubernetes: false
-swarm: false
+@y
+      description: Read environment variables from a dotenv-formatted file. Repeatable; later files override earlier files and the process environment.
+@z
+
+@x
+examples: |-
+    ### Run a command with one secret in its environment:
+@y
 examples: |-
     ### Run a command with one secret in its environment:
 @z
 
-@x
-    ```console
-    $ SE_TOKEN=se://gh-token docker pass run -- gh repo list
-    ```
-@y
-    ```console
-    $ SE_TOKEN=se://gh-token docker pass run -- gh repo list
-    ```
-@z
+% snip command...
 
 @x
-    ### Multiple references:
+    ### Pass several secrets to a shell script, which reads them like any other variable:
 @y
-    ### Multiple references:
+    ### Pass several secrets to a shell script, which reads them like any other variable:
 @z
 
-@x
-    ```console
-    $ DB_PASSWORD=se://myapp/postgres/password API_KEY=se://myapp/anthropic/api-key docker pass run -- ./my-binary
-    ```
-@y
-    ```console
-    $ DB_PASSWORD=se://myapp/postgres/password API_KEY=se://myapp/anthropic/api-key docker pass run -- ./my-binary
-    ```
-@z
+% snip command...
 
 @x
     ### Resolve references from a dotenv file:
@@ -109,28 +81,36 @@ examples: |-
     ### Resolve references from a dotenv file:
 @z
 
-@x
-    ```console
-    $ docker pass run --env-file .env -- ./my-binary
-    ```
-@y
-    ```console
-    $ docker pass run --env-file .env -- ./my-binary
-    ```
-@z
+% snip command...
 
 @x
-    ### Multiple files (later overrides earlier; files override the process environment):
+    ### Inline shell (single quotes leave `$DB_PASSWORD` for the child shell to expand):
 @y
-    ### Multiple files (later overrides earlier; files override the process environment):
+    ### Inline shell (single quotes leave `$DB_PASSWORD` for the child shell to expand):
 @z
 
+% snip command...
+
 @x
-    ```console
-    $ docker pass run --env-file .env --env-file .env.local -- ./my-binary
-    ```
+    ### Wildcard pattern (the first matching secret is used):
 @y
-    ```console
-    $ docker pass run --env-file .env --env-file .env.local -- ./my-binary
-    ```
+    ### Wildcard pattern (the first matching secret is used):
 @z
+
+% snip command...
+
+@x
+    ### References already in the calling environment are resolved too:
+@y
+    ### References already in the calling environment are resolved too:
+@z
+
+% snip command...
+
+@x
+    ### Combine sources (`--env` overrides `--env-file`; later files override earlier ones; all override the process environment):
+@y
+    ### Combine sources (`--env` overrides `--env-file`; later files override earlier ones; all override the process environment):
+@z
+
+% snip command...
