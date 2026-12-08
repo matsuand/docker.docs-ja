@@ -3,7 +3,7 @@
 ##
 
 SUBDIRS = admonitions api-reference components markdown navigation \
-	reference-directory utils
+	reference-directory schema utils
 
 bases = \
 	ask-dock.html        \

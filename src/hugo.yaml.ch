@@ -27,10 +27,12 @@ locale: 'ja-JP'
 @x
 languages:
   en:
+    locale: en-US
     label: English
 @y
 languages:
   ja:
+    locale: ja-JP
     label: 日本語
 @z
 

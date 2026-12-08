@@ -5,161 +5,109 @@
 command: docker pass set
 short: Set a secret
 long: |-
-    Stores a secret in the local OS keychain. The secret value can be provided inline (`NAME=VALUE`) or piped via STDIN.
+    Stores a secret in the local OS keychain. Three ways to pass the value:
+      - `docker pass set NAME` prompts for it when standard input is a terminal.
+        Typed or pasted input is masked.
+      - `... | docker pass set NAME` or `docker pass set NAME < file` reads it
+        from standard input. Use this for scripts and for multi-line or binary
+        values.
+      - `docker pass set NAME=VALUE` sets it inline. Avoid this in an interactive
+        shell as the value ends up in your shell history.
 @y
 command: docker pass set
 short: Set a secret
 long: |-
-    Stores a secret in the local OS keychain. The secret value can be provided inline (`NAME=VALUE`) or piped via STDIN.
+    Stores a secret in the local OS keychain. Three ways to pass the value:
+      - `docker pass set NAME` prompts for it when standard input is a terminal.
+        Typed or pasted input is masked.
+      - `... | docker pass set NAME` or `docker pass set NAME < file` reads it
+        from standard input. Use this for scripts and for multi-line or binary
+        values.
+      - `docker pass set NAME=VALUE` sets it inline. Avoid this in an interactive
+        shell as the value ends up in your shell history.
 @z
 
 @x
-    Behavior when a secret with the same id already exists is platform-dependent:
-      - macOS (Keychain): the command fails with a duplicate-item error.
-      - Linux (Secret Service) and Windows (Credential Manager): the existing
-        value is silently overwritten.
+    Pass `--force` to overwrite an existing secret. Without it, macOS (Keychain)
+    refuses with a duplicate-item error, while Linux (Secret Service) and Windows
+    (Credential Manager) overwrite silently. The replacement is atomic except on
+    macOS, where the Keychain API deletes the old item before adding the new one.
 @y
-    Behavior when a secret with the same id already exists is platform-dependent:
-      - macOS (Keychain): the command fails with a duplicate-item error.
-      - Linux (Secret Service) and Windows (Credential Manager): the existing
-        value is silently overwritten.
+    Pass `--force` to overwrite an existing secret. Without it, macOS (Keychain)
+    refuses with a duplicate-item error, while Linux (Secret Service) and Windows
+    (Credential Manager) overwrite silently. The replacement is atomic except on
+    macOS, where the Keychain API deletes the old item before adding the new one.
 @z
 
 @x
-    Pass `--force` to overwrite an existing secret. On Linux and Windows the
-    replacement is performed atomically. On macOS the Keychain API requires
-    a delete-then-add sequence.
 usage: docker pass set id[=value] [flags]
-pname: docker pass
-plink: docker_pass.yaml
-options:
-    - option: force
-      shorthand: f
-      value_type: bool
-      default_value: "false"
-      description: Overwrite existing secret if it already exists
-      deprecated: false
-      hidden: false
-      experimental: false
-      experimentalcli: false
-      kubernetes: false
-      swarm: false
-    - option: metadata
-      value_type: stringArray
-      default_value: '[]'
-      description: Non-sensitive key=value metadata (repeatable)
-      deprecated: false
-      hidden: false
-      experimental: false
-      experimentalcli: false
-      kubernetes: false
-      swarm: false
-deprecated: false
-hidden: false
-experimental: false
-experimentalcli: false
-kubernetes: false
-swarm: false
-examples: |-
-    ### Set a secret:
 @y
-    Pass `--force` to overwrite an existing secret. On Linux and Windows the
-    replacement is performed atomically. On macOS the Keychain API requires
-    a delete-then-add sequence.
 usage: docker pass set id[=value] [flags]
-pname: docker pass
-plink: docker_pass.yaml
-options:
-    - option: force
-      shorthand: f
-      value_type: bool
-      default_value: "false"
+@z
+
+% options:
+
+@x force
       description: Overwrite existing secret if it already exists
-      deprecated: false
-      hidden: false
-      experimental: false
-      experimentalcli: false
-      kubernetes: false
-      swarm: false
-    - option: metadata
-      value_type: stringArray
-      default_value: '[]'
+@y
+      description: Overwrite existing secret if it already exists
+@z
+
+@x metadata
       description: Non-sensitive key=value metadata (repeatable)
-      deprecated: false
-      hidden: false
-      experimental: false
-      experimentalcli: false
-      kubernetes: false
-      swarm: false
-deprecated: false
-hidden: false
-experimental: false
-experimentalcli: false
-kubernetes: false
-swarm: false
+@y
+      description: Non-sensitive key=value metadata (repeatable)
+@z
+
+@x
 examples: |-
-    ### Set a secret:
+    ### Type or paste the value at the prompt:
+@y
+examples: |-
+    ### Type or paste the value at the prompt:
 @z
 
-@x
-    ```console
-    $ docker pass set POSTGRES_PASSWORD=my-secret-password
-    ```
-@y
-    ```console
-    $ docker pass set POSTGRES_PASSWORD=my-secret-password
-    ```
-@z
+% snip command...
 
 @x
-    ### Or pass the secret via STDIN:
+    ### Pipe the value from another command:
 @y
-    ### Or pass the secret via STDIN:
+    ### Pipe the value from another command:
 @z
 
-@x
-    ```console
-    $ echo my-secret-password > pwd.txt
-    $ cat pwd.txt | docker pass set POSTGRES_PASSWORD
-    ```
-@y
-    ```console
-    $ echo my-secret-password > pwd.txt
-    $ cat pwd.txt | docker pass set POSTGRES_PASSWORD
-    ```
-@z
+% snip command...
 
 @x
-    ### Set a secret with metadata:
+    ### Read a multi-line value from a file:
 @y
-    ### Set a secret with metadata:
+    ### Read a multi-line value from a file:
 @z
 
-@x
-    ```console
-    $ docker pass set POSTGRES_PASSWORD=my-secret-password --metadata owner=alice --metadata expiry=2027-03-01
-    ```
-@y
-    ```console
-    $ docker pass set POSTGRES_PASSWORD=my-secret-password --metadata owner=alice --metadata expiry=2027-03-01
-    ```
-@z
+% snip command...
 
 @x
-    ### Or pass a JSON payload with secret and metadata via STDIN:
+    ### Pass the value inline:
 @y
-    ### Or pass a JSON payload with secret and metadata via STDIN:
+    ### Pass the value inline:
 @z
 
+% snip command...
+
 @x
-    ```console
-    $ echo '{"secret":"my-secret-password","metadata":{"owner":"alice"}}' | docker pass set POSTGRES_PASSWORD
-    ```
+    ### Attach metadata:
 @y
-    ```console
-    $ echo '{"secret":"my-secret-password","metadata":{"owner":"alice"}}' | docker pass set POSTGRES_PASSWORD
-    ```
+    ### Attach metadata:
 @z
+
+% snip command...
+
+@x
+    ### Pipe value and metadata as JSON:
+@y
+    ### Pipe value and metadata as JSON:
+@z
+
+% snip command...
 
 @x
     ### Overwrite an existing secret:
@@ -167,12 +115,4 @@ examples: |-
     ### Overwrite an existing secret:
 @z
 
-@x
-    ```console
-    $ docker pass set POSTGRES_PASSWORD=new-secret-password --force
-    ```
-@y
-    ```console
-    $ docker pass set POSTGRES_PASSWORD=new-secret-password --force
-    ```
-@z
+% snip command...

@@ -248,15 +248,17 @@ changes = $(bases:=.ch) # change files
 transes = $(bases)      # translated files
 EXTRA_DIST = $(changes)
 copyfiles = \
-	markdown-links.mjs     \
-	moby-sync-release.sh   \
-	sbx-release-notes.py   \
-	sync-cli-docs.sh       \
-	sync-governance-api.sh \
-	sync-sandboxes-docs.py \
-	validate-whats-new.mjs \
-	vendor                 \
-	vendor-trident.mjs     \
+	markdown-links.mjs            \
+	moby-sync-release.sh          \
+	sbx-release-notes.py          \
+	sync-cli-docs.sh              \
+	sync-governance-api.sh        \
+	sync-kit-capabilities.py      \
+	sync-sandboxes-docs.py        \
+	test_sync_kit_capabilities.py \
+	validate-whats-new.mjs        \
+	vendor                        \
+	vendor-trident.mjs            \
 	verify-markdown.mjs
 
 copydirs = \

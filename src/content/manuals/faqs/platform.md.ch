@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Platform FAQs
 linkTitle: Platform
@@ -40,9 +38,33 @@ If you've discovered a security vulnerability in Docker, report it responsibly t
 @z
 
 @x
-Docker Hub locks out users after 10 failed sign-in attempts within 5 minutes. The lockout duration is 5 minutes. This policy applies to Docker Hub, Docker Desktop, and Docker Scout authentication.
+Docker Hub locks out users after 10 failed sign-in attempts within 5 minutes. The lockout lasts 5 minutes. It applies to Docker Hub, Docker Desktop, and Docker Scout sign-ins.
 @y
-Docker Hub locks out users after 10 failed sign-in attempts within 5 minutes. The lockout duration is 5 minutes. This policy applies to Docker Hub, Docker Desktop, and Docker Scout authentication.
+Docker Hub locks out users after 10 failed sign-in attempts within 5 minutes. The lockout lasts 5 minutes. It applies to Docker Hub, Docker Desktop, and Docker Scout sign-ins.
+@z
+
+@x
+### What are the password requirements for a Docker account?
+@y
+### What are the password requirements for a Docker account?
+@z
+
+@x
+Passwords must be 9 to 128 characters long and can't be the same as your username. Docker doesn't require specific character types or restrict reusing a previous password, but as a security best practice, don't reuse passwords. For details, see [Password requirements](/manuals/accounts/individual/create-account.md#password-requirements).
+@y
+Passwords must be 9 to 128 characters long and can't be the same as your username. Docker doesn't require specific character types or restrict reusing a previous password, but as a security best practice, don't reuse passwords. For details, see [Password requirements](/manuals/accounts/individual/create-account.md#password-requirements).
+@z
+
+@x
+### Do password requirements apply to SSO users?
+@y
+### Do password requirements apply to SSO users?
+@z
+
+@x
+No. Your identity provider controls the password policy for SSO sign-ins.
+@y
+No. Your identity provider controls the password policy for SSO sign-ins.
 @z
 
 @x
@@ -116,7 +138,7 @@ Docker activity logs are available for 90 days. You're responsible for exporting
 @x
 Yes, use the [Export Members](/manuals/accounts/organization/manage/members.md#export-members-csv-file) feature to export a CSV file containing your organization's users with role and team information.
 @y
-Yes, use the [Export Members](manuals/accounts/organization/manage/members.md#export-members-csv-file) feature to export a CSV file containing your organization's users with role and team information.
+Yes, use the [Export Members](/manuals/accounts/organization/manage/members.md#export-members-csv-file) feature to export a CSV file containing your organization's users with role and team information.
 @z
 
 @x
@@ -134,7 +156,7 @@ If SCIM isn't turned on, you must manually remove users from the organization. S
 @x
 For more information, see [Manage organization members](/manuals/accounts/organization/manage/members.md).
 @y
-For more information, see [Manage organization members](manuals/accounts/organization/manage/members.md).
+For more information, see [Manage organization members](/manuals/accounts/organization/manage/members.md).
 @z
 
 @x
@@ -146,7 +168,7 @@ For more information, see [Manage organization members](manuals/accounts/organiz
 @x
 For information about metadata stored by Docker Scout, see [Data handling](/manuals/scout/deep-dive/data-handling.md).
 @y
-For information about metadata stored by Docker Scout, see [Data handling](manuals/scout/deep-dive/data-handling.md).
+For information about metadata stored by Docker Scout, see [Data handling](/manuals/scout/deep-dive/data-handling.md).
 @z
 
 @x
@@ -170,7 +192,7 @@ Security vetting for extensions isn't implemented. Extensions aren't covered as 
 @x
 No direct setting exists to disable private repositories. However, [Registry Access Management](/manuals/desktop/enterprise/hardened-desktop/registry-access-management.md) lets administrators control which registries developers can access through Docker Desktop via Docker Home.
 @y
-No direct setting exists to disable private repositories. However, [Registry Access Management](manuals/desktop/enterprise/hardened-desktop/registry-access-management.md) lets administrators control which registries developers can access through Docker Desktop via Docker Home.
+No direct setting exists to disable private repositories. However, [Registry Access Management](/manuals/desktop/enterprise/hardened-desktop/registry-access-management.md) lets administrators control which registries developers can access through Docker Desktop via Docker Home.
 @z
 
 @x
@@ -294,7 +316,7 @@ Docker Desktop doesn't have a built-in mechanism for this, but you can use proce
 @x
 For enterprise environments, consider [Air-gapped containers](/manuals/desktop/enterprise/hardened-desktop/air-gapped-containers.md) which provide network access controls for containers.
 @y
-For enterprise environments, consider [Air-gapped containers](manuals/desktop/enterprise/hardened-desktop/air-gapped-containers.md) which provide network access controls for containers.
+For enterprise environments, consider [Air-gapped containers](/manuals/desktop/enterprise/hardened-desktop/air-gapped-containers.md) which provide network access controls for containers.
 @z
 
 @x

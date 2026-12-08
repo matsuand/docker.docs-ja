@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Gordon
 description:
@@ -114,6 +112,14 @@ your Docker environment.
 @z
 
 @x
+Settings Management controls for Gordon apply to Docker Desktop and the CLI.
+They do not disable Gordon on Docker Hub or Docker Docs.
+@y
+Settings Management controls for Gordon apply to Docker Desktop and the CLI.
+They do not disable Gordon on Docker Hub or Docker Docs.
+@z
+
+@x
 ## Get started
 @y
 ## Get started
@@ -141,9 +147,9 @@ Before you begin:
 
 @x
 > [!NOTE]
-> Gordon is enabled by default for signed-in Docker users. If your account
-> belongs to an organization with a Business subscription, access requires two
-> additional steps:
+> Gordon is enabled by default for signed-in Docker Personal, Pro, and Team
+> users. For accounts that belong to a Docker Business organization, Gordon in
+> Docker Desktop and the CLI is disabled by default. Access requires two steps:
 >
 > 1. Contact Docker Support to activate Gordon for your organization. Docker
 >    will confirm when activation is complete.
@@ -154,14 +160,14 @@ Before you begin:
 >    on Docker Desktop clients.
 @y
 > [!NOTE]
-> Gordon is enabled by default for signed-in Docker users. If your account
-> belongs to an organization with a Business subscription, access requires two
-> additional steps:
+> Gordon is enabled by default for signed-in Docker Personal, Pro, and Team
+> users. For accounts that belong to a Docker Business organization, Gordon in
+> Docker Desktop and the CLI is disabled by default. Access requires two steps:
 >
 > 1. Contact Docker Support to activate Gordon for your organization. Docker
 >    will confirm when activation is complete.
 > 2. Once confirmed, an organization administrator must turn on Gordon via
->    [Settings Management](manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md).
+>    [Settings Management](/manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md).
 >    Set **Enable Gordon** to **Enabled** or **Always enabled**. Ensure all
 >    Settings Management prerequisites are met for the setting to take effect
 >    on Docker Desktop clients.

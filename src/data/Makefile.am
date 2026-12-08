@@ -2,7 +2,7 @@
 ## This is part of Japanese translation version for Docker's Documantation.
 ##
 
-SUBDIRS = cli docsarchive navigation sbx_cli
+SUBDIRS = cli docsarchive navigation sbx_cli schema
 
 bases = \
 	api-reference.json           \
@@ -16,6 +16,12 @@ bases = \
 
 include $(top_srcdir)/build-aux/common.mk
 include $(top_srcdir)/build-aux/main.mk
+
+copyfiles = \
+	sandbox_kit_capabilities.json \
+	sandbox_kit_support.json
+
+include $(top_srcdir)/build-aux/copy.mk
 
 #.PHONY: all
 #all: api-reference.json

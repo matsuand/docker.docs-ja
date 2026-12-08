@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Settings reference
 linkTitle: Settings reference
@@ -18,7 +16,7 @@ keywords: docker desktop settings, configuration reference, admin controls, sett
 @x
 This reference documents Docker Desktop settings that administrators can configure using [Settings Management](/manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md). Use this page to understand which settings are available, their accepted values, platform compatibility, and which configuration methods apply.
 @y
-This reference documents Docker Desktop settings that administrators can configure using [Settings Management](manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md). Use this page to understand which settings are available, their accepted values, platform compatibility, and which configuration methods apply.
+This reference documents Docker Desktop settings that administrators can configure using [Settings Management](/manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md). Use this page to understand which settings are available, their accepted values, platform compatibility, and which configuration methods apply.
 @z
 
 @x
@@ -28,7 +26,7 @@ This reference documents Docker Desktop settings that administrators can configu
 @y
 > [!NOTE]
 >
-> This page only covers configurable settings for administrators who are deploying Docker Desktop to their organization. For the full list of Docker Desktop user-facing settings, see [Change settings](manuals/desktop/settings-and-maintenance/settings.md).
+> This page only covers configurable settings for administrators who are deploying Docker Desktop to their organization. For the full list of Docker Desktop user-facing settings, see [Change settings](/manuals/desktop/settings-and-maintenance/settings.md).
 @z
 
 @x
@@ -184,11 +182,21 @@ Allows Docker Desktop to automatically update components that do not require a r
 @x
 > [!IMPORTANT]
 >
-> Docker Business customers must set this to `"Enabled"` or `"Always Enabled"` in Docker Home. Setting to `"User Defined"` alone will not activate Gordon.
+> Gordon in Docker Desktop and the CLI is disabled by default for Docker Business
+> organizations. Before enabling this setting, contact Docker Support to activate
+> Gordon for your organization. After activation, set **Enable Gordon** to
+> **Enabled** or **Always enabled** in Docker Home. Leaving it **User-defined**
+> or having no Settings Management policy does not activate Gordon. See the
+> [Gordon prerequisites](/manuals/ai/gordon/_index.md#prerequisites).
 @y
 > [!IMPORTANT]
 >
-> Docker Business customers must set this to `"Enabled"` or `"Always Enabled"` in Docker Home. Setting to `"User Defined"` alone will not activate Gordon.
+> Gordon in Docker Desktop and the CLI is disabled by default for Docker Business
+> organizations. Before enabling this setting, contact Docker Support to activate
+> Gordon for your organization. After activation, set **Enable Gordon** to
+> **Enabled** or **Always enabled** in Docker Home. Leaving it **User-defined**
+> or having no Settings Management policy does not activate Gordon. See the
+> [Gordon prerequisites](/manuals/ai/gordon/_index.md#prerequisites).
 @z
 
 @x
@@ -824,7 +832,7 @@ Keeps image metadata current by indexing during idle time or after image operati
 > 1. In the Docker Home for your organization.
 > 2. On the user's system where Docker Desktop is installed.
 >
-> On the user's machine, configure the proxy either through the `admin-settings.json` file or by using installer flags during Docker Desktop installation. For detailed instructions, refer to the [installation guide](manuals/desktop/setup/install/windows-install.md#proxy-configuration).
+> On the user's machine, configure the proxy either through the `admin-settings.json` file or by using installer flags during Docker Desktop installation. For detailed instructions, refer to the [installation guide](/manuals/desktop/setup/install/windows-install.md#proxy-configuration).
 > 
 > This additional configuration is required because Docker Desktop must know which proxy server to use before it can complete user sign-in and retrieve organization settings from the Docker Home.
 @z
@@ -1070,7 +1078,7 @@ The [`proxy`](#proxy) setting governs Docker Desktop host-level traffic: the Des
 @x
 For more information, see [Air-gapped containers](/manuals/desktop/enterprise/hardened-desktop/air-gapped-containers.md).
 @y
-For more information, see [Air-gapped containers](manuals/desktop/enterprise/hardened-desktop/air-gapped-containers.md).
+For more information, see [Air-gapped containers](/manuals/desktop/enterprise/hardened-desktop/air-gapped-containers.md).
 @z
 
 @x
@@ -1448,7 +1456,7 @@ Controls whether users can access all Docker Desktop features that are in public
 @x
 Enables [Docker MCP Toolkit](/manuals/desktop/features/mcp-catalog-and-toolkit/_index.md) in Docker Desktop for AI model development workflows.
 @y
-Enables [Docker MCP Toolkit](manuals/desktop/features/mcp-catalog-and-toolkit/_index.md) in Docker Desktop for AI model development workflows.
+Enables [Docker MCP Toolkit](/manuals/desktop/features/mcp-catalog-and-toolkit/_index.md) in Docker Desktop for AI model development workflows.
 @z
 
 @x
@@ -1612,7 +1620,7 @@ Sets the default IP protocol used when Docker creates new networks.
 @x
 For more information, see [Networking](/manuals/desktop/features/networking.md#networking-mode-and-dns-behaviour-for-mac-and-windows).
 @y
-For more information, see [Networking](manuals/desktop/features/networking.md#networking-mode-and-dns-behaviour-for-mac-and-windows).
+For more information, see [Networking](/manuals/desktop/features/networking.md#networking-mode-and-dns-behaviour-for-mac-and-windows).
 @z
 
 @x
@@ -1648,7 +1656,7 @@ Filters unsupported DNS record types to improve reliability in environments wher
 @x
 For more information, see [Networking](/manuals/desktop/features/networking.md#networking-mode-and-dns-behaviour-for-mac-and-windows).
 @y
-For more information, see [Networking](manuals/desktop/features/networking.md#networking-mode-and-dns-behaviour-for-mac-and-windows).
+For more information, see [Networking](/manuals/desktop/features/networking.md#networking-mode-and-dns-behaviour-for-mac-and-windows).
 @z
 
 @x
@@ -1696,7 +1704,7 @@ Specify how port bindings are handled for new containers.
 @x
 Controls [Docker Offload v1](/manuals/offload/v1/_index.md) availability. When enabled, users see the Docker Offload toggle in the Docker Desktop header.
 @y
-Controls [Docker Offload v1](manuals/offload/v1/_index.md) availability. When enabled, users see the Docker Offload toggle in the Docker Desktop header.
+Controls [Docker Offload v1](/manuals/offload/v1/_index.md) availability. When enabled, users see the Docker Offload toggle in the Docker Desktop header.
 @z
 
 @x

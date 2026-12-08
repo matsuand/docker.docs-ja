@@ -1,0 +1,30 @@
+%This is the change file for the original Docker's Documentation file.
+%This is part of Japanese translation version for Docker's Documantation.
+
+@x
+organization:
+  id: https://www.docker.com/#organization
+  name: Docker
+  url: https://www.docker.com/
+  sameAs:
+    - https://x.com/docker
+    - https://www.linkedin.com/company/docker
+    - https://github.com/docker
+    - https://www.instagram.com/dockerinc/
+    - https://www.youtube.com/user/dockerrun
+    - https://www.facebook.com/docker.run
+  logo: https://www.docker.com/app/uploads/brand/logo/docker-mark-ether.svg
+@y
+organization:
+  id: https://www.docker.com/#organization
+  name: Docker
+  url: https://www.docker.com/
+  sameAs:
+    - https://x.com/docker
+    - https://www.linkedin.com/company/docker
+    - https://github.com/docker
+    - https://www.instagram.com/dockerinc/
+    - https://www.youtube.com/user/dockerrun
+    - https://www.facebook.com/docker.run
+  logo: https://www.docker.com/app/uploads/brand/logo/docker-mark-ether.svg
+@z
