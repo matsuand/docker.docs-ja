@@ -6,9 +6,9 @@
   (dict "id" "api" "title" "APIs" "icon" "code")
   (dict "id" "formats" "title" "File formats and build checks" "icon" "file-text")
 @y
-  (dict "id" "cli" "title" "CLI references" "icon" "terminal")
-  (dict "id" "api" "title" "APIs" "icon" "code")
-  (dict "id" "formats" "title" "File formats and build checks" "icon" "file-text")
+  (dict "id" "cli" "title" "CLI リファレンス" "icon" "terminal")
+  (dict "id" "api" "title" "API" "icon" "code")
+  (dict "id" "formats" "title" "ファイルフォーマットとビルドチェック" "icon" "file-text")
 @z
 
 @x
