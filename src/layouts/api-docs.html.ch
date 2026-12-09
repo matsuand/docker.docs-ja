@@ -73,7 +73,7 @@
             change.
 @z
 
-@x
+@x l.62
           >API version
 @y
           >API バージョン
@@ -137,10 +137,16 @@
               Connecting to the {{ $api.title }} API
 @z
 
-@x
+@x l.142
         <h2>Operations</h2>
 @y
         <h2>Operations</h2>
+@z
+
+@x l.154
+            <a class="api-operation-row" href="{{ .url }}" data-api-filter-item
+@y
+            <a class="api-operation-row" href="__SUBDIR__{{ .url }}" data-api-filter-item
 @z
 
 @x
