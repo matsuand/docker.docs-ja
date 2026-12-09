@@ -232,6 +232,28 @@ allow is a ceiling that HTTP rules can carve into.
 @z
 
 @x
+These decisions apply to the hostname attributed to the connection. In local
+sandboxes, a denied host can still be reachable when it shares an IP address
+with an allowed host. See
+[Hostname blocking limitations](../local/network-rules.md#hostname-blocking-limitations).
+@y
+These decisions apply to the hostname attributed to the connection. In local
+sandboxes, a denied host can still be reachable when it shares an IP address
+with an allowed host. See
+[Hostname blocking limitations](../local/network-rules.md#hostname-blocking-limitations).
+@z
+
+@x
+Deny rules apply to connections. A deny rule doesn't always stop the sandbox
+from resolving the host's name. See
+[DNS resolution and deny rules](../local/network-rules.md#dns-resolution-and-deny-rules).
+@y
+Deny rules apply to connections. A deny rule doesn't always stop the sandbox
+from resolving the host's name. See
+[DNS resolution and deny rules](../local/network-rules.md#dns-resolution-and-deny-rules).
+@z
+
+@x
 When a rule requires an HTTP decision, the sandbox HTTP proxy
 evaluates each request separately instead of deciding once per connection.
 @y

@@ -352,6 +352,14 @@ Docker Offload:
 @z
 
 @x
+Docker Offload plugin:
+  subscription: [Docker Agentic Platform]
+@y
+Docker Offload plugin:
+  subscription: [Docker Agentic Platform]
+@z
+
+@x
 Docker Offload v1:
   subscription: [Docker Offload and Docker Teams or Business subscription]
   requires: Docker Desktop

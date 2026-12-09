@@ -34,15 +34,15 @@ info:
 @z
 
 @x
-    Send an Organization Access Token (OAT) with the **View audit logs**
-    permission as the bearer token. Personal Access Tokens (PATs) and Docker
-    account session tokens aren't supported. The organization in the request
-    path must match the organization associated with the OAT.
+    Exchange an organization access token (OAT) with the **View audit logs**
+    permission for a short-lived JWT. Use the JWT as the bearer token. The
+    organization in the request path must match the organization associated
+    with the OAT.
 @y
-    Send an Organization Access Token (OAT) with the **View audit logs**
-    permission as the bearer token. Personal Access Tokens (PATs) and Docker
-    account session tokens aren't supported. The organization in the request
-    path must match the organization associated with the OAT.
+    Exchange an organization access token (OAT) with the **View audit logs**
+    permission for a short-lived JWT. Use the JWT as the bearer token. The
+    organization in the request path must match the organization associated
+    with the OAT.
 @z
 
 @x
@@ -267,20 +267,24 @@ components:
     bearerAuth:
       type: http
       scheme: bearer
+      bearerFormat: JWT
       description: |
-        A raw Organization Access Token with the **View audit logs** permission.
-        Pass the OAT in the `Authorization: Bearer <OAT>` header. Don't exchange
-        the OAT for a Docker account session token. PATs aren't supported.
+        Exchange an OAT with **View audit logs** permission at
+        `POST https://hub.docker.com/v2/auth/token`. Send the organization name
+        as `identifier` and the OAT as `secret`. Pass the returned `access_token`
+        in the `Authorization: Bearer <JWT>` header.
 @y
 components:
   securitySchemes:
     bearerAuth:
       type: http
       scheme: bearer
+      bearerFormat: JWT
       description: |
-        A raw Organization Access Token with the **View audit logs** permission.
-        Pass the OAT in the `Authorization: Bearer <OAT>` header. Don't exchange
-        the OAT for a Docker account session token. PATs aren't supported.
+        Exchange an OAT with **View audit logs** permission at
+        `POST https://hub.docker.com/v2/auth/token`. Send the organization name
+        as `identifier` and the OAT as `secret`. Pass the returned `access_token`
+        in the `Authorization: Bearer <JWT>` header.
 @z
 
 @x
@@ -823,7 +827,7 @@ components:
 
 @x
     Unauthenticated:
-      description: Missing, malformed, invalid, or expired OAT.
+      description: Missing, malformed, invalid, or expired bearer token.
       content:
         application/json:
           schema:
@@ -834,7 +838,7 @@ components:
                 error: invalid or expired token
 @y
     Unauthenticated:
-      description: Missing, malformed, invalid, or expired OAT.
+      description: Missing, malformed, invalid, or expired bearer token.
       content:
         application/json:
           schema:
@@ -847,7 +851,9 @@ components:
 
 @x
     Forbidden:
-      description: The OAT lacks permission, lacks organization identity, or belongs to another organization.
+      description: |
+        The bearer token must identify the requested organization and come from
+        an OAT with the required permission.
       content:
         application/json:
           schema:
@@ -858,7 +864,9 @@ components:
                 error: insufficient permissions
 @y
     Forbidden:
-      description: The OAT lacks permission, lacks organization identity, or belongs to another organization.
+      description: |
+        The bearer token must identify the requested organization and come from
+        an OAT with the required permission.
       content:
         application/json:
           schema:

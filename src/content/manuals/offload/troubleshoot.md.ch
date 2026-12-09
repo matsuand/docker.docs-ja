@@ -32,7 +32,7 @@ Docker Offload requires:
 @z
 
 @x
-- Docker Desktop 4.97 or later
+- Docker Desktop 4.97 or later, or the [standalone plugin](install.md)
 - Authentication
 - An active internet connection
 - No restrictive proxy or firewall blocking traffic to Docker Cloud
@@ -40,7 +40,7 @@ Docker Offload requires:
 - **Enable Docker Offload** turned off, if the setting appears in Docker
   Desktop settings
 @y
-- Docker Desktop 4.97 or later
+- Docker Desktop 4.97 or later, or the [standalone plugin](install.md)
 - Authentication
 - An active internet connection
 - No restrictive proxy or firewall blocking traffic to Docker Cloud

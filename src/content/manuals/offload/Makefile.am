@@ -8,6 +8,7 @@ bases = \
 	_index.md        \
 	core-concepts.md \
 	feedback.md      \
+	install.md       \
 	optimize.md      \
 	quickstart.md    \
 	sandboxes.md     \

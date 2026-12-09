@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Configure sign-in enforcement
 linkTitle: Configure
@@ -37,7 +35,7 @@ users can authenticate successfully and then get signed out with a membership
 error that cites the value you configured.
 @y
 Every method below takes one or more
-[organization namespaces](manuals/accounts/organization/setup/_index.md#names-versus-namespaces),
+[organization namespaces](/manuals/accounts/organization/setup/_index.md#names-versus-namespaces),
 not organization display names. The namespace is the permanent identifier for
 the organization (for example, the first part of `namespace/image:tag`). Use
 lowercase letters only, with no spaces. If you enter the display name instead,
@@ -154,7 +152,7 @@ msiexec /i "DockerDesktop.msi" /quiet /norestart ALLOWEDORG="myorg1;myorg2"
 @x
 For more information, see [MSI installer](/manuals/desktop/enterprise/enterprise-deployment/msi-install-and-configure.md#configuration-options).
 @y
-For more information, see [MSI installer](manuals/desktop/enterprise/enterprise-deployment/msi-install-and-configure.md#configuration-options).
+For more information, see [MSI installer](/manuals/desktop/enterprise/enterprise-deployment/msi-install-and-configure.md#configuration-options).
 @z
 
 @x
@@ -255,15 +253,17 @@ The payload is a dictionary of key-values. Docker Desktop supports the following
 > [!IMPORTANT]
 >
 > `allowedOrgs` must be a `<string>`, not an `<array>`. Docker Desktop only reads
-> string values from a configuration profile, so an array is silently ignored and
-> no enforcement happens. This differs from the
+> string values from a configuration profile, so an array is ignored, no
+> enforcement happens, and Docker Desktop logs a warning. See
+> [Check `allowedOrgs` on Mac](#check-allowedorgs-on-mac). This differs from the
 > [`.plist` method](#mac-plist-file-method), which does use an array.
 @y
 > [!IMPORTANT]
 >
 > `allowedOrgs` must be a `<string>`, not an `<array>`. Docker Desktop only reads
-> string values from a configuration profile, so an array is silently ignored and
-> no enforcement happens. This differs from the
+> string values from a configuration profile, so an array is ignored, no
+> enforcement happens, and Docker Desktop logs a warning. See
+> [Check `allowedOrgs` on Mac](#check-allowedorgs-on-mac). This differs from the
 > [`.plist` method](#mac-plist-file-method), which does use an array.
 @z
 
@@ -886,7 +886,7 @@ This differs from the four methods above in two ways:
 @x
 If you use [Settings Management](/manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md), account for this when planning your rollout: developers who are signed out will be prompted to sign in as soon as the file reaches their machine and Docker Desktop restarts.
 @y
-If you use [Settings Management](manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md), account for this when planning your rollout: developers who are signed out will be prompted to sign in as soon as the file reaches their machine and Docker Desktop restarts.
+If you use [Settings Management](/manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md), account for this when planning your rollout: developers who are signed out will be prompted to sign in as soon as the file reaches their machine and Docker Desktop restarts.
 @z
 
 @x
@@ -912,7 +912,9 @@ If sign-in enforcement doesn't work:
   `ALLOWEDORG`, or `--allowed-org` to the organization namespace and restart
   Docker Desktop
 - Check for stray whitespace in the value. In the Windows registry key, put each
-  namespace on its own line rather than separating them with spaces or commas
+  organization on its own line rather than separating them with spaces or commas
+- On Mac, check that `allowedOrgs` has the type the method expects. See
+  [Check `allowedOrgs` on Mac](#check-allowedorgs-on-mac)
 - Check whether a higher-precedence method is in effect. See
   [Method precedence](#method-precedence)
 - Restart Docker Desktop or reboot the system. Docker Desktop doesn't pick up new
@@ -922,7 +924,7 @@ If sign-in enforcement doesn't work:
 @y
 - Verify file locations and permissions
 - Check that each value is your Docker Hub
-  [organization namespace](manuals/accounts/organization/setup/_index.md#names-versus-namespaces),
+  [organization namespace](/manuals/accounts/organization/setup/_index.md#names-versus-namespaces),
   not the organization display name. Namespaces use lowercase letters only and
   matching is case-sensitive, so a mismatch signs out every user
 - If users authenticate successfully and are then signed out with a membership
@@ -930,7 +932,9 @@ If sign-in enforcement doesn't work:
   `ALLOWEDORG`, or `--allowed-org` to the organization namespace and restart
   Docker Desktop
 - Check for stray whitespace in the value. In the Windows registry key, put each
-  namespace on its own line rather than separating them with spaces or commas
+  organization on its own line rather than separating them with spaces or commas
+- On Mac, check that `allowedOrgs` has the type the method expects. See
+  [Check `allowedOrgs` on Mac](#check-allowedorgs-on-mac)
 - Check whether a higher-precedence method is in effect. See
   [Method precedence](#method-precedence)
 - Restart Docker Desktop or reboot the system. Docker Desktop doesn't pick up new
@@ -945,4 +949,126 @@ that's expected. See [Impact on the Docker CLI](_index.md#impact-on-the-docker-c
 @y
 If enforcement works but developers report that the Docker CLI stopped working,
 that's expected. See [Impact on the Docker CLI](_index.md#impact-on-the-docker-cli).
+@z
+
+@x
+### Check `allowedOrgs` on Mac
+@y
+### Check `allowedOrgs` on Mac
+@z
+
+@x
+Use `defaults read-type` to check that `allowedOrgs` has the type the method
+expects, and `defaults read` to check its value. In `defaults read` output, an
+array is shown in parentheses and a string isn't.
+@y
+Use `defaults read-type` to check that `allowedOrgs` has the type the method
+expects, and `defaults read` to check its value. In `defaults read` output, an
+array is shown in parentheses and a string isn't.
+@z
+
+@x
+For the [configuration profiles method](#mac-configuration-profiles-method-recommended),
+`allowedOrgs` must be a string:
+@y
+For the [configuration profiles method](#mac-configuration-profiles-method-recommended),
+`allowedOrgs` must be a string:
+@z
+
+@x
+```console
+$ defaults read-type "/Library/Managed Preferences/com.docker.config" allowedOrgs
+Type is string
+$ defaults read "/Library/Managed Preferences/com.docker.config"
+{
+    allowedOrgs = "first_org;second_org";
+}
+```
+@y
+```console
+$ defaults read-type "/Library/Managed Preferences/com.docker.config" allowedOrgs
+Type is string
+$ defaults read "/Library/Managed Preferences/com.docker.config"
+{
+    allowedOrgs = "first_org;second_org";
+}
+```
+@z
+
+@x
+If the output shows `Type is array`, or the value is in parentheses, the profile
+wraps `allowedOrgs` in an `<array>` and Docker Desktop ignores it:
+@y
+If the output shows `Type is array`, or the value is in parentheses, the profile
+wraps `allowedOrgs` in an `<array>` and Docker Desktop ignores it:
+@z
+
+@x
+```console
+{
+    allowedOrgs =     (
+        "first_org;second_org"
+    );
+}
+```
+@y
+```console
+{
+    allowedOrgs =     (
+        "first_org;second_org"
+    );
+}
+```
+@z
+
+@x
+Docker Desktop also logs a warning to `com.docker.backend.log` in
+`~/Library/Containers/com.docker.docker/Data/log/host`:
+@y
+Docker Desktop also logs a warning to `com.docker.backend.log` in
+`~/Library/Containers/com.docker.docker/Data/log/host`:
+@z
+
+@x
+```text
+ignoring allowedOrgs from configuration profile: value must be a string of organizations separated by ";"
+```
+@y
+```text
+ignoring allowedOrgs from configuration profile: value must be a string of organizations separated by ";"
+```
+@z
+
+@x
+For the [plist file method](#mac-plist-file-method), `allowedOrgs` must be an
+array:
+@y
+For the [plist file method](#mac-plist-file-method), `allowedOrgs` must be an
+array:
+@z
+
+@x
+```console
+$ defaults read-type "/Library/Application Support/com.docker.docker/desktop.plist" allowedOrgs
+Type is array
+$ defaults read "/Library/Application Support/com.docker.docker/desktop.plist"
+{
+    allowedOrgs =     (
+        myorg1,
+        myorg2
+    );
+}
+```
+@y
+```console
+$ defaults read-type "/Library/Application Support/com.docker.docker/desktop.plist" allowedOrgs
+Type is array
+$ defaults read "/Library/Application Support/com.docker.docker/desktop.plist"
+{
+    allowedOrgs =     (
+        myorg1,
+        myorg2
+    );
+}
+```
 @z

@@ -32,6 +32,18 @@ keywords: build, cloud, cloud build, remote builder, offload
 @z
 
 @x
+- title: Install without Docker Desktop
+  description: Install the Docker Offload plugin on Linux, macOS, or Windows hosts that don't run Docker Desktop.
+  icon: download
+  link: /offload/install/
+@y
+- title: Docker Desktop を使わないインストール
+  description: Install the Docker Offload plugin on Linux, macOS, or Windows hosts that don't run Docker Desktop.
+  icon: download
+  link: __SUBDIR__/offload/install/
+@z
+
+@x
 - title: How Offload works
   description: Learn about Docker Offload and how it works.
   icon: info

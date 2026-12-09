@@ -80,6 +80,70 @@ $ sbx policy allow network "api.anthropic.com,*.npmjs.org,*.pypi.org"
 @z
 
 @x
+### Hostname blocking limitations
+@y
+### Hostname blocking limitations
+@z
+
+@x
+In local sandboxes, a denied host that shares an IP address with an allowed
+host can still be reached. Network rules match the hostname attributed to the
+connection, such as its TLS Server Name Indication (SNI) or HTTP `Host`, with
+these limitations:
+@y
+In local sandboxes, a denied host that shares an IP address with an allowed
+host can still be reached. Network rules match the hostname attributed to the
+connection, such as its TLS Server Name Indication (SNI) or HTTP `Host`, with
+these limitations:
+@z
+
+@x
+- On connections the proxy doesn't decrypt, the HTTP `Host` or `:authority`
+  inside the encrypted stream isn't checked.
+- On cleartext HTTP connections sent through a `CONNECT` tunnel or without
+  `HTTP_PROXY`, only the first request's `Host` is checked. Later requests on
+  the same connection aren't checked. This limitation doesn't apply to plain
+  HTTP sent to `HTTP_PROXY`.
+- When a connection names no host, an allowed hostname the sandbox resolved
+  to that address is used, even if another hostname resolved to the same
+  address is denied.
+@y
+- On connections the proxy doesn't decrypt, the HTTP `Host` or `:authority`
+  inside the encrypted stream isn't checked.
+- On cleartext HTTP connections sent through a `CONNECT` tunnel or without
+  `HTTP_PROXY`, only the first request's `Host` is checked. Later requests on
+  the same connection aren't checked. This limitation doesn't apply to plain
+  HTTP sent to `HTTP_PROXY`.
+- When a connection names no host, an allowed hostname the sandbox resolved
+  to that address is used, even if another hostname resolved to the same
+  address is denied.
+@z
+
+@x
+### DNS resolution and deny rules
+@y
+### DNS resolution and deny rules
+@z
+
+@x
+A deny rule blocks connections to a host. It doesn't always stop the sandbox
+from resolving the host's name. If an allow rule matches the name, the sandbox
+can resolve it. Broad allow rules, such as wildcards, are the most likely
+cause. Connections to the denied host stay blocked.
+@y
+A deny rule blocks connections to a host. It doesn't always stop the sandbox
+from resolving the host's name. If an allow rule matches the name, the sandbox
+can resolve it. Broad allow rules, such as wildcards, are the most likely
+cause. Connections to the denied host stay blocked.
+@z
+
+@x
+To prevent the sandbox from making DNS requests for a host name name, make sure no allow rule matches it.
+@y
+To prevent the sandbox from making DNS requests for a host name name, make sure no allow rule matches it.
+@z
+
+@x
 ## Allow or block a destination for one sandbox
 @y
 ## Allow or block a destination for one sandbox
@@ -203,6 +267,16 @@ Write the host without a scheme, such as `api.github.com` rather than
 `https://api.github.com`. It follows the same patterns as network rules and can
 include a port, but it must be a hostname. To match an IP address or a CIDR
 range, use a network rule without `--method` or `--path`.
+@z
+
+@x
+Paths and query parameter names and values ignore ASCII letter case. For
+examples and wildcard behavior, see
+[HTTP rules](../reference/network-rules.md#http-method-and-path).
+@y
+Paths and query parameter names and values ignore ASCII letter case. For
+examples and wildcard behavior, see
+[HTTP rules](../reference/network-rules.md#http-method-and-path).
 @z
 
 @x
@@ -491,6 +565,22 @@ $ sbx policy check network --protocol udp api.example.com:443
 $ sbx policy ls --protocol udp
 $ sbx policy check network --protocol udp api.example.com:443
 ```
+@z
+
+@x
+When UDP egress is disabled, each sandbox network records the first 20 distinct
+refused external UDP destinations in individual log entries. Further destinations
+share the `<further blocked attempts>` entry. Repeated attempts to one of the
+first 20 destinations still update that destination's count. The limit applies
+for the network's lifetime, and each network has its own limit. All these UDP
+attempts remain blocked.
+@y
+When UDP egress is disabled, each sandbox network records the first 20 distinct
+refused external UDP destinations in individual log entries. Further destinations
+share the `<further blocked attempts>` entry. Repeated attempts to one of the
+first 20 destinations still update that destination's count. The limit applies
+for the network's lifetime, and each network has its own limit. All these UDP
+attempts remain blocked.
 @z
 
 @x

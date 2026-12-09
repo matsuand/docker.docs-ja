@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
 title: Retrieve audit events with the API
@@ -52,7 +52,7 @@ Before you use the API, you need:
 - Cloud delivery turned on in [audit delivery settings](configure.md)
 - An organization access token (OAT) with the **View audit logs** permission
 @y
-- A Docker [AI Governance plan](manuals/subscription-billing/plans/ai-governance.md)
+- A Docker [AI Governance plan](/manuals/subscription-billing/plans/ai-governance.md)
 - Cloud delivery turned on in [audit delivery settings](configure.md)
 - An organization access token (OAT) with the **View audit logs** permission
 @z
@@ -98,31 +98,55 @@ For token expiration, rotation, and management instructions, see
 [Organization access tokens](/manuals/security/access-tokens/organization-access-tokens.md).
 @y
 For token expiration, rotation, and management instructions, see
-[Organization access tokens](manuals/security/access-tokens/organization-access-tokens.md).
+[Organization access tokens](/manuals/security/access-tokens/organization-access-tokens.md).
 @z
 
 @x
-Set variables for the examples:
+## Exchange the OAT for a bearer token
 @y
-Set variables for the examples:
+## Exchange the OAT for a bearer token
+@z
+
+@x
+Use the IAM [Create access token](/reference/api/hub/latest/operations/AuthCreateAccessToken/)
+endpoint to exchange the OAT for a short-lived JSON Web Token (JWT). Send your
+organization name as `identifier` and the OAT as `secret`.
+@y
+Use the IAM [Create access token](__SUBDIR__/reference/api/hub/latest/operations/AuthCreateAccessToken/)
+endpoint to exchange the OAT for a short-lived JSON Web Token (JWT). Send your
+organization name as `identifier` and the OAT as `secret`.
 @z
 
 @x
 ```bash
 ORG="<YOUR_ORGANIZATION_NAME>"
 OAT="<YOUR_ORGANIZATION_ACCESS_TOKEN>"
-```
 @y
 ```bash
 ORG="<YOUR_ORGANIZATION_NAME>"
 OAT="<YOUR_ORGANIZATION_ACCESS_TOKEN>"
+@z
+
+@x
+JWT=$(curl --fail --silent --show-error https://hub.docker.com/v2/auth/token \
+  --header "Content-Type: application/json" \
+  --data "{\"identifier\":\"$ORG\",\"secret\":\"$OAT\"}" | jq -er '.access_token')
+```
+@y
+JWT=$(curl --fail --silent --show-error https://hub.docker.com/v2/auth/token \
+  --header "Content-Type: application/json" \
+  --data "{\"identifier\":\"$ORG\",\"secret\":\"$OAT\"}" | jq -er '.access_token')
 ```
 @z
 
 @x
-Pass the raw OAT in the bearer header. Don't exchange it for another token.
+Use the returned `access_token` in the `Authorization: Bearer` header for each
+Audit Logs API request. The JWT expires after 10 minutes. Exchange the OAT
+again to get a fresh JWT.
 @y
-Pass the raw OAT in the bearer header. Don't exchange it for another token.
+Use the returned `access_token` in the `Authorization: Bearer` header for each
+Audit Logs API request. The JWT expires after 10 minutes. Exchange the OAT
+again to get a fresh JWT.
 @z
 
 @x
@@ -140,13 +164,13 @@ Request the first 25 events for your organization:
 @x
 ```console
 $ curl --get "https://api.docker.com/v2/auditlogs/governance/$ORG" \
-  --header "Authorization: Bearer $OAT" \
+  --header "Authorization: Bearer $JWT" \
   --data-urlencode "page_size=25" | jq .
 ```
 @y
 ```console
 $ curl --get "https://api.docker.com/v2/auditlogs/governance/$ORG" \
-  --header "Authorization: Bearer $OAT" \
+  --header "Authorization: Bearer $JWT" \
   --data-urlencode "page_size=25" | jq .
 ```
 @z
@@ -268,7 +292,7 @@ For example, retrieve denied network events from a time range:
 @x
 ```console
 $ curl --get "https://api.docker.com/v2/auditlogs/governance/$ORG" \
-  --header "Authorization: Bearer $OAT" \
+  --header "Authorization: Bearer $JWT" \
   --data-urlencode "decision=AUDIT_DECISION_DENY" \
   --data-urlencode "action_type=network_egress" \
   --data-urlencode "from=2026-08-01T00:00:00Z" \
@@ -277,7 +301,7 @@ $ curl --get "https://api.docker.com/v2/auditlogs/governance/$ORG" \
 @y
 ```console
 $ curl --get "https://api.docker.com/v2/auditlogs/governance/$ORG" \
-  --header "Authorization: Bearer $OAT" \
+  --header "Authorization: Bearer $JWT" \
   --data-urlencode "decision=AUDIT_DECISION_DENY" \
   --data-urlencode "action_type=network_egress" \
   --data-urlencode "from=2026-08-01T00:00:00Z" \
@@ -332,14 +356,14 @@ When `next_page_token` isn't empty, pass it unchanged as `page_token`:
 @x
 ```console
 $ curl --get "https://api.docker.com/v2/auditlogs/governance/$ORG" \
-  --header "Authorization: Bearer $OAT" \
+  --header "Authorization: Bearer $JWT" \
   --data-urlencode "page_size=25" \
   --data-urlencode "page_token=$NEXT_PAGE_TOKEN" | jq .
 ```
 @y
 ```console
 $ curl --get "https://api.docker.com/v2/auditlogs/governance/$ORG" \
-  --header "Authorization: Bearer $OAT" \
+  --header "Authorization: Bearer $JWT" \
   --data-urlencode "page_size=25" \
   --data-urlencode "page_token=$NEXT_PAGE_TOKEN" | jq .
 ```
