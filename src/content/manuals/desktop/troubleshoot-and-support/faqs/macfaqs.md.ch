@@ -1,24 +1,24 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 description: Frequently asked questions for Docker Desktop for Mac
 keywords: desktop, mac, faqs
 title: FAQs for Docker Desktop for Mac
 linkTitle: Mac
+tags: [FAQ]
 @y
 description: Frequently asked questions for Docker Desktop for Mac
 keywords: desktop, mac, faqs
 title: FAQs for Docker Desktop for Mac
 linkTitle: Mac
+tags: [FAQ]
 @z
 
 @x
-### What is HyperKit?
+{{% question title="What is HyperKit?" level="3" %}}
 @y
-### What is HyperKit?
+{{% question title="What is HyperKit?" level="3" %}}
 @z
 
 @x
@@ -40,9 +40,15 @@ configurations.
 @z
 
 @x
-### What is the benefit of HyperKit?
+{{% /question %}}
 @y
-### What is the benefit of HyperKit?
+{{% /question %}}
+@z
+
+@x
+{{% question title="What is the benefit of HyperKit?" level="3" %}}
+@y
+{{% question title="What is the benefit of HyperKit?" level="3" %}}
 @z
 
 @x
@@ -56,9 +62,15 @@ for third-party VM products such as Oracle VirtualBox or VMware Fusion.
 @z
 
 @x
-### Where does Docker Desktop store Linux containers and images? 
+{{% /question %}}
 @y
-### Where does Docker Desktop store Linux containers and images? 
+{{% /question %}}
+@z
+
+@x
+{{% question title="Where does Docker Desktop store Linux containers and images?" level="3" %}}
+@y
+{{% question title="Where does Docker Desktop store Linux containers and images?" level="3" %}}
 @z
 
 @x
@@ -310,9 +322,15 @@ When you reduce the maximum size, the current disk image file is deleted, and th
 @z
 
 @x
-### How do I add TLS certificates?
+{{% /question %}}
 @y
-### How do I add TLS certificates?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How do I add TLS certificates?" level="3" %}}
+@y
+{{% question title="How do I add TLS certificates?" level="3" %}}
 @z
 
 @x
@@ -551,6 +569,12 @@ in the Docker Engine topics.
 @y
 To learn more about how to install a CA root certificate for the registry and
 how to set the client TLS certificate for verification, see
-[Verify repository client with certificates](manuals/engine/security/certificates.md)
+[Verify repository client with certificates](/manuals/engine/security/certificates.md)
 in the Docker Engine topics.
+@z
+
+@x
+{{% /question %}}
+@y
+{{% /question %}}
 @z

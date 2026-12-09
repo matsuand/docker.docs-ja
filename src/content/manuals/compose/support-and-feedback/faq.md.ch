@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
 description: Answers to common questions about Docker Compose, including v1 vs v2, commands, shutdown behavior, and development setup.
@@ -16,9 +16,9 @@ linkTitle: FAQs
 @z
 
 @x
-### What is the difference between `docker compose` and `docker-compose`
+{{% question title="What is the difference between `docker compose` and `docker-compose`" level="3" %}}
 @y
-### What is the difference between `docker compose` and `docker-compose`
+{{% question title="What is the difference between `docker compose` and `docker-compose`" level="3" %}}
 @z
 
 @x
@@ -31,18 +31,30 @@ Version one of the Docker Compose command-line binary was first released in 2014
 Version two of the Docker Compose command-line binary was announced in 2020, is written in Go, and is invoked with `docker compose`. Compose v2 ignores the version top-level element in the compose.yaml file.
 @y
 Version two of the Docker Compose command-line binary was announced in 2020, is written in Go, and is invoked with `docker compose`. Compose v2 ignores the version top-level element in the compose.yaml file.
+@z
+
+@x
+Compose v5, released in 2025, uses the same `docker compose` command and is functionally identical to Compose v2. Its primary distinction is the introduction of an official [Go SDK](/manuals/compose/compose-sdk.md).
+@y
+Compose v5, released in 2025, uses the same `docker compose` command and is functionally identical to Compose v2. Its primary distinction is the introduction of an official [Go SDK](/manuals/compose/compose-sdk.md).
 @z
 
 @x
 For further information, see [History and development of Compose](/manuals/compose/intro/history.md).
 @y
-For further information, see [History and development of Compose](manuals/compose/intro/history.md).
+For further information, see [History and development of Compose](/manuals/compose/intro/history.md).
 @z
 
 @x
-### What's the difference between `up`, `run`, and `start`?
+{{% /question %}}
 @y
-### What's the difference between `up`, `run`, and `start`?
+{{% /question %}}
+@z
+
+@x
+{{% question title="What's the difference between `up`, `run`, and `start`?" level="3" %}}
+@y
+{{% question title="What's the difference between `up`, `run`, and `start`?" level="3" %}}
 @z
 
 @x
@@ -88,9 +100,15 @@ containers.
 @z
 
 @x
-### Why do my services take 10 seconds to recreate or stop?
+{{% /question %}}
 @y
-### Why do my services take 10 seconds to recreate or stop?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why do my services take 10 seconds to recreate or stop?" level="3" %}}
+@y
+{{% question title="Why do my services take 10 seconds to recreate or stop?" level="3" %}}
 @z
 
 @x
@@ -125,22 +143,18 @@ To fix this problem, try the following:
 
 @x
 - Make sure you're using the exec form of `CMD` and `ENTRYPOINT`
-in your Dockerfile.
+in your Dockerfile. For example, use `["program", "arg1", "arg2"]`
+instead of `"program arg1 arg2"`. Using the string form causes Docker to run
+your process using `bash` which doesn't handle signals properly. Compose
+always uses the JSON form, so don't worry if you override the command or
+entrypoint in your Compose file.
 @y
 - Make sure you're using the exec form of `CMD` and `ENTRYPOINT`
-in your Dockerfile.
-@z
-
-@x
-  For example use `["program", "arg1", "arg2"]` not `"program arg1 arg2"`.
-  Using the string form causes Docker to run your process using `bash` which
-  doesn't handle signals properly. Compose always uses the JSON form, so don't
-  worry if you override the command or entrypoint in your Compose file.
-@y
-  For example use `["program", "arg1", "arg2"]` not `"program arg1 arg2"`.
-  Using the string form causes Docker to run your process using `bash` which
-  doesn't handle signals properly. Compose always uses the JSON form, so don't
-  worry if you override the command or entrypoint in your Compose file.
+in your Dockerfile. For example, use `["program", "arg1", "arg2"]`
+instead of `"program arg1 arg2"`. Using the string form causes Docker to run
+your process using `bash` which doesn't handle signals properly. Compose
+always uses the JSON form, so don't worry if you override the command or
+entrypoint in your Compose file.
 @z
 
 @x
@@ -177,20 +191,26 @@ add an explicit signal handler for `SIGTERM`.
 - If you can't modify the application, wrap the application in a lightweight init
 system (like [s6](https://skarnet.org/software/s6/)) or a signal proxy (like
 [dumb-init](https://github.com/Yelp/dumb-init) or
-[tini](https://github.com/krallin/tini)).  Either of these wrappers takes care of
+[tini](https://github.com/krallin/tini)). Either of these wrappers takes care of
 handling `SIGTERM` properly.
 @y
 - If you can't modify the application, wrap the application in a lightweight init
 system (like [s6](https://skarnet.org/software/s6/)) or a signal proxy (like
 [dumb-init](https://github.com/Yelp/dumb-init) or
-[tini](https://github.com/krallin/tini)).  Either of these wrappers takes care of
+[tini](https://github.com/krallin/tini)). Either of these wrappers takes care of
 handling `SIGTERM` properly.
 @z
 
 @x
-### How do I run multiple copies of a Compose file on the same host?
+{{% /question %}}
 @y
-### How do I run multiple copies of a Compose file on the same host?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How do I run multiple copies of a Compose file on the same host?" level="3" %}}
+@y
+{{% question title="How do I run multiple copies of a Compose file on the same host?" level="3" %}}
 @z
 
 @x
@@ -202,13 +222,19 @@ or the [`COMPOSE_PROJECT_NAME` environment variable](/manuals/compose/how-tos/en
 Compose uses the project name to create unique identifiers for all of a
 project's containers and other resources. To run multiple copies of a project,
 set a custom project name using the `-p` command line option
-or the [`COMPOSE_PROJECT_NAME` environment variable](manuals/compose/how-tos/environment-variables/envvars.md#compose_project_name).
+or the [`COMPOSE_PROJECT_NAME` environment variable](/manuals/compose/how-tos/environment-variables/envvars.md#compose_project_name).
 @z
 
 @x
-### Can I use JSON instead of YAML for my Compose file?
+{{% /question %}}
 @y
-### Can I use JSON instead of YAML for my Compose file?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I use JSON instead of YAML for my Compose file?" level="3" %}}
+@y
+{{% question title="Can I use JSON instead of YAML for my Compose file?" level="3" %}}
 @z
 
 @x
@@ -232,19 +258,25 @@ $ docker compose -f compose.json up
 @z
 
 @x
-### Should I include my code with `COPY`/`ADD` or a volume?
+{{% /question %}}
 @y
-### Should I include my code with `COPY`/`ADD` or a volume?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Should I include my code with `COPY`/`ADD` or a volume?" level="3" %}}
+@y
+{{% question title="Should I include my code with `COPY`/`ADD` or a volume?" level="3" %}}
 @z
 
 @x
 You can add your code to the image using `COPY` or `ADD` directive in a
-`Dockerfile`.  This is useful if you need to relocate your code along with the
+`Dockerfile`. This is useful if you need to relocate your code along with the
 Docker image, for example when you're sending code to another environment
 (production, CI, etc).
 @y
 You can add your code to the image using `COPY` or `ADD` directive in a
-`Dockerfile`.  This is useful if you need to relocate your code along with the
+`Dockerfile`. This is useful if you need to relocate your code along with the
 Docker image, for example when you're sending code to another environment
 (production, CI, etc).
 @z
@@ -269,4 +301,10 @@ There may be cases where you want to use both. You can have the image
 include the code using a `COPY`, and use a `volume` in your Compose file to
 include the code from the host during development. The volume overrides
 the directory contents of the image.
+@z
+
+@x
+{{% /question %}}
+@y
+{{% /question %}}
 @z

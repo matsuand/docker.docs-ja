@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Enhanced Container Isolation FAQs
 linkTitle: FAQs
@@ -28,9 +26,9 @@ This page answers common questions about Enhanced Container Isolation (ECI) that
 @z
 
 @x
-## Do I need to change the way I use Docker when ECI is switched on?
+{{% question title="Do I need to change the way I use Docker when ECI is switched on?" %}}
 @y
-## Do I need to change the way I use Docker when ECI is switched on?
+{{% question title="Do I need to change the way I use Docker when ECI is switched on?" %}}
 @z
 
 @x
@@ -40,21 +38,33 @@ No. ECI works automatically in the background by creating more secure containers
 @z
 
 @x
-## Do all container workloads work well with ECI?
+{{% /question %}}
 @y
-## Do all container workloads work well with ECI?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Do all container workloads work well with ECI?" %}}
+@y
+{{% question title="Do all container workloads work well with ECI?" %}}
 @z
 
 @x
 Most container workloads run without issues when ECI is turned on. However, some advanced workloads that require specific kernel-level access may not work. For details about which workloads are affected, see [ECI limitations](/manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/limitations.md).
 @y
-Most container workloads run without issues when ECI is turned on. However, some advanced workloads that require specific kernel-level access may not work. For details about which workloads are affected, see [ECI limitations](manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/limitations.md).
+Most container workloads run without issues when ECI is turned on. However, some advanced workloads that require specific kernel-level access may not work. For details about which workloads are affected, see [ECI limitations](/manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/limitations.md).
 @z
 
 @x
-## Why not just restrict usage of the `--privileged` flag?
+{{% /question %}}
 @y
-## Why not just restrict usage of the `--privileged` flag?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why not just restrict usage of the `--privileged` flag?" %}}
+@y
+{{% question title="Why not just restrict usage of the `--privileged` flag?" %}}
 @z
 
 @x
@@ -64,9 +74,15 @@ Privileged containers serve legitimate purposes like Docker-in-Docker, Kubernete
 @z
 
 @x
-## Does ECI affect container performance?
+{{% /question %}}
 @y
-## Does ECI affect container performance?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Does ECI affect container performance?" %}}
+@y
+{{% question title="Does ECI affect container performance?" %}}
 @z
 
 @x
@@ -76,9 +92,15 @@ ECI has minimal impact on container performance. The only exception is container
 @z
 
 @x
-## Can I override the container runtime with ECI turned on?
+{{% /question %}}
 @y
-## Can I override the container runtime with ECI turned on?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I override the container runtime with ECI turned on?" %}}
+@y
+{{% question title="Can I override the container runtime with ECI turned on?" %}}
 @z
 
 @x
@@ -106,9 +128,15 @@ The `--runtime` flag is ignored to prevent users from bypassing ECI security by 
 @z
 
 @x
-## Does ECI protect containers created before turning it on?
+{{% /question %}}
 @y
-## Does ECI protect containers created before turning it on?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Does ECI protect containers created before turning it on?" %}}
+@y
+{{% question title="Does ECI protect containers created before turning it on?" %}}
 @z
 
 @x
@@ -132,13 +160,19 @@ $ docker rm $(docker ps -aq)
 @x
 For more details, see [Enable Enhanced Container Isolation](/manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/enable-eci.md).
 @y
-For more details, see [Enable Enhanced Container Isolation](manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/enable-eci.md).
+For more details, see [Enable Enhanced Container Isolation](/manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/enable-eci.md).
 @z
 
 @x
-## Which containers does ECI protect?
+{{% /question %}}
 @y
-## Which containers does ECI protect?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Which containers does ECI protect?" %}}
+@y
+{{% question title="Which containers does ECI protect?" %}}
 @z
 
 @x
@@ -194,13 +228,19 @@ ECI protection varies by container type and Docker Desktop version:
 @x
 For complete details, see [ECI limitations](/manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/limitations.md).
 @y
-For complete details, see [ECI limitations](manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/limitations.md).
+For complete details, see [ECI limitations](/manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/limitations.md).
 @z
 
 @x
-## Can I mount the Docker socket with ECI turned on?
+{{% /question %}}
 @y
-## Can I mount the Docker socket with ECI turned on?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I mount the Docker socket with ECI turned on?" %}}
+@y
+{{% question title="Can I mount the Docker socket with ECI turned on?" %}}
 @z
 
 @x
@@ -212,17 +252,29 @@ By default, no. ECI blocks Docker socket bind mounts for security. However, you 
 @x
 For configuration details, see [Configure Docker socket exceptions](/manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/config.md).
 @y
-For configuration details, see [Configure Docker socket exceptions](manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/config.md).
+For configuration details, see [Configure Docker socket exceptions](/manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/config.md).
 @z
 
 @x
-## What bind mounts does ECI restrict?
+{{% /question %}}
 @y
-## What bind mounts does ECI restrict?
+{{% /question %}}
+@z
+
+@x
+{{% question title="What bind mounts does ECI restrict?" %}}
+@y
+{{% question title="What bind mounts does ECI restrict?" %}}
 @z
 
 @x
 ECI restricts bind mounts of Docker Desktop VM directories but allows host directory mounts configured in Docker Desktop Settings.
 @y
 ECI restricts bind mounts of Docker Desktop VM directories but allows host directory mounts configured in Docker Desktop Settings.
+@z
+
+@x
+{{% /question %}}
+@y
+{{% /question %}}
 @z

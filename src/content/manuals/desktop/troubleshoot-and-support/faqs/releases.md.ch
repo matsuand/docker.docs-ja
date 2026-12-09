@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 description: Answers to common questions about Docker Desktop release frequency,
   supported versions, installing older versions, and download errors
@@ -10,6 +8,7 @@ keywords: desktop, mac, windows, faqs, releases, support, install, 403, version,
   older version, old version, previous version, downgrade
 title: FAQs on Docker Desktop releases
 linkTitle: Releases
+tags: [FAQ]
 @y
 description: Answers to common questions about Docker Desktop release frequency,
   supported versions, installing older versions, and download errors
@@ -17,12 +16,13 @@ keywords: desktop, mac, windows, faqs, releases, support, install, 403, version,
   older version, old version, previous version, downgrade
 title: FAQs on Docker Desktop releases
 linkTitle: Releases
+tags: [FAQ]
 @z
 
 @x
-### How often will new releases be?
+{{% question title="How often will new releases be?" level="3" %}}
 @y
-### How often will new releases be?
+{{% question title="How often will new releases be?" level="3" %}}
 @z
 
 @x
@@ -66,9 +66,15 @@ updates** in the Docker menu to get the latest version immediately.
 @z
 
 @x
-### How do I ensure that all users in my organization are using the same version?
+{{% /question %}}
 @y
-### How do I ensure that all users in my organization are using the same version?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How do I ensure that all users in my organization are using the same version?" level="3" %}}
+@y
+{{% question title="How do I ensure that all users in my organization are using the same version?" level="3" %}}
 @z
 
 @x
@@ -78,9 +84,15 @@ This is managed through your IT administrator's endpoint management software.
 @z
 
 @x
-### Which Docker Desktop versions are supported?
+{{% /question %}}
 @y
-### Which Docker Desktop versions are supported?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Which Docker Desktop versions are supported?" level="3" %}}
+@y
+{{% question title="Which Docker Desktop versions are supported?" level="3" %}}
 @z
 
 @x
@@ -116,7 +128,7 @@ Docker Support covers:
 @x
 For details, see [Supported versions](/manuals/support/_index.md#supported-versions).
 @y
-For details, see [Supported versions](manuals/support/_index.md#supported-versions).
+For details, see [Supported versions](/manuals/support/_index.md#supported-versions).
 @z
 
 @x
@@ -125,14 +137,20 @@ Docker recommends running the latest Docker Desktop release. See the
 download links.
 @y
 Docker recommends running the latest Docker Desktop release. See the
-[release notes](manuals/desktop/release-notes.md) for the latest version and
+[release notes](/manuals/desktop/release-notes.md) for the latest version and
 download links.
 @z
 
 @x
-### How do I install an older version?
+{{% /question %}}
 @y
-### How do I install an older version?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How do I install an older version?" level="3" %}}
+@y
+{{% question title="How do I install an older version?" level="3" %}}
 @z
 
 @x
@@ -144,7 +162,7 @@ Choose a version that still includes **Download Docker Desktop** links in the
 Installers are limited to the
 [six-month download window](#which-docker-desktop-versions-are-supported).
 Choose a version that still includes **Download Docker Desktop** links in the
-[release notes](manuals/desktop/release-notes.md).
+[release notes](/manuals/desktop/release-notes.md).
 @z
 
 @x
@@ -171,7 +189,7 @@ operating system.
    version.
 1. Install the version you downloaded:
 @y
-1. Open the [release notes](manuals/desktop/release-notes.md).
+1. Open the [release notes](/manuals/desktop/release-notes.md).
 1. Go to the version you want. Under the version heading and date, look for
    a **Download Docker Desktop** section with links for Windows, Mac, and
    Linux.
@@ -180,7 +198,7 @@ operating system.
    Desktop**.
 1. Download the installer for your platform.
 1. If a newer version of Docker Desktop is already installed,
-   [uninstall](manuals/desktop/uninstall.md) it before installing the older
+   [uninstall](/manuals/desktop/uninstall.md) it before installing the older
    version.
 1. Install the version you downloaded:
 @z
@@ -190,15 +208,21 @@ operating system.
    - [Install Docker Desktop on Mac](/manuals/desktop/setup/install/mac-install.md)
    - [Install Docker Desktop on Linux](/manuals/desktop/setup/install/linux/_index.md)
 @y
-   - [Install Docker Desktop on Windows](manuals/desktop/setup/install/windows-install.md)
-   - [Install Docker Desktop on Mac](manuals/desktop/setup/install/mac-install.md)
-   - [Install Docker Desktop on Linux](manuals/desktop/setup/install/linux/_index.md)
+   - [Install Docker Desktop on Windows](/manuals/desktop/setup/install/windows-install.md)
+   - [Install Docker Desktop on Mac](/manuals/desktop/setup/install/mac-install.md)
+   - [Install Docker Desktop on Linux](/manuals/desktop/setup/install/linux/_index.md)
 @z
 
 @x
-### Why do I get a 403 download error?
+{{% /question %}}
 @y
-### Why do I get a 403 download error?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why do I get a 403 download error?" level="3" %}}
+@y
+{{% question title="Why do I get a 403 download error?" level="3" %}}
 @z
 
 @x
@@ -222,5 +246,11 @@ Download a version that includes a **Download Docker Desktop** section in the
 [release notes](/manuals/desktop/release-notes.md).
 @y
 Download a version that includes a **Download Docker Desktop** section in the
-[release notes](manuals/desktop/release-notes.md).
+[release notes](/manuals/desktop/release-notes.md).
+@z
+
+@x
+{{% /question %}}
+@y
+{{% /question %}}
 @z

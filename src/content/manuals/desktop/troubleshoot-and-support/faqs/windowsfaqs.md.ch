@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 description: Frequently asked questions for Docker Desktop for Windows
 keywords: desktop, windows, faqs
@@ -18,9 +16,9 @@ tags: [FAQ]
 @z
 
 @x
-### Can I use VirtualBox alongside Docker Desktop?
+{{% question title="Can I use VirtualBox alongside Docker Desktop?" level="3" %}}
 @y
-### Can I use VirtualBox alongside Docker Desktop?
+{{% question title="Can I use VirtualBox alongside Docker Desktop?" level="3" %}}
 @z
 
 @x
@@ -30,9 +28,15 @@ Yes, you can run VirtualBox along with Docker Desktop if you have enabled the [W
 @z
 
 @x
-### Why is Windows 10 or Windows 11 required?
+{{% /question %}}
 @y
-### Why is Windows 10 or Windows 11 required?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why is Windows 10 or Windows 11 required?" level="3" %}}
+@y
+{{% question title="Why is Windows 10 or Windows 11 required?" level="3" %}}
 @z
 
 @x
@@ -42,9 +46,15 @@ Docker Desktop uses the Windows Hyper-V features. While older Windows versions h
 @z
 
 @x
-### Can I run Docker Desktop on Windows Server?
+{{% /question %}}
 @y
-### Can I run Docker Desktop on Windows Server?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I run Docker Desktop on Windows Server?" level="3" %}}
+@y
+{{% question title="Can I run Docker Desktop on Windows Server?" level="3" %}}
 @z
 
 @x
@@ -54,9 +64,15 @@ No, running Docker Desktop on Windows Server is not supported.
 @z
 
 @x
-### How do symlinks work on Windows?
+{{% /question %}}
 @y
-### How do symlinks work on Windows?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How do symlinks work on Windows?" level="3" %}}
+@y
+{{% question title="How do symlinks work on Windows?" level="3" %}}
 @z
 
 @x
@@ -72,9 +88,15 @@ The Windows native symlinks are visible within the containers as symlinks, where
 @z
 
 @x
-### File sharing with Kubernetes and WSL 2
+{{% /question %}}
 @y
-### File sharing with Kubernetes and WSL 2
+{{% /question %}}
+@z
+
+@x
+{{% question title="File sharing with Kubernetes and WSL 2" level="3" %}}
+@y
+{{% question title="File sharing with Kubernetes and WSL 2" level="3" %}}
 @z
 
 @x
@@ -86,9 +108,15 @@ See the [Stack Overflow post](https://stackoverflow.com/questions/67746843/clear
 @z
 
 @x
-### How do I add custom CA certificates?
+{{% /question %}}
 @y
-### How do I add custom CA certificates?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How do I add custom CA certificates?" level="3" %}}
+@y
+{{% question title="How do I add custom CA certificates?" level="3" %}}
 @z
 
 @x
@@ -121,14 +149,20 @@ To learn more about how to install a CA root certificate for the registry, see
 in the Docker Engine topics.
 @y
 To learn more about how to install a CA root certificate for the registry, see
-[Verify repository client with certificates](manuals/engine/security/certificates.md)
+[Verify repository client with certificates](/manuals/engine/security/certificates.md)
 in the Docker Engine topics.
 @z
 
 @x
-### How do I add client certificates?
+{{% /question %}}
 @y
-### How do I add client certificates?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How do I add client certificates?" level="3" %}}
+@y
+{{% question title="How do I add client certificates?" level="3" %}}
 @z
 
 @x
@@ -144,11 +178,11 @@ in `~/.docker/certs.d/<MyRegistry>:<Port>/client.cert` and
 @x
 When the Docker Desktop application starts, it copies the
 `~/.docker/certs.d` folder on your Windows system to the `/etc/docker/certs.d`
-directory inside the Docker Desktop Linux VM.
+directory inside the Docker Desktop Linux VM. 
 @y
 When the Docker Desktop application starts, it copies the
 `~/.docker/certs.d` folder on your Windows system to the `/etc/docker/certs.d`
-directory inside the Docker Desktop Linux VM.
+directory inside the Docker Desktop Linux VM. 
 @z
 
 @x
@@ -167,7 +201,7 @@ certificates. Commands like `docker run` that attempt to pull from the registry
 produce error messages on the command line, as well as on the registry.
 @y
 The registry cannot be listed as an insecure registry (see
-[Docker Daemon](manuals/desktop/settings-and-maintenance/settings.md#docker-engine)). Docker Desktop ignores
+[Docker Daemon](/manuals/desktop/settings-and-maintenance/settings.md#docker-engine)). Docker Desktop ignores
 certificates listed under insecure registries, and does not send client
 certificates. Commands like `docker run` that attempt to pull from the registry
 produce error messages on the command line, as well as on the registry.
@@ -179,6 +213,12 @@ To learn more about how to set the client TLS certificate for verification, see
 in the Docker Engine topics.
 @y
 To learn more about how to set the client TLS certificate for verification, see
-[Verify repository client with certificates](manuals/engine/security/certificates.md)
+[Verify repository client with certificates](/manuals/engine/security/certificates.md)
 in the Docker Engine topics.
+@z
+
+@x
+{{% /question %}}
+@y
+{{% /question %}}
 @z

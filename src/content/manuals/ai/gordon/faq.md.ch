@@ -18,9 +18,9 @@ keywords: gordon, paid plans, usage limits, subscription, faq
 @z
 
 @x
-### What is changing?
+{{% question title="What is changing?" level="3" %}}
 @y
-### What is changing?
+{{% question title="What is changing?" level="3" %}}
 @z
 
 @x
@@ -30,9 +30,15 @@ Docker is ending the Gordon Plus, Max, and Ultra paid plans. Gordon remains in D
 @z
 
 @x
-### When does it happen?
+{{% /question %}}
 @y
-### When does it happen?
+{{% /question %}}
+@z
+
+@x
+{{% question title="When does it happen?" level="3" %}}
+@y
+{{% question title="When does it happen?" level="3" %}}
 @z
 
 @x
@@ -42,9 +48,15 @@ New purchases of paid plans stop on November 30, 2026. Existing paid plans conti
 @z
 
 @x
-### Why is Docker doing this?
+{{% /question %}}
 @y
-### Why is Docker doing this?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why is Docker doing this?" level="3" %}}
+@y
+{{% question title="Why is Docker doing this?" level="3" %}}
 @z
 
 @x
@@ -54,15 +66,21 @@ Docker is focusing Gordon on helping you use Docker products and troubleshoot pr
 @z
 
 @x
+{{% /question %}}
+@y
+{{% /question %}}
+@z
+
+@x
 ## If you are a paid subscriber
 @y
 ## If you are a paid subscriber
 @z
 
 @x
-### Do I need to do anything?
+{{% question title="Do I need to do anything?" level="3" %}}
 @y
-### Do I need to do anything?
+{{% question title="Do I need to do anything?" level="3" %}}
 @z
 
 @x
@@ -72,9 +90,15 @@ No. Your plan remains active until May 31, 2027. On that date, your account auto
 @z
 
 @x
-### Will I be charged after May 31, 2027?
+{{% /question %}}
 @y
-### Will I be charged after May 31, 2027?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Will I be charged after May 31, 2027?" level="3" %}}
+@y
+{{% question title="Will I be charged after May 31, 2027?" level="3" %}}
 @z
 
 @x
@@ -84,9 +108,15 @@ No. Your plan does not renew after it ends, and there are no charges after the e
 @z
 
 @x
-### Will my limits change?
+{{% /question %}}
 @y
-### Will my limits change?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Will my limits change?" level="3" %}}
+@y
+{{% question title="Will my limits change?" level="3" %}}
 @z
 
 @x
@@ -96,9 +126,15 @@ Your limits remain unchanged until May 31, 2027. After that, standard usage limi
 @z
 
 @x
-### Will I be notified before my plan ends?
+{{% /question %}}
 @y
-### Will I be notified before my plan ends?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Will I be notified before my plan ends?" level="3" %}}
+@y
+{{% question title="Will I be notified before my plan ends?" level="3" %}}
 @z
 
 @x
@@ -112,15 +148,21 @@ Docker sends an email to confirm your new limit.
 @z
 
 @x
+{{% /question %}}
+@y
+{{% /question %}}
+@z
+
+@x
 ## If you use Gordon for free
 @y
 ## If you use Gordon for free
 @z
 
 @x
-### What changes for me?
+{{% question title="What changes for me?" level="3" %}}
 @y
-### What changes for me?
+{{% question title="What changes for me?" level="3" %}}
 @z
 
 @x
@@ -130,9 +172,15 @@ Gordon remains free to use. The paid tiers are being removed, leaving one free t
 @z
 
 @x
-### Is there a topic restriction?
+{{% /question %}}
 @y
-### Is there a topic restriction?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Is there a topic restriction?" level="3" %}}
+@y
+{{% question title="Is there a topic restriction?" level="3" %}}
 @z
 
 @x
@@ -142,9 +190,15 @@ No. Gordon is not restricted to Docker topics. Docker applies content and file-a
 @z
 
 @x
-### Does the `docker ai` command change?
+{{% /question %}}
 @y
-### Does the `docker ai` command change?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Does the `docker ai` command change?" level="3" %}}
+@y
+{{% question title="Does the `docker ai` command change?" level="3" %}}
 @z
 
 @x
@@ -154,9 +208,15 @@ No. The command remains available, with the same limit and at-limit message as D
 @z
 
 @x
-### Does Gordon on Docker Hub and in the docs work the same way?
+{{% /question %}}
 @y
-### Does Gordon on Docker Hub and in the docs work the same way?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Does Gordon on Docker Hub and in the docs work the same way?" level="3" %}}
+@y
+{{% question title="Does Gordon on Docker Hub and in the docs work the same way?" level="3" %}}
 @z
 
 @x
@@ -166,15 +226,21 @@ No. This change affects Gordon in Docker Desktop, not Gordon on Docker Hub or Do
 @z
 
 @x
+{{% /question %}}
+@y
+{{% /question %}}
+@z
+
+@x
 ## If you manage a Docker Business organization
 @y
 ## If you manage a Docker Business organization
 @z
 
 @x
-### Does admin control over Gordon change?
+{{% question title="Does admin control over Gordon change?" level="3" %}}
 @y
-### Does admin control over Gordon change?
+{{% question title="Does admin control over Gordon change?" level="3" %}}
 @z
 
 @x
@@ -204,19 +270,31 @@ These controls do not disable Gordon on Docker Hub or Docker Docs.
 @z
 
 @x
+{{% /question %}}
+@y
+{{% /question %}}
+@z
+
+@x
 ## Help
 @y
 ## Help
 @z
 
 @x
-### Where can I get help?
+{{% question title="Where can I get help?" level="3" %}}
 @y
-### Where can I get help?
+{{% question title="Where can I get help?" level="3" %}}
 @z
 
 @x
 Contact [Docker Support](https://www.docker.com/support/) and mention "Gordon plan change" so your question is routed correctly.
 @y
 Contact [Docker Support](https://www.docker.com/support/) and mention "Gordon plan change" so your question is routed correctly.
+@z
+
+@x
+{{% /question %}}
+@y
+{{% /question %}}
 @z

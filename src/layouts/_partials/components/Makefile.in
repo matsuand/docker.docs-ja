@@ -241,7 +241,8 @@ copyfiles = \
 	accordion.html \
 	badge.html     \
 	card.html      \
-	image.html
+	image.html     \
+	tabs.html
 
 thisdir = ${shell echo $(subdir) | sed -e "s|^src/||" -e "s|^src|\.|"}
 abs_thisdir = @abs_srcdir@

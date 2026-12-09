@@ -1,9 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-% snip 対応
-
 @x
 description: Frequently asked Docker Desktop questions for all platforms
 keywords: desktop, mac, windows, faqs
@@ -19,9 +16,9 @@ tags: [FAQ]
 @z
 
 @x
-### Can I use Docker Desktop offline?
+{{% question title="Can I use Docker Desktop offline?" level="3" %}}
 @y
-### Can I use Docker Desktop offline?
+{{% question title="Can I use Docker Desktop offline?" level="3" %}}
 @z
 
 @x
@@ -35,9 +32,15 @@ connection. Additionally, any functionality that requires you to sign in won't w
 @z
 
 @x
-### How do I connect to the remote Docker Engine API?
+{{% /question %}}
 @y
-### How do I connect to the remote Docker Engine API?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How do I connect to the remote Docker Engine API?" level="3" %}}
+@y
+{{% question title="How do I connect to the remote Docker Engine API?" level="3" %}}
 @z
 
 @x
@@ -81,13 +84,19 @@ Docker Desktop Windows users can connect to the Docker Engine through a **named 
 @x
 For details, see [Docker Engine API](/reference/api/engine/_index.md).
 @y
-For details, see [Docker Engine API](reference/api/engine/_index.md).
+For details, see [Docker Engine API](/reference/api/engine/_index.md).
 @z
 
 @x
-### How do I connect from a container to a service on the host?
+{{% /question %}}
 @y
-### How do I connect from a container to a service on the host?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How do I connect from a container to a service on the host?" level="3" %}}
+@y
+{{% question title="How do I connect from a container to a service on the host?" level="3" %}}
 @z
 
 @x
@@ -103,25 +112,37 @@ which resolves to the internal IP address used by the host.
 @x
 For more information and examples, see [how to connect from a container to a service on the host](/manuals/desktop/features/networking.md#connect-a-container-to-a-service-on-the-host).
 @y
-For more information and examples, see [how to connect from a container to a service on the host](manuals/desktop/features/networking.md#connect-a-container-to-a-service-on-the-host).
+For more information and examples, see [how to connect from a container to a service on the host](/manuals/desktop/features/networking.md#connect-a-container-to-a-service-on-the-host).
 @z
 
 @x
-### Can I pass through a USB device to a container?
+{{% /question %}}
 @y
-### Can I pass through a USB device to a container?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I pass through a USB device to a container?" level="3" %}}
+@y
+{{% question title="Can I pass through a USB device to a container?" level="3" %}}
 @z
 
 @x
 Docker Desktop does not support direct USB device passthrough. However, you can use USB over IP to connect common USB devices to the Docker Desktop VM and in turn be forwarded to a container. For more details, see [Using USB/IP with Docker Desktop](/manuals/desktop/features/usbip.md).
 @y
-Docker Desktop does not support direct USB device passthrough. However, you can use USB over IP to connect common USB devices to the Docker Desktop VM and in turn be forwarded to a container. For more details, see [Using USB/IP with Docker Desktop](manuals/desktop/features/usbip.md).
+Docker Desktop does not support direct USB device passthrough. However, you can use USB over IP to connect common USB devices to the Docker Desktop VM and in turn be forwarded to a container. For more details, see [Using USB/IP with Docker Desktop](/manuals/desktop/features/usbip.md).
 @z
 
 @x
-### How do I verify Docker Desktop is using a proxy server ?
+{{% /question %}}
 @y
-### How do I verify Docker Desktop is using a proxy server ?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How do I verify Docker Desktop is using a proxy server ?" level="3" %}}
+@y
+{{% question title="How do I verify Docker Desktop is using a proxy server ?" level="3" %}}
 @z
 
 @x
@@ -177,9 +198,15 @@ The following shows a few examples of what you can expect to see:
 % snip command...
 
 @x
-### Why is Kubernetes stuck on "Starting" behind a corporate proxy?
+{{% /question %}}
 @y
-### Why is Kubernetes stuck on "Starting" behind a corporate proxy?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why is Kubernetes stuck on \"Starting\" behind a corporate proxy?" level="3" %}}
+@y
+{{% question title="Why is Kubernetes stuck on \"Starting\" behind a corporate proxy?" level="3" %}}
 @z
 
 @x
@@ -228,7 +255,7 @@ To confirm the proxy is the cause, run the following commands in PowerShell:
 To confirm the proxy is the cause, run the following commands in PowerShell:
 @z
 
-% snip code...
+% snip command...
 
 @x
 If the proxy is the cause, the second command returns a `502` status, and the
@@ -248,12 +275,18 @@ command sets `NO_PROXY` for the current user. It replaces the existing value, so
 include your existing entries in the list:
 @z
 
-% snip code...
+% snip command...
 
 @x
-### How do I run Docker Desktop without administrator privileges?
+{{% /question %}}
 @y
-### How do I run Docker Desktop without administrator privileges?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How do I run Docker Desktop without administrator privileges?" level="3" %}}
+@y
+{{% question title="How do I run Docker Desktop without administrator privileges?" level="3" %}}
 @z
 
 @x
@@ -309,7 +342,7 @@ You can then sign in to your machine with the user ID specified, and launch Dock
 @y
 > [!NOTE]
 >
-> If you are using the WSL 2 backend, first make sure that you meet the [minimum required version](manuals/desktop/features/wsl/best-practices.md) for WSL 2. Otherwise, update WSL 2 first.  
+> If you are using the WSL 2 backend, first make sure that you meet the [minimum required version](/manuals/desktop/features/wsl/best-practices.md) for WSL 2. Otherwise, update WSL 2 first.  
 @z
 
 @x
@@ -326,4 +359,10 @@ To run Docker Desktop on Windows without requiring administrator privileges, ins
 @y
 {{< /tab >}}
 {{< /tabs >}}
+@z
+
+@x
+{{% /question %}}
+@y
+{{% /question %}}
 @z

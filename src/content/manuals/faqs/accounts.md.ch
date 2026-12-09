@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Account FAQs
 linkTitle: Accounts
@@ -41,6 +39,7 @@ keywords:
   - personal access token
   - auto-generated token
   - incorrect authentication credentials
+tags: [FAQ]
 @y
 description: >-
   FAQs about Docker IDs, account creation, organizations, companies, seats,
@@ -71,6 +70,7 @@ keywords:
   - personal access token
   - auto-generated token
   - incorrect authentication credentials
+tags: [FAQ]
 @z
 
 @x
@@ -80,9 +80,9 @@ keywords:
 @z
 
 @x
-### What is a Docker ID?
+{{% question title="What is a Docker ID?" level="3" %}}
 @y
-### What is a Docker ID?
+{{% question title="What is a Docker ID?" level="3" %}}
 @z
 
 @x
@@ -116,13 +116,19 @@ For more information, see
 [Create a Docker account](/manuals/accounts/individual/create-account.md).
 @y
 For more information, see
-[Create a Docker account](manuals/accounts/individual/create-account.md).
+[Create a Docker account](/manuals/accounts/individual/create-account.md).
 @z
 
 @x
-### Can I change my Docker ID?
+{{% /question %}}
 @y
-### Can I change my Docker ID?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I change my Docker ID?" level="3" %}}
+@y
+{{% question title="Can I change my Docker ID?" level="3" %}}
 @z
 
 @x
@@ -140,9 +146,15 @@ Docker IDs can't be reused after deactivation.
 @z
 
 @x
-### What if my Docker ID is taken?
+{{% /question %}}
 @y
-### What if my Docker ID is taken?
+{{% /question %}}
+@z
+
+@x
+{{% question title="What if my Docker ID is taken?" level="3" %}}
+@y
+{{% question title="What if my Docker ID is taken?" level="3" %}}
 @z
 
 @x
@@ -164,9 +176,15 @@ Docker ID for you.
 @z
 
 @x
-### Why did one of my personal access tokens disappear?
+{{% /question %}}
 @y
-### Why did one of my personal access tokens disappear?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why did one of my personal access tokens disappear?" level="3" %}}
+@y
+{{% question title="Why did one of my personal access tokens disappear?" level="3" %}}
 @z
 
 @x
@@ -200,13 +218,19 @@ For how these tokens are created and how to tell them apart, see
 [Auto-generated PATs](/manuals/security/access-tokens/personal-access-tokens.md#auto-generated-tokens).
 @y
 For how these tokens are created and how to tell them apart, see
-[Auto-generated PATs](manuals/security/access-tokens/personal-access-tokens.md#auto-generated-tokens).
+[Auto-generated PATs](/manuals/security/access-tokens/personal-access-tokens.md#auto-generated-tokens).
 @z
 
 @x
-### Why does sign-in fail with "Incorrect authentication credentials"?
+{{% /question %}}
 @y
-### Why does sign-in fail with "Incorrect authentication credentials"?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why does sign-in fail with \"Incorrect authentication credentials\"?" level="3" %}}
+@y
+{{% question title="Why does sign-in fail with \"Incorrect authentication credentials\"?" level="3" %}}
 @z
 
 @x
@@ -246,10 +270,10 @@ Check the following:
 @y
 1. The username is the Docker ID of the account that owns the token.
    Use an organization name only with an
-   [organization access token](manuals/security/access-tokens/organization-access-tokens.md).
+   [organization access token](/manuals/security/access-tokens/organization-access-tokens.md).
 1. You pasted the full token, with no spaces or line breaks. Docker
    shows a token only once. If you no longer have it,
-   [create a new personal access token](manuals/security/access-tokens/personal-access-tokens.md#create).
+   [create a new personal access token](/manuals/security/access-tokens/personal-access-tokens.md#create).
 1. On the **Personal access tokens** page, find the token and use its
    status:
    - **Expired:** Create a new token. You can't change the expiration
@@ -260,15 +284,21 @@ Check the following:
 @z
 
 @x
+{{% /question %}}
+@y
+{{% /question %}}
+@z
+
+@x
 ## Organizations
 @y
 ## Organizations
 @z
 
 @x
-### What's an organization name or namespace?
+{{% question title="What's an organization name or namespace?" level="3" %}}
 @y
-### What's an organization name or namespace?
+{{% question title="What's an organization name or namespace?" level="3" %}}
 @z
 
 @x
@@ -300,13 +330,19 @@ For the fields you set when you create an organization, see
 [Create a Docker organization](/manuals/accounts/organization/setup/orgs.md).
 @y
 For the fields you set when you create an organization, see
-[Create a Docker organization](manuals/accounts/organization/setup/orgs.md).
+[Create a Docker organization](/manuals/accounts/organization/setup/orgs.md).
 @z
 
 @x
-### How can I see how many active users are in my organization?
+{{% /question %}}
 @y
-### How can I see how many active users are in my organization?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How can I see how many active users are in my organization?" level="3" %}}
+@y
+{{% question title="How can I see how many active users are in my organization?" level="3" %}}
 @z
 
 @x
@@ -326,13 +362,19 @@ For more information, see
 [Identify your Docker users and their Docker accounts](/manuals/accounts/organization/setup/onboard.md#step-one-identify-your-docker-users).
 @y
 For more information, see
-[Identify your Docker users and their Docker accounts](manuals/accounts/organization/setup/onboard.md#step-one-identify-your-docker-users).
+[Identify your Docker users and their Docker accounts](/manuals/accounts/organization/setup/onboard.md#step-one-identify-your-docker-users).
 @z
 
 @x
-### Do users need to authenticate with Docker before an owner can add them to an organization?
+{{% /question %}}
 @y
-### Do users need to authenticate with Docker before an owner can add them to an organization?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Do users need to authenticate with Docker before an owner can add them to an organization?" level="3" %}}
+@y
+{{% question title="Do users need to authenticate with Docker before an owner can add them to an organization?" level="3" %}}
 @z
 
 @x
@@ -344,9 +386,15 @@ assign them to a team during the invite process.
 @z
 
 @x
-### Can I force my organization's members to authenticate before using Docker Desktop and are there any benefits?
+{{% /question %}}
 @y
-### Can I force my organization's members to authenticate before using Docker Desktop and are there any benefits?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I force my organization's members to authenticate before using Docker Desktop and are there any benefits?" level="3" %}}
+@y
+{{% question title="Can I force my organization's members to authenticate before using Docker Desktop and are there any benefits?" level="3" %}}
 @z
 
 @x
@@ -358,11 +406,11 @@ not the organization display name. See
 [Configure sign-in enforcement](/manuals/desktop/enterprise/enforce-sign-in/methods.md).
 @y
 Yes. You can
-[enforce sign-in](manuals/desktop/enterprise/enforce-sign-in/_index.md).
+[enforce sign-in](/manuals/desktop/enterprise/enforce-sign-in/_index.md).
 When you configure enforcement, use your
-[organization namespace](manuals/accounts/organization/setup/_index.md#names-versus-namespaces),
+[organization namespace](/manuals/accounts/organization/setup/_index.md#names-versus-namespaces),
 not the organization display name. See
-[Configure sign-in enforcement](manuals/desktop/enterprise/enforce-sign-in/methods.md).
+[Configure sign-in enforcement](/manuals/desktop/enterprise/enforce-sign-in/methods.md).
 @z
 
 @x
@@ -382,17 +430,23 @@ Some benefits of enforcing sign-in are:
 @y
 - Ensures users receive the benefits of your subscription.
 - Ensures security features like
-  [Image Access Management](manuals/desktop/enterprise/hardened-desktop/image-access-management.md)
+  [Image Access Management](/manuals/desktop/enterprise/hardened-desktop/image-access-management.md)
   and
-  [Registry Access Management](manuals/desktop/enterprise/hardened-desktop/registry-access-management.md)
+  [Registry Access Management](/manuals/desktop/enterprise/hardened-desktop/registry-access-management.md)
   are applied.
 - Ensures you gain insights into users' activity.
 @z
 
 @x
-### Can I convert my personal Docker ID to an organization account?
+{{% /question %}}
 @y
-### Can I convert my personal Docker ID to an organization account?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I convert my personal Docker ID to an organization account?" level="3" %}}
+@y
+{{% question title="Can I convert my personal Docker ID to an organization account?" level="3" %}}
 @z
 
 @x
@@ -410,13 +464,19 @@ For prerequisites and instructions, see
 [Convert an account into an organization](/manuals/accounts/organization/setup/convert-account.md).
 @y
 For prerequisites and instructions, see
-[Convert an account into an organization](manuals/accounts/organization/setup/convert-account.md).
+[Convert an account into an organization](/manuals/accounts/organization/setup/convert-account.md).
 @z
 
 @x
-### Can I convert an individual account that uses single sign-on?
+{{% /question %}}
 @y
-### Can I convert an individual account that uses single sign-on?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I convert an individual account that uses single sign-on?" level="3" %}}
+@y
+{{% question title="Can I convert an individual account that uses single sign-on?" level="3" %}}
 @z
 
 @x
@@ -428,9 +488,15 @@ administrator to manage these settings."
 @z
 
 @x
-### Why can't I sign in after converting my account to an organization?
+{{% /question %}}
 @y
-### Why can't I sign in after converting my account to an organization?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why can't I sign in after converting my account to an organization?" level="3" %}}
+@y
+{{% question title="Why can't I sign in after converting my account to an organization?" level="3" %}}
 @z
 
 @x
@@ -445,14 +511,20 @@ Converting signs you out and removes your email address from every Docker
 account, so you can no longer sign in with it. Sign in with the Docker ID you
 named as the owner and select the organization in Docker Home. If you named
 someone else as the owner, sign up again and ask that owner to invite you. See
-[Convert a Docker account to an organization](manuals/accounts/organization/setup/convert-account.md#conversion)
+[Convert a Docker account to an organization](/manuals/accounts/organization/setup/convert-account.md#conversion)
 for the full explanation.
 @z
 
 @x
-### Do organization invitees take up seats?
+{{% /question %}}
 @y
-### Do organization invitees take up seats?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Do organization invitees take up seats?" level="3" %}}
+@y
+{{% question title="Do organization invitees take up seats?" level="3" %}}
 @z
 
 @x
@@ -466,13 +538,19 @@ seats, even if that user hasn't accepted their invitation yet.
 @x
 To manage invites, see [Manage organization members](/manuals/accounts/organization/manage/members.md).
 @y
-To manage invites, see [Manage organization members](manuals/accounts/organization/manage/members.md).
+To manage invites, see [Manage organization members](/manuals/accounts/organization/manage/members.md).
 @z
 
 @x
-### Do organization owners take a seat?
+{{% /question %}}
 @y
-### Do organization owners take a seat?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Do organization owners take a seat?" level="3" %}}
+@y
+{{% question title="Do organization owners take a seat?" level="3" %}}
 @z
 
 @x
@@ -482,9 +560,15 @@ Yes. Organization owners occupy a seat.
 @z
 
 @x
-### What is the difference between user, invitee, seat, and member?
+{{% /question %}}
 @y
-### What is the difference between user, invitee, seat, and member?
+{{% /question %}}
+@z
+
+@x
+{{% question title="What is the difference between user, invitee, seat, and member?" level="3" %}}
+@y
+{{% question title="What is the difference between user, invitee, seat, and member?" level="3" %}}
 @z
 
 @x
@@ -506,9 +590,15 @@ Yes. Organization owners occupy a seat.
 @z
 
 @x
-### If I have two organizations and a user belongs to both organizations, do they take up two seats?
+{{% /question %}}
 @y
-### If I have two organizations and a user belongs to both organizations, do they take up two seats?
+{{% /question %}}
+@z
+
+@x
+{{% question title="If I have two organizations and a user belongs to both organizations, do they take up two seats?" level="3" %}}
+@y
+{{% question title="If I have two organizations and a user belongs to both organizations, do they take up two seats?" level="3" %}}
 @z
 
 @x
@@ -520,9 +610,15 @@ seat in each organization.
 @z
 
 @x
-### Why is Insights data missing for some users?
+{{% /question %}}
 @y
-### Why is Insights data missing for some users?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why is Insights data missing for some users?" level="3" %}}
+@y
+{{% question title="Why is Insights data missing for some users?" level="3" %}}
 @z
 
 @x
@@ -538,13 +634,19 @@ For prerequisites and how to open Insights, see
 [Insights](/manuals/accounts/organization/insights.md).
 @y
 For prerequisites and how to open Insights, see
-[Insights](manuals/accounts/organization/insights.md).
+[Insights](/manuals/accounts/organization/insights.md).
 @z
 
 @x
-### Why are opted-out users missing from Insights?
+{{% /question %}}
 @y
-### Why are opted-out users missing from Insights?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why are opted-out users missing from Insights?" level="3" %}}
+@y
+{{% question title="Why are opted-out users missing from Insights?" level="3" %}}
 @z
 
 @x
@@ -559,14 +661,20 @@ Insights includes a user only when **Send usage statistics**
 (`analyticsEnabled`) is on. Turn the setting on for users who opted out. At
 scale, use
 [Settings
-Management](manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md)
+Management](/manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md)
 and set `analyticsEnabled` to `true`.
 @z
 
 @x
-### Why is Docker Engine usage missing from Insights?
+{{% /question %}}
 @y
-### Why is Docker Engine usage missing from Insights?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why is Docker Engine usage missing from Insights?" level="3" %}}
+@y
+{{% question title="Why is Docker Engine usage missing from Insights?" level="3" %}}
 @z
 
 @x
@@ -578,9 +686,15 @@ sends none.
 @z
 
 @x
-### Why are some users excluded from Insights?
+{{% /question %}}
 @y
-### Why are some users excluded from Insights?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why are some users excluded from Insights?" level="3" %}}
+@y
+{{% question title="Why are some users excluded from Insights?" level="3" %}}
 @z
 
 @x
@@ -590,13 +704,19 @@ organization. To include the rest,
 @y
 Insights includes users who sign in with an account associated with your
 organization. To include the rest,
-[enforce sign-in](manuals/desktop/enterprise/enforce-sign-in/_index.md).
+[enforce sign-in](/manuals/desktop/enterprise/enforce-sign-in/_index.md).
 @z
 
 @x
-### Why does Insights show no data?
+{{% /question %}}
 @y
-### Why does Insights show no data?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why does Insights show no data?" level="3" %}}
+@y
+{{% question title="Why does Insights show no data?" level="3" %}}
 @z
 
 @x
@@ -606,7 +726,13 @@ domain](/manuals/security/provisioning/domain-management.md).
 @y
 Insights may show no data until you verify your organization's domain.
 [Verify the
-domain](manuals/security/provisioning/domain-management.md).
+domain](/manuals/security/provisioning/domain-management.md).
+@z
+
+@x
+{{% /question %}}
+@y
+{{% /question %}}
 @z
 
 @x
@@ -616,9 +742,9 @@ domain](manuals/security/provisioning/domain-management.md).
 @z
 
 @x
-#### Can I use a parent company if some of my organizations don't have a Docker Business subscription?
+{{% question title="Can I use a parent company if some of my organizations don't have a Docker Business subscription?" level="4" %}}
 @y
-#### Can I use a parent company if some of my organizations don't have a Docker Business subscription?
+{{% question title="Can I use a parent company if some of my organizations don't have a Docker Business subscription?" level="4" %}}
 @z
 
 @x
@@ -626,13 +752,19 @@ Yes, but you can only add organizations with a Docker Business subscription
 to a company. For more details, see [Add more organizations](/manuals/accounts/company/new-company.md#add-more-organizations).
 @y
 Yes, but you can only add organizations with a Docker Business subscription
-to a company. For more details, see [Add more organizations](manuals/accounts/company/new-company.md#add-more-organizations).
+to a company. For more details, see [Add more organizations](/manuals/accounts/company/new-company.md#add-more-organizations).
 @z
 
 @x
-#### What happens if one of my organizations downgrades from Docker Business, but I still need access as a company owner?
+{{% /question %}}
 @y
-#### What happens if one of my organizations downgrades from Docker Business, but I still need access as a company owner?
+{{% /question %}}
+@z
+
+@x
+{{% question title="What happens if one of my organizations downgrades from Docker Business, but I still need access as a company owner?" level="4" %}}
+@y
+{{% question title="What happens if one of my organizations downgrades from Docker Business, but I still need access as a company owner?" level="4" %}}
 @z
 
 @x
@@ -644,13 +776,19 @@ manage it outside of the company. For more details, see
 To access and manage a nested organization, it must have a Docker Business
 subscription. If an organization downgrades from Docker Business, its owner must
 manage it outside of the company. For more details, see
-[Add more organizations](manuals/accounts/company/new-company.md#add-more-organizations).
+[Add more organizations](/manuals/accounts/company/new-company.md#add-more-organizations).
 @z
 
 @x
-#### Do company owners occupy a subscription seat?
+{{% /question %}}
 @y
-#### Do company owners occupy a subscription seat?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Do company owners occupy a subscription seat?" level="4" %}}
+@y
+{{% question title="Do company owners occupy a subscription seat?" level="4" %}}
 @z
 
 @x
@@ -680,15 +818,21 @@ as a company owner without using a subscription seat.
 When you first create a company, your account is both a company owner and an
 organization owner, so it occupies a seat as long as you remain an organization
 owner. To free up that seat,
-[assign another user as the organization owner](manuals/accounts/organization/manage/members.md#update-member-role)
+[assign another user as the organization owner](/manuals/accounts/organization/manage/members.md#update-member-role)
 and remove yourself from the organization. You keep full administrative access
 as a company owner without using a subscription seat.
 @z
 
 @x
-#### What permissions does the company owner have in the associated/nested organizations?
+{{% /question %}}
 @y
-#### What permissions does the company owner have in the associated/nested organizations?
+{{% /question %}}
+@z
+
+@x
+{{% question title="What permissions does the company owner have in the associated/nested organizations?" level="4" %}}
+@y
+{{% question title="What permissions does the company owner have in the associated/nested organizations?" level="4" %}}
 @z
 
 @x
@@ -708,5 +852,11 @@ impact all users in each organization under the company.
 @x
 For more information, see [Roles and permissions](/manuals/security/roles-and-permissions.md).
 @y
-For more information, see [Roles and permissions](manuals/security/roles-and-permissions.md).
+For more information, see [Roles and permissions](/manuals/security/roles-and-permissions.md).
+@z
+
+@x
+{{% /question %}}
+@y
+{{% /question %}}
 @z

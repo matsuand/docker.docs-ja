@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
 title: Docker Agentic Platform FAQ
@@ -16,9 +16,9 @@ keywords: docker agentic platform, faq, sandboxes, agents, docker sandboxes, usa
 @z
 
 @x
-## What can I run in Docker Agentic Platform?
+{{% question title="What can I run in Docker Agentic Platform?" %}}
 @y
-## What can I run in Docker Agentic Platform?
+{{% question title="What can I run in Docker Agentic Platform?" %}}
 @z
 
 @x
@@ -34,9 +34,15 @@ kit reference in the launcher.
 @z
 
 @x
-## Can I use private kits?
+{{% /question %}}
 @y
-## Can I use private kits?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I use private kits?" %}}
+@y
+{{% question title="Can I use private kits?" %}}
 @z
 
 @x
@@ -58,9 +64,15 @@ To access private GitHub repositories from inside a sandbox, use a
 @z
 
 @x
-## How does Docker Agentic Platform differ from Docker Sandboxes?
+{{% /question %}}
 @y
-## How does Docker Agentic Platform differ from Docker Sandboxes?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How does Docker Agentic Platform differ from Docker Sandboxes?" %}}
+@y
+{{% question title="How does Docker Agentic Platform differ from Docker Sandboxes?" %}}
 @z
 
 @x
@@ -74,13 +86,19 @@ Docker Agentic Platform runs sandboxes on Docker-managed cloud infrastructure
 through a web Console. The `sbx` CLI runs local sandboxes on your development
 machine and cloud sandboxes with `sbx --cloud`. The Console and CLI have
 different workflows and secret names. See
-[Cloud sandboxes](manuals/ai/sandboxes/cloud/_index.md) for the CLI experience.
+[Cloud sandboxes](/manuals/ai/sandboxes/cloud/_index.md) for the CLI experience.
 @z
 
 @x
-## Can I move a sandbox between my machine and Docker Agentic Platform?
+{{% /question %}}
 @y
-## Can I move a sandbox between my machine and Docker Agentic Platform?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I move a sandbox between my machine and Docker Agentic Platform?" %}}
+@y
+{{% question title="Can I move a sandbox between my machine and Docker Agentic Platform?" %}}
 @z
 
 @x
@@ -93,14 +111,20 @@ its limitations.
 The `sbx move` command copies a sandbox filesystem between local and cloud
 environments. It does not transfer running processes, host bind mounts, or
 managed secrets, and it leaves the source sandbox in place. See
-[Move a sandbox](manuals/ai/sandboxes/cloud/move.md) for the CLI workflow and
+[Move a sandbox](/manuals/ai/sandboxes/cloud/move.md) for the CLI workflow and
 its limitations.
 @z
 
 @x
-## Can I share sandboxes and configuration with a team?
+{{% /question %}}
 @y
-## Can I share sandboxes and configuration with a team?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I share sandboxes and configuration with a team?" %}}
+@y
+{{% question title="Can I share sandboxes and configuration with a team?" %}}
 @z
 
 @x
@@ -114,9 +138,15 @@ ownership aren't supported.
 @z
 
 @x
-## How does a sandbox access external services?
+{{% /question %}}
 @y
-## How does a sandbox access external services?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How does a sandbox access external services?" %}}
+@y
+{{% question title="How does a sandbox access external services?" %}}
 @z
 
 @x
@@ -166,9 +196,15 @@ exposing their values to the agent.
 @z
 
 @x
-## How are sandbox usage and model inference billed?
+{{% /question %}}
 @y
-## How are sandbox usage and model inference billed?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How are sandbox usage and model inference billed?" %}}
+@y
+{{% question title="How are sandbox usage and model inference billed?" %}}
 @z
 
 @x
@@ -190,9 +226,15 @@ usage, and payment information.
 @z
 
 @x
-## How long are logs, telemetry, and snapshots retained?
+{{% /question %}}
 @y
-## How long are logs, telemetry, and snapshots retained?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How long are logs, telemetry, and snapshots retained?" %}}
+@y
+{{% question title="How long are logs, telemetry, and snapshots retained?" %}}
 @z
 
 @x
@@ -207,4 +249,10 @@ sandbox, are automatically deleted after seven days of non-use.
 @y
 All snapshots, including the most recent snapshot created when you pause a
 sandbox, are automatically deleted after seven days of non-use.
+@z
+
+@x
+{{% /question %}}
+@y
+{{% /question %}}
 @z

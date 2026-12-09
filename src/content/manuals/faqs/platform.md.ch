@@ -20,9 +20,9 @@ keywords: Docker security, FAQs, authentication, vulnerability reporting, sessio
 @z
 
 @x
-### How do I report a vulnerability?
+{{% question title="How do I report a vulnerability?" level="3" %}}
 @y
-### How do I report a vulnerability?
+{{% question title="How do I report a vulnerability?" level="3" %}}
 @z
 
 @x
@@ -32,9 +32,15 @@ If you've discovered a security vulnerability in Docker, report it responsibly t
 @z
 
 @x
-### Does Docker lockout users after failed sign-ins?
+{{% /question %}}
 @y
-### Does Docker lockout users after failed sign-ins?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Does Docker lockout users after failed sign-ins?" level="3" %}}
+@y
+{{% question title="Does Docker lockout users after failed sign-ins?" level="3" %}}
 @z
 
 @x
@@ -44,9 +50,15 @@ Docker Hub locks out users after 10 failed sign-in attempts within 5 minutes. Th
 @z
 
 @x
-### What are the password requirements for a Docker account?
+{{% /question %}}
 @y
-### What are the password requirements for a Docker account?
+{{% /question %}}
+@z
+
+@x
+{{% question title="What are the password requirements for a Docker account?" level="3" %}}
+@y
+{{% question title="What are the password requirements for a Docker account?" level="3" %}}
 @z
 
 @x
@@ -56,9 +68,15 @@ Passwords must be 9 to 128 characters long and can't be the same as your usernam
 @z
 
 @x
-### Do password requirements apply to SSO users?
+{{% /question %}}
 @y
-### Do password requirements apply to SSO users?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Do password requirements apply to SSO users?" level="3" %}}
+@y
+{{% question title="Do password requirements apply to SSO users?" level="3" %}}
 @z
 
 @x
@@ -68,9 +86,15 @@ No. Your identity provider controls the password policy for SSO sign-ins.
 @z
 
 @x
-### Do you support physical multi-factor authentication (MFA) with YubiKeys?
+{{% /question %}}
 @y
-### Do you support physical multi-factor authentication (MFA) with YubiKeys?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Do you support physical multi-factor authentication (MFA) with YubiKeys?" level="3" %}}
+@y
+{{% question title="Do you support physical multi-factor authentication (MFA) with YubiKeys?" level="3" %}}
 @z
 
 @x
@@ -80,9 +104,15 @@ You can configure physical multi-factor authentication (MFA) through SSO using y
 @z
 
 @x
-### How are sessions managed and do they expire?
+{{% /question %}}
 @y
-### How are sessions managed and do they expire?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How are sessions managed and do they expire?" level="3" %}}
+@y
+{{% question title="How are sessions managed and do they expire?" level="3" %}}
 @z
 
 @x
@@ -106,9 +136,15 @@ Docker also supports your IdP's default session timeout through SAML attributes.
 @z
 
 @x
-### How does Docker distinguish between employee users and contractor users?
+{{% /question %}}
 @y
-### How does Docker distinguish between employee users and contractor users?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How does Docker distinguish between employee users and contractor users?" level="3" %}}
+@y
+{{% question title="How does Docker distinguish between employee users and contractor users?" level="3" %}}
 @z
 
 @x
@@ -118,9 +154,15 @@ Organizations use verified domains to distinguish user types. Team members with 
 @z
 
 @x
-### How long are activity logs available?
+{{% /question %}}
 @y
-### How long are activity logs available?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How long are activity logs available?" level="3" %}}
+@y
+{{% question title="How long are activity logs available?" level="3" %}}
 @z
 
 @x
@@ -130,9 +172,15 @@ Docker activity logs are available for 90 days. You're responsible for exporting
 @z
 
 @x
-### Can I export a list of users with their roles and privileges?
+{{% /question %}}
 @y
-### Can I export a list of users with their roles and privileges?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I export a list of users with their roles and privileges?" level="3" %}}
+@y
+{{% question title="Can I export a list of users with their roles and privileges?" level="3" %}}
 @z
 
 @x
@@ -142,9 +190,15 @@ Yes, use the [Export Members](/manuals/accounts/organization/manage/members.md#e
 @z
 
 @x
-### How do I remove users who aren't part of my IdP when using SSO without SCIM?
+{{% /question %}}
 @y
-### How do I remove users who aren't part of my IdP when using SSO without SCIM?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How do I remove users who aren't part of my IdP when using SSO without SCIM?" level="3" %}}
+@y
+{{% question title="How do I remove users who aren't part of my IdP when using SSO without SCIM?" level="3" %}}
 @z
 
 @x
@@ -160,9 +214,15 @@ For more information, see [Manage organization members](/manuals/accounts/organi
 @z
 
 @x
-### What metadata does Scout collect from container images?
+{{% /question %}}
 @y
-### What metadata does Scout collect from container images?
+{{% /question %}}
+@z
+
+@x
+{{% question title="What metadata does Scout collect from container images?" level="3" %}}
+@y
+{{% question title="What metadata does Scout collect from container images?" level="3" %}}
 @z
 
 @x
@@ -172,9 +232,15 @@ For information about metadata stored by Docker Scout, see [Data handling](/manu
 @z
 
 @x
-### How are Marketplace extensions vetted for security?
+{{% /question %}}
 @y
-### How are Marketplace extensions vetted for security?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How are Marketplace extensions vetted for security?" level="3" %}}
+@y
+{{% question title="How are Marketplace extensions vetted for security?" level="3" %}}
 @z
 
 @x
@@ -184,9 +250,15 @@ Security vetting for extensions isn't implemented. Extensions aren't covered as 
 @z
 
 @x
-### Can I prevent users from pushing images to Docker Hub private repositories?
+{{% /question %}}
 @y
-### Can I prevent users from pushing images to Docker Hub private repositories?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I prevent users from pushing images to Docker Hub private repositories?" level="3" %}}
+@y
+{{% question title="Can I prevent users from pushing images to Docker Hub private repositories?" level="3" %}}
 @z
 
 @x
@@ -196,15 +268,21 @@ No direct setting exists to disable private repositories. However, [Registry Acc
 @z
 
 @x
+{{% /question %}}
+@y
+{{% /question %}}
+@z
+
+@x
 ## Docker Desktop
 @y
 ## Docker Desktop
 @z
 
 @x
-### How does Docker Desktop handle authentication information?
+{{% question title="How does Docker Desktop handle authentication information?" level="3" %}}
 @y
-### How does Docker Desktop handle authentication information?
+{{% question title="How does Docker Desktop handle authentication information?" level="3" %}}
 @z
 
 @x
@@ -224,15 +302,21 @@ Docker Desktop uses the host operating system's secure key management to store a
 @z
 
 @x
+{{% /question %}}
+@y
+{{% /question %}}
+@z
+
+@x
 ### Containers
 @y
 ### Containers
 @z
 
 @x
-#### How are containers isolated from the host in Docker Desktop?
+{{% question title="How are containers isolated from the host in Docker Desktop?" level="4" %}}
 @y
-#### How are containers isolated from the host in Docker Desktop?
+{{% question title="How are containers isolated from the host in Docker Desktop?" level="4" %}}
 @z
 
 @x
@@ -264,9 +348,15 @@ With Enhanced Container Isolation turned on, each container runs in a dedicated 
 @z
 
 @x
-#### Which portions of the host filesystem can containers access?
+{{% /question %}}
 @y
-#### Which portions of the host filesystem can containers access?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Which portions of the host filesystem can containers access?" level="4" %}}
+@y
+{{% question title="Which portions of the host filesystem can containers access?" level="4" %}}
 @z
 
 @x
@@ -284,9 +374,15 @@ Containers can only access host files that are:
 @z
 
 @x
-#### Can containers running as root access admin-owned files on the host?
+{{% /question %}}
 @y
-#### Can containers running as root access admin-owned files on the host?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can containers running as root access admin-owned files on the host?" level="4" %}}
+@y
+{{% question title="Can containers running as root access admin-owned files on the host?" level="4" %}}
 @z
 
 @x
@@ -296,15 +392,21 @@ No. Host file sharing uses a user-space file server (running in `com.docker.back
 @z
 
 @x
+{{% /question %}}
+@y
+{{% /question %}}
+@z
+
+@x
 ### Networking and VMs
 @y
 ### Networking and VMs
 @z
 
 @x
-#### How can I limit container internet access?
+{{% question title="How can I limit container internet access?" level="4" %}}
 @y
-#### How can I limit container internet access?
+{{% question title="How can I limit container internet access?" level="4" %}}
 @z
 
 @x
@@ -320,9 +422,15 @@ For enterprise environments, consider [Air-gapped containers](/manuals/desktop/e
 @z
 
 @x
-#### Can I apply firewall rules to container network traffic?
+{{% /question %}}
 @y
-#### Can I apply firewall rules to container network traffic?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I apply firewall rules to container network traffic?" level="4" %}}
+@y
+{{% question title="Can I apply firewall rules to container network traffic?" level="4" %}}
 @z
 
 @x
@@ -332,9 +440,15 @@ Yes. Docker Desktop uses a user-space process (`com.docker.vpnkit`) for network 
 @z
 
 @x
-#### Does Docker Desktop for Windows with Hyper-V allow users to create other VMs?
+{{% /question %}}
 @y
-#### Does Docker Desktop for Windows with Hyper-V allow users to create other VMs?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Does Docker Desktop for Windows with Hyper-V allow users to create other VMs?" level="4" %}}
+@y
+{{% question title="Does Docker Desktop for Windows with Hyper-V allow users to create other VMs?" level="4" %}}
 @z
 
 @x
@@ -344,9 +458,15 @@ No. The `DockerDesktopVM` name is hard-coded in the service, so you cannot use D
 @z
 
 @x
-#### How does Docker Desktop achieve network isolation with Hyper-V and WSL 2?
+{{% /question %}}
 @y
-#### How does Docker Desktop achieve network isolation with Hyper-V and WSL 2?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How does Docker Desktop achieve network isolation with Hyper-V and WSL 2?" level="4" %}}
+@y
+{{% question title="How does Docker Desktop achieve network isolation with Hyper-V and WSL 2?" level="4" %}}
 @z
 
 @x
@@ -359,4 +479,10 @@ Docker Desktop uses the same VM processes for both WSL 2 (in the `docker-desktop
 For more information, see [How Docker Desktop networking works under the hood](https://www.docker.com/blog/how-docker-desktop-networking-works-under-the-hood/).
 @y
 For more information, see [How Docker Desktop networking works under the hood](https://www.docker.com/blog/how-docker-desktop-networking-works-under-the-hood/).
+@z
+
+@x
+{{% /question %}}
+@y
+{{% /question %}}
 @z

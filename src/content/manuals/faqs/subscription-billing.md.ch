@@ -18,7 +18,7 @@ For more information on Docker subscriptions, see
 [Subscription and billing](/manuals/subscription-billing/_index.md).
 @y
 For more information on Docker subscriptions, see
-[Subscription and billing](manuals/subscription-billing/_index.md).
+[Subscription and billing](/manuals/subscription-billing/_index.md).
 @z
 
 @x
@@ -28,9 +28,9 @@ For more information on Docker subscriptions, see
 @z
 
 @x
-### Can I transfer my subscription from one user or organization account to another?
+{{% question title="Can I transfer my subscription from one user or organization account to another?" level="3" %}}
 @y
-### Can I transfer my subscription from one user or organization account to another?
+{{% question title="Can I transfer my subscription from one user or organization account to another?" level="3" %}}
 @z
 
 @x
@@ -40,9 +40,15 @@ Subscriptions are non-transferable between accounts or organizations.
 @z
 
 @x
-### Can I pause or delay my Docker subscription?
+{{% /question %}}
 @y
-### Can I pause or delay my Docker subscription?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I pause or delay my Docker subscription?" level="3" %}}
+@y
+{{% question title="Can I pause or delay my Docker subscription?" level="3" %}}
 @z
 
 @x
@@ -56,9 +62,15 @@ subscription. If a subscription invoice isn't paid by the due date, there's a
 @z
 
 @x
-### Does Docker offer academic pricing?
+{{% /question %}}
 @y
-### Does Docker offer academic pricing?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Does Docker offer academic pricing?" level="3" %}}
+@y
+{{% question title="Does Docker offer academic pricing?" level="3" %}}
 @z
 
 @x
@@ -70,9 +82,15 @@ For academic pricing, contact the
 @z
 
 @x
-### How can I contribute to Docker content?
+{{% /question %}}
 @y
-### How can I contribute to Docker content?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How can I contribute to Docker content?" level="3" %}}
+@y
+{{% question title="How can I contribute to Docker content?" level="3" %}}
 @z
 
 @x
@@ -87,9 +105,9 @@ Docker offers two content contribution programs:
 - [Docker Verified Publisher (DVP)](/manuals/docker-hub/repos/manage/trusted-content/dvp-program.md)
   for commercial publishers
 @y
-- [Docker-Sponsored Open Source Program (DSOS)](manuals/docker-hub/repos/manage/trusted-content/dsos-program.md)
+- [Docker-Sponsored Open Source Program (DSOS)](/manuals/docker-hub/repos/manage/trusted-content/dsos-program.md)
   for open source projects
-- [Docker Verified Publisher (DVP)](manuals/docker-hub/repos/manage/trusted-content/dvp-program.md)
+- [Docker Verified Publisher (DVP)](/manuals/docker-hub/repos/manage/trusted-content/dvp-program.md)
   for commercial publishers
 @z
 
@@ -106,9 +124,15 @@ features.
 @z
 
 @x
-### How do I upgrade to Docker Pro?
+{{% /question %}}
 @y
-### How do I upgrade to Docker Pro?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How do I upgrade to Docker Pro?" level="3" %}}
+@y
+{{% question title="How do I upgrade to Docker Pro?" level="3" %}}
 @z
 
 @x
@@ -122,15 +146,21 @@ and select **Buy now**.
 @z
 
 @x
+{{% /question %}}
+@y
+{{% /question %}}
+@z
+
+@x
 ## Payments
 @y
 ## Payments
 @z
 
 @x
-### What happens if my subscription payment fails?
+{{% question title="What happens if my subscription payment fails?" level="3" %}}
 @y
-### What happens if my subscription payment fails?
+{{% question title="What happens if my subscription payment fails?" level="3" %}}
 @z
 
 @x
@@ -174,9 +204,15 @@ disabled.
 @z
 
 @x
-### Can I manually retry a failed payment?
+{{% /question %}}
 @y
-### Can I manually retry a failed payment?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I manually retry a failed payment?" level="3" %}}
+@y
+{{% question title="Can I manually retry a failed payment?" level="3" %}}
 @z
 
 @x
@@ -194,13 +230,19 @@ instructions, see
 @y
 Before retrying, verify that your default payment method is up to date. For
 instructions, see
-[Manage a payment method](manuals/subscription-billing/manage/payment-method.md#manage-payment-method).
+[Manage a payment method](/manuals/subscription-billing/manage/payment-method.md#manage-payment-method).
 @z
 
 @x
-### Can I use pay by invoice for upgrades or additional seats?
+{{% /question %}}
 @y
-### Can I use pay by invoice for upgrades or additional seats?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I use pay by invoice for upgrades or additional seats?" level="3" %}}
+@y
+{{% question title="Can I use pay by invoice for upgrades or additional seats?" level="3" %}}
 @z
 
 @x
@@ -218,7 +260,7 @@ For a list of supported payment methods, see
 [Add or update a payment method](/manuals/subscription-billing/manage/payment-method.md).
 @y
 For a list of supported payment methods, see
-[Add or update a payment method](manuals/subscription-billing/manage/payment-method.md).
+[Add or update a payment method](/manuals/subscription-billing/manage/payment-method.md).
 @z
 
 @x
@@ -232,15 +274,21 @@ For a list of supported payment methods, see
 @z
 
 @x
+{{% /question %}}
+@y
+{{% /question %}}
+@z
+
+@x
 ## Taxes
 @y
 ## Taxes
 @z
 
 @x
-### Does Docker collect sales tax and VAT?
+{{% question title="Does Docker collect sales tax and VAT?" level="3" %}}
 @y
-### Does Docker collect sales tax and VAT?
+{{% question title="Does Docker collect sales tax and VAT?" level="3" %}}
 @z
 
 @x
@@ -270,7 +318,13 @@ adding a VAT number or submitting a US tax exemption certificate, see
 [Taxes](/manuals/subscription-billing/manage/tax-certificate.md).
 @y
 To help ensure correct tax assessments, keep your
-[billing information](manuals/subscription-billing/manage/details.md) up to date. For details on
+[billing information](/manuals/subscription-billing/manage/details.md) up to date. For details on
 adding a VAT number or submitting a US tax exemption certificate, see
-[Taxes](manuals/subscription-billing/manage/tax-certificate.md).
+[Taxes](/manuals/subscription-billing/manage/tax-certificate.md).
+@z
+
+@x
+{{% /question %}}
+@y
+{{% /question %}}
 @z

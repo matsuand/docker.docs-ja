@@ -1,19 +1,20 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-% snip 対応
-
 @x
+url: /ai/mcp-catalog-and-toolkit/faqs/
 title: MCP Toolkit FAQs
 linkTitle: FAQs
 description: Frequently asked questions related to MCP Catalog and Toolkit security
 keywords: MCP, Toolkit, MCP server, MCP client, security, faq
+tags: [FAQ]
 @y
+url: /ai/mcp-catalog-and-toolkit/faqs/
 title: MCP Toolkit FAQs
-linkTitle: FAQ
+linkTitle: FAQs
 description: Frequently asked questions related to MCP Catalog and Toolkit security
 keywords: MCP, Toolkit, MCP server, MCP client, security, faq
+tags: [FAQ]
 @z
 
 @x
@@ -25,9 +26,9 @@ running MCP tools. This page answers common questions about MCP Catalog and Tool
 @z
 
 @x
-### What process does Docker follow to add a new MCP server to the catalog?
+{{% question title="What process does Docker follow to add a new MCP server to the catalog?" level="3" %}}
 @y
-### What process does Docker follow to add a new MCP server to the catalog?
+{{% question title="What process does Docker follow to add a new MCP server to the catalog?" level="3" %}}
 @z
 
 @x
@@ -59,7 +60,7 @@ Currently, a majority of the servers in the catalog are built directly by Docker
 --verify-signatures` CLI command.
 @y
 > [!NOTE]
-> When using the images with [Docker MCP gateway](manuals/desktop/features/mcp-catalog-and-toolkit/mcp-gateway.md),
+> When using the images with [Docker MCP gateway](/manuals/desktop/features/mcp-catalog-and-toolkit/mcp-gateway.md),
 > you can verify attestations at runtime using the `docker mcp gateway run
 --verify-signatures` CLI command.
 @z
@@ -81,9 +82,15 @@ In addition to Docker-built servers, the catalog includes select servers from tr
 @z
 
 @x
-### Under what conditions does Docker reject MCP server submissions?
+{{% /question %}}
 @y
-### Under what conditions does Docker reject MCP server submissions?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Under what conditions does Docker reject MCP server submissions?" level="3" %}}
+@y
+{{% question title="Under what conditions does Docker reject MCP server submissions?" level="3" %}}
 @z
 
 @x
@@ -93,9 +100,15 @@ Docker rejects MCP server submissions that fail automated testing and validation
 @z
 
 @x
-### Does Docker take accountability for malicious MCP servers in the Toolkit?
+{{% /question %}}
 @y
-### Does Docker take accountability for malicious MCP servers in the Toolkit?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Does Docker take accountability for malicious MCP servers in the Toolkit?" level="3" %}}
+@y
+{{% question title="Does Docker take accountability for malicious MCP servers in the Toolkit?" level="3" %}}
 @z
 
 @x
@@ -105,9 +118,15 @@ Docker’s security measures currently represent a best-effort approach. While D
 @z
 
 @x
-### How are credentials managed for MCP servers?
+{{% /question %}}
 @y
-### How are credentials managed for MCP servers?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How are credentials managed for MCP servers?" level="3" %}}
+@y
+{{% question title="How are credentials managed for MCP servers?" level="3" %}}
 @z
 
 @x
@@ -133,9 +152,15 @@ In the upcoming versions of Docker Desktop, Docker plans to support pluggable st
 @z
 
 @x
-### Are credentials removed when an MCP server is uninstalled?
+{{% /question %}}
 @y
-### Are credentials removed when an MCP server is uninstalled?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Are credentials removed when an MCP server is uninstalled?" level="3" %}}
+@y
+{{% question title="Are credentials removed when an MCP server is uninstalled?" level="3" %}}
 @z
 
 @x
@@ -145,9 +170,15 @@ No. MCP servers are not technically uninstalled since they exist as Docker conta
 @z
 
 @x
-### Why don't I see remote MCP servers in the catalog?
+{{% /question %}}
 @y
-### Why don't I see remote MCP servers in the catalog?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why don't I see remote MCP servers in the catalog?" level="3" %}}
+@y
+{{% question title="Why don't I see remote MCP servers in the catalog?" level="3" %}}
 @z
 
 @x
@@ -175,9 +206,15 @@ After the update completes, refresh the **Catalog** tab in Docker Desktop.
 @z
 
 @x
-### What's the difference between profiles and the catalog?
+{{% /question %}}
 @y
-### What's the difference between profiles and the catalog?
+{{% /question %}}
+@z
+
+@x
+{{% question title="What's the difference between profiles and the catalog?" level="3" %}}
+@y
+{{% question title="What's the difference between profiles and the catalog?" level="3" %}}
 @z
 
 @x
@@ -188,18 +225,24 @@ servers you've added to organize your work. Think of the catalog as a library,
 and profiles as your personal bookshelves containing the books you've selected
 for different purposes.
 @y
-The [catalog](manuals/desktop/features/mcp-catalog-and-toolkit/catalog.md) is the source of
+The [catalog](/manuals/desktop/features/mcp-catalog-and-toolkit/catalog.md) is the source of
 available MCP servers - a library of tools you can choose from.
-[Profiles](manuals/desktop/features/mcp-catalog-and-toolkit/profiles.md) are collections of
+[Profiles](/manuals/desktop/features/mcp-catalog-and-toolkit/profiles.md) are collections of
 servers you've added to organize your work. Think of the catalog as a library,
 and profiles as your personal bookshelves containing the books you've selected
 for different purposes.
 @z
 
 @x
-### Can I share profiles with my team?
+{{% /question %}}
 @y
-### Can I share profiles with my team?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I share profiles with my team?" level="3" %}}
+@y
+{{% question title="Can I share profiles with my team?" level="3" %}}
 @z
 
 @x
@@ -219,9 +262,15 @@ members need to configure OAuth and other credentials separately.
 @z
 
 @x
-### Do I need to create a profile to use MCP Toolkit?
+{{% /question %}}
 @y
-### Do I need to create a profile to use MCP Toolkit?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Do I need to create a profile to use MCP Toolkit?" level="3" %}}
+@y
+{{% question title="Do I need to create a profile to use MCP Toolkit?" level="3" %}}
 @z
 
 @x
@@ -239,9 +288,15 @@ environments.
 @z
 
 @x
-### What happens to servers when I switch profiles?
+{{% /question %}}
 @y
-### What happens to servers when I switch profiles?
+{{% /question %}}
+@z
+
+@x
+{{% question title="What happens to servers when I switch profiles?" level="3" %}}
+@y
+{{% question title="What happens to servers when I switch profiles?" level="3" %}}
 @z
 
 @x
@@ -259,9 +314,15 @@ access.
 @z
 
 @x
-### Can I use the same server in multiple profiles?
+{{% /question %}}
 @y
-### Can I use the same server in multiple profiles?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I use the same server in multiple profiles?" level="3" %}}
+@y
+{{% question title="Can I use the same server in multiple profiles?" level="3" %}}
 @z
 
 @x
@@ -272,6 +333,12 @@ different settings for different projects or environments.
 Yes. You can add the same MCP server to multiple profiles, each with different
 configurations if needed. This is useful when you need the same server with
 different settings for different projects or environments.
+@z
+
+@x
+{{% /question %}}
+@y
+{{% /question %}}
 @z
 
 @x
@@ -284,6 +351,6 @@ different settings for different projects or environments.
 - [Get started with MCP Toolkit](/manuals/desktop/features/mcp-catalog-and-toolkit/get-started.md)
 - [Open-source MCP Gateway](/manuals/desktop/features/mcp-catalog-and-toolkit/mcp-gateway.md)
 @y
-- [Get started with MCP Toolkit](manuals/desktop/features/mcp-catalog-and-toolkit/get-started.md)
-- [Open-source MCP Gateway](manuals/desktop/features/mcp-catalog-and-toolkit/mcp-gateway.md)
+- [Get started with MCP Toolkit](/manuals/desktop/features/mcp-catalog-and-toolkit/get-started.md)
+- [Open-source MCP Gateway](/manuals/desktop/features/mcp-catalog-and-toolkit/mcp-gateway.md)
 @z

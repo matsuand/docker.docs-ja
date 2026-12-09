@@ -1,24 +1,24 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 description: Frequently asked questions for Docker Desktop for Linux
 keywords: desktop, linux, faqs
 title: FAQs for Docker Desktop for Linux
 linkTitle: Linux
+tags: [FAQ]
 @y
 description: Frequently asked questions for Docker Desktop for Linux
 keywords: desktop, linux, faqs
 title: FAQs for Docker Desktop for Linux
 linkTitle: Linux
+tags: [FAQ]
 @z
 
 @x
-### Why does Docker Desktop for Linux run a VM?
+{{% question title="Why does Docker Desktop for Linux run a VM?" level="3" %}}
 @y
-### Why does Docker Desktop for Linux run a VM?
+{{% question title="Why does Docker Desktop for Linux run a VM?" level="3" %}}
 @z
 
 @x
@@ -94,9 +94,15 @@ Docker Desktop for Linux runs a Virtual Machine (VM) for the following reasons:
 @z
 
 @x
-### How do I enable file sharing?
+{{% /question %}}
 @y
-### How do I enable file sharing?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How do I enable file sharing?" level="3" %}}
+@y
+{{% question title="How do I enable file sharing?" level="3" %}}
 @z
 
 @x
@@ -112,13 +118,19 @@ default mechanism to enable file sharing between the host
 and Docker Desktop VM. Synchronized file shares, a faster,
 cache-based alternative for bind-mount-heavy workloads like PHP/JS
 projects, is also available on Linux with a Pro, Team, or Business
-subscription. For more details, see [File sharing](manuals/desktop/settings-and-maintenance/settings.md#file-sharing)/desktop/settings-and-maintenance/settings/#file-sharing.
+subscription. For more details, see [File sharing](/manuals/desktop/settings-and-maintenance/settings.md#file-sharing)/desktop/settings-and-maintenance/settings/#file-sharing.
 @z
 
 @x
-### How do I use Docker SDKs with Docker Desktop for Linux?
+{{% /question %}}
 @y
-### How do I use Docker SDKs with Docker Desktop for Linux?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How do I use Docker SDKs with Docker Desktop for Linux?" level="3" %}}
+@y
+{{% question title="How do I use Docker SDKs with Docker Desktop for Linux?" level="3" %}}
 @z
 
 @x
@@ -192,9 +204,15 @@ echo 'export DOCKER_HOST=unix://$HOME/.docker/desktop/docker.sock' >> ~/.bashrc
 @z
 
 @x
-### Where does Docker Desktop store Linux containers?
+{{% /question %}}
 @y
-### Where does Docker Desktop store Linux containers?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Where does Docker Desktop store Linux containers?" level="3" %}}
+@y
+{{% question title="Where does Docker Desktop store Linux containers?" level="3" %}}
 @z
 
 @x
@@ -449,4 +467,10 @@ To reduce the maximum size of the disk image file:
 When you reduce the maximum size, the current disk image file is deleted, and therefore, all containers and images are lost.
 @y
 When you reduce the maximum size, the current disk image file is deleted, and therefore, all containers and images are lost.
+@z
+
+@x
+{{% /question %}}
+@y
+{{% /question %}}
 @z

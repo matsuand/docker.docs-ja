@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 description: Frequently asked questions about Docker single sign-on, identity providers, user management, SSO enforcement, and domain verification
 keywords: Docker, Docker Hub, SSO FAQs, single sign-on, identity providers, IdP, SAML, OIDC, Entra ID, user management, SCIM, JIT, administration, security, SSO enforcement, SSO domains, domain verification, DNS, TXT records
@@ -22,9 +20,9 @@ linkTitle: Security
 @z
 
 @x
-### What SSO flows does Docker support?
+{{% question title="What SSO flows does Docker support?" level="3" %}}
 @y
-### What SSO flows does Docker support?
+{{% question title="What SSO flows does Docker support?" level="3" %}}
 @z
 
 @x
@@ -34,9 +32,15 @@ Docker supports Service Provider Initiated (SP-initiated) SSO flow. Users must s
 @z
 
 @x
-### Does Docker SSO support multi-factor authentication?
+{{% /question %}}
 @y
-### Does Docker SSO support multi-factor authentication?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Does Docker SSO support multi-factor authentication?" level="3" %}}
+@y
+{{% question title="Does Docker SSO support multi-factor authentication?" level="3" %}}
 @z
 
 @x
@@ -46,9 +50,15 @@ When an organization uses SSO, multi-factor authentication is controlled at the 
 @z
 
 @x
-### Can I retain my Docker ID when using SSO?
+{{% /question %}}
 @y
-### Can I retain my Docker ID when using SSO?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I retain my Docker ID when using SSO?" level="3" %}}
+@y
+{{% question title="Can I retain my Docker ID when using SSO?" level="3" %}}
 @z
 
 @x
@@ -58,9 +68,15 @@ Users with personal Docker IDs retain ownership of their repositories, images, a
 @z
 
 @x
-### Are there any firewall rules required for SSO configuration?
+{{% /question %}}
 @y
-### Are there any firewall rules required for SSO configuration?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Are there any firewall rules required for SSO configuration?" level="3" %}}
+@y
+{{% question title="Are there any firewall rules required for SSO configuration?" level="3" %}}
 @z
 
 @x
@@ -70,9 +86,15 @@ No specific firewall rules are required as long as `login.docker.com` is accessi
 @z
 
 @x
-### Does Docker use my IdP's default session timeout?
+{{% /question %}}
 @y
-### Does Docker use my IdP's default session timeout?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Does Docker use my IdP's default session timeout?" level="3" %}}
+@y
+{{% question title="Does Docker use my IdP's default session timeout?" level="3" %}}
 @z
 
 @x
@@ -82,9 +104,15 @@ Yes, Docker supports your IdP's session timeout using a custom `dockerSessionMin
 @z
 
 @x
-### Can I use multiple identity providers with Docker SSO?
+{{% /question %}}
 @y
-### Can I use multiple identity providers with Docker SSO?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I use multiple identity providers with Docker SSO?" level="3" %}}
+@y
+{{% question title="Can I use multiple identity providers with Docker SSO?" level="3" %}}
 @z
 
 @x
@@ -94,9 +122,15 @@ Yes. Docker supports multiple IdP configurations, and a domain can be associated
 @z
 
 @x
-### Which identity providers does Docker SSO support?
+{{% /question %}}
 @y
-### Which identity providers does Docker SSO support?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Which identity providers does Docker SSO support?" level="3" %}}
+@y
+{{% question title="Which identity providers does Docker SSO support?" level="3" %}}
 @z
 
 @x
@@ -108,25 +142,37 @@ Docker supports any SAML 2.0 identity provider, and Microsoft Entra ID (formerly
 @x
 SCIM provisions users and is separate from sign-in. See [Provision users](/manuals/security/provisioning/_index.md).
 @y
-SCIM provisions users and is separate from sign-in. See [Provision users](manuals/security/provisioning/_index.md).
+SCIM provisions users and is separate from sign-in. See [Provision users](/manuals/security/provisioning/_index.md).
 @z
 
 @x
-### Can I change my identity provider after configuring SSO?
+{{% /question %}}
 @y
-### Can I change my identity provider after configuring SSO?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I change my identity provider after configuring SSO?" level="3" %}}
+@y
+{{% question title="Can I change my identity provider after configuring SSO?" level="3" %}}
 @z
 
 @x
 Yes. Delete your existing IdP configuration in your Docker SSO connection, then [configure SSO using your new IdP](/manuals/security/authentication/single-sign-on/connect.md). If you had already turned on enforcement, turn off enforcement before updating the provider connection.
 @y
-Yes. Delete your existing IdP configuration in your Docker SSO connection, then [configure SSO using your new IdP](manuals/security/authentication/single-sign-on/connect.md). If you had already turned on enforcement, turn off enforcement before updating the provider connection.
+Yes. Delete your existing IdP configuration in your Docker SSO connection, then [configure SSO using your new IdP](/manuals/security/authentication/single-sign-on/connect.md). If you had already turned on enforcement, turn off enforcement before updating the provider connection.
 @z
 
 @x
-### What information do I need from my identity provider to configure SSO?
+{{% /question %}}
 @y
-### What information do I need from my identity provider to configure SSO?
+{{% /question %}}
+@z
+
+@x
+{{% question title="What information do I need from my identity provider to configure SSO?" level="3" %}}
+@y
+{{% question title="What information do I need from my identity provider to configure SSO?" level="3" %}}
 @z
 
 @x
@@ -154,19 +200,25 @@ Docker and paste them into your IdP. See
 @y
 Copy the SAML **Entity ID** and **ACS URL**, or the OIDC **Redirect URI**, from
 Docker and paste them into your IdP. See
-[Set up single sign-on](manuals/security/authentication/single-sign-on/connect.md).
+[Set up single sign-on](/manuals/security/authentication/single-sign-on/connect.md).
 @z
 
 @x
-### What happens if my existing certificate expires?
+{{% /question %}}
 @y
-### What happens if my existing certificate expires?
+{{% /question %}}
+@z
+
+@x
+{{% question title="What happens if my existing certificate expires?" level="3" %}}
+@y
+{{% question title="What happens if my existing certificate expires?" level="3" %}}
 @z
 
 @x
 Contact your identity provider to retrieve a new X.509 certificate. Update with the new certificate in [SSO configuration settings](/manuals/security/authentication/single-sign-on/manage.md#manage-sso-connections) from Docker Home.
 @y
-Contact your identity provider to retrieve a new X.509 certificate. Update with the new certificate in [SSO configuration settings](manuals/security/authentication/single-sign-on/manage.md#manage-sso-connections) from Docker Home.
+Contact your identity provider to retrieve a new X.509 certificate. Update with the new certificate in [SSO configuration settings](/manuals/security/authentication/single-sign-on/manage.md#manage-sso-connections) from Docker Home.
 @z
 
 @x
@@ -184,9 +236,15 @@ If you need additional help, contact [Docker support](https://app.docker.com/sup
 @z
 
 @x
-### What happens if my IdP goes down when SSO is turned on?
+{{% /question %}}
 @y
-### What happens if my IdP goes down when SSO is turned on?
+{{% /question %}}
+@z
+
+@x
+{{% question title="What happens if my IdP goes down when SSO is turned on?" level="3" %}}
+@y
+{{% question title="What happens if my IdP goes down when SSO is turned on?" level="3" %}}
 @z
 
 @x
@@ -202,9 +260,15 @@ If SSO is turned on but not enforced, users can fall back to username/password a
 @z
 
 @x
-### Do bot accounts need seats to access organizations using SSO?
+{{% /question %}}
 @y
-### Do bot accounts need seats to access organizations using SSO?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Do bot accounts need seats to access organizations using SSO?" level="3" %}}
+@y
+{{% question title="Do bot accounts need seats to access organizations using SSO?" level="3" %}}
 @z
 
 @x
@@ -214,9 +278,15 @@ Yes, bot accounts need seats like regular users, requiring a non-aliased domain 
 @z
 
 @x
-### How can I troubleshoot an Entra ID SSO connection error?
+{{% /question %}}
 @y
-### How can I troubleshoot an Entra ID SSO connection error?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How can I troubleshoot an Entra ID SSO connection error?" level="3" %}}
+@y
+{{% question title="How can I troubleshoot an Entra ID SSO connection error?" level="3" %}}
 @z
 
 @x
@@ -226,15 +296,21 @@ Confirm that you've configured the necessary API permissions in Entra ID for you
 @z
 
 @x
+{{% /question %}}
+@y
+{{% /question %}}
+@z
+
+@x
 ## Provisioning
 @y
 ## Provisioning
 @z
 
 @x
-### Does SAML SSO use Just-in-Time provisioning?
+{{% question title="Does SAML SSO use Just-in-Time provisioning?" level="3" %}}
 @y
-### Does SAML SSO use Just-in-Time provisioning?
+{{% question title="Does SAML SSO use Just-in-Time provisioning?" level="3" %}}
 @z
 
 @x
@@ -244,13 +320,19 @@ connection. You can turn off JIT after you configure and test SCIM. See
 @y
 Yes. Docker turns on Just-in-Time (JIT) provisioning when you configure an SSO
 connection. You can turn off JIT after you configure and test SCIM. See
-[Just-in-Time provisioning](manuals/security/provisioning/just-in-time.md).
+[Just-in-Time provisioning](/manuals/security/provisioning/just-in-time.md).
 @z
 
 @x
-### Can I use JIT and SCIM together?
+{{% /question %}}
 @y
-### Can I use JIT and SCIM together?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I use JIT and SCIM together?" level="3" %}}
+@y
+{{% question title="Can I use JIT and SCIM together?" level="3" %}}
 @z
 
 @x
@@ -264,13 +346,19 @@ Yes, but Docker recommends using one provisioning source. When both are
 enabled, sign-in and SCIM sync can each change a user's full name and team
 memberships, so those values can move back and forth. Before you enable both,
 review
-[how SCIM works with JIT](manuals/security/provisioning/scim/_index.md#choose-how-scim-works-with-jit).
+[how SCIM works with JIT](/manuals/security/provisioning/scim/_index.md#choose-how-scim-works-with-jit).
 @z
 
 @x
-### How can I give a user immediate access with SCIM?
+{{% /question %}}
 @y
-### How can I give a user immediate access with SCIM?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How can I give a user immediate access with SCIM?" level="3" %}}
+@y
+{{% question title="How can I give a user immediate access with SCIM?" level="3" %}}
 @z
 
 @x
@@ -284,9 +372,15 @@ provisioning without enabling JIT.
 @z
 
 @x
-### Do I need to manually add users to my organization?
+{{% /question %}}
 @y
-### Do I need to manually add users to my organization?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Do I need to manually add users to my organization?" level="3" %}}
+@y
+{{% question title="Do I need to manually add users to my organization?" level="3" %}}
 @z
 
 @x
@@ -302,9 +396,15 @@ invite the user.
 @z
 
 @x
-### Can users use different email addresses to authenticate through SSO?
+{{% /question %}}
 @y
-### Can users use different email addresses to authenticate through SSO?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can users use different email addresses to authenticate through SSO?" level="3" %}}
+@y
+{{% question title="Can users use different email addresses to authenticate through SSO?" level="3" %}}
 @z
 
 @x
@@ -320,9 +420,15 @@ been invited.
 @z
 
 @x
-### How will users know they're being added to a Docker organization?
+{{% /question %}}
 @y
-### How will users know they're being added to a Docker organization?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How will users know they're being added to a Docker organization?" level="3" %}}
+@y
+{{% question title="How will users know they're being added to a Docker organization?" level="3" %}}
 @z
 
 @x
@@ -342,9 +448,15 @@ For CLI access, users must authenticate using personal access tokens.
 @z
 
 @x
-### Can I convert existing users from non-SSO to SSO accounts?
+{{% /question %}}
 @y
-### Can I convert existing users from non-SSO to SSO accounts?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I convert existing users from non-SSO to SSO accounts?" level="3" %}}
+@y
+{{% question title="Can I convert existing users from non-SSO to SSO accounts?" level="3" %}}
 @z
 
 @x
@@ -362,19 +474,25 @@ Yes, you can convert existing users to SSO accounts. Ensure users have:
 - Company domain email addresses and accounts in your IdP
 - Docker Desktop version 4.4.2 or later
 - Personal access tokens created to replace passwords for CLI access
-- CI/CD pipelines updated to use [PATs or OATs](manuals/security/access-tokens/_index.md) instead of passwords, or an [OIDC connection](manuals/security/authentication/oidc-connections/_index.md) for GitHub Actions
+- CI/CD pipelines updated to use [PATs or OATs](/manuals/security/access-tokens/_index.md) instead of passwords, or an [OIDC connection](/manuals/security/authentication/oidc-connections/_index.md) for GitHub Actions
 @z
 
 @x
 For detailed instructions, see [Configure single sign-on](/manuals/security/authentication/single-sign-on/connect.md).
 @y
-For detailed instructions, see [Configure single sign-on](manuals/security/authentication/single-sign-on/connect.md).
+For detailed instructions, see [Configure single sign-on](/manuals/security/authentication/single-sign-on/connect.md).
 @z
 
 @x
-### Is Docker SSO fully synced with the IdP?
+{{% /question %}}
 @y
-### Is Docker SSO fully synced with the IdP?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Is Docker SSO fully synced with the IdP?" level="3" %}}
+@y
+{{% question title="Is Docker SSO fully synced with the IdP?" level="3" %}}
 @z
 
 @x
@@ -385,7 +503,7 @@ manually.
 @y
 Not with JIT alone. JIT provisions users when they authenticate, but it
 doesn't deprovision users who leave your IdP. You must
-[remove those users](manuals/accounts/organization/manage/members.md#remove-member-from-organization)
+[remove those users](/manuals/accounts/organization/manage/members.md#remove-member-from-organization)
 manually.
 @z
 
@@ -393,14 +511,20 @@ manually.
 [SCIM](/manuals/security/provisioning/scim/_index.md) provides continuous user
 and group synchronization, including automatic deprovisioning.
 @y
-[SCIM](manuals/security/provisioning/scim/_index.md) provides continuous user
+[SCIM](/manuals/security/provisioning/scim/_index.md) provides continuous user
 and group synchronization, including automatic deprovisioning.
 @z
 
 @x
-### How does turning off Just-in-Time provisioning affect user sign-in?
+{{% /question %}}
 @y
-### How does turning off Just-in-Time provisioning affect user sign-in?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How does turning off Just-in-Time provisioning affect user sign-in?" level="3" %}}
+@y
+{{% question title="How does turning off Just-in-Time provisioning affect user sign-in?" level="3" %}}
 @z
 
 @x
@@ -418,13 +542,19 @@ need an administrator to invite them.
 @x
 See [Disable JIT provisioning](/manuals/security/provisioning/just-in-time.md#disable).
 @y
-See [Disable JIT provisioning](manuals/security/provisioning/just-in-time.md#disable).
+See [Disable JIT provisioning](/manuals/security/provisioning/just-in-time.md#disable).
 @z
 
 @x
-### Can someone join an organization without an invitation?
+{{% /question %}}
 @y
-### Can someone join an organization without an invitation?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can someone join an organization without an invitation?" level="3" %}}
+@y
+{{% question title="Can someone join an organization without an invitation?" level="3" %}}
 @z
 
 @x
@@ -440,9 +570,15 @@ method, an organization owner must invite the user.
 @z
 
 @x
-### What happens to existing licensed users when SCIM is turned on?
+{{% /question %}}
 @y
-### What happens to existing licensed users when SCIM is turned on?
+{{% /question %}}
+@z
+
+@x
+{{% question title="What happens to existing licensed users when SCIM is turned on?" level="3" %}}
+@y
+{{% question title="What happens to existing licensed users when SCIM is turned on?" level="3" %}}
 @z
 
 @x
@@ -460,13 +596,19 @@ manually. When your IdP pushes a user with a matching email address, SCIM
 links the existing Docker account. Members whose email domain isn't verified
 on the connection stay outside SCIM. To use SCIM as the only provisioning
 source, see
-[Migrate JIT to SCIM](manuals/security/provisioning/scim/migrate-scim.md).
+[Migrate JIT to SCIM](/manuals/security/provisioning/scim/migrate-scim.md).
 @z
 
 @x
-### Is user information visible in Docker Hub?
+{{% /question %}}
 @y
-### Is user information visible in Docker Hub?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Is user information visible in Docker Hub?" level="3" %}}
+@y
+{{% question title="Is user information visible in Docker Hub?" level="3" %}}
 @z
 
 @x
@@ -482,45 +624,63 @@ replace users' full names.
 @z
 
 @x
+{{% /question %}}
+@y
+{{% /question %}}
+@z
+
+@x
 ## Enforcement
 @y
 ## Enforcement
 @z
 
 @x
-### Does Docker SSO support authenticating through the command line?
+{{% question title="Does Docker SSO support authenticating through the command line?" level="3" %}}
 @y
-### Does Docker SSO support authenticating through the command line?
+{{% question title="Does Docker SSO support authenticating through the command line?" level="3" %}}
 @z
 
 @x
 When SSO is enforced, [passwords are prevented from accessing the Docker CLI](/manuals/security/security-announcements.md#deprecation-of-password-logins-on-cli-when-sso-enforced). Each user must sign in with a [personal access token (PAT)](/manuals/security/access-tokens/personal-access-tokens.md). Users who already used a PAT before SSO enforcement can continue using that PAT.
 @y
-When SSO is enforced, [passwords are prevented from accessing the Docker CLI](manuals/security/security-announcements.md#deprecation-of-password-logins-on-cli-when-sso-enforced). Each user must sign in with a [personal access token (PAT)](manuals/security/access-tokens/personal-access-tokens.md). Users who already used a PAT before SSO enforcement can continue using that PAT.
+When SSO is enforced, [passwords are prevented from accessing the Docker CLI](/manuals/security/security-announcements.md#deprecation-of-password-logins-on-cli-when-sso-enforced). Each user must sign in with a [personal access token (PAT)](/manuals/security/access-tokens/personal-access-tokens.md). Users who already used a PAT before SSO enforcement can continue using that PAT.
 @z
 
 @x
 For CI/CD and other automation, use an [organization access token (OAT)](/manuals/security/access-tokens/organization-access-tokens.md) or a PAT. For GitHub Actions, you can use an [OIDC connection](/manuals/security/authentication/oidc-connections/_index.md) instead of storing a long-lived token. See [Access tokens](/manuals/security/access-tokens/_index.md).
 @y
-For CI/CD and other automation, use an [organization access token (OAT)](manuals/security/access-tokens/organization-access-tokens.md) or a PAT. For GitHub Actions, you can use an [OIDC connection](manuals/security/authentication/oidc-connections/_index.md) instead of storing a long-lived token. See [Access tokens](manuals/security/access-tokens/_index.md).
+For CI/CD and other automation, use an [organization access token (OAT)](/manuals/security/access-tokens/organization-access-tokens.md) or a PAT. For GitHub Actions, you can use an [OIDC connection](/manuals/security/authentication/oidc-connections/_index.md) instead of storing a long-lived token. See [Access tokens](/manuals/security/access-tokens/_index.md).
 @z
 
 @x
-### How does SSO affect automation systems and CI/CD pipelines?
+{{% /question %}}
 @y
-### How does SSO affect automation systems and CI/CD pipelines?
+{{% /question %}}
+@z
+
+@x
+{{% question title="How does SSO affect automation systems and CI/CD pipelines?" level="3" %}}
+@y
+{{% question title="How does SSO affect automation systems and CI/CD pipelines?" level="3" %}}
 @z
 
 @x
 Before enforcing SSO, replace passwords in automation and CI/CD with an access token. Prefer an [organization access token (OAT)](/manuals/security/access-tokens/organization-access-tokens.md) for pipelines owned by the organization. Use a [personal access token (PAT)](/manuals/security/access-tokens/personal-access-tokens.md) when the job should run as a person. For GitHub Actions, you can use an [OIDC connection](/manuals/security/authentication/oidc-connections/_index.md) instead of storing a long-lived token.
 @y
-Before enforcing SSO, replace passwords in automation and CI/CD with an access token. Prefer an [organization access token (OAT)](manuals/security/access-tokens/organization-access-tokens.md) for pipelines owned by the organization. Use a [personal access token (PAT)](manuals/security/access-tokens/personal-access-tokens.md) when the job should run as a person. For GitHub Actions, you can use an [OIDC connection](manuals/security/authentication/oidc-connections/_index.md) instead of storing a long-lived token.
+Before enforcing SSO, replace passwords in automation and CI/CD with an access token. Prefer an [organization access token (OAT)](/manuals/security/access-tokens/organization-access-tokens.md) for pipelines owned by the organization. Use a [personal access token (PAT)](/manuals/security/access-tokens/personal-access-tokens.md) when the job should run as a person. For GitHub Actions, you can use an [OIDC connection](/manuals/security/authentication/oidc-connections/_index.md) instead of storing a long-lived token.
 @z
 
 @x
-### Can I turn on SSO without enforcing it immediately?
+{{% /question %}}
 @y
-### Can I turn on SSO without enforcing it immediately?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I turn on SSO without enforcing it immediately?" level="3" %}}
+@y
+{{% question title="Can I turn on SSO without enforcing it immediately?" level="3" %}}
 @z
 
 @x
@@ -530,9 +690,15 @@ Yes, you can turn on SSO without enforcement. Users can choose between Docker ID
 @z
 
 @x
-### Why can a user sign in with a username and password when SSO is enforced?
+{{% /question %}}
 @y
-### Why can a user sign in with a username and password when SSO is enforced?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why can a user sign in with a username and password when SSO is enforced?" level="3" %}}
+@y
+{{% question title="Why can a user sign in with a username and password when SSO is enforced?" level="3" %}}
 @z
 
 @x
@@ -542,9 +708,15 @@ Guest users who aren't part of your registered domain but have been invited to y
 @z
 
 @x
-### Can I test SSO functionality before going to production?
+{{% /question %}}
 @y
-### Can I test SSO functionality before going to production?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I test SSO functionality before going to production?" level="3" %}}
+@y
+{{% question title="Can I test SSO functionality before going to production?" level="3" %}}
 @z
 
 @x
@@ -554,9 +726,15 @@ Yes, you can create a test organization with a 5-seat Business subscription. Whe
 @z
 
 @x
-### What is enforcing SSO versus enforcing sign-in?
+{{% /question %}}
 @y
-### What is enforcing SSO versus enforcing sign-in?
+{{% /question %}}
+@z
+
+@x
+{{% question title="What is enforcing SSO versus enforcing sign-in?" level="3" %}}
+@y
+{{% question title="What is enforcing SSO versus enforcing sign-in?" level="3" %}}
 @z
 
 @x
@@ -576,7 +754,13 @@ These are separate features you can use independently or together:
 @x
 For more details, see [Enforce sign-in for Desktop](/manuals/desktop/enterprise/enforce-sign-in/_index.md#enforcing-sign-in-versus-enforcing-single-sign-on-sso).
 @y
-For more details, see [Enforce sign-in for Desktop](manuals/desktop/enterprise/enforce-sign-in/_index.md#enforcing-sign-in-versus-enforcing-single-sign-on-sso).
+For more details, see [Enforce sign-in for Desktop](/manuals/desktop/enterprise/enforce-sign-in/_index.md#enforcing-sign-in-versus-enforcing-single-sign-on-sso).
+@z
+
+@x
+{{% /question %}}
+@y
+{{% /question %}}
 @z
 
 @x
@@ -586,9 +770,9 @@ For more details, see [Enforce sign-in for Desktop](manuals/desktop/enterprise/e
 @z
 
 @x
-### Can I add sub-domains?
+{{% question title="Can I add sub-domains?" level="3" %}}
 @y
-### Can I add sub-domains?
+{{% question title="Can I add sub-domains?" level="3" %}}
 @z
 
 @x
@@ -598,9 +782,15 @@ Yes, you can add sub-domains to your SSO connection. All email addresses must us
 @z
 
 @x
-### Do I need to keep the DNS TXT record permanently?
+{{% /question %}}
 @y
-### Do I need to keep the DNS TXT record permanently?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Do I need to keep the DNS TXT record permanently?" level="3" %}}
+@y
+{{% question title="Do I need to keep the DNS TXT record permanently?" level="3" %}}
 @z
 
 @x
@@ -610,13 +800,25 @@ You can remove the TXT record after one-time verification to add the domain. How
 @z
 
 @x
-### Can I verify the same domain for multiple organizations?
+{{% /question %}}
 @y
-### Can I verify the same domain for multiple organizations?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I verify the same domain for multiple organizations?" level="3" %}}
+@y
+{{% question title="Can I verify the same domain for multiple organizations?" level="3" %}}
 @z
 
 @x
 You can't verify the same domain for multiple organizations at the organization level. To verify one domain for multiple organizations, you must have a Docker Business subscription and create a company. Companies allow centralized management of organizations and domain verification at the company level.
 @y
 You can't verify the same domain for multiple organizations at the organization level. To verify one domain for multiple organizations, you must have a Docker Business subscription and create a company. Companies allow centralized management of organizations and domain verification at the company level.
+@z
+
+@x
+{{% /question %}}
+@y
+{{% /question %}}
 @z

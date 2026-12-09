@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Enterprise deployment FAQs
 linkTitle: FAQs
@@ -28,15 +26,15 @@ Common questions about installing Docker Desktop using the MSI installer.
 @z
 
 @x
-### What happens to user data if they have an older Docker Desktop installation (i.e. `.exe`)?
+{{% question title="What happens to user data if they have an older Docker Desktop installation (i.e. `.exe`)?" level="3" %}}
 @y
-### What happens to user data if they have an older Docker Desktop installation (i.e. `.exe`)?
+{{% question title="What happens to user data if they have an older Docker Desktop installation (i.e. `.exe`)?" level="3" %}}
 @z
 
 @x
 Users must [uninstall](/manuals/desktop/uninstall.md) older `.exe` installations before using the new MSI version. The `.exe` installer includes a `--keep-data` flag that removes Docker Desktop while preserving underlying resources such as the container VMs:
 @y
-Users must [uninstall](manuals/desktop/uninstall.md) older `.exe` installations before using the new MSI version. The `.exe` installer includes a `--keep-data` flag that removes Docker Desktop while preserving underlying resources such as the container VMs:
+Users must [uninstall](/manuals/desktop/uninstall.md) older `.exe` installations before using the new MSI version. The `.exe` installer includes a `--keep-data` flag that removes Docker Desktop while preserving underlying resources such as the container VMs:
 @z
 
 @x
@@ -70,15 +68,21 @@ For all-users installations, you can have the MSI do this for you with the `REMO
 @z
 
 @x
-### What happens if the user's machine has an older `.exe` installation?
+{{% /question %}}
 @y
-### What happens if the user's machine has an older `.exe` installation?
+{{% /question %}}
 @z
 
 @x
-### What happens if the user's machine has an older `.exe` installation?
+<span id="what-happens-if-the-users-machine-has-an-older-exe-installation-1"></span>
 @y
-### What happens if the user's machine has an older `.exe` installation?
+<span id="what-happens-if-the-users-machine-has-an-older-exe-installation-1"></span>
+@z
+
+@x
+{{% question title="What happens if the user's machine has an older `.exe` installation?" level="3" %}}
+@y
+{{% question title="What happens if the user's machine has an older `.exe` installation?" level="3" %}}
 @z
 
 @x
@@ -178,9 +182,15 @@ With Docker Desktop version 4.83 and earlier, the MSI doesn't detect per-user in
 @z
 
 @x
-### Can I install the MSI per-user?
+{{% /question %}}
 @y
-### Can I install the MSI per-user?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Can I install the MSI per-user?" level="3" %}}
+@y
+{{% question title="Can I install the MSI per-user?" level="3" %}}
 @z
 
 @x
@@ -218,9 +228,15 @@ Use the EXE installer with the `--user` flag if you need a per-user installation
 @z
 
 @x
-### My installation failed, how do I find out what happened?
+{{% /question %}}
 @y
-### My installation failed, how do I find out what happened?
+{{% /question %}}
+@z
+
+@x
+{{% question title="My installation failed, how do I find out what happened?" level="3" %}}
+@y
+{{% question title="My installation failed, how do I find out what happened?" level="3" %}}
 @z
 
 @x
@@ -252,9 +268,15 @@ After the installation has failed, open the log file and search for occurrences 
 @z
 
 @x
-### Why does the installer prompt for a reboot at the end of every fresh installation?
+{{% /question %}}
 @y
-### Why does the installer prompt for a reboot at the end of every fresh installation?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why does the installer prompt for a reboot at the end of every fresh installation?" level="3" %}}
+@y
+{{% question title="Why does the installer prompt for a reboot at the end of every fresh installation?" level="3" %}}
 @z
 
 @x
@@ -286,9 +308,15 @@ msiexec /i "DockerDesktop.msi" /L*V ".\msi.log" /norestart
 @z
 
 @x
-### Why isn't the `docker-users` group populated when the MSI is installed with Intune or another MDM solution?
+{{% /question %}}
 @y
-### Why isn't the `docker-users` group populated when the MSI is installed with Intune or another MDM solution?
+{{% /question %}}
+@z
+
+@x
+{{% question title="Why isn't the `docker-users` group populated when the MSI is installed with Intune or another MDM solution?" level="3" %}}
+@y
+{{% question title="Why isn't the `docker-users` group populated when the MSI is installed with Intune or another MDM solution?" level="3" %}}
 @z
 
 @x
@@ -334,7 +362,7 @@ The script would be responsible for ensuring the `docker-users` group exists and
 @y
 > [!WARNING]
 >
-> Membership in `docker-users` grants access to the Docker daemon socket, which is equivalent to granting administrative privileges on the host. Only add users who require access to Windows containers or Hyper-V VM management. For Linux containers using the WSL 2 backend, this group membership is not required. See [Protect the Docker daemon socket](manuals/engine/security/protect-access.md) for further information.
+> Membership in `docker-users` grants access to the Docker daemon socket, which is equivalent to granting administrative privileges on the host. Only add users who require access to Windows containers or Hyper-V VM management. For Linux containers using the WSL 2 backend, this group membership is not required. See [Protect the Docker daemon socket](/manuals/engine/security/protect-access.md) for further information.
 @z
 
 @x
@@ -386,6 +414,12 @@ Add-LocalGroupMember -Group $Group -Member $CurrentUser
 @z
 
 @x
+{{% /question %}}
+@y
+{{% /question %}}
+@z
+
+@x
 ## MDM
 @y
 ## MDM
@@ -400,9 +434,9 @@ Common questions about deploying Docker Desktop using mobile device management
 @z
 
 @x
-### Why doesn't my MDM tool apply all Docker Desktop configuration settings at once?
+{{% question title="Why doesn't my MDM tool apply all Docker Desktop configuration settings at once?" level="3" %}}
 @y
-### Why doesn't my MDM tool apply all Docker Desktop configuration settings at once?
+{{% question title="Why doesn't my MDM tool apply all Docker Desktop configuration settings at once?" level="3" %}}
 @z
 
 @x
@@ -421,4 +455,10 @@ requirements or limitations.
 @y
 Refer to your MDM provider's documentation for specific deployment
 requirements or limitations.
+@z
+
+@x
+{{% /question %}}
+@y
+{{% /question %}}
 @z
