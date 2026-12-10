@@ -5,15 +5,15 @@
 title: Install Docker Sandboxes
 linkTitle: Install
 @y
-title: Install Docker Sandboxes
-linkTitle: Install
+title: Docker Sandbox のインストール
+linkTitle: インストール
 @z
 
 @x
 description: Install the sbx CLI on macOS, Windows, or Linux and sign in to Docker Sandboxes.
 keywords: sandbox, sbx, install, macOS, Windows, Linux, Ubuntu
 @y
-description: Install the sbx CLI on macOS, Windows, or Linux and sign in to Docker Sandboxes.
+description: macOS、Windows、Linux において sbx CLI をインストールし、Docker Sandbox にサインインします。
 keywords: sandbox, sbx, install, macOS, Windows, Linux, Ubuntu
 @z
 
@@ -22,15 +22,15 @@ Install the `sbx` CLI to run AI coding agents in local or cloud sandboxes. You
 don't need Docker Desktop or Docker Engine to use `sbx`. Cloud sandboxes require
 version 0.45.0 or later for the workflows in these guides.
 @y
-Install the `sbx` CLI to run AI coding agents in local or cloud sandboxes. You
-don't need Docker Desktop or Docker Engine to use `sbx`. Cloud sandboxes require
-version 0.45.0 or later for the workflows in these guides.
+`sbx` CLI をインストールして、ローカルサンドボックスあるいはクラウドサンドボックスにおいて AI コーディングエージェントを実行します。
+`sbx` の利用にあたって Docker Desktop や Docker Engine は必要ありません。
+クラウドサンドボックスに関して、本ガイドが示すワークフローはバージョン 0.45.0 またはそれ以降を必要とします。
 @z
 
 @x
 ## Prerequisites
 @y
-## Prerequisites
+## 前提条件 {#prerequisites}
 @z
 
 @x
@@ -38,9 +38,9 @@ The operating system and processor requirements apply to the CLI installation.
 Hypervisor and KVM setup is required only to run local sandboxes. For cloud
 account requirements, see [Cloud sandboxes](cloud/_index.md#prerequisites).
 @y
-The operating system and processor requirements apply to the CLI installation.
-Hypervisor and KVM setup is required only to run local sandboxes. For cloud
-account requirements, see [Cloud sandboxes](cloud/_index.md#prerequisites).
+CLI インストールにあたっては、オペレーティングシステムおよびプロセッサーに対する要件があります。
+ハイパーバイザーや KVM の設定は、ローカルサンドボックスの実行にあたってのみ必要です。
+クラウドアカウント要件については [クラウドサンドボックス](cloud/_index.md#prerequisites) を参照してください。
 @z
 
 @x
@@ -53,7 +53,7 @@ account requirements, see [Cloud sandboxes](cloud/_index.md#prerequisites).
 - macOS Sonoma version 14 or later
 - Apple silicon
 @y
-- macOS Sonoma version 14 or later
+- macOS Sonoma バージョン 14 またはそれ以降
 - Apple silicon
 @z
 
@@ -69,27 +69,18 @@ account requirements, see [Cloud sandboxes](cloud/_index.md#prerequisites).
 - Windows Hypervisor Platform for local sandboxes
 @y
 - Windows 11
-- A 64-bit Intel or AMD processor
-- Windows Hypervisor Platform for local sandboxes
+- 64 ビットIntel または AMD プロセッサー
+- ローカルサンドボックスでは Windows ハイパーバイザープラットフォーム
 @z
 
 @x
 To run local sandboxes, open an elevated PowerShell prompt and turn on Windows
 Hypervisor Platform:
 @y
-To run local sandboxes, open an elevated PowerShell prompt and turn on Windows
-Hypervisor Platform:
+ローカルサンドボックスを実行するには、管理権限による PowerShell を実行して Windows のハイパーバイザープラットフォームを有効にします。
 @z
 
-@x
-```powershell
-Enable-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform -All
-```
-@y
-```powershell
-Enable-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform -All
-```
-@z
+% snip command...
 
 @x
 ### Linux
@@ -103,10 +94,9 @@ Enable-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform -All
 - For local sandboxes, KVM hardware virtualization supported and turned on by
   the CPU, and your user account in the `kvm` group
 @y
-- Ubuntu 24.04 or later
-- A 64-bit Intel or AMD processor, or a 64-bit Arm processor
-- For local sandboxes, KVM hardware virtualization supported and turned on by
-  the CPU, and your user account in the `kvm` group
+- Ubuntu 24.04 またはそれ以降
+- 64 ビット Intel または AMD プロセッサー、あるいは 64 ビット Arm プロセッサー
+- ローカルサンドボックスでは、サポートされている KVM ハードウェア仮想化機能を有効化し、ユーザーアカウントは `kvm` グループに所属
 @z
 
 @x
@@ -114,125 +104,90 @@ To run local sandboxes inside a virtual machine or virtual desktop
 infrastructure environment, the environment must support nested virtualization.
 Cloud sandboxes don't require this setup.
 @y
-To run local sandboxes inside a virtual machine or virtual desktop
-infrastructure environment, the environment must support nested virtualization.
-Cloud sandboxes don't require this setup.
+仮想マシンあるいは仮想デスクトップインフラストラクチャー環境においてローカルサンドボックスを実行するには、その環境がネスト化された仮想環境をサポートしていなければなりません。
+クラウドサンドボックスでは、この環境は不要です。
 @z
 
 @x
 For local sandboxes, verify that KVM is available:
 @y
-For local sandboxes, verify that KVM is available:
+ローカルサンドボックスにおいては KVM が利用可能かどうかを確認します。
 @z
 
-@x
-```console
-$ lsmod | grep kvm
-```
-@y
-```console
-$ lsmod | grep kvm
-```
-@z
+% snip command...
 
 @x
 A working setup shows `kvm_intel`, `kvm_amd`, `kvm_arm64`, or `kvm` in the
 output. If the output is empty, run `kvm-ok` for diagnostics. The local sandbox
 runtime requires KVM to start.
 @y
-A working setup shows `kvm_intel`, `kvm_amd`, `kvm_arm64`, or `kvm` in the
-output. If the output is empty, run `kvm-ok` for diagnostics. The local sandbox
-runtime requires KVM to start.
+正常に設定できていれば、出力結果には `kvm_intel`、`kvm_amd`、`kvm_arm64`、`kvm` といった表示が含まれているはずです。
+もし何も出力されなければ、診断のために `kvm-ok` を実行します。
+ローカルサンドボックスでは、実行時に KVM が起動していることが必要となります。
 @z
 
 @x
 Add your user to the `kvm` group:
 @y
-Add your user to the `kvm` group:
+ユーザーアカウントを `kvm` グループに追加します。
 @z
 
-@x
-```console
-$ sudo usermod -aG kvm $USER
-```
-@y
-```console
-$ sudo usermod -aG kvm $USER
-```
-@z
+% snip command...
 
 @x
 Sign out and back in, or run `newgrp kvm`, for the group change to take effect.
 @y
-Sign out and back in, or run `newgrp kvm`, for the group change to take effect.
+グループ変更を有効にするために、一度サインアウトしてから再度サインインするか、あるいは `newgrp kvm` を実行します。
 @z
 
 @x
 ## Install on macOS
 @y
-## Install on macOS
+## macOS へのインストール {#install-on-macOS}
 @z
 
 @x
 Install `sbx` using Homebrew:
 @y
-Install `sbx` using Homebrew:
+Homebrew を使って `sbx` をインストールします。
 @z
 
-@x
-```console
-$ brew trust docker/tap
-$ brew install docker/tap/sbx
-```
-@y
-```console
-$ brew trust docker/tap
-$ brew install docker/tap/sbx
-```
-@z
+% snip command...
 
 @x
 ## Install on Windows
 @y
-## Install on Windows
+## Windows へのインストール {#install-on-windows}
 @z
 
 @x
 ### Install for the current user
 @y
-### Install for the current user
+### カレントユーザー向けのインストール {#install-for-the-current-user}
 @z
 
 @x
 Install `sbx` using Windows Package Manager:
 @y
-Install `sbx` using Windows Package Manager:
+Windows パッケージマネージャーを使って `sbx` をインストールします。
 @z
 
-@x
-```powershell
-winget install -h Docker.sbx
-```
-@y
-```powershell
-winget install -h Docker.sbx
-```
-@z
+% snip command...
 
 @x
 WinGet installs the per-user `DockerSandboxes.msi` package in
 `%LOCALAPPDATA%\DockerSandboxes` and adds its `bin` directory to your user
 `PATH`. You can install it without administrator privileges.
 @y
-WinGet installs the per-user `DockerSandboxes.msi` package in
-`%LOCALAPPDATA%\DockerSandboxes` and adds its `bin` directory to your user
-`PATH`. You can install it without administrator privileges.
+WinGet は個別のユーザー向けに `DockerSandboxes.msi` パッケージを `%LOCALAPPDATA%\DockerSandboxes` にインストールします。
+そしてその `bin` ディレクトリをユーザーの `PATH` に追加します。
+このインストールにおいて管理者権限は不要です。
 @z
 
 @x
 ### Install for all users
 @y
-### Install for all users
+### 全ユーザー向けのインストール {#install-for-all-users}
 @z
 
 @x
@@ -241,42 +196,31 @@ For administrator-managed deployments, download
 [Docker Sandboxes releases](https://github.com/docker/sbx-releases/releases).
 From an elevated PowerShell prompt, install the package silently:
 @y
-For administrator-managed deployments, download
-`DockerSandboxesMachine.msi` from the
-[Docker Sandboxes releases](https://github.com/docker/sbx-releases/releases).
-From an elevated PowerShell prompt, install the package silently:
+管理者により管理された開発環境に対しては、`DockerSandboxesMachine.msi` を [Docker Sandboxes リリース](https://github.com/docker/sbx-releases/releases) からダウンロードします。
+管理者権限により実行した PowerShell において、メッセージ出力を無効にしてパッケージをインストールします。
 @z
 
-@x
-```powershell
-msiexec.exe /i DockerSandboxesMachine.msi /quiet
-```
-@y
-```powershell
-msiexec.exe /i DockerSandboxesMachine.msi /quiet
-```
-@z
+% snip command...
 
 @x
 The machine-wide package installs in `%ProgramFiles%\DockerSandboxes` and adds
 its `bin` directory to the system `PATH`.
 @y
-The machine-wide package installs in `%ProgramFiles%\DockerSandboxes` and adds
-its `bin` directory to the system `PATH`.
+マシン全体に向けたインストールでは、そのインストール先は `%ProgramFiles%\DockerSandboxes` となり、その `bin` ディレクトリも、システム `PATH` に追加されます。
 @z
 
 @x
 A machine-wide upgrade might require restarting Windows if an `sbx` daemon in
 another user's session is using the installed files.
 @y
-A machine-wide upgrade might require restarting Windows if an `sbx` daemon in
-another user's session is using the installed files.
+マシン全体へのインストールを行った場合、そのアップグレードには Windows の再起動を要する場合があります。
+それは `sbx` デーモンが他ユーザーのセッションにおいて起動していて、それがインストール済みファイルを利用していた場合です。
 @z
 
 @x
 ## Install on Ubuntu
 @y
-## Install on Ubuntu
+## Ubuntu へのインストール {#install-on-ubuntu}
 @z
 
 @x
@@ -288,71 +232,50 @@ another user's session is using the installed files.
 @y
 > [!NOTE]
 >
-> Docker does not test or support Docker Sandboxes on Ubuntu derivatives, such
-> as Linux Mint and Pop!_OS. The convenience script can configure an incorrect
-> package repository on these distributions.
+> Docker Sandbox は、Linux Mint や Pop!_OS といった Ubuntu 派生ディストリビューションではテストされておらず、サポートも行われません。
+> そのようなディストリビューションにおいては、便利スクリプトが誤ったパッケージリポジトリを指し示している場合があります。
 @z
 
 @x
 You can install `sbx` with Docker Engine or install only the `sbx` package.
 @y
-You can install `sbx` with Docker Engine or install only the `sbx` package.
+`sbx` のインストールは、Docker Engine とともにインストールするか、`sbx` パッケージのみをインストールすることができます。
 @z
 
 @x
 ### Install Docker Engine and SBX
 @y
-### Install Docker Engine and SBX
+### Docker Engine と sbx のインストール {#install-docker-engine-and-sbx}
 @z
 
 @x
 Run Docker's convenience script with `SBX=1` to install Docker Engine and the
 `docker-sbx` package together:
 @y
-Run Docker's convenience script with `SBX=1` to install Docker Engine and the
-`docker-sbx` package together:
+`SBX=1` を指定して便利スクリプトを実行すると、Docker Engine と `docker-sbx` パッケージを同時にインストールします。
 @z
 
-@x
-```console
-$ curl -fsSL https://get.docker.com | sudo SBX=1 sh
-```
-@y
-```console
-$ curl -fsSL https://get.docker.com | sudo SBX=1 sh
-```
-@z
+% snip command...
 
 @x
 ### Install SBX only
 @y
-### Install SBX only
+### sbx のみのインストール {#install-sbx-only}
 @z
 
 @x
 To install `sbx` without Docker Engine on the host, add Docker's `apt`
 repository and install the `docker-sbx` package:
 @y
-To install `sbx` without Docker Engine on the host, add Docker's `apt`
-repository and install the `docker-sbx` package:
+ホスト上への Docker Engine のインストールをせずに `sbx` をインストールするには、Docker 用 `apt` リポジトリを追加して `docker-sbx` パッケージをインストールします。
 @z
 
-@x
-```console
-$ curl -fsSL https://get.docker.com | sudo REPO_ONLY=1 sh
-$ sudo apt install docker-sbx
-```
-@y
-```console
-$ curl -fsSL https://get.docker.com | sudo REPO_ONLY=1 sh
-$ sudo apt install docker-sbx
-```
-@z
+% snip command...
 
 @x
 ## Install from release artifacts
 @y
-## Install from release artifacts
+## リリースパッケージからのインストール {#install-from-release-artifacts}
 @z
 
 @x
@@ -361,46 +284,43 @@ To install `sbx` from a package or archive, follow the
 The availability of a Linux release artifact does not indicate that Docker
 tests or supports the corresponding distribution.
 @y
-To install `sbx` from a package or archive, follow the
-[manual installation instructions](https://github.com/docker/sbx-releases#manual-install-from-release-artifacts).
-The availability of a Linux release artifact does not indicate that Docker
-tests or supports the corresponding distribution.
+`sbx` をパッケージまたはアーカイブからインストールするには、[手動でのインストール手順](https://github.com/docker/sbx-releases#manual-install-from-release-artifacts) に従って操作を進めます。
+Linux 向けリリースがあるからといって、Docker が対応するディストリビューションにおけるテストやサポートを行っているわけではありません。
 @z
 
 @x
 ## Sign in
 @y
-## Sign in
+## サインイン {#sign-in}
 @z
 
 @x
 Sign in to Docker:
 @y
-Sign in to Docker:
+Docker にサインインします。
 @z
 
-@x
-```console
-$ sbx login
-```
-@y
-```console
-$ sbx login
-```
-@z
+% snip command...
 
 @x
 The command opens a browser for Docker OAuth. See the [FAQ](faq.md) for why
 sign-in is required and how Docker handles your data.
 @y
-The command opens a browser for Docker OAuth. See the [FAQ](faq.md) for why
-sign-in is required and how Docker handles your data.
+コマンドを実行すると、ブラウザー上に Docker OAuth が表示されます。
+サインインが必要な理由、および Docker がデータをどのように扱うかについては、[FAQ](faq.md) を参照してください。
+@z
+
+@x
+For CI or headless environments without a browser, see
+[Sign in with a personal access token](workflows/automation.md).
+@y
+ブラウザーを利用できない CI またはヘッドレス環境については [パーソナルアクセストークンを使ったサインイン](workflows/automation.md) を参照してください。
 @z
 
 @x
 After signing in, [run your first local sandbox](get-started.md) or
 [get started with cloud sandboxes](cloud/_index.md#get-started).
 @y
-After signing in, [run your first local sandbox](get-started.md) or
-[get started with cloud sandboxes](cloud/_index.md#get-started).
+サインインした後は、[ローカルサンドボックスの起動](get-started.md) または
+[クラウドサンドボックスをはじめよう](cloud/_index.md#get-started) に進んでください。
 @z
