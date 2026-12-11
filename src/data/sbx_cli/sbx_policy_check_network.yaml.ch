@@ -36,13 +36,13 @@ usage: sbx policy check network [--sandbox SANDBOX] TARGET [flags]
 @x help
       usage: help for network
 @y
-      usage: help for network
+      usage: network に関するヘルプを表示します。
 @z
 
 @x json
       usage: Output in JSON format
 @y
-      usage: Output in JSON format
+      usage: JSON フォーマットにより出力します。
 @z
 
 @x protocol
@@ -76,7 +76,7 @@ usage: sbx policy check network [--sandbox SANDBOX] TARGET [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input

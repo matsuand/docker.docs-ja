@@ -22,7 +22,7 @@ usage: sbx daemon logs [flags]
 @x help
       usage: help for logs
 @y
-      usage: help for logs
+      usage: logs に関するヘルプを表示します。
 @z
 
 @x tail
@@ -44,7 +44,7 @@ usage: sbx daemon logs [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input

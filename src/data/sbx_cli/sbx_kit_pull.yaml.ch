@@ -46,7 +46,7 @@ usage: sbx kit pull REFERENCE [flags]
 @x help
       usage: help for pull
 @y
-      usage: help for pull
+      usage: pull に関するヘルプを表示します。
 @z
 
 @x output
@@ -60,7 +60,7 @@ usage: sbx kit pull REFERENCE [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:

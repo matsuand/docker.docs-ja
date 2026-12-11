@@ -40,7 +40,7 @@ usage: sbx kit builder COMMAND
 @x help
       usage: help for builder
 @y
-      usage: help for builder
+      usage: builder に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -56,7 +56,7 @@ usage: sbx kit builder COMMAND
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:

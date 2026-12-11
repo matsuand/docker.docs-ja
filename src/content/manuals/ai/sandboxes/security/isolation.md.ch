@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Isolation layers
 @y
@@ -86,15 +84,39 @@ hypervisor boundary is the isolation control, not in-VM privilege separation.
 @z
 
 @x
-Processes in a local sandbox can write text to your host clipboard, but can't
-read existing clipboard text. Host clipboard image reads are a separate,
-opt-in feature. After running untrusted code, check clipboard contents before
-pasting them on the host.
+### Host clipboard
 @y
-Processes in a local sandbox can write text to your host clipboard, but can't
-read existing clipboard text. Host clipboard image reads are a separate,
-opt-in feature. After running untrusted code, check clipboard contents before
-pasting them on the host.
+### Host clipboard
+@z
+
+@x
+By default, processes in a local sandbox can't write text to your host
+clipboard. To grant that access, turn on
+[`clipboard.textCopy`](../configuration/settings.md#clipboardtextcopy). While
+it's on, sandboxed processes can replace the text on your host clipboard.
+If you run untrusted code with this setting on, check the clipboard contents
+before pasting on the host.
+@y
+By default, processes in a local sandbox can't write text to your host
+clipboard. To grant that access, turn on
+[`clipboard.textCopy`](../configuration/settings.md#clipboardtextcopy). While
+it's on, sandboxed processes can replace the text on your host clipboard.
+If you run untrusted code with this setting on, check the clipboard contents
+before pasting on the host.
+@z
+
+@x
+Sandboxed processes can't read your host clipboard text directly.
+When you paste text into your host terminal, the terminal sends it to the
+sandbox as input. You can also select and copy sandbox output in the terminal
+with the setting off. For clipboard images, see
+[image paste](../faq.md#can-i-paste-images-into-an-agent).
+@y
+Sandboxed processes can't read your host clipboard text directly.
+When you paste text into your host terminal, the terminal sends it to the
+sandbox as input. You can also select and copy sandbox output in the terminal
+with the setting off. For clipboard images, see
+[image paste](../faq.md#can-i-paste-images-into-an-agent).
 @z
 
 @x
@@ -187,7 +209,7 @@ commands execute against that engine. The agent has no path to your host Docker
 daemon.
 @y
 Docker Sandboxes avoid this by running a separate [Docker
-Engine](manuals/engine/_index.md) inside the sandbox environment, isolated from
+Engine](/manuals/engine/_index.md) inside the sandbox environment, isolated from
 your host. When the agent runs `docker build` or `docker compose up`, those
 commands execute against that engine. The agent has no path to your host Docker
 daemon.

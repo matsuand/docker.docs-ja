@@ -52,7 +52,7 @@ usage: sbx secret COMMAND
 @x help
       usage: help for secret
 @y
-      usage: help for secret
+      usage: secret に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -60,7 +60,7 @@ usage: sbx secret COMMAND
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:

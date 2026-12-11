@@ -54,7 +54,7 @@ usage: sbx completion fish [flags]
 @x help
       usage: help for fish
 @y
-      usage: help for fish
+      usage: fish に関するヘルプを表示します。
 @z
 
 @x no-descriptions
@@ -76,7 +76,7 @@ usage: sbx completion fish [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:

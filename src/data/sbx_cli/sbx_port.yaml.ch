@@ -30,7 +30,7 @@ usage: sbx port COMMAND
 @x help
       usage: help for port
 @y
-      usage: help for port
+      usage: port に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -46,7 +46,7 @@ usage: sbx port COMMAND
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input

@@ -46,7 +46,7 @@ usage: sbx kit push DIRECTORY REFERENCE [flags]
 @x help
       usage: help for push
 @y
-      usage: help for push
+      usage: push に関するヘルプを表示します。
 @z
 
 @x identity-token
@@ -102,7 +102,7 @@ usage: sbx kit push DIRECTORY REFERENCE [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:

@@ -3,15 +3,12 @@
 
 @x
 title: FAQ
-weight: 140
-description: Frequently asked questions about Docker Sandboxes.
 @y
 title: FAQ
-weight: 140
+@z
+
+@x
 description: Frequently asked questions about Docker Sandboxes.
-@z
-
-@x
 keywords:
   - docker sandboxes
   - sbx
@@ -27,6 +24,7 @@ keywords:
   - domains
   - proxy
 @y
+description: Frequently asked questions about Docker Sandboxes.
 keywords:
   - docker sandboxes
   - sbx
@@ -41,18 +39,6 @@ keywords:
   - firewall
   - domains
   - proxy
-@z
-
-@x
-schema:
-  type: FAQPage
-  name: Docker Sandboxes FAQ
-  about: sandboxes
-@y
-schema:
-  type: FAQPage
-  name: Docker Sandboxes FAQ
-  about: sandboxes
 @z
 
 @x
@@ -256,9 +242,9 @@ Cloud operations also connect to `https://api.sandboxes-cloud.docker.com`.
 @z
 
 @x
-{{% question title="Does the CLI collect telemetry?" %}}
+{{% question title="What telemetry do the CLI and local daemon collect?" id="does-the-cli-collect-telemetry" %}}
 @y
-{{% question title="Does the CLI collect telemetry?" %}}
+{{% question title="What telemetry do the CLI and local daemon collect?" id="does-the-cli-collect-telemetry" %}}
 @z
 
 @x
@@ -273,14 +259,14 @@ The `sbx` CLI collects basic usage data about CLI invocations:
 - How long it took
 - Your host operating system, including the macOS version or Windows version and
   build number. Linux OS versions are not collected.
-- If you're signed in, your Docker username is included
+- Your Docker account ID, if you're signed in and the ID is available
 @y
 - Which command you ran
 - Whether it succeeded or failed
 - How long it took
 - Your host operating system, including the macOS version or Windows version and
   build number. Linux OS versions are not collected.
-- If you're signed in, your Docker username is included
+- Your Docker account ID, if you're signed in and the ID is available
 @z
 
 @x
@@ -294,11 +280,61 @@ stored in the cloud.
 @z
 
 @x
-To persistently disable telemetry for the local CLI and daemon, set
-[`telemetry.disabled`](configuration/settings.md#telemetrydisabled) to `true`:
+The local daemon also collects usage events for the MCP gateway. These events
+identify the sandbox by its UUID and include the agent category. When the
+daemon records an event, it can associate the event with the signed-in Docker
+account it has identified. Other fields vary by event type.
 @y
-To persistently disable telemetry for the local CLI and daemon, set
-[`telemetry.disabled`](configuration/settings.md#telemetrydisabled) to `true`:
+The local daemon also collects usage events for the MCP gateway. These events
+identify the sandbox by its UUID and include the agent category. When the
+daemon records an event, it can associate the event with the signed-in Docker
+account it has identified. Other fields vary by event type.
+@z
+
+@x
+- Gateway startup attempts can include the static or dynamic tool mode, outcome,
+  duration, and the number of configured servers. They can also include counts
+  for servers that connected, failed to connect, or were awaiting authorization.
+- Client connections can include the client category and protocol revision.
+- Server connection attempts can include the server type, transport, source,
+  authentication method, outcome, and duration.
+- Tool calls, resource reads, and prompt requests can include the operation,
+  duration, and outcome, including policy denials.
+@y
+- Gateway startup attempts can include the static or dynamic tool mode, outcome,
+  duration, and the number of configured servers. They can also include counts
+  for servers that connected, failed to connect, or were awaiting authorization.
+- Client connections can include the client category and protocol revision.
+- Server connection attempts can include the server type, transport, source,
+  authentication method, outcome, and duration.
+- Tool calls, resource reads, and prompt requests can include the operation,
+  duration, and outcome, including policy denials.
+@z
+
+@x
+Gateway usage events omit sandbox names, user-defined server and tool names,
+raw client names and versions, endpoint URLs, resource URIs, commands, headers,
+credentials, tool arguments, prompt text, request and response contents, and
+raw error messages. These events can include fixed gateway tool names such as
+`mcp-find`.
+@y
+Gateway usage events omit sandbox names, user-defined server and tool names,
+raw client names and versions, endpoint URLs, resource URIs, commands, headers,
+credentials, tool arguments, prompt text, request and response contents, and
+raw error messages. These events can include fixed gateway tool names such as
+`mcp-find`.
+@z
+
+@x
+To turn off usage analytics for the local CLI and daemon, including the MCP
+gateway, save the [`telemetry.disabled`](configuration/settings.md#telemetrydisabled)
+preference. The CLI uses it on the next invocation. Restart the daemon to
+apply the setting there.
+@y
+To turn off usage analytics for the local CLI and daemon, including the MCP
+gateway, save the [`telemetry.disabled`](configuration/settings.md#telemetrydisabled)
+preference. The CLI uses it on the next invocation. Restart the daemon to
+apply the setting there.
 @z
 
 @x
@@ -314,29 +350,15 @@ $ sbx daemon restart
 @z
 
 @x
-The next CLI invocation uses the saved preference. A running daemon keeps its
-previous telemetry setting until you restart it. Setting `SBX_NO_TELEMETRY=0`
-doesn't override the saved opt-out.
+AI Governance audit records capture policy decisions and sandbox session
+lifecycle events for governed users. If you opt out of usage analytics, audit
+records continue to follow your organization's
+[audit configuration](../governance/organization/audit/_index.md).
 @y
-The next CLI invocation uses the saved preference. A running daemon keeps its
-previous telemetry setting until you restart it. Setting `SBX_NO_TELEMETRY=0`
-doesn't override the saved opt-out.
-@z
-
-@x
-You can also opt out with the `SBX_NO_TELEMETRY` environment variable:
-@y
-You can also opt out with the `SBX_NO_TELEMETRY` environment variable:
-@z
-
-@x
-```console
-$ export SBX_NO_TELEMETRY=1
-```
-@y
-```console
-$ export SBX_NO_TELEMETRY=1
-```
+AI Governance audit records capture policy decisions and sandbox session
+lifecycle events for governed users. If you opt out of usage analytics, audit
+records continue to follow your organization's
+[audit configuration](../governance/organization/audit/_index.md).
 @z
 
 @x
@@ -352,13 +374,13 @@ $ export SBX_NO_TELEMETRY=1
 @z
 
 @x
-Starting with `sbx` version 0.39.0, use `-e`/`--env` or `--env-file` with
+Use `-e`/`--env` or `--env-file` with
 `sbx run` and `sbx create`. See
 [Set environment variables](usage.md#set-environment-variables) for syntax,
 precedence rules, persistent configuration for an existing sandbox, and
 guidance for credentials.
 @y
-Starting with `sbx` version 0.39.0, use `-e`/`--env` or `--env-file` with
+Use `-e`/`--env` or `--env-file` with
 `sbx run` and `sbx create`. See
 [Set environment variables](usage.md#set-environment-variables) for syntax,
 precedence rules, persistent configuration for an existing sandbox, and

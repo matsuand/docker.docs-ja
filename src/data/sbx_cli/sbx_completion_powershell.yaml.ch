@@ -44,7 +44,7 @@ usage: sbx completion powershell [flags]
 @x help
       usage: help for powershell
 @y
-      usage: help for powershell
+      usage: powershell に関するヘルプを表示します。
 @z
 
 @x no-descriptions
@@ -66,7 +66,7 @@ usage: sbx completion powershell [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:

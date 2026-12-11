@@ -76,7 +76,7 @@ usage: sbx kit sign REFERENCE [flags]
 @x help
       usage: help for sign
 @y
-      usage: help for sign
+      usage: sign に関するヘルプを表示します。
 @z
 
 @x identity-token
@@ -124,7 +124,7 @@ usage: sbx kit sign REFERENCE [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x

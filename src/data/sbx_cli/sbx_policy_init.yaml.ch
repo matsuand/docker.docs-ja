@@ -72,7 +72,7 @@ usage: sbx policy init allow-all|balanced|deny-all [flags]
 @x help
       usage: help for init
 @y
-      usage: help for init
+      usage: init に関するヘルプを表示します。
 @z
 
 @x sandbox
@@ -94,7 +94,7 @@ usage: sbx policy init allow-all|balanced|deny-all [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x

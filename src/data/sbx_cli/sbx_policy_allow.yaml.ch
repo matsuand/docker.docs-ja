@@ -34,7 +34,7 @@ usage: sbx policy allow COMMAND
 @x help
       usage: help for allow
 @y
-      usage: help for allow
+      usage: allow に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -42,7 +42,7 @@ usage: sbx policy allow COMMAND
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:

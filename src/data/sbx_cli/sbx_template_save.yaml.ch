@@ -52,7 +52,7 @@ description: |-
     minutes to complete. See https://docs.docker.com/ai/sandboxes/ for the snapshot/load model.
 @y
     Cloud snapshots typically produce multi-GB templates and take several
-    minutes to complete. See https://docs.docker.com/ai/sandboxes/ for the snapshot/load model.
+    minutes to complete. See __HOSTURL____SUBDIR__/ai/sandboxes/ for the snapshot/load model.
 @z
 
 @x
@@ -80,7 +80,7 @@ usage: sbx template save SANDBOX TAG [flags]
 @x help
       usage: help for save
 @y
-      usage: help for save
+      usage: save に関するヘルプを表示します。
 @z
 
 @x output
@@ -102,7 +102,7 @@ usage: sbx template save SANDBOX TAG [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x

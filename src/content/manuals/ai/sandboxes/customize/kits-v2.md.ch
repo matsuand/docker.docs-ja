@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Kits v2
 linkTitle: Kits v2
@@ -30,7 +28,7 @@ covers v2 kit usage and specification. For new kits, Docker recommends
 V2 kits remain supported and are not deprecated. Built-in agent names such
 as `claude` and `codex` select v3 kits and cannot use v2 mixins. This page
 covers v2 kit usage and specification. For new kits, Docker recommends
-[v3](manuals/ai/sandboxes/customize/_index.md). V1 also remains supported.
+[v3](/manuals/ai/sandboxes/customize/_index.md). V1 also remains supported.
 @z
 
 @x
@@ -100,17 +98,15 @@ For private registries, see
 @z
 
 @x
-Kit selection with `--kit` applies at creation. Recreate the sandbox to change
-its kit set, except for the limited updates supported by
-[`sbx kit add`](#execution-order). That command restarts the sandbox while
-preserving packages, images, volumes, and agent history. Kits can't be
-removed from a running sandbox.
+To change the mixins, create another sandbox and pass an unused name with
+`--name`. Pass the sandbox kit as the first
+argument to `sbx create` or `sbx run`, and repeat `--kit` for each mixin you
+want to use.
 @y
-Kit selection with `--kit` applies at creation. Recreate the sandbox to change
-its kit set, except for the limited updates supported by
-[`sbx kit add`](#execution-order). That command restarts the sandbox while
-preserving packages, images, volumes, and agent history. Kits can't be
-removed from a running sandbox.
+To change the mixins, create another sandbox and pass an unused name with
+`--name`. Pass the sandbox kit as the first
+argument to `sbx create` or `sbx run`, and repeat `--kit` for each mixin you
+want to use.
 @z
 
 @x
@@ -123,7 +119,7 @@ removed from a running sandbox.
 See [Restrict kit sources](/manuals/ai/sandboxes/customize/use-kits.md#restrict-kit-sources)
 for source policies. `kit.allowLocalKits` also governs v2 ZIP files.
 @y
-See [Restrict kit sources](manuals/ai/sandboxes/customize/use-kits.md#restrict-kit-sources)
+See [Restrict kit sources](/manuals/ai/sandboxes/customize/use-kits.md#restrict-kit-sources)
 for source policies. `kit.allowLocalKits` also governs v2 ZIP files.
 @z
 
@@ -151,7 +147,7 @@ see [Build an agent workload](/manuals/ai/sandboxes/customize/author/build-an-ag
 for the v3 workflow.
 @y
 To define an environment with its own launch command and sandbox settings,
-see [Build an agent workload](manuals/ai/sandboxes/customize/author/build-an-agent.md)
+see [Build an agent workload](/manuals/ai/sandboxes/customize/author/build-an-agent.md)
 for the v3 workflow.
 @z
 
@@ -169,7 +165,7 @@ for the available variants.
 @y
 Docker publishes agent images as `docker/sandbox-templates:<variant>`.
 Choose the variant that matches your agent. See
-[Base images](manuals/ai/sandboxes/customize/author/base-images.md)
+[Base images](/manuals/ai/sandboxes/customize/author/base-images.md)
 for the available variants.
 @z
 
@@ -224,7 +220,7 @@ Building a custom template requires
 [Docker Desktop](/manuals/desktop/_index.md).
 @y
 Building a custom template requires
-[Docker Desktop](manuals/desktop/_index.md).
+[Docker Desktop](/manuals/desktop/_index.md).
 @z
 
 @x
@@ -284,7 +280,7 @@ For registry credentials and loading a locally built image, see
 [Load a template](/manuals/ai/sandboxes/usage.md#load-a-template).
 @y
 For registry credentials and loading a locally built image, see
-[Load a template](manuals/ai/sandboxes/usage.md#load-a-template).
+[Load a template](/manuals/ai/sandboxes/usage.md#load-a-template).
 @z
 
 @x
@@ -344,13 +340,13 @@ $ sbx policy allow network "*.example.com:443,example.com:443"
 @z
 
 @x
-A mixin layers capabilities onto an existing sandbox. It must not declare a
-`sandbox:` block, `extends:`, or `mixins:`. A mixin can declare `requires:` to
-pin the base agent it is designed for:
+A mixin adds tools or configuration when you create a sandbox. It must not
+declare a `sandbox:` block, `extends:`, or `mixins:`. A mixin can declare
+`requires:` to pin the base agent it is designed for:
 @y
-A mixin layers capabilities onto an existing sandbox. It must not declare a
-`sandbox:` block, `extends:`, or `mixins:`. A mixin can declare `requires:` to
-pin the base agent it is designed for:
+A mixin adds tools or configuration when you create a sandbox. It must not
+declare a `sandbox:` block, `extends:`, or `mixins:`. A mixin can declare
+`requires:` to pin the base agent it is designed for:
 @z
 
 @x
@@ -1116,35 +1112,15 @@ command can consume a bundled file from `files/home/`, but not one from
 @z
 
 @x
-`sbx kit add` recreates the sandbox rather than modifying it in place. It
-supports mixin kits limited to
-`environment.variables`, `setup.install`, `setup.startup`, and
-`permissions.network.allow`, which follow the same order as sandbox creation.
-Startup commands run after the kit is added and on each subsequent sandbox
-start. The command rejects kits that declare static files or `setup.files`.
-To use those fields, create the sandbox with the kit included.
-@y
-`sbx kit add` recreates the sandbox rather than modifying it in place. It
-supports mixin kits limited to
-`environment.variables`, `setup.install`, `setup.startup`, and
-`permissions.network.allow`, which follow the same order as sandbox creation.
-Startup commands run after the kit is added and on each subsequent sandbox
-start. The command rejects kits that declare static files or `setup.files`.
-To use those fields, create the sandbox with the kit included.
-@z
-
-@x
 ### install
 @y
 ### install
 @z
 
 @x
-Runs synchronously when a kit is applied, either during sandbox creation or
-through `sbx kit add`. Shell strings are passed to `sh -c`.
+Runs synchronously during sandbox creation. Shell strings are passed to `sh -c`.
 @y
-Runs synchronously when a kit is applied, either during sandbox creation or
-through `sbx kit add`. Shell strings are passed to `sh -c`.
+Runs synchronously during sandbox creation. Shell strings are passed to `sh -c`.
 @z
 
 @x
@@ -1252,9 +1228,9 @@ how many times they run.
 @z
 
 @x
-Files written at sandbox start, with runtime substitution.
+Docker Sandboxes writes these files when it creates the sandbox.
 @y
-Files written at sandbox start, with runtime substitution.
+Docker Sandboxes writes these files when it creates the sandbox.
 @z
 
 @x
@@ -1422,11 +1398,9 @@ Declare `volumes` as a list of mounts with these fields:
 @z
 
 @x
-Volumes are applied only when a sandbox is created. `sbx kit add` cannot attach
-volumes to a running container.
+Include the kit when you create the sandbox to attach its volumes.
 @y
-Volumes are applied only when a sandbox is created. `sbx kit add` cannot attach
-volumes to a running container.
+Include the kit when you create the sandbox to attach its volumes.
 @z
 
 @x
@@ -1902,17 +1876,15 @@ immutable.
 @z
 
 @x
-Schema v2 is supported starting with Docker Sandboxes version 0.36. Use
-`schemaVersion: "2"` for the syntax on this page. Version `"1"` also remains
+Use `schemaVersion: "2"` for the syntax on this page. Version `"1"` remains
 accepted. V3 is a separate format for environments built entirely
 with v3 workloads and mixins. V3 kits can't compose with v1 or v2 kits.
 See [Kits v3](/manuals/ai/sandboxes/customize/_index.md) for that workflow.
 @y
-Schema v2 is supported starting with Docker Sandboxes version 0.36. Use
-`schemaVersion: "2"` for the syntax on this page. Version `"1"` also remains
+Use `schemaVersion: "2"` for the syntax on this page. Version `"1"` remains
 accepted. V3 is a separate format for environments built entirely
 with v3 workloads and mixins. V3 kits can't compose with v1 or v2 kits.
-See [Kits v3](manuals/ai/sandboxes/customize/_index.md) for that workflow.
+See [Kits v3](/manuals/ai/sandboxes/customize/_index.md) for that workflow.
 @z
 
 @x
@@ -1998,7 +1970,7 @@ Select a [v3 workload](/manuals/ai/sandboxes/customize/use-kits.md#published-v3-
 convert or replace its mixins, and create a separate sandbox. Every selected
 kit must use v3. Running an existing sandbox keeps its recorded kit configuration.
 @y
-Select a [v3 workload](manuals/ai/sandboxes/customize/use-kits.md#published-v3-workloads),
+Select a [v3 workload](/manuals/ai/sandboxes/customize/use-kits.md#published-v3-workloads),
 convert or replace its mixins, and create a separate sandbox. Every selected
 kit must use v3. Running an existing sandbox keeps its recorded kit configuration.
 @z
@@ -2008,7 +1980,7 @@ For an environment file, see [Add v3 kits](/manuals/ai/sandboxes/configuration/e
 Keep its `schemaVersion: "1"`: the environment file version is independent of
 kit descriptor versions.
 @y
-For an environment file, see [Add v3 kits](manuals/ai/sandboxes/configuration/environment-files.md#add-v3-kits).
+For an environment file, see [Add v3 kits](/manuals/ai/sandboxes/configuration/environment-files.md#add-v3-kits).
 Keep its `schemaVersion: "1"`: the environment file version is independent of
 kit descriptor versions.
 @z
@@ -2048,7 +2020,7 @@ content from sandbox initialization, and declare runtime capabilities:
 | Automatic `files/home/` and `files/workspace/` injection | Dockerfile `COPY`, with lifecycle hooks for destinations provided by runtime mounts |
 | `permissions.network` and `credentials` | Network-policy and credential capabilities |
 | `agentInstructions` | Agent-context capability |
-| `${WORKDIR}` in `setup.files[].content` | `${{ kit.env.WORKSPACE_DIR }}` in lifecycle [`files` content](manuals/ai/sandboxes/customize/author/_index.md#generated-files) |
+| `${WORKDIR}` in `setup.files[].content` | `${{ kit.env.WORKSPACE_DIR }}` in lifecycle [`files` content](/manuals/ai/sandboxes/customize/author/_index.md#generated-files) |
 @z
 
 @x
@@ -2058,9 +2030,9 @@ Use a [kit set](/manuals/ai/sandboxes/customize/author/kit-sets.md) to combine
 published v3 components with your settings. To rebuild the agent environment
 from a base image, follow [Build an agent workload](/manuals/ai/sandboxes/customize/author/build-an-agent.md).
 @y
-Follow the [v3 authoring guidance](manuals/ai/sandboxes/customize/author/_index.md)
+Follow the [v3 authoring guidance](/manuals/ai/sandboxes/customize/author/_index.md)
 when converting runtime setup and capability declarations.
-Use a [kit set](manuals/ai/sandboxes/customize/author/kit-sets.md) to combine
+Use a [kit set](/manuals/ai/sandboxes/customize/author/kit-sets.md) to combine
 published v3 components with your settings. To rebuild the agent environment
-from a base image, follow [Build an agent workload](manuals/ai/sandboxes/customize/author/build-an-agent.md).
+from a base image, follow [Build an agent workload](/manuals/ai/sandboxes/customize/author/build-an-agent.md).
 @z

@@ -25,7 +25,7 @@ usage: sbx COMMAND
 usage: sbx COMMAND
 @z
 
-%options:
+% options:
 
 @x cloud
       usage: |
@@ -38,13 +38,13 @@ usage: sbx COMMAND
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x help
       usage: help for sbx
 @y
-      usage: help for sbx
+      usage: sbx のヘルプを表示します。
 @z
 
 %see_also:
@@ -130,11 +130,11 @@ usage: sbx COMMAND
     - sbx ttl - Show or extend a cloud sandbox's TTL
     - sbx tui - Open the interactive TUI dashboard
     - sbx version - Show Docker Sandboxes version information
-    - sbx volume - Manage persistent volumes (cloud-only)
+    - sbx volume - Manage persistent volumes
 @y
     - sbx template - Manage sandbox templates
     - sbx ttl - Show or extend a cloud sandbox's TTL
     - sbx tui - Open the interactive TUI dashboard
     - sbx version - Show Docker Sandboxes version information
-    - sbx volume - Manage persistent volumes (cloud-only)
+    - sbx volume - Manage persistent volumes
 @z

@@ -148,7 +148,7 @@ description: |-
     Sizing comes from --cpus and --memory and must land on a billable shape; without
     them a cloud sandbox gets 2 CPUs and 4 GiB. A template named with -t / --template
     must already exist in the cloud registry; the CLI does not upload it. See
-    https://docs.docker.com/ai/sandboxes/ for the cloud sandbox model.
+    __HOSTURL____SUBDIR__/ai/sandboxes/ for the cloud sandbox model.
 @z
 
 @x
@@ -199,12 +199,10 @@ usage: sbx run [flags] [AGENT|SANDBOX_KIT] [PATH...] [-- AGENT_ARGS...]
         Start the sandbox and print its ID without opening an agent session
 @z
 
-@x
-    - name: detach-keys
+@x detach-keys
       usage: |
         Override the detach gesture that leaves the session running (Docker-style, e.g. "ctrl-\", "ctrl-x,ctrl-d"). Default: Ctrl-\. Use this when the default collides with an agent's keymap (cloud only).
 @y
-    - name: detach-keys
       usage: |
         Override the detach gesture that leaves the session running (Docker-style, e.g. "ctrl-\", "ctrl-x,ctrl-d"). Default: Ctrl-\. Use this when the default collides with an agent's keymap (cloud only).
 @z
@@ -228,7 +226,7 @@ usage: sbx run [flags] [AGENT|SANDBOX_KIT] [PATH...] [-- AGENT_ARGS...]
 @x help
       usage: help for run
 @y
-      usage: help for run
+      usage: run に関するヘルプを表示します。
 @z
 
 @x image-ref
@@ -408,7 +406,7 @@ usage: sbx run [flags] [AGENT|SANDBOX_KIT] [PATH...] [-- AGENT_ARGS...]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input

@@ -44,13 +44,13 @@ usage: sbx schedule rm SCHEDULE_ID [flags]
 @x help
       usage: help for rm
 @y
-      usage: help for rm
+      usage: rm に関するヘルプを表示します。
 @z
 
 @x json
       usage: Output in JSON format
 @y
-      usage: Output in JSON format
+      usage: JSON フォーマットにより出力します。
 @z
 
 % inherited_options:
@@ -66,7 +66,7 @@ usage: sbx schedule rm SCHEDULE_ID [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input

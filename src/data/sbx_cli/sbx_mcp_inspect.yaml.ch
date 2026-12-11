@@ -28,13 +28,13 @@ usage: sbx mcp inspect NAME [flags]
 @x help
       usage: help for inspect
 @y
-      usage: help for inspect
+      usage: inspect に関するヘルプを表示します。
 @z
 
 @x json
       usage: Output in JSON format
 @y
-      usage: Output in JSON format
+      usage: JSON フォーマットにより出力します。
 @z
 
 @x sandbox
@@ -56,7 +56,7 @@ usage: sbx mcp inspect NAME [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x

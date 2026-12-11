@@ -32,13 +32,13 @@ usage: sbx volume create NAME [flags]
 @x help
       usage: help for create
 @y
-      usage: help for create
+      usage: create に関するヘルプを表示します。
 @z
 
 @x json
       usage: Output in JSON format
 @y
-      usage: Output in JSON format
+      usage: JSON フォーマットにより出力します。
 @z
 
 % inherited_options:
@@ -54,7 +54,7 @@ usage: sbx volume create NAME [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x
@@ -66,7 +66,7 @@ example: '  sbx --cloud volume create my-cache'
 % see_also:
 
 @x
-    - sbx volume - Manage persistent volumes (cloud-only)
+    - sbx volume - Manage persistent volumes
 @y
-    - sbx volume - Manage persistent volumes (cloud-only)
+    - sbx volume - Manage persistent volumes
 @z

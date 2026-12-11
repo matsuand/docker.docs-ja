@@ -104,7 +104,7 @@ usage: sbx schedule update SCHEDULE_ID [KIT] [flags]
 @x help
       usage: help for update
 @y
-      usage: help for update
+      usage: update に関するヘルプを表示します。
 @z
 
 @x max-run-duration
@@ -180,7 +180,7 @@ usage: sbx schedule update SCHEDULE_ID [KIT] [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input

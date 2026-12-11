@@ -36,7 +36,7 @@ usage: sbx kit builder history COMMAND
 @x help
       usage: help for history
 @y
-      usage: help for history
+      usage: history に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -52,7 +52,7 @@ usage: sbx kit builder history COMMAND
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:

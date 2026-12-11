@@ -16,7 +16,7 @@ usage: sbx logout [flags]
 @x help
       usage: help for logout
 @y
-      usage: help for logout
+      usage: logout に関するヘルプを表示します。
 @z
 
 @x "yes"
@@ -27,10 +27,10 @@ usage: sbx logout [flags]
 
 % inherited_options:
 
-@x
+@x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x

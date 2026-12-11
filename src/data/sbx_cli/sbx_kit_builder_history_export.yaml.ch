@@ -18,7 +18,7 @@ usage: sbx kit builder history export [ARGS...] [flags]
 @x help
       usage: help for export
 @y
-      usage: help for export
+      usage: export に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -34,7 +34,7 @@ usage: sbx kit builder history export [ARGS...] [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x

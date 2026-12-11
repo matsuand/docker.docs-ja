@@ -72,7 +72,7 @@ usage: sbx cp SRC DST [flags]
 @x help
       usage: help for cp
 @y
-      usage: help for cp
+      usage: cp に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -88,7 +88,7 @@ usage: sbx cp SRC DST [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input

@@ -114,13 +114,13 @@ usage: sbx ports SANDBOX [flags]
 @x help
       usage: help for ports
 @y
-      usage: help for ports
+      usage: ports に関するヘルプを表示します。
 @z
 
 @x json
       usage: Output in JSON format
 @y
-      usage: Output in JSON format
+      usage: JSON フォーマットにより出力します。
 @z
 
 @x publish
@@ -152,7 +152,7 @@ usage: sbx ports SANDBOX [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x

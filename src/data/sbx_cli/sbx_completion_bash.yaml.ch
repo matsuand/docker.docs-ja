@@ -80,7 +80,7 @@ usage: sbx completion bash
 @x help
       usage: help for bash
 @y
-      usage: help for bash
+      usage: bash に関するヘルプを表示します。
 @z
 
 @x no-descriptions
@@ -102,7 +102,7 @@ usage: sbx completion bash
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:

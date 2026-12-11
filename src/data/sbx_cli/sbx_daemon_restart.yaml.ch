@@ -16,7 +16,7 @@ usage: sbx daemon restart [flags]
 @x help
       usage: help for restart
 @y
-      usage: help for restart
+      usage: restart に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -32,7 +32,7 @@ usage: sbx daemon restart [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:

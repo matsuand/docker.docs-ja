@@ -92,7 +92,7 @@ usage: sbx template load FILE [flags]
 @x help
       usage: help for load
 @y
-      usage: help for load
+      usage: load に関するヘルプを表示します。
 @z
 
 @x memory-mib
@@ -116,7 +116,7 @@ usage: sbx template load FILE [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input

@@ -90,7 +90,7 @@ description: |-
     https://docs.docker.com/ai/sandboxes/configuration/environment-files/
 @y
     For file syntax and workflows, see:
-    https://docs.docker.com/ai/sandboxes/configuration/environment-files/
+    __HOSTURL____SUBDIR__/ai/sandboxes/configuration/environment-files/
 @z
 
 @x
@@ -104,7 +104,7 @@ usage: sbx env COMMAND
 @x help
       usage: help for env
 @y
-      usage: help for env
+      usage: env に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -120,7 +120,7 @@ usage: sbx env COMMAND
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:

@@ -20,7 +20,7 @@ usage: sbx tui [flags]
 @x help
       usage: help for tui
 @y
-      usage: help for tui
+      usage: tui に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -36,7 +36,7 @@ usage: sbx tui [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:

@@ -22,7 +22,7 @@ usage: sbx daemon start [flags]
 @x help
       usage: help for start
 @y
-      usage: help for start
+      usage: start に関するヘルプを表示します。
 @z
 
 @x policy
@@ -46,7 +46,7 @@ usage: sbx daemon start [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:

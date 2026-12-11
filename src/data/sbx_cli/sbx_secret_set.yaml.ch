@@ -166,7 +166,7 @@ usage: sbx secret set [SERVICE] [flags]
 @x help
       usage: help for set
 @y
-      usage: help for set
+      usage: set に関するヘルプを表示します。
 @z
 
 @x oauth
@@ -230,7 +230,7 @@ usage: sbx secret set [SERVICE] [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input

@@ -24,13 +24,13 @@ usage: sbx schedule runs SCHEDULE_ID [flags]
 @x help
       usage: help for runs
 @y
-      usage: help for runs
+      usage: runs に関するヘルプを表示します。
 @z
 
 @x json
       usage: Output in JSON format
 @y
-      usage: Output in JSON format
+      usage: JSON フォーマットにより出力します。
 @z
 
 @x limit
@@ -58,7 +58,7 @@ usage: sbx schedule runs SCHEDULE_ID [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input

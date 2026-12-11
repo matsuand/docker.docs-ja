@@ -22,13 +22,13 @@ usage: sbx volume inspect NAME [flags]
 @x help
       usage: help for inspect
 @y
-      usage: help for inspect
+      usage: inspect に関するヘルプを表示します。
 @z
 
 @x json
       usage: Output in JSON format
 @y
-      usage: Output in JSON format
+      usage: JSON フォーマットにより出力します。
 @z
 
 % inherited_options:
@@ -44,7 +44,7 @@ usage: sbx volume inspect NAME [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x
@@ -56,7 +56,7 @@ example: '  sbx --cloud volume inspect my-cache'
 % see_also:
 
 @x
-    - sbx volume - Manage persistent volumes (cloud-only)
+    - sbx volume - Manage persistent volumes
 @y
-    - sbx volume - Manage persistent volumes (cloud-only)
+    - sbx volume - Manage persistent volumes
 @z

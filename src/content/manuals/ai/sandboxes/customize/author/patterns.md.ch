@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Kit authoring patterns
 linkTitle: Authoring patterns
@@ -57,7 +55,7 @@ The user still needs to supply the credential and approve access. See
 for a complete example.
 @y
 The user still needs to supply the credential and approve access. See
-[Build a tool mixin](manuals/ai/sandboxes/customize/author/tool-mixins.md)
+[Build a tool mixin](/manuals/ai/sandboxes/customize/author/tool-mixins.md)
 for a complete example.
 @z
 
@@ -366,35 +364,41 @@ volume already has a configuration file, the hook leaves its contents intact.
 @z
 
 @x
-In local sandboxes, persistent volumes (`volume@1` with `tmpfs: false`)
-keep data across restarts, kit updates, and sandbox removal. Docker Sandboxes
-reattaches a volume when the sandbox name, kit source, and volume path match.
-Changing a volume path gives it separate storage, so keep paths stable across
-kit releases when you want users to retain their data.
+In local sandboxes, `volume@1` block volumes keep data across restarts and
+sandbox removal. When a user recreates a sandbox under the same name, Docker
+Sandboxes reattaches volumes at matching paths, even when the kit source
+changes. Keep the paths and the `size`, `mode`, and `tmpfs` settings
+compatible across kit releases so existing data can be reused. A retained
+volume keeps its contents and permissions when it reattaches.
 @y
-In local sandboxes, persistent volumes (`volume@1` with `tmpfs: false`)
-keep data across restarts, kit updates, and sandbox removal. Docker Sandboxes
-reattaches a volume when the sandbox name, kit source, and volume path match.
-Changing a volume path gives it separate storage, so keep paths stable across
-kit releases when you want users to retain their data.
+In local sandboxes, `volume@1` block volumes keep data across restarts and
+sandbox removal. When a user recreates a sandbox under the same name, Docker
+Sandboxes reattaches volumes at matching paths, even when the kit source
+changes. Keep the paths and the `size`, `mode`, and `tmpfs` settings
+compatible across kit releases so existing data can be reused. A retained
+volume keeps its contents and permissions when it reattaches.
 @z
 
 @x
-For published kits, changing a tag or digest retains the same kit source.
-For Git sources, the repository and kit subdirectory must stay the same;
-for local sources, the source directory must stay the same. Tmpfs contents
-are discarded when the sandbox stops.
+If you change a mount path, the old volume stays on the host and remains
+associated with the original mount path. To change the storage settings at
+an existing path, choose a different sandbox name or remove the
+retained volume after saving any data you need. See
+[List and remove retained kit volumes](../use-kits.md#list-and-remove-retained-kit-volumes).
 @y
-For published kits, changing a tag or digest retains the same kit source.
-For Git sources, the repository and kit subdirectory must stay the same;
-for local sources, the source directory must stay the same. Tmpfs contents
-are discarded when the sandbox stops.
+If you change a mount path, the old volume stays on the host and remains
+associated with the original mount path. To change the storage settings at
+an existing path, choose a different sandbox name or remove the
+retained volume after saving any data you need. See
+[List and remove retained kit volumes](../use-kits.md#list-and-remove-retained-kit-volumes).
 @z
 
 @x
-This example allocates `1g` of space. If you omit `size`, `sbx` allocates `512m`.
+This example sets a capacity limit of `1g`. If you omit `size`, the limit is
+`512m`. The volume uses host disk space as data is written.
 @y
-This example allocates `1g` of space. If you omit `size`, `sbx` allocates `512m`.
+This example sets a capacity limit of `1g`. If you omit `size`, the limit is
+`512m`. The volume uses host disk space as data is written.
 @z
 
 @x
@@ -418,7 +422,7 @@ To copy initial files into a mounted workspace instead, use
 @y
 To copy initial files into a mounted workspace instead, use
 `WORKSPACE_DIR` as the destination and
-[declare it in the hook's environment](manuals/ai/sandboxes/customize/author/_index.md#choose-when-setup-runs).
+[declare it in the hook's environment](/manuals/ai/sandboxes/customize/author/_index.md#choose-when-setup-runs).
 @z
 
 @x
@@ -444,5 +448,5 @@ For the argument syntax and constraints, see
 [Configure component arguments](/manuals/ai/sandboxes/customize/author/kit-sets.md#configure-component-arguments).
 @y
 For the argument syntax and constraints, see
-[Configure component arguments](manuals/ai/sandboxes/customize/author/kit-sets.md#configure-component-arguments).
+[Configure component arguments](/manuals/ai/sandboxes/customize/author/kit-sets.md#configure-component-arguments).
 @z

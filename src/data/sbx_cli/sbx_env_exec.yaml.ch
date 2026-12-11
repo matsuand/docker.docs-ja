@@ -112,7 +112,7 @@ usage: sbx env exec [flags] [PATH... --] COMMAND [ARG...]
 @x help
       usage: help for exec
 @y
-      usage: help for exec
+      usage: exec に関するヘルプを表示します。
 @z
 
 @x interactive
@@ -166,7 +166,7 @@ usage: sbx env exec [flags] [PATH... --] COMMAND [ARG...]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input

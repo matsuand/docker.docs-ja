@@ -126,7 +126,7 @@ usage: sbx env run [PATH...] [-- ARG...] [flags]
 @x help
       usage: help for run
 @y
-      usage: help for run
+      usage: run に関するヘルプを表示します。
 @z
 
 @x kit-arg
@@ -190,7 +190,7 @@ usage: sbx env run [PATH...] [-- ARG...] [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input

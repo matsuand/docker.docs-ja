@@ -413,14 +413,14 @@ that endpoint.
 
 @x
 To rotate a header secret, run `sbx secret set` with the same name. After
-setting, changing, or removing a header secret, stop and restart the sandbox
-or restart `sandboxd` to apply the change to an existing gateway. An existing
+setting, changing, or removing a header secret, run `sbx daemon restart` to
+apply the change to an existing gateway. An existing
 connection keeps its previous value, and a server skipped because its secret
 was missing isn't retried automatically.
 @y
 To rotate a header secret, run `sbx secret set` with the same name. After
-setting, changing, or removing a header secret, stop and restart the sandbox
-or restart `sandboxd` to apply the change to an existing gateway. An existing
+setting, changing, or removing a header secret, run `sbx daemon restart` to
+apply the change to an existing gateway. An existing
 connection keeps its previous value, and a server skipped because its secret
 was missing isn't retried automatically.
 @z
@@ -444,6 +444,76 @@ $ sbx secret rm mcp:acme:api-key
 @z
 
 @x
+#### Send sandbox identity headers
+@y
+#### Send sandbox identity headers
+@z
+
+@x
+To identify which sandbox is calling a remote MCP server, register that server's HTTP
+endpoint with `--sandbox-identity-headers`. This option applies to connections
+made by the local MCP gateway.
+@y
+To identify which sandbox is calling a remote MCP server, register that server's HTTP
+endpoint with `--sandbox-identity-headers`. This option applies to connections
+made by the local MCP gateway.
+@z
+
+@x
+```console
+$ sbx mcp add <SERVER_NAME> --url https://mcp.example.com/mcp \
+  --sandbox-identity-headers
+```
+@y
+```console
+$ sbx mcp add <SERVER_NAME> --url https://mcp.example.com/mcp \
+  --sandbox-identity-headers
+```
+@z
+
+@x
+Replace `<SERVER_NAME>` and the example URL with your server name and
+endpoint. On requests from a sandbox, the gateway sends two headers.
+@y
+Replace `<SERVER_NAME>` and the example URL with your server name and
+endpoint. On requests from a sandbox, the gateway sends two headers.
+@z
+
+@x
+- `X-SBX-Sandbox-ID` contains the sandbox ID, the `id` field in
+  `sbx ls --json`.
+- `X-SBX-Sandbox-Name` contains the sandbox's name.
+@y
+- `X-SBX-Sandbox-ID` contains the sandbox ID, the `id` field in
+  `sbx ls --json`.
+- `X-SBX-Sandbox-Name` contains the sandbox's name.
+@z
+
+@x
+Treat these headers as request metadata and configure server authentication
+separately. Registration and discovery probes that run without a sandbox
+omit both headers, so your server must support discovery without them.
+@y
+Treat these headers as request metadata and configure server authentication
+separately. Registration and discovery probes that run without a sandbox
+omit both headers, so your server must support discovery without them.
+@z
+
+@x
+Running `sbx mcp add` again with the same server name replaces the registration.
+To clear the option, repeat the registration with the same settings and omit
+`--sandbox-identity-headers`. If a sandbox already has the server loaded,
+[unload it](#remove-a-server-from-a-running-sandbox) and
+[load it again](#add-a-server-to-a-running-sandbox) to apply the updated setting.
+@y
+Running `sbx mcp add` again with the same server name replaces the registration.
+To clear the option, repeat the registration with the same settings and omit
+`--sandbox-identity-headers`. If a sandbox already has the server loaded,
+[unload it](#remove-a-server-from-a-running-sandbox) and
+[load it again](#add-a-server-to-a-running-sandbox) to apply the updated setting.
+@z
+
+@x
 ### Local stdio server
 @y
 ### Local stdio server
@@ -1124,6 +1194,34 @@ Sandboxes created with `--static-mcp none` remain static.
 @z
 
 @x
+To check a local sandbox's MCP mode and connected servers, run:
+@y
+To check a local sandbox's MCP mode and connected servers, run:
+@z
+
+@x
+```console
+$ sbx inspect <SANDBOX>
+```
+@y
+```console
+$ sbx inspect <SANDBOX>
+```
+@z
+
+@x
+The `MCP mode` field reports `static` or `dynamic`. The `MCP servers` field
+lists connected servers, or `none` when no servers are connected. A dash (`-`)
+means the information is unavailable. These fields describe the sandbox's
+gateway; use [`sbx mcp ls`](#manage-registrations) to list host registrations.
+@y
+The `MCP mode` field reports `static` or `dynamic`. The `MCP servers` field
+lists connected servers, or `none` when no servers are connected. A dash (`-`)
+means the information is unavailable. These fields describe the sandbox's
+gateway; use [`sbx mcp ls`](#manage-registrations) to list host registrations.
+@z
+
+@x
 ### Use static mode
 @y
 ### Use static mode
@@ -1286,18 +1384,96 @@ restarts.
 @z
 
 @x
+### Load registered servers when creating an environment
+@y
+### Load registered servers when creating an environment
+@z
+
+@x
+To reuse host MCP registrations in an [environment file](configuration/environment-files.md),
+add a `postCreate` lifecycle command. This attaches the servers whenever you
+create a sandbox, without repeating their registration details in the file.
+@y
+To reuse host MCP registrations in an [environment file](configuration/environment-files.md),
+add a `postCreate` lifecycle command. This attaches the servers whenever you
+create a sandbox, without repeating their registration details in the file.
+@z
+
+@x
+Register and authorize the servers on your host first. Use `sbx mcp ls` to
+check their names, then add this block to your environment file, replacing the
+example names with your registrations:
+@y
+Register and authorize the servers on your host first. Use `sbx mcp ls` to
+check their names, then add this block to your environment file, replacing the
+example names with your registrations:
+@z
+
+@x
+```yaml
+lifecycle:
+  postCreate:
+    - name: Connect host MCP registrations
+      command: |
+        set -eu
+        for server in grafana notion slack-keychain; do
+          sbx mcp load "$server" --sandbox "$SBX_SANDBOX_NAME"
+        done
+      timeout: 3m
+```
+@y
+```yaml
+lifecycle:
+  postCreate:
+    - name: Connect host MCP registrations
+      command: |
+        set -eu
+        for server in grafana notion slack-keychain; do
+          sbx mcp load "$server" --sandbox "$SBX_SANDBOX_NAME"
+        done
+      timeout: 3m
+```
+@z
+
+@x
+The command runs on the host after sandbox creation and before `sbx env run`
+attaches to the agent. `SBX_SANDBOX_NAME` contains the sandbox name, including
+any `--name` override. Reconnecting to an existing sandbox skips `postCreate`;
+the loaded servers remain attached across restarts.
+@y
+The command runs on the host after sandbox creation and before `sbx env run`
+attaches to the agent. `SBX_SANDBOX_NAME` contains the sandbox name, including
+any `--name` override. Reconnecting to an existing sandbox skips `postCreate`;
+the loaded servers remain attached across restarts.
+@z
+
+@x
+Use this pattern when contributors manage their own host registrations under
+shared names. To define server registrations in the environment file instead,
+use [`mcp.servers`](configuration/environment-files.md#mcp). For host command
+approval and other lifecycle options, see
+[Lifecycle commands](configuration/environment-files.md#lifecycle).
+@y
+Use this pattern when contributors manage their own host registrations under
+shared names. To define server registrations in the environment file instead,
+use [`mcp.servers`](configuration/environment-files.md#mcp). For host command
+approval and other lifecycle options, see
+[Lifecycle commands](configuration/environment-files.md#lifecycle).
+@z
+
+@x
 ## Remove a server from a running sandbox
 @y
 ## Remove a server from a running sandbox
 @z
 
 @x
-In Docker Sandboxes v0.48.0 and later, use `sbx mcp unload` to detach a server
+Use `sbx mcp unload` to detach a server
 from a running sandbox's local MCP gateway. This works in both static and
 dynamic modes. Cloud sandboxes and hosted MCP gateways don't support unloading
 servers.
 @y
-In Docker Sandboxes v0.48.0 and later, use `sbx mcp unload` to detach a server
+Use `sbx mcp unload` to detach a server
 from a running sandbox's local MCP gateway. This works in both static and
 dynamic modes. Cloud sandboxes and hosted MCP gateways don't support unloading
 servers.
@@ -1477,6 +1653,34 @@ $ sbx mcp inspect notion
 ```console
 $ sbx mcp inspect notion
 ```
+@z
+
+@x
+When multiple registrations share a name, inspection requires `--sandbox` to
+select the owning sandbox:
+@y
+When multiple registrations share a name, inspection requires `--sandbox` to
+select the owning sandbox:
+@z
+
+@x
+```console
+$ sbx mcp inspect filesystem --sandbox my-sandbox
+```
+@y
+```console
+$ sbx mcp inspect filesystem --sandbox my-sandbox
+```
+@z
+
+@x
+For environment-owned registrations, inspection shows the owning sandbox and
+environment in text, JSON, and YAML output. If only one registration has the
+name, you can inspect it without `--sandbox`.
+@y
+For environment-owned registrations, inspection shows the owning sandbox and
+environment in text, JSON, and YAML output. If only one registration has the
+name, you can inspect it without `--sandbox`.
 @z
 
 @x

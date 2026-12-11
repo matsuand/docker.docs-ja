@@ -36,7 +36,7 @@ usage: sbx secret ls [flags]
 @x help
       usage: help for ls
 @y
-      usage: help for ls
+      usage: ls に関するヘルプを表示します。
 @z
 
 @x
@@ -62,7 +62,7 @@ usage: sbx secret ls [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x

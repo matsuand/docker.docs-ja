@@ -18,7 +18,7 @@ usage: sbx policy rm COMMAND
 @x help
       usage: help for rm
 @y
-      usage: help for rm
+      usage: rm に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -26,7 +26,7 @@ usage: sbx policy rm COMMAND
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:

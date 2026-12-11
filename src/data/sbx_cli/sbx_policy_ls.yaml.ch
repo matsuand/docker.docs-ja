@@ -78,7 +78,7 @@ usage: sbx policy ls [SANDBOX] [flags]
 @x help
       usage: help for ls
 @y
-      usage: help for ls
+      usage: ls に関するヘルプを表示します。
 @z
 
 @x include-inactive
@@ -90,7 +90,7 @@ usage: sbx policy ls [SANDBOX] [flags]
 @x json
       usage: Output in JSON format
 @y
-      usage: Output in JSON format
+      usage: JSON フォーマットにより出力します。
 @z
 
 @x protocol
@@ -124,7 +124,7 @@ usage: sbx policy ls [SANDBOX] [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x

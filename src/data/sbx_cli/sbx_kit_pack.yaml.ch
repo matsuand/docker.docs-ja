@@ -32,7 +32,7 @@ usage: sbx kit pack DIRECTORY [flags]
 @x help
       usage: help for pack
 @y
-      usage: help for pack
+      usage: pack に関するヘルプを表示します。
 @z
 
 @x output
@@ -46,7 +46,7 @@ usage: sbx kit pack DIRECTORY [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x

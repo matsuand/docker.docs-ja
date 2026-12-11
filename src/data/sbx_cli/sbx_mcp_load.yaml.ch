@@ -56,7 +56,7 @@ usage: sbx mcp load NAME --sandbox SANDBOX [flags]
 @x help
       usage: help for load
 @y
-      usage: help for load
+      usage: load に関するヘルプを表示します。
 @z
 
 @x sandbox
@@ -78,7 +78,7 @@ usage: sbx mcp load NAME --sandbox SANDBOX [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x

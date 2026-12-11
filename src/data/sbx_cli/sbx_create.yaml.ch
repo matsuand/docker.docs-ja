@@ -148,7 +148,7 @@ usage: sbx create AGENT|SANDBOX_KIT [PATH...] [flags]
 @x help
       usage: help for create
 @y
-      usage: help for create
+      usage: create に関するヘルプを表示します。
 @z
 
 @x image-ref
@@ -306,7 +306,7 @@ usage: sbx create AGENT|SANDBOX_KIT [PATH...] [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input

@@ -16,19 +16,25 @@ usage: sbx volume ls [flags]
 @x help
       usage: help for ls
 @y
-      usage: help for ls
+      usage: ls に関するヘルプを表示します。
 @z
 
 @x json
       usage: Output in JSON format
 @y
-      usage: Output in JSON format
+      usage: JSON フォーマットにより出力します。
 @z
 
 @x quiet
       usage: Only display volume names
 @y
       usage: Only display volume names
+@z
+
+@x sandbox
+      usage: Limit local volumes to a sandbox name
+@y
+      usage: Limit local volumes to a sandbox name
 @z
 
 % inherited_options:
@@ -44,19 +50,23 @@ usage: sbx volume ls [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x
-example: '  sbx --cloud volume ls'
+example: |4-
+      sbx volume ls --sandbox my-sandbox
+      sbx --cloud volume ls
 @y
-example: '  sbx --cloud volume ls'
+example: |4-
+      sbx volume ls --sandbox my-sandbox
+      sbx --cloud volume ls
 @z
 
 % see_also:
 
 @x
-    - sbx volume - Manage persistent volumes (cloud-only)
+    - sbx volume - Manage persistent volumes
 @y
-    - sbx volume - Manage persistent volumes (cloud-only)
+    - sbx volume - Manage persistent volumes
 @z

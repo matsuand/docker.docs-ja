@@ -66,7 +66,7 @@ usage: sbx policy allow network [--sandbox SANDBOX] RESOURCES [flags]
 @x help
       usage: help for network
 @y
-      usage: help for network
+      usage: network に関するヘルプを表示します。
 @z
 
 @x method
@@ -114,7 +114,7 @@ usage: sbx policy allow network [--sandbox SANDBOX] RESOURCES [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x

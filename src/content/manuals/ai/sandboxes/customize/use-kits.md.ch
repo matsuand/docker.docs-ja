@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Use kits
 description: Run published v3 kit sets and workloads, add compatible mixins, and configure kit arguments and runtime access.
@@ -134,7 +132,7 @@ For a [sandbox environment file](/manuals/ai/sandboxes/configuration/environment
 list the workload reference under `kits` and set `agent` to its repository
 name, such as `claude`.
 @y
-For a [sandbox environment file](manuals/ai/sandboxes/configuration/environment-files.md),
+For a [sandbox environment file](/manuals/ai/sandboxes/configuration/environment-files.md),
 list the workload reference under `kits` and set `agent` to its repository
 name, such as `claude`.
 @z
@@ -165,7 +163,7 @@ Use a version tag to select a kit release, or a digest to identify exact
 content. A `latest` tag can move to a kit that needs a later `sbx` release.
 V3 format support starts at v0.45, but a kit's capabilities can require a
 later version or a local sandbox. Check
-[Kit capability support](manuals/ai/sandboxes/customize/author/capabilities.md)
+[Kit capability support](/manuals/ai/sandboxes/customize/author/capabilities.md)
 and the publisher's requirements before choosing a kit.
 @z
 
@@ -256,7 +254,7 @@ For private images, see
 By default, remote kit sources are limited to Docker Hub. To use a Git
 source or another registry, see [Restrict kit sources](#restrict-kit-sources).
 For private images, see
-[Registry credentials](manuals/ai/sandboxes/configuration/credentials.md#registry-credentials).
+[Registry credentials](/manuals/ai/sandboxes/configuration/credentials.md#registry-credentials).
 @z
 
 @x
@@ -286,13 +284,11 @@ $ sbx run --name codex-v3-kit
 @x
 You don't need to specify the kit reference again. To try a different workload,
 mixin combination, or argument value, create a sandbox with a different name
-or recreate the existing one. To add a mixin to an existing sandbox, see
-[Add mixins](#add-mixins).
+or recreate the existing one.
 @y
 You don't need to specify the kit reference again. To try a different workload,
 mixin combination, or argument value, create a sandbox with a different name
-or recreate the existing one. To add a mixin to an existing sandbox, see
-[Add mixins](#add-mixins).
+or recreate the existing one.
 @z
 
 @x
@@ -315,7 +311,7 @@ workload needs to reach OpenAI and authenticate. If you use an API key,
 store it on your host and approve the kit's request to use it. These are
 separate steps: storing a secret doesn't give a third-party kit permission to
 use it. See
-[Credential bindings](manuals/ai/sandboxes/configuration/credentials.md#credential-bindings)
+[Credential bindings](/manuals/ai/sandboxes/configuration/credentials.md#credential-bindings)
 for preparing unattended runs.
 @z
 
@@ -406,7 +402,7 @@ when prompted.
 @y
 Replace the mixin reference with one your organization has published.
 To build your own, see
-[Build a tool mixin](manuals/ai/sandboxes/customize/author/tool-mixins.md).
+[Build a tool mixin](/manuals/ai/sandboxes/customize/author/tool-mixins.md).
 Store the credential requested by the mixin on the host and approve access
 when prompted.
 @z
@@ -451,9 +447,9 @@ same repository have the same kit name, and Docker Sandboxes rejects duplicate
 names in a composition.
 @y
 To publish your combination as one reference, see
-[Compose a kit set](manuals/ai/sandboxes/customize/author/kit-sets.md).
+[Compose a kit set](/manuals/ai/sandboxes/customize/author/kit-sets.md).
 To keep the kits separate in a shared sandbox configuration, list them in a
-[sandbox environment file](manuals/ai/sandboxes/configuration/environment-files.md).
+[sandbox environment file](/manuals/ai/sandboxes/configuration/environment-files.md).
 Give each published kit its own image repository name. Different tags of the
 same repository have the same kit name, and Docker Sandboxes rejects duplicate
 names in a composition.
@@ -466,25 +462,21 @@ names in a composition.
 @z
 
 @x
-For v3 kits, you choose the mixins when you create the sandbox. To use a
-different combination, create another sandbox with a different name.
-Specify the workload and all the mixins you want to include.
+To use a different combination of v3 kits, create another sandbox with a
+different name. Pass the workload as the first argument to `sbx create` or
+`sbx run`, and repeat `--kit` for each mixin you want to use.
 @y
-For v3 kits, you choose the mixins when you create the sandbox. To use a
-different combination, create another sandbox with a different name.
-Specify the workload and all the mixins you want to include.
+To use a different combination of v3 kits, create another sandbox with a
+different name. Pass the workload as the first argument to `sbx create` or
+`sbx run`, and repeat `--kit` for each mixin you want to use.
 @z
 
 @x
-The `sbx kit add` command can't add mixins to an existing v3 sandbox.
+The new sandbox uses a separate container filesystem. To start with empty
+block storage, choose a [name with no retained volumes](#keep-kit-data-when-recreating-a-sandbox).
 @y
-The `sbx kit add` command can't add mixins to an existing v3 sandbox.
-@z
-
-@x
-The new sandbox doesn't inherit changes or kit volume data from the previous sandbox.
-@y
-The new sandbox doesn't inherit changes or kit volume data from the previous sandbox.
+The new sandbox uses a separate container filesystem. To start with empty
+block storage, choose a [name with no retained volumes](#keep-kit-data-when-recreating-a-sandbox).
 @z
 
 @x
@@ -515,7 +507,7 @@ requires: [gojq]
 The [gojq mixin example](/manuals/ai/sandboxes/customize/author/patterns.md#leave-build-tools-out-of-the-mixin)
 declares the feature it provides:
 @y
-The [gojq mixin example](manuals/ai/sandboxes/customize/author/patterns.md#leave-build-tools-out-of-the-mixin)
+The [gojq mixin example](/manuals/ai/sandboxes/customize/author/patterns.md#leave-build-tools-out-of-the-mixin)
 declares the feature it provides:
 @z
 
@@ -608,7 +600,7 @@ arguments in your own set, see
 This example uses a workload set that exposes a `lint_mode` argument.
 Replace the image reference with your set's published reference. To expose
 arguments in your own set, see
-[Configure component arguments](manuals/ai/sandboxes/customize/author/kit-sets.md#configure-component-arguments).
+[Configure component arguments](/manuals/ai/sandboxes/customize/author/kit-sets.md#configure-component-arguments).
 @z
 
 @x
@@ -619,7 +611,7 @@ for secrets.
 @y
 Argument values are plain text and can be recorded in shell history and
 sandbox state. Use
-[stored credentials](manuals/ai/sandboxes/configuration/credentials.md)
+[stored credentials](/manuals/ai/sandboxes/configuration/credentials.md)
 for secrets.
 @z
 
@@ -744,15 +736,17 @@ relying on it to preserve your work.
 @z
 
 @x
-Some kits share a directory with your host. In local sandboxes, Docker
-Sandboxes manages this directory by default. Its contents survive sandbox
-removal and are shared across sandboxes using the same kit source and mount
-path.
+A kit can declare a host mount with `host-mount@1` to make a host directory
+available inside a local sandbox. By default, Docker Sandboxes manages that
+directory. Sandboxes using the same kit source and mount path share the host
+directory, and its files remain on the host after sandbox removal. For block
+volumes, see [Keep kit data when recreating a sandbox](#keep-kit-data-when-recreating-a-sandbox).
 @y
-Some kits share a directory with your host. In local sandboxes, Docker
-Sandboxes manages this directory by default. Its contents survive sandbox
-removal and are shared across sandboxes using the same kit source and mount
-path.
+A kit can declare a host mount with `host-mount@1` to make a host directory
+available inside a local sandbox. By default, Docker Sandboxes manages that
+directory. Sandboxes using the same kit source and mount path share the host
+directory, and its files remain on the host after sandbox removal. For block
+volumes, see [Keep kit data when recreating a sandbox](#keep-kit-data-when-recreating-a-sandbox).
 @z
 
 @x
@@ -810,35 +804,123 @@ Host-directory bindings are available only for local sandboxes.
 @z
 
 @x
-Persistent kit volumes in local sandboxes survive kit updates and sandbox
-removal. To reuse their data, recreate the sandbox with the same name and kit
-source. You can change a published kit's tag or digest, provided the kit still
-uses the same storage paths. A different sandbox name or kit source gets
-separate storage.
+Local block volumes declared by v3 kits with
+`volume@1` survive `sbx rm`. On the same local installation, recreating a
+sandbox with the same name reattaches retained volumes at the paths the kit
+requests, even if the kit comes from a different source. Sandbox names match
+regardless of letter case, and equivalent paths such as `/data` and `/data/`
+match. If the kit drops a path, its volume stays on disk for later reuse.
 @y
-Persistent kit volumes in local sandboxes survive kit updates and sandbox
-removal. To reuse their data, recreate the sandbox with the same name and kit
-source. You can change a published kit's tag or digest, provided the kit still
-uses the same storage paths. A different sandbox name or kit source gets
-separate storage.
+Local block volumes declared by v3 kits with
+`volume@1` survive `sbx rm`. On the same local installation, recreating a
+sandbox with the same name reattaches retained volumes at the paths the kit
+requests, even if the kit comes from a different source. Sandbox names match
+regardless of letter case, and equivalent paths such as `/data` and `/data/`
+match. If the kit drops a path, its volume stays on disk for later reuse.
 @z
 
 @x
-This applies only to persistent kit volumes. Save any work you need from the
-container filesystem before removing the sandbox. Temporary kit storage is
-discarded when the sandbox stops.
+If a request at a retained path differs in `size`, `mode`, or `tmpfs`, `sbx`
+reports the path and a conflicting setting and refuses to create the sandbox.
+Use compatible volume settings to reuse the data. To give a different workload
+or publisher fresh block storage, choose a sandbox name with no retained
+volumes.
 @y
-This applies only to persistent kit volumes. Save any work you need from the
-container filesystem before removing the sandbox. Temporary kit storage is
-discarded when the sandbox stops.
+If a request at a retained path differs in `size`, `mode`, or `tmpfs`, `sbx`
+reports the path and a conflicting setting and refuses to create the sandbox.
+Use compatible volume settings to reuse the data. To give a different workload
+or publisher fresh block storage, choose a sandbox name with no retained
+volumes.
 @z
 
 @x
-For how to preserve storage when changing a kit, see
-[Configure the volume](author/patterns.md#configure-the-volume).
+Tmpfs is temporary and loses its contents when the sandbox stops. Local
+block volumes stay on the host. Docker manages cloud volumes separately
+through `sbx --cloud volume`. See [Use persistent cloud volumes](../cloud/usage.md#use-persistent-volumes).
 @y
-For how to preserve storage when changing a kit, see
-[Configure the volume](author/patterns.md#configure-the-volume).
+Tmpfs is temporary and loses its contents when the sandbox stops. Local
+block volumes stay on the host. Docker manages cloud volumes separately
+through `sbx --cloud volume`. See [Use persistent cloud volumes](../cloud/usage.md#use-persistent-volumes).
+@z
+
+@x
+Before removing a sandbox, use `sbx volume ls --sandbox <SANDBOX_NAME>` to
+check which kit volumes will be retained. Use `sbx cp` to save any files you
+need from the container filesystem and from kit volumes missing from the list.
+See [Copy files between the host and sandbox](../usage.md#copy-files-between-host-and-sandbox).
+@y
+Before removing a sandbox, use `sbx volume ls --sandbox <SANDBOX_NAME>` to
+check which kit volumes will be retained. Use `sbx cp` to save any files you
+need from the container filesystem and from kit volumes missing from the list.
+See [Copy files between the host and sandbox](../usage.md#copy-files-between-host-and-sandbox).
+@z
+
+@x
+### List and remove retained kit volumes
+@y
+### List and remove retained kit volumes
+@z
+
+@x
+List retained block volumes by sandbox name, including after you've removed
+the sandbox.
+@y
+List retained block volumes by sandbox name, including after you've removed
+the sandbox.
+@z
+
+@x
+```console
+$ sbx volume ls --sandbox <SANDBOX_NAME>
+```
+@y
+```console
+$ sbx volume ls --sandbox <SANDBOX_NAME>
+```
+@z
+
+@x
+The list shows each volume's name, mount path, declared size and mode, and
+whether it's mounted. Use `--format json` for structured output or omit
+`--sandbox` to see all retained local volumes. To see the files, use
+`sbx exec` in a sandbox with the volume mounted. If you've already removed
+the sandbox, recreate it under the same name with a kit that declares the
+volume's mount path and compatible settings.
+@y
+The list shows each volume's name, mount path, declared size and mode, and
+whether it's mounted. Use `--format json` for structured output or omit
+`--sandbox` to see all retained local volumes. To see the files, use
+`sbx exec` in a sandbox with the volume mounted. If you've already removed
+the sandbox, recreate it under the same name with a kit that declares the
+volume's mount path and compatible settings.
+@z
+
+@x
+To permanently delete a retained local volume, save any files you need, then
+remove the sandbox if it still exists, even if it's stopped. Use the volume
+name from `sbx volume ls` and confirm the deletion.
+@y
+To permanently delete a retained local volume, save any files you need, then
+remove the sandbox if it still exists, even if it's stopped. Use the volume
+name from `sbx volume ls` and confirm the deletion.
+@z
+
+@x
+```console
+$ sbx volume rm <VOLUME_NAME>
+```
+@y
+```console
+$ sbx volume rm <VOLUME_NAME>
+```
+@z
+
+@x
+A later sandbox using that name and path starts with an empty volume and can
+request different storage settings.
+@y
+A later sandbox using that name and path starts with an empty volume and can
+request different storage settings.
 @z
 
 @x

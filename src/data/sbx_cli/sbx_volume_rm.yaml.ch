@@ -3,28 +3,38 @@
 
 @x
 name: sbx volume rm
-synopsis: Remove a persistent volume
+synopsis: Remove persistent volumes
 description: |-
-    Delete a persistent volume by name.
+    Remove persistent volumes by name.
 @y
 name: sbx volume rm
-synopsis: Remove a persistent volume
+synopsis: Remove persistent volumes
 description: |-
-    Delete a persistent volume by name.
+    Remove persistent volumes by name.
 @z
 
 @x
-    Volumes attached to active sandboxes cannot be deleted; detach them
-    first by stopping or deleting the sandbox(es) that mount the volume.
+    Without --cloud, NAME is a retained local Kit volume as "sbx volume ls"
+    lists it. Remove its sandbox first, including a stopped one. The data is
+    deleted and cannot be recovered.
 @y
-    Volumes attached to active sandboxes cannot be deleted; detach them
-    first by stopping or deleting the sandbox(es) that mount the volume.
+    Without --cloud, NAME is a retained local Kit volume as "sbx volume ls"
+    lists it. Remove its sandbox first, including a stopped one. The data is
+    deleted and cannot be recovered.
 @z
 
 @x
-usage: sbx volume rm NAME [flags]
+    With --cloud, NAME is one cloud volume. Detach the volume before removing
+    it.
 @y
-usage: sbx volume rm NAME [flags]
+    With --cloud, NAME is one cloud volume. Detach the volume before removing
+    it.
+@z
+
+@x
+usage: sbx volume rm NAME [NAME...] [flags]
+@y
+usage: sbx volume rm NAME [NAME...] [flags]
 @z
 
 % options:
@@ -44,13 +54,13 @@ usage: sbx volume rm NAME [flags]
 @x help
       usage: help for rm
 @y
-      usage: help for rm
+      usage: rm に関するヘルプを表示します。
 @z
 
 @x json
       usage: Output in JSON format
 @y
-      usage: Output in JSON format
+      usage: JSON フォーマットにより出力します。
 @z
 
 % inherited_options:
@@ -66,19 +76,33 @@ usage: sbx volume rm NAME [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x
-example: '  sbx --cloud volume rm my-cache'
+example: |4-
+      sbx volume rm sandbox-volume-0123abcd
 @y
-example: '  sbx --cloud volume rm my-cache'
+example: |4-
+      sbx volume rm sandbox-volume-0123abcd
+@z
+
+@x
+      # Remove every volume retained for a sandbox
+      sbx volume rm $(sbx volume ls -q --sandbox my-sandbox)
+
+      sbx --cloud volume rm my-cache
+@y
+      # Remove every volume retained for a sandbox
+      sbx volume rm $(sbx volume ls -q --sandbox my-sandbox)
+
+      sbx --cloud volume rm my-cache
 @z
 
 % see_also:
 
 @x
-    - sbx volume - Manage persistent volumes (cloud-only)
+    - sbx volume - Manage persistent volumes
 @y
-    - sbx volume - Manage persistent volumes (cloud-only)
+    - sbx volume - Manage persistent volumes
 @z

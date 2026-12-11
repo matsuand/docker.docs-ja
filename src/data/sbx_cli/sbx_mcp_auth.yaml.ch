@@ -150,13 +150,13 @@ usage: sbx mcp auth [SERVER] [flags]
 @x help
       usage: help for auth
 @y
-      usage: help for auth
+      usage: auth に関するヘルプを表示します。
 @z
 
 @x json
       usage: Output in JSON format
 @y
-      usage: Output in JSON format
+      usage: JSON フォーマットにより出力します。
 @z
 
 @x no-scope
@@ -194,7 +194,7 @@ usage: sbx mcp auth [SERVER] [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input

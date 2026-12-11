@@ -36,7 +36,7 @@ usage: sbx kit COMMAND
 @x help
       usage: help for kit
 @y
-      usage: help for kit
+      usage: kit に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -52,14 +52,14 @@ usage: sbx kit COMMAND
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:
 
 @x
     - sbx - Manage AI coding agent sandboxes.
-    - sbx kit add - Add a mixin to a sandbox
+    - sbx kit add - Add a mixin to a sandbox (deprecated)
     - sbx kit builder - Manage the kit builder sandbox
     - sbx kit inspect - Show kit artifact details
     - sbx kit pack - Package a directory as a kit artifact
@@ -71,7 +71,7 @@ usage: sbx kit COMMAND
     - sbx kit verify - Verify a kit artifact's signature
 @y
     - sbx - Manage AI coding agent sandboxes.
-    - sbx kit add - Add a mixin to a sandbox
+    - sbx kit add - Add a mixin to a sandbox (deprecated)
     - sbx kit builder - Manage the kit builder sandbox
     - sbx kit inspect - Show kit artifact details
     - sbx kit pack - Package a directory as a kit artifact

@@ -274,12 +274,12 @@ then retry your command:
 @x
 ```console
 $ sbx stop <SANDBOX_NAME>
-$ sbx start <SANDBOX_NAME>
+$ sbx run --name <SANDBOX_NAME>
 ```
 @y
 ```console
 $ sbx stop <SANDBOX_NAME>
-$ sbx start <SANDBOX_NAME>
+$ sbx run --name <SANDBOX_NAME>
 ```
 @z
 
@@ -406,13 +406,13 @@ data. Create fresh sandboxes afterwards.
 @z
 
 @x
-Starting with `sbx` version 0.42.0, the workspace path is optional for
-`sbx create`. When you omit it, the command creates a mountless sandbox. For
+The workspace path is optional for `sbx create`. When you omit it, the
+command creates a mountless sandbox. For
 example, these commands create and attach to a sandbox without mounting your
 host project files:
 @y
-Starting with `sbx` version 0.42.0, the workspace path is optional for
-`sbx create`. When you omit it, the command creates a mountless sandbox. For
+The workspace path is optional for `sbx create`. When you omit it, the
+command creates a mountless sandbox. For
 example, these commands create and attach to a sandbox without mounting your
 host project files:
 @z
@@ -1372,29 +1372,141 @@ $ DOCKER_SANDBOXES_ENABLE_VIRTIOFS_CACHE=0 sbx run <agent>
 @z
 
 @x
-## Clone mode reports "not in a Git repository" on WSL
+## Workspace crosses the Windows/WSL filesystem boundary
 @y
-## Clone mode reports "not in a Git repository" on WSL
+## Workspace crosses the Windows/WSL filesystem boundary
 @z
 
 @x
-On Windows, running [`sbx run --clone`](usage.md#clone-mode) against a
-repository on a WSL filesystem (a `\\wsl.localhost\...` path) can fail even
-though the directory is a valid Git repository:
+When a workspace crosses the boundary between Windows and Windows Subsystem for
+Linux (WSL), file access can slow down and Linux file operations such as creating
+symlinks or changing permissions can fail. Use the `sbx` build that matches the
+filesystem where your project is stored.
 @y
-On Windows, running [`sbx run --clone`](usage.md#clone-mode) against a
-repository on a WSL filesystem (a `\\wsl.localhost\...` path) can fail even
-though the directory is a valid Git repository:
+When a workspace crosses the boundary between Windows and Windows Subsystem for
+Linux (WSL), file access can slow down and Linux file operations such as creating
+symlinks or changing permissions can fail. Use the `sbx` build that matches the
+filesystem where your project is stored.
+@z
+
+@x
+{{< tabs >}}
+{{< tab name="Windows" >}}
+@y
+{{< tabs >}}
+{{< tab name="Windows" >}}
+@z
+
+@x
+For a project on a Windows drive, use `sbx.exe` with a Windows path in PowerShell.
+@y
+For a project on a Windows drive, use `sbx.exe` with a Windows path in PowerShell.
+@z
+
+@x
+```powershell
+sbx.exe create claude 'C:\projects\my-app'
+```
+@y
+```powershell
+sbx.exe create claude 'C:\projects\my-app'
+```
+@z
+
+@x
+Linux `sbx` in WSL reaches Windows drives through mounts such as `/mnt/c`.
+@y
+Linux `sbx` in WSL reaches Windows drives through mounts such as `/mnt/c`.
+@z
+
+@x
+{{< /tab >}}
+{{< tab name="WSL" >}}
+@y
+{{< /tab >}}
+{{< tab name="WSL" >}}
+@z
+
+@x
+For a project in the WSL filesystem, use the Linux build of `sbx` inside WSL.
+@y
+For a project in the WSL filesystem, use the Linux build of `sbx` inside WSL.
 @z
 
 @x
 ```console
-> sbx run --clone claude \\wsl.localhost\Ubuntu\home\you\repo
+$ sbx create claude ~/projects/my-app
+```
+@y
+```console
+$ sbx create claude ~/projects/my-app
+```
+@z
+
+@x
+Windows `sbx.exe` reaches the WSL filesystem through shares such as
+`\\wsl.localhost\` or `\\wsl$\`.
+@y
+Windows `sbx.exe` reaches the WSL filesystem through shares such as
+`\\wsl.localhost\` or `\\wsl$\`.
+@z
+
+@x
+{{< /tab >}}
+{{< /tabs >}}
+@y
+{{< /tab >}}
+{{< /tabs >}}
+@z
+
+@x
+When `sbx create` or `sbx run` creates a sandbox, it checks the workspace,
+additional workspaces, and host paths passed with `--mount`. The same check
+applies when you provision a sandbox from an [environment file](configuration/environment-files.md),
+such as with `sbx env create` or `sbx env run`. If a path crosses the boundary,
+`sbx` names the path in a warning and asks you to confirm. Without an
+interactive terminal, or with `--no-input`, `sbx` refuses to create the sandbox.
+@y
+When `sbx create` or `sbx run` creates a sandbox, it checks the workspace,
+additional workspaces, and host paths passed with `--mount`. The same check
+applies when you provision a sandbox from an [environment file](configuration/environment-files.md),
+such as with `sbx env create` or `sbx env run`. If a path crosses the boundary,
+`sbx` names the path in a warning and asks you to confirm. Without an
+interactive terminal, or with `--no-input`, `sbx` refuses to create the sandbox.
+@z
+
+@x
+Reattaching with `sbx run --name <SANDBOX_NAME>` reuses the existing sandbox's
+workspace, so it skips this confirmation.
+@y
+Reattaching with `sbx run --name <SANDBOX_NAME>` reuses the existing sandbox's
+workspace, so it skips this confirmation.
+@z
+
+@x
+## Clone mode reports "not in a Git repository" on WSL
+@y
+## Clone mode reports "not in a Git repository" on WSL
+@z
+
+@x
+After you confirm the cross-filesystem path,
+[`sbx.exe run --clone`](usage.md#clone-mode) can still report this error for
+a valid Git repository on the WSL filesystem:
+@y
+After you confirm the cross-filesystem path,
+[`sbx.exe run --clone`](usage.md#clone-mode) can still report this error for
+a valid Git repository on the WSL filesystem:
+@z
+
+@x
+```console
+> sbx.exe run --clone claude \\wsl.localhost\Ubuntu\home\you\repo
 error: --clone requires a Git repository, but \\wsl.localhost\Ubuntu\home\you\repo is not in a Git repository
 ```
 @y
 ```console
-> sbx run --clone claude \\wsl.localhost\Ubuntu\home\you\repo
+> sbx.exe run --clone claude \\wsl.localhost\Ubuntu\home\you\repo
 error: --clone requires a Git repository, but \\wsl.localhost\Ubuntu\home\you\repo is not in a Git repository
 ```
 @z
@@ -1422,23 +1534,31 @@ fatal: detected dubious ownership in repository at '//wsl.localhost/Ubuntu/home/
 @z
 
 @x
-Add the repository to Git's `safe.directory` list to allow access, then run
-the command again:
+If you trust the repository and want to keep using it from Windows, add it to
+Git's `safe.directory` list, then run the command again.
 @y
-Add the repository to Git's `safe.directory` list to allow access, then run
-the command again:
+If you trust the repository and want to keep using it from Windows, add it to
+Git's `safe.directory` list, then run the command again.
 @z
 
 @x
 ```console
 > git config --global --add safe.directory '%(prefix)///wsl.localhost/Ubuntu/home/you/repo'
-> sbx run --clone claude \\wsl.localhost\Ubuntu\home\you\repo
+> sbx.exe run --clone claude \\wsl.localhost\Ubuntu\home\you\repo
 ```
 @y
 ```console
 > git config --global --add safe.directory '%(prefix)///wsl.localhost/Ubuntu/home/you/repo'
-> sbx run --clone claude \\wsl.localhost\Ubuntu\home\you\repo
+> sbx.exe run --clone claude \\wsl.localhost\Ubuntu\home\you\repo
 ```
+@z
+
+@x
+This setting only resolves Git's ownership check. Creating a sandbox with this
+share still requires [filesystem confirmation](#workspace-crosses-the-windowswsl-filesystem-boundary).
+@y
+This setting only resolves Git's ownership check. Creating a sandbox with this
+share still requires [filesystem confirmation](#workspace-crosses-the-windowswsl-filesystem-boundary).
 @z
 
 @x

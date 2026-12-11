@@ -3,32 +3,66 @@
 
 @x
 name: sbx volume
-synopsis: Manage persistent volumes (cloud-only)
+synopsis: Manage persistent volumes
 description: |-
-    Manage persistent volumes for cloud sandboxes.
+    Manage retained local Kit storage and persistent cloud volumes.
 @y
 name: sbx volume
-synopsis: Manage persistent volumes (cloud-only)
+synopsis: Manage persistent volumes
 description: |-
-    Manage persistent volumes for cloud sandboxes.
+    Manage retained local Kit storage and persistent cloud volumes.
 @z
 
 @x
-    Volumes provide persistent storage that survives across sandbox runs.
-    Data is saved as a snapshot when a sandbox exits, not continuously
-    synced. If multiple sandboxes mount the same volume concurrently, the
-    last sandbox to exit wins — its snapshot overwrites the others.
+    Locally, the block volumes a Kit declares with volume@1 belong to a sandbox
+    name and survive sandbox removal: a sandbox created under the same name
+    reattaches them. Volumes of earlier Kit formats are removed with the sandbox. List them
+    with volume ls, and remove them by name with volume rm once the sandbox is
+    removed. They are never removed automatically.
 @y
-    Volumes provide persistent storage that survives across sandbox runs.
-    Data is saved as a snapshot when a sandbox exits, not continuously
-    synced. If multiple sandboxes mount the same volume concurrently, the
-    last sandbox to exit wins — its snapshot overwrites the others.
+    Locally, the block volumes a Kit declares with volume@1 belong to a sandbox
+    name and survive sandbox removal: a sandbox created under the same name
+    reattaches them. Volumes of earlier Kit formats are removed with the sandbox. List them
+    with volume ls, and remove them by name with volume rm once the sandbox is
+    removed. They are never removed automatically.
 @z
 
 @x
-    Volumes are a cloud-only feature; every subcommand requires --cloud.
+    Local volumes are stored on this host only and are not replicated. Losing
+    the host disk, or resetting sbx storage, destroys them.
 @y
-    Volumes are a cloud-only feature; every subcommand requires --cloud.
+    Local volumes are stored on this host only and are not replicated. Losing
+    the host disk, or resetting sbx storage, destroys them.
+@z
+
+@x
+    A Kit volume's size is its capacity limit, 512 MiB when the Kit declares
+    none. Host disk space is not reserved: the volume takes space as data is
+    written, so it can fill before reaching its size when the host disk is full.
+@y
+    A Kit volume's size is its capacity limit, 512 MiB when the Kit declares
+    none. Host disk space is not reserved: the volume takes space as data is
+    written, so it can fill before reaching its size when the host disk is full.
+@z
+
+@x
+    With --cloud, volumes belong to your cloud account. They provide
+    persistent storage that survives across sandbox runs. Data is saved as a
+    snapshot when a sandbox exits, not continuously synced. If multiple
+    sandboxes mount the same volume concurrently, the last sandbox to exit
+    wins and its snapshot overwrites the others.
+@y
+    With --cloud, volumes belong to your cloud account. They provide
+    persistent storage that survives across sandbox runs. Data is saved as a
+    snapshot when a sandbox exits, not continuously synced. If multiple
+    sandboxes mount the same volume concurrently, the last sandbox to exit
+    wins and its snapshot overwrites the others.
+@z
+
+@x
+    Creating and inspecting named volumes requires --cloud.
+@y
+    Creating and inspecting named volumes requires --cloud.
 @z
 
 @x
@@ -42,7 +76,7 @@ usage: sbx volume COMMAND
 @x help
       usage: help for volume
 @y
-      usage: help for volume
+      usage: volume に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -58,7 +92,7 @@ usage: sbx volume COMMAND
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:
@@ -68,11 +102,11 @@ usage: sbx volume COMMAND
     - sbx volume create - Create a new persistent volume
     - sbx volume inspect - Show volume details
     - sbx volume ls - List persistent volumes
-    - sbx volume rm - Remove a persistent volume
+    - sbx volume rm - Remove persistent volumes
 @y
     - sbx - Manage AI coding agent sandboxes.
     - sbx volume create - Create a new persistent volume
     - sbx volume inspect - Show volume details
     - sbx volume ls - List persistent volumes
-    - sbx volume rm - Remove a persistent volume
+    - sbx volume rm - Remove persistent volumes
 @z

@@ -30,7 +30,7 @@ usage: sbx secret rm [SERVICE] [flags]
 @x help
       usage: help for rm
 @y
-      usage: help for rm
+      usage: rm に関するヘルプを表示します。
 @z
 
 @x registry
@@ -52,7 +52,7 @@ usage: sbx secret rm [SERVICE] [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x

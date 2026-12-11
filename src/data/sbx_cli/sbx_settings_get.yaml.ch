@@ -38,13 +38,13 @@ usage: sbx settings get KEY [flags]
 @x help
       usage: help for get
 @y
-      usage: help for get
+      usage: get に関するヘルプを表示します。
 @z
 
 @x json
       usage: Output in JSON format
 @y
-      usage: Output in JSON format
+      usage: JSON フォーマットにより出力します。
 @z
 
 % inherited_options:
@@ -60,7 +60,7 @@ usage: sbx settings get KEY [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x

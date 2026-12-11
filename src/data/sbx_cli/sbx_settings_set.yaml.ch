@@ -42,7 +42,7 @@ usage: sbx settings set KEY VALUE [flags]
 @x help
       usage: help for set
 @y
-      usage: help for set
+      usage: set に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -58,7 +58,7 @@ usage: sbx settings set KEY VALUE [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x

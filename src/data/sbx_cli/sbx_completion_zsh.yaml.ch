@@ -86,7 +86,7 @@ usage: sbx completion zsh [flags]
 @x help
       usage: help for zsh
 @y
-      usage: help for zsh
+      usage: zsh に関するヘルプを表示します。
 @z
 
 @x no-descriptions
@@ -100,7 +100,7 @@ usage: sbx completion zsh [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:

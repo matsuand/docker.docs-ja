@@ -28,19 +28,17 @@ Cloud credentials require separate setup: see
 @z
 
 @x
-Most agents need an API key for their model provider. An HTTP/HTTPS proxy on
-your host intercepts outbound requests from the sandbox, looks up the matching
-credential on the host, and overwrites the auth header on HTTPS requests before
-forwarding. The real credential stays on the host when proxy management is
-active; the sandbox sees only a sentinel value. See
+Most agents need an API key for their model provider. For outbound requests
+that qualify for credential injection, the host proxy looks up the matching
+credential and overwrites the auth header before forwarding the request. With
+proxy management, the sandbox sees only a sentinel value. See
 [Trust boundaries](../security/_index.md#trust-boundaries) for how credential isolation
 fits into the broader sandbox security model.
 @y
-Most agents need an API key for their model provider. An HTTP/HTTPS proxy on
-your host intercepts outbound requests from the sandbox, looks up the matching
-credential on the host, and overwrites the auth header on HTTPS requests before
-forwarding. The real credential stays on the host when proxy management is
-active; the sandbox sees only a sentinel value. See
+Most agents need an API key for their model provider. For outbound requests
+that qualify for credential injection, the host proxy looks up the matching
+credential and overwrites the auth header before forwarding the request. With
+proxy management, the sandbox sees only a sentinel value. See
 [Trust boundaries](../security/_index.md#trust-boundaries) for how credential isolation
 fits into the broader sandbox security model.
 @z
@@ -68,27 +66,45 @@ sees only a sentinel like `proxy-managed`.
 @z
 
 @x
-Use HTTPS for external endpoints that rely on host-credential injection,
-including API keys, OAuth tokens, registry credentials, and custom secrets.
-Ordinary HTTP requests still follow network policy, but the proxy forwards them
-without substituting host credentials. Credentials supplied directly by the
-client aren't stripped from these requests.
+By default, credential injection for external endpoints requires HTTPS. When
+the proxy forwards a plaintext HTTP request without injecting a host
+credential, it preserves credentials the client supplied. If a credential
+binding forbids authentication to the destination, the proxy removes
+recognized authentication headers before forwarding.
 @y
-Use HTTPS for external endpoints that rely on host-credential injection,
-including API keys, OAuth tokens, registry credentials, and custom secrets.
-Ordinary HTTP requests still follow network policy, but the proxy forwards them
-without substituting host credentials. Credentials supplied directly by the
-client aren't stripped from these requests.
+By default, credential injection for external endpoints requires HTTPS. When
+the proxy forwards a plaintext HTTP request without injecting a host
+credential, it preserves credentials the client supplied. If a credential
+binding forbids authentication to the destination, the proxy removes
+recognized authentication headers before forwarding.
 @z
 
 @x
-Managed OAuth token exchanges also require HTTPS. The proxy rejects plaintext
-token exchanges with HTTP 403 before forwarding them, for both initial sign-in
-and token refresh. If your endpoint uses HTTP, switch its URL to HTTPS.
+For a service that uses plaintext HTTP, you can opt in to injection for
+eligible API keys, OAuth access tokens, and custom secrets. Network policy and
+credential bindings still apply. See
+[`secret.allowPlaintextHTTP`](settings.md#secretallowplaintexthttp) for the
+available modes and the risks of sending credentials without encryption.
 @y
-Managed OAuth token exchanges also require HTTPS. The proxy rejects plaintext
-token exchanges with HTTP 403 before forwarding them, for both initial sign-in
-and token refresh. If your endpoint uses HTTP, switch its URL to HTTPS.
+For a service that uses plaintext HTTP, you can opt in to injection for
+eligible API keys, OAuth access tokens, and custom secrets. Network policy and
+credential bindings still apply. See
+[`secret.allowPlaintextHTTP`](settings.md#secretallowplaintexthttp) for the
+available modes and the risks of sending credentials without encryption.
+@z
+
+@x
+For requests from a sandbox, the proxy requires HTTPS to inject registry
+credentials and Docker sign-in tokens. Managed OAuth token exchanges also
+require HTTPS. The proxy rejects plaintext exchanges with HTTP 403, both at
+initial sign-in and during token refresh. Host-side pulls use separate
+[registry mirror settings](registry-mirror.md).
+@y
+For requests from a sandbox, the proxy requires HTTPS to inject registry
+credentials and Docker sign-in tokens. Managed OAuth token exchanges also
+require HTTPS. The proxy rejects plaintext exchanges with HTTP 403, both at
+initial sign-in and during token refresh. Host-side pulls use separate
+[registry mirror settings](registry-mirror.md).
 @z
 
 @x
@@ -112,14 +128,14 @@ value for the same service, the stored secret takes precedence.
 @x
 | Form                                                                        | What it is                                                   | Use it when                                                                                                      |
 | --------------------------------------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| [Stored secrets](#stored-secrets) (`sbx secret set`)                        | A value or dynamic source in your OS keychain, keyed by service | The default for any built-in or kit-declared service                                                          |
+| [Stored secrets](#stored-secrets) (`sbx secret set`)                        | A value or dynamic source stored on the host and keyed by service | The default for any built-in or kit-declared service                                                          |
 | [Custom secrets](#custom-secrets) (`sbx secret set-custom`)                 | A value keyed to a domain and environment variable           | The service model doesn't fit, or the agent validates the variable's format |
 | OAuth                                                                       | A host-side sign-in flow; the token never enters the sandbox | The agent supports it, such as Claude Code, Codex, Cursor, or Droid                                              |
 | [Registry credentials](#registry-credentials) (`sbx secret set --registry`) | Authentication for pulling images and kits                   | Pulling templates or kits from a private registry                                                                |
 @y
 | Form                                                                        | What it is                                                   | Use it when                                                                                                      |
 | --------------------------------------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| [Stored secrets](#stored-secrets) (`sbx secret set`)                        | A value or dynamic source in your OS keychain, keyed by service | The default for any built-in or kit-declared service                                                          |
+| [Stored secrets](#stored-secrets) (`sbx secret set`)                        | A value or dynamic source stored on the host and keyed by service | The default for any built-in or kit-declared service                                                          |
 | [Custom secrets](#custom-secrets) (`sbx secret set-custom`)                 | A value keyed to a domain and environment variable           | The service model doesn't fit, or the agent validates the variable's format |
 | OAuth                                                                       | A host-side sign-in flow; the token never enters the sandbox | The agent supports it, such as Claude Code, Codex, Cursor, or Droid                                              |
 | [Registry credentials](#registry-credentials) (`sbx secret set --registry`) | Authentication for pulling images and kits                   | Pulling templates or kits from a private registry                                                                |
@@ -152,13 +168,13 @@ credentials based on the API endpoint being called. See individual
 @z
 
 @x
-`sbx secret set` stores credential values or dynamic secret sources in your OS
-keychain, keyed on a service identifier. Built-in agents declare a fixed set of
+`sbx secret set` stores credential values or dynamic secret sources on your
+host, keyed by service identifier. Built-in agents declare a fixed set of
 services. Custom kits can declare their own. The same `sbx secret set` flow
 works for both.
 @y
-`sbx secret set` stores credential values or dynamic secret sources in your OS
-keychain, keyed on a service identifier. Built-in agents declare a fixed set of
+`sbx secret set` stores credential values or dynamic secret sources on your
+host, keyed by service identifier. Built-in agents declare a fixed set of
 services. Custom kits can declare their own. The same `sbx secret set` flow
 works for both.
 @z
@@ -180,29 +196,41 @@ these differ from agent and provider credentials.
 @z
 
 @x
-The store backing `sbx secret set` depends on your operating system:
+The store backing `sbx secret set` depends on your operating system and session.
 @y
-The store backing `sbx secret set` depends on your operating system:
+The store backing `sbx secret set` depends on your operating system and session.
 @z
 
 @x
-- macOS: the system Keychain.
-- Windows: the Windows Credential Manager.
-- Linux: the Secret Service exposed by your desktop keyring, such as GNOME
-  Keyring or KDE Wallet.
+- On macOS, `sbx` uses the system Keychain.
+- On Windows, `sbx` uses Windows Credential Manager in desktop sessions.
+- On Linux, `sbx` uses the Secret Service exposed by your desktop keyring, such
+  as GNOME Keyring or KDE Wallet, when available.
 @y
-- macOS: the system Keychain.
-- Windows: the Windows Credential Manager.
-- Linux: the Secret Service exposed by your desktop keyring, such as GNOME
-  Keyring or KDE Wallet.
+- On macOS, `sbx` uses the system Keychain.
+- On Windows, `sbx` uses Windows Credential Manager in desktop sessions.
+- On Linux, `sbx` uses the Secret Service exposed by your desktop keyring, such
+  as GNOME Keyring or KDE Wallet, when available.
 @z
 
 @x
-The Ubuntu package recommends GNOME Keyring and installs it by default. You can
-omit GNOME Keyring when installing the package on hosts without a desktop keyring.
+If your Windows session has no access to Credential Manager, as can happen
+with OpenSSH, `sbx login` and `sbx secret set` use a file store under
+`%APPDATA%\com.docker.sandboxes`. The store relies on the permissions it
+inherits from `%APPDATA%`. The desktop and OpenSSH stores are separate. Use
+the same Windows account and type of session to manage the credentials you
+saved. To replace a service secret, run `sbx secret set <SERVICE>`. To remove
+it, run `sbx secret rm <SERVICE>`. The `sbx logout` command signs out of
+Docker in the store available to that session.
 @y
-The Ubuntu package recommends GNOME Keyring and installs it by default. You can
-omit GNOME Keyring when installing the package on hosts without a desktop keyring.
+If your Windows session has no access to Credential Manager, as can happen
+with OpenSSH, `sbx login` and `sbx secret set` use a file store under
+`%APPDATA%\com.docker.sandboxes`. The store relies on the permissions it
+inherits from `%APPDATA%`. The desktop and OpenSSH stores are separate. Use
+the same Windows account and type of session to manage the credentials you
+saved. To replace a service secret, run `sbx secret set <SERVICE>`. To remove
+it, run `sbx secret rm <SERVICE>`. The `sbx logout` command signs out of
+Docker in the store available to that session.
 @z
 
 @x
@@ -226,19 +254,11 @@ registered home directory. See
 @z
 
 @x
-When you store a secret this way, `sbx` prints a notice:
+When you store a secret this way, `sbx` reports that file permissions protect
+it on disk.
 @y
-When you store a secret this way, `sbx` prints a notice:
-@z
-
-@x
-```text
-No keychain detected - this secret will be stored on disk, protected by file permissions rather than a password
-```
-@y
-```text
-No keychain detected - this secret will be stored on disk, protected by file permissions rather than a password
-```
+When you store a secret this way, `sbx` reports that file permissions protect
+it on disk.
 @z
 
 @x
@@ -256,12 +276,16 @@ application.
 @z
 
 @x
-If you start a Secret Service on the host later, `sbx` stores new secrets in the
-keychain again. For more on running sandboxes without a desktop keyring, see
+If you start a Secret Service on the host later, `sbx` uses it when you store
+secrets. On Ubuntu, install `gnome-keyring` separately if you want to use it.
+The `docker-sbx` package lists it as a suggested dependency. For more on
+running sandboxes without a desktop keyring, see
 [Can I use Docker Sandboxes on headless Linux?](../faq.md#can-i-use-docker-sandboxes-on-headless-linux)
 @y
-If you start a Secret Service on the host later, `sbx` stores new secrets in the
-keychain again. For more on running sandboxes without a desktop keyring, see
+If you start a Secret Service on the host later, `sbx` uses it when you store
+secrets. On Ubuntu, install `gnome-keyring` separately if you want to use it.
+The `docker-sbx` package lists it as a suggested dependency. For more on
+running sandboxes without a desktop keyring, see
 [Can I use Docker Sandboxes on headless Linux?](../faq.md#can-i-use-docker-sandboxes-on-headless-linux)
 @z
 
@@ -530,11 +554,9 @@ $ sbx secret set github --command 'gh auth token' --refresh on-demand
 @z
 
 @x
-If you already have API keys set in your shell, `sbx secret import` reads them
-and stores them in the keychain without typing each value manually:
+Use `sbx secret import` to store API keys from your shell environment.
 @y
-If you already have API keys set in your shell, `sbx secret import` reads them
-and stores them in the keychain without typing each value manually:
+Use `sbx secret import` to store API keys from your shell environment.
 @z
 
 @x
@@ -1169,16 +1191,16 @@ to enter the value at a prompt instead. `--value-stdin` can't be combined with
 
 @x
 Inside the sandbox, `API_KEY` is set to a generated placeholder (for example,
-`sbx-cs-<rand>`). When a sandboxed process sends a request to any of the
-configured hosts over HTTPS and the placeholder appears in a request header
-configured for that secret, the proxy replaces it with the real value.
-Replacement applies only to those request headers, not request bodies.
+`sbx-cs-<rand>`). When a sandboxed process sends an eligible request to a
+configured host, the proxy replaces the placeholder with the real value in the
+request headers bound to that secret. The proxy applies this replacement only
+to request headers.
 @y
 Inside the sandbox, `API_KEY` is set to a generated placeholder (for example,
-`sbx-cs-<rand>`). When a sandboxed process sends a request to any of the
-configured hosts over HTTPS and the placeholder appears in a request header
-configured for that secret, the proxy replaces it with the real value.
-Replacement applies only to those request headers, not request bodies.
+`sbx-cs-<rand>`). When a sandboxed process sends an eligible request to a
+configured host, the proxy replaces the placeholder with the real value in the
+request headers bound to that secret. The proxy applies this replacement only
+to request headers.
 @z
 
 @x
@@ -1189,12 +1211,10 @@ Replacement applies only to those request headers, not request bodies.
 
 @x
 Use `--header` to name the header your service reads. Repeat the flag to bind
-the secret to more than one header. In other headers, the placeholder is sent
-unchanged.
+the secret to more than one header.
 @y
 Use `--header` to name the header your service reads. Repeat the flag to bind
-the secret to more than one header. In other headers, the placeholder is sent
-unchanged.
+the secret to more than one header.
 @z
 
 @x
@@ -1210,41 +1230,73 @@ If your service uses another header, bind it explicitly.
 @z
 
 @x
-Cloud custom secrets use `Authorization` by default instead; see
+Cloud custom secrets use `Authorization` by default. See
 [cloud credentials](../cloud/credentials.md).
 @y
-Cloud custom secrets use `Authorization` by default instead; see
+Cloud custom secrets use `Authorization` by default. See
 [cloud credentials](../cloud/credentials.md).
 @z
 
 @x
-To change a secret's header bindings, find its placeholder with
-`sbx secret ls`, then update only its headers:
+For requests eligible for credential injection, the proxy returns
+`403 Forbidden` if a placeholder for the target host appears only in headers
+the secret isn't bound to. The response names the placeholder and header and
+explains how to fix the request. If the proxy substitutes the placeholder in a
+bound header, it forwards copies in other headers unchanged.
 @y
-To change a secret's header bindings, find its placeholder with
-`sbx secret ls`, then update only its headers:
+For requests eligible for credential injection, the proxy returns
+`403 Forbidden` if a placeholder for the target host appears only in headers
+the secret isn't bound to. The response names the placeholder and header and
+explains how to fix the request. If the proxy substitutes the placeholder in a
+bound header, it forwards copies in other headers unchanged.
+@z
+
+@x
+If `sbx secret ls` warns about a secret without a header binding, use one of
+the default headers or bind the header your service reads.
+@y
+If `sbx secret ls` warns about a secret without a header binding, use one of
+the default headers or bind the header your service reads.
+@z
+
+@x
+To change a secret's header bindings, find its placeholder on the host with
+`sbx secret ls`. Run `sbx secret set-custom` with that placeholder and a
+`--header` flag for every header the secret should use. For example, add
+`X-Custom-Key` to a secret in `my-sandbox` that already uses `Authorization`.
+@y
+To change a secret's header bindings, find its placeholder on the host with
+`sbx secret ls`. Run `sbx secret set-custom` with that placeholder and a
+`--header` flag for every header the secret should use. For example, add
+`X-Custom-Key` to a secret in `my-sandbox` that already uses `Authorization`.
 @z
 
 @x
 ```console
-$ sbx secret set-custom --placeholder <PLACEHOLDER> --header X-Custom-Key
+$ sbx secret set-custom --sandbox my-sandbox --placeholder <PLACEHOLDER> \
+    --header Authorization --header X-Custom-Key
 ```
 @y
 ```console
-$ sbx secret set-custom --placeholder <PLACEHOLDER> --header X-Custom-Key
+$ sbx secret set-custom --sandbox my-sandbox --placeholder <PLACEHOLDER> \
+    --header Authorization --header X-Custom-Key
 ```
 @z
 
 @x
-For a sandbox-scoped secret, include `--sandbox <SANDBOX_NAME>`. This keeps
-the value, hosts, environment variable, and dynamic source unchanged. Setting
-the secret again without `--header` preserves its existing header bindings.
-Alternatively, change the default-header setting for all secrets that follow it.
+Use the secret's original scope. Pass `--sandbox` with its sandbox name, or omit
+the flag for a global secret. This updates the header list and keeps the
+original value or dynamic source, hosts, environment variable, and placeholder.
+Setting the secret again without `--header` preserves its existing header
+bindings. To change the headers for all secrets that use the defaults, update
+the default-header setting.
 @y
-For a sandbox-scoped secret, include `--sandbox <SANDBOX_NAME>`. This keeps
-the value, hosts, environment variable, and dynamic source unchanged. Setting
-the secret again without `--header` preserves its existing header bindings.
-Alternatively, change the default-header setting for all secrets that follow it.
+Use the secret's original scope. Pass `--sandbox` with its sandbox name, or omit
+the flag for a global secret. This updates the header list and keeps the
+original value or dynamic source, hosts, environment variable, and placeholder.
+Setting the secret again without `--header` preserves its existing header
+bindings. To change the headers for all secrets that use the defaults, update
+the default-header setting.
 @z
 
 @x
@@ -2042,9 +2094,8 @@ $ sbx secret rm --sandbox my-sandbox --registry ghcr.io -f
 @z
 
 @x
-- Use [stored secrets](#stored-secrets) to provide credentials. The OS keychain
-  protects them at rest; on Linux hosts without a keychain they are held in a
-  permission-protected file instead. See
+- Use [stored secrets](#stored-secrets) to provide credentials. For details on
+  how `sbx` protects them on the host, see
   [Where secrets are stored](#where-secrets-are-stored).
 - Don't set API keys manually inside the sandbox. Sandbox agents are
   pre-configured to use proxy-managed credentials.
@@ -2065,9 +2116,8 @@ $ sbx secret rm --sandbox my-sandbox --registry ghcr.io -f
   [Sourcing credentials from 1Password](../workflows/authentication.md#source-credentials-from-1password)
   and [Sourcing credentials from AWS Secrets Manager](../workflows/authentication.md#source-credentials-from-aws-secrets-manager).
 @y
-- Use [stored secrets](#stored-secrets) to provide credentials. The OS keychain
-  protects them at rest; on Linux hosts without a keychain they are held in a
-  permission-protected file instead. See
+- Use [stored secrets](#stored-secrets) to provide credentials. For details on
+  how `sbx` protects them on the host, see
   [Where secrets are stored](#where-secrets-are-stored).
 - Don't set API keys manually inside the sandbox. Sandbox agents are
   pre-configured to use proxy-managed credentials.

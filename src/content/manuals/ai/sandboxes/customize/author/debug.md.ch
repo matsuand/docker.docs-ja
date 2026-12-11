@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Debug a kit
 linkTitle: Debug a kit
@@ -246,15 +244,15 @@ ok <script>
 @x
 A failing command ends with `fail <script> exit=<code>` instead of `ok`. It
 also stops the startup commands after it, and the command that started the
-sandbox (`sbx create`, `sbx run`, `sbx exec` after `sbx stop`, or
-`sbx kit add`) prints a warning that points at the startup log with its last
-lines. The sandbox stays usable.
+sandbox (`sbx create`, `sbx run`, or `sbx exec` after `sbx stop`)
+prints a warning with the startup log path and its last lines.
+The sandbox stays usable.
 @y
 A failing command ends with `fail <script> exit=<code>` instead of `ok`. It
 also stops the startup commands after it, and the command that started the
-sandbox (`sbx create`, `sbx run`, `sbx exec` after `sbx stop`, or
-`sbx kit add`) prints a warning that points at the startup log with its last
-lines. The sandbox stays usable.
+sandbox (`sbx create`, `sbx run`, or `sbx exec` after `sbx stop`)
+prints a warning with the startup log path and its last lines.
+The sandbox stays usable.
 @z
 
 @x
@@ -375,12 +373,12 @@ on `apt-get`.
 
 @x
 The startup log shows `exec: <tool>: not found` after an install command for
-that tool failed. Fix the install command first. Check its
-`install-<n>.log`, then rerun the sandbox.
+that tool failed. Check its `install-<n>.log` and fix the install command.
+Create a sandbox with the updated kit to test the fix.
 @y
 The startup log shows `exec: <tool>: not found` after an install command for
-that tool failed. Fix the install command first. Check its
-`install-<n>.log`, then rerun the sandbox.
+that tool failed. Check its `install-<n>.log` and fix the install command.
+Create a sandbox with the updated kit to test the fix.
 @z
 
 @x
@@ -411,8 +409,8 @@ install command, or write to a location the agent user owns.
 - [Sandbox troubleshooting](/manuals/ai/sandboxes/troubleshooting.md) covers
   other sandbox problems.
 @y
-- [Kit authoring patterns](manuals/ai/sandboxes/customize/author/patterns.md)
+- [Kit authoring patterns](/manuals/ai/sandboxes/customize/author/patterns.md)
   shows setup commands in context.
-- [Sandbox troubleshooting](manuals/ai/sandboxes/troubleshooting.md) covers
+- [Sandbox troubleshooting](/manuals/ai/sandboxes/troubleshooting.md) covers
   other sandbox problems.
 @z

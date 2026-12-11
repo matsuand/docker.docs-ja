@@ -100,7 +100,7 @@ usage: sbx schedule create KIT [flags]
 @x help
       usage: help for create
 @y
-      usage: help for create
+      usage: create に関するヘルプを表示します。
 @z
 
 @x max-run-duration
@@ -176,7 +176,7 @@ usage: sbx schedule create KIT [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input

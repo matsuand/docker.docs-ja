@@ -56,7 +56,7 @@ usage: sbx skills add REPOSITORY [flags]
 @x help
       usage: help for add
 @y
-      usage: help for add
+      usage: add に関するヘルプを表示します。
 @z
 
 @x skill
@@ -78,7 +78,7 @@ usage: sbx skills add REPOSITORY [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x

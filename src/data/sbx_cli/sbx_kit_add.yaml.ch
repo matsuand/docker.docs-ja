@@ -3,15 +3,21 @@
 
 @x
 name: sbx kit add
-synopsis: Add a mixin to a sandbox
+synopsis: Add a mixin to a sandbox (deprecated)
 experimental: true
 description: |-
+    Deprecated. In the future, you will only be able to add kits when creating
+    sandboxes.
+
     Add a mixin artifact to an existing sandbox.
 @y
 name: sbx kit add
-synopsis: Add a mixin to a sandbox
+synopsis: Add a mixin to a sandbox (deprecated)
 experimental: true
 description: |-
+    Deprecated. In the future, you will only be able to add kits when creating
+    sandboxes.
+
     Add a mixin artifact to an existing sandbox.
 @z
 
@@ -56,7 +62,7 @@ usage: sbx kit add SANDBOX REFERENCE [flags]
 @x help
       usage: help for add
 @y
-      usage: help for add
+      usage: add に関するヘルプを表示します。
 @z
 
 @x kit-arg
@@ -88,7 +94,7 @@ usage: sbx kit add SANDBOX REFERENCE [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x

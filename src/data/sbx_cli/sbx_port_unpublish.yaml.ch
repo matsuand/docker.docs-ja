@@ -80,13 +80,13 @@ usage: sbx port unpublish SANDBOX SPEC... [flags]
 @x help
       usage: help for unpublish
 @y
-      usage: help for unpublish
+      usage: unpublish に関するヘルプを表示します。
 @z
 
 @x json
       usage: Output in JSON format
 @y
-      usage: Output in JSON format
+      usage: JSON フォーマットにより出力します。
 @z
 
 % inherited_options:
@@ -102,7 +102,7 @@ usage: sbx port unpublish SANDBOX SPEC... [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input

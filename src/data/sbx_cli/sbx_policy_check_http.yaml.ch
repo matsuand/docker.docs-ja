@@ -50,13 +50,13 @@ usage: sbx policy check http [--sandbox SANDBOX] [--method METHOD] URL [flags]
 @x help
       usage: help for http
 @y
-      usage: help for http
+      usage: http に関するヘルプを表示します。
 @z
 
 @x json
       usage: Output in JSON format
 @y
-      usage: Output in JSON format
+      usage: JSON フォーマットにより出力します。
 @z
 
 @x method
@@ -90,7 +90,7 @@ usage: sbx policy check http [--sandbox SANDBOX] [--method METHOD] URL [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input

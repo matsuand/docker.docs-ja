@@ -100,7 +100,7 @@ usage: sbx env plan [PATH...] [flags]
 @x help
       usage: help for plan
 @y
-      usage: help for plan
+      usage: plan に関するヘルプを表示します。
 @z
 
 @x kit-arg
@@ -148,7 +148,7 @@ usage: sbx env plan [PATH...] [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:

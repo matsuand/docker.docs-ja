@@ -18,7 +18,7 @@ usage: sbx kit builder history trace [ARGS...] [flags]
 @x help
       usage: help for trace
 @y
-      usage: help for trace
+      usage: trace に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -34,7 +34,7 @@ usage: sbx kit builder history trace [ARGS...] [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x

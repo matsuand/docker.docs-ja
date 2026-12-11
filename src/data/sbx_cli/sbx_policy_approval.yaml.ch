@@ -42,7 +42,7 @@ usage: sbx policy approval COMMAND
 @x help
       usage: help for approval
 @y
-      usage: help for approval
+      usage: approval に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -58,7 +58,7 @@ usage: sbx policy approval COMMAND
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input

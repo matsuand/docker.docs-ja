@@ -34,7 +34,7 @@ description: |-
 @x
     Only supported with --cloud. See https://docs.docker.com/ai/sandboxes/ for the cloud sandbox model.
 @y
-    Only supported with --cloud. See https://docs.docker.com/ai/sandboxes/ for the cloud sandbox model.
+    Only supported with --cloud. See __HOSTURL____SUBDIR__/ai/sandboxes/ for the cloud sandbox model.
 @z
 
 @x
@@ -56,7 +56,7 @@ usage: sbx attach SANDBOX [flags]
 @x help
       usage: help for attach
 @y
-      usage: help for attach
+      usage: sbx のヘルプを表示します。
 @z
 
 % inherited_options:
@@ -72,7 +72,7 @@ usage: sbx attach SANDBOX [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x

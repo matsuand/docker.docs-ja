@@ -32,7 +32,7 @@ usage: sbx kit validate REFERENCE [flags]
 @x help
       usage: help for validate
 @y
-      usage: help for validate
+      usage: validate に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -40,7 +40,7 @@ usage: sbx kit validate REFERENCE [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:

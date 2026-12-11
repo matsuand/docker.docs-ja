@@ -40,7 +40,7 @@ usage: sbx policy approval respond APPROVAL-ID --option OPTION-ID [flags]
 @x help
       usage: help for respond
 @y
-      usage: help for respond
+      usage: respond に関するヘルプを表示します。
 @z
 
 @x option
@@ -62,7 +62,7 @@ usage: sbx policy approval respond APPROVAL-ID --option OPTION-ID [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input

@@ -50,11 +50,21 @@ description: |-
 @z
 
 @x
+    Use --sandbox-identity-headers for a remote endpoint that needs to know which
+    sandbox is calling: each sandbox's MCP gateway then sends X-SBX-Sandbox-ID and
+    X-SBX-Sandbox-Name with its own sandbox ID and name.
+@y
+    Use --sandbox-identity-headers for a remote endpoint that needs to know which
+    sandbox is calling: each sandbox's MCP gateway then sends X-SBX-Sandbox-ID and
+    X-SBX-Sandbox-Name with its own sandbox ID and name.
+@z
+
+@x
     For registration and authorization workflows, see:
     https://docs.docker.com/ai/sandboxes/mcp-gateway/
 @y
     For registration and authorization workflows, see:
-    https://docs.docker.com/ai/sandboxes/mcp-gateway/
+    __HOSTURL____SUBDIR__/ai/sandboxes/mcp-gateway/
 @z
 
 @x
@@ -118,7 +128,7 @@ usage: sbx mcp add NAME (--url URL | --command COMMAND) [flags]
 @x help
       usage: help for add
 @y
-      usage: help for add
+      usage: add に関するヘルプを表示します。
 @z
 
 @x local
@@ -149,6 +159,14 @@ usage: sbx mcp add NAME (--url URL | --command COMMAND) [flags]
 @y
       usage: |
         RFC 8707 resource indicator to send during OAuth: an absolute URI (scheme and host, no fragment) naming the server the token is for. Overrides the value the server publishes in its RFC 9728 metadata and the one derived from --url; set it only when that derived value is wrong. Not honoured by the hosted gateway for a plain remote yet. Applies to --url remote OAuth servers.
+@z
+
+@x sandbox-identity-headers
+      usage: |
+        Send X-SBX-Sandbox-ID and X-SBX-Sandbox-Name with the ID and name of the sandbox whose MCP gateway connects. Applies to --url remote endpoints.
+@y
+      usage: |
+        Send X-SBX-Sandbox-ID and X-SBX-Sandbox-Name with the ID and name of the sandbox whose MCP gateway connects. Applies to --url remote endpoints.
 @z
 
 @x scope
@@ -196,7 +214,7 @@ usage: sbx mcp add NAME (--url URL | --command COMMAND) [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x
@@ -325,6 +343,18 @@ example: |4-
       # ${api-key} value is read from the secret store when a sandbox connects
       sbx mcp add acme --url https://mcp.acme.com/mcp --header 'Authorization: Bearer ${api-key}' --header 'Accept: application/json, text/event-stream'
       sbx secret set mcp:acme:api-key
+@z
+
+@x
+      # Tell the server which sandbox is calling (sandbox ID and name headers);
+      # store the token first so the add can reach a bearer-protected endpoint
+      sbx secret set mcp:narwhal-x:token
+      sbx mcp add narwhal-x --url http://127.0.0.1:PORT/mcp --header 'Authorization: Bearer ${token}' --sandbox-identity-headers
+@y
+      # Tell the server which sandbox is calling (sandbox ID and name headers);
+      # store the token first so the add can reach a bearer-protected endpoint
+      sbx secret set mcp:narwhal-x:token
+      sbx mcp add narwhal-x --url http://127.0.0.1:PORT/mcp --header 'Authorization: Bearer ${token}' --sandbox-identity-headers
 @z
 
 @x

@@ -182,7 +182,7 @@ usage: sbx move SANDBOX [flags]
 @x help
       usage: help for move
 @y
-      usage: help for move
+      usage: move に関するヘルプを表示します。
 @z
 
 @x name
@@ -230,7 +230,7 @@ usage: sbx move SANDBOX [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input

@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Author kits
 description: Build and share sandbox environments with kits. Choose a tutorial, organize your source files, and decide what happens during build and setup.
@@ -59,16 +57,22 @@ each approach.
 - [Build an agent workload](/manuals/ai/sandboxes/customize/author/build-an-agent.md)
   to control the base environment, agent installation, and launch command.
   You can also [use an existing agent image](/manuals/ai/sandboxes/customize/author/base-images.md#use-an-image-in-a-v3-workload).
+- [Debug a kit](/manuals/ai/sandboxes/customize/author/debug.md) when one of its
+  install or startup commands fails. Read the progress output and the logs
+  inside the sandbox.
 @y
-- [Compose a kit set](manuals/ai/sandboxes/customize/author/kit-sets.md) to combine
+- [Compose a kit set](/manuals/ai/sandboxes/customize/author/kit-sets.md) to combine
   kits you've published or chosen from a registry. A set can also add network
   access, setup commands, and agent instructions, and let users choose settings
   such as which model to use.
-- [Build a tool mixin](manuals/ai/sandboxes/customize/author/tool-mixins.md) to
+- [Build a tool mixin](/manuals/ai/sandboxes/customize/author/tool-mixins.md) to
   package a reusable tool with its network access and credentials.
-- [Build an agent workload](manuals/ai/sandboxes/customize/author/build-an-agent.md)
+- [Build an agent workload](/manuals/ai/sandboxes/customize/author/build-an-agent.md)
   to control the base environment, agent installation, and launch command.
-  You can also [use an existing agent image](manuals/ai/sandboxes/customize/author/base-images.md#use-an-image-in-a-v3-workload).
+  You can also [use an existing agent image](/manuals/ai/sandboxes/customize/author/base-images.md#use-an-image-in-a-v3-workload).
+- [Debug a kit](/manuals/ai/sandboxes/customize/author/debug.md) when one of its
+  install or startup commands fails. Read the progress output and the logs
+  inside the sandbox.
 @z
 
 @x
@@ -238,7 +242,7 @@ For build options and publishing instructions, see
 [Build and distribute kits](/manuals/ai/sandboxes/customize/author/distribute.md).
 @y
 For build options and publishing instructions, see
-[Build and distribute kits](manuals/ai/sandboxes/customize/author/distribute.md).
+[Build and distribute kits](/manuals/ai/sandboxes/customize/author/distribute.md).
 @z
 
 @x
@@ -403,16 +407,60 @@ finish before every agent launch, put it in the workload's entrypoint instead.
 
 @x
 In `sbx`, install hooks receive a limited set of environment variables:
-basic process variables, proxy settings, and certificate paths. If your command needs another
-variable, name it in the hook's `env` list. For example, `env: [WORKSPACE_DIR]`
-gives the command the mounted workspace's path. In `sbx`, startup hooks receive
-the sandbox's environment without this filtering.
+basic process variables, proxy settings, and certificate paths. If your command
+needs another variable, name it in the hook's `env` list.
 @y
 In `sbx`, install hooks receive a limited set of environment variables:
-basic process variables, proxy settings, and certificate paths. If your command needs another
-variable, name it in the hook's `env` list. For example, `env: [WORKSPACE_DIR]`
-gives the command the mounted workspace's path. In `sbx`, startup hooks receive
-the sandbox's environment without this filtering.
+basic process variables, proxy settings, and certificate paths. If your command
+needs another variable, name it in the hook's `env` list.
+@z
+
+@x
+For a v3 kit in a local sandbox, list each sandbox-provided identity variable
+your startup hook uses in the hook's `env` field. This applies to
+`WORKSPACE_DIR`, `SANDBOX_NAME`, `SANDBOX_ID`, and `IS_SANDBOX`. Startup hooks
+inherit other sandbox environment variables.
+@y
+For a v3 kit in a local sandbox, list each sandbox-provided identity variable
+your startup hook uses in the hook's `env` field. This applies to
+`WORKSPACE_DIR`, `SANDBOX_NAME`, `SANDBOX_ID`, and `IS_SANDBOX`. Startup hooks
+inherit other sandbox environment variables.
+@z
+
+@x
+This example passes the workspace path inside the sandbox to a startup hook
+that prints it.
+@y
+This example passes the workspace path inside the sandbox to a startup hook
+that prints it.
+@z
+
+@x
+```yaml
+capabilities:
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      startup:
+        - command: printf '%s\n' "$WORKSPACE_DIR"
+          description: Print the workspace path
+          env: [WORKSPACE_DIR]
+```
+@y
+```yaml
+capabilities:
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      startup:
+        - command: printf '%s\n' "$WORKSPACE_DIR"
+          description: Print the workspace path
+          env: [WORKSPACE_DIR]
+```
+@z
+
+@x
+To see the printed path, check the [startup hook log](debug.md#find-the-logs-inside-the-sandbox).
+@y
+To see the printed path, check the [startup hook log](debug.md#find-the-logs-inside-the-sandbox).
 @z
 
 @x
@@ -447,7 +495,7 @@ for setup examples and the upstream
 [lifecycle definition](https://github.com/docker/sandbox-kit-spec/blob/main/docs/spec/capabilities/com.docker.sandbox/lifecycle@1.md)
 for the fields.
 @y
-See [Kit authoring patterns](manuals/ai/sandboxes/customize/author/patterns.md#run-setup-after-combining-kits)
+See [Kit authoring patterns](/manuals/ai/sandboxes/customize/author/patterns.md#run-setup-after-combining-kits)
 for setup examples and the upstream
 [lifecycle definition](https://github.com/docker/sandbox-kit-spec/blob/main/docs/spec/capabilities/com.docker.sandbox/lifecycle@1.md)
 for the fields.
@@ -551,32 +599,20 @@ to it and disconnect. When a workload, mixin, or set declares the capability,
 it applies to the whole sandbox.
 @y
 A sandbox created with this kit behaves like one started with
-[`sbx run --detach`](manuals/ai/sandboxes/usage.md#keep-a-sandbox-running-in-the-background):
+[`sbx run --detach`](/manuals/ai/sandboxes/usage.md#keep-a-sandbox-running-in-the-background):
 it keeps running until someone stops or removes it, including after you attach
 to it and disconnect. When a workload, mixin, or set declares the capability,
 it applies to the whole sandbox.
 @z
 
 @x
-A kit that declares the capability runs only where the runtime can provide it.
-If the kit also works when the sandbox stops after its sessions end, set
-`optional: true` on the entry. A runtime that can't provide the capability
-then skips it instead of refusing the kit. In `sbx`, two cases can't provide
-it:
+Local sandboxes support this capability. If the kit also works when the
+sandbox stops after its sessions end, set `optional: true` on the entry.
+`sbx --cloud` skips an optional entry and refuses a kit that requires the
+capability.
 @y
-A kit that declares the capability runs only where the runtime can provide it.
-If the kit also works when the sandbox stops after its sessions end, set
-`optional: true` on the entry. A runtime that can't provide the capability
-then skips it instead of refusing the kit. In `sbx`, two cases can't provide
-it:
-@z
-
-@x
-- Cloud sandboxes can't provide this capability. `sbx --cloud` refuses a kit
-  that requires it and skips an optional entry.
-- `sbx kit add` can't apply the capability to a running sandbox. Create the sandbox with the kit to apply it.
-@y
-- Cloud sandboxes can't provide this capability. `sbx --cloud` refuses a kit
-  that requires it and skips an optional entry.
-- `sbx kit add` can't apply the capability to a running sandbox. Create the sandbox with the kit to apply it.
+Local sandboxes support this capability. If the kit also works when the
+sandbox stops after its sessions end, set `optional: true` on the entry.
+`sbx --cloud` skips an optional entry and refuses a kit that requires the
+capability.
 @z

@@ -134,7 +134,7 @@ usage: sbx secret set-custom [flags]
 @x help
       usage: help for set-custom
 @y
-      usage: help for set-custom
+      usage: set-custom に関するヘルプを表示します。
 @z
 
 @x host
@@ -222,7 +222,7 @@ usage: sbx secret set-custom [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x

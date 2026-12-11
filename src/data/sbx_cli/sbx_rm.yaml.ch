@@ -17,8 +17,12 @@ description: |-
     For local sandboxes, stops them, removes their containers, removes any Git
     remote added to the host repository for them, deletes sandbox state, and
     deletes secrets scoped to each removed sandbox. Host-mount directories and
-    persistent volume@1 storage created with retention support are kept; creating
-    the same sandbox name with the same kit reattaches its persistent volumes. This action cannot be undone. With --cloud, deletes
+    kit block volumes eligible for retention survive removal. Before removing a
+    sandbox, use "sbx volume ls --sandbox NAME" to see which volumes will be kept.
+    Copy any other files you want to keep. To reattach retained volumes, create a
+    sandbox with the same name, matching mount paths, and compatible volume
+    settings. Use "sbx volume rm" to delete retained volumes. Sandbox removal
+    cannot be undone. With --cloud, deletes
     the sandbox in Docker Sandboxes Cloud. This action cannot be undone. Once the
     server accepts the request, rm waits up to 60 seconds per sandbox for the
     deletion. A removal still completing after that exits 0. Verify it later with
@@ -27,8 +31,12 @@ description: |-
     For local sandboxes, stops them, removes their containers, removes any Git
     remote added to the host repository for them, deletes sandbox state, and
     deletes secrets scoped to each removed sandbox. Host-mount directories and
-    persistent volume@1 storage created with retention support are kept; creating
-    the same sandbox name with the same kit reattaches its persistent volumes. This action cannot be undone. With --cloud, deletes
+    kit block volumes eligible for retention survive removal. Before removing a
+    sandbox, use "sbx volume ls --sandbox NAME" to see which volumes will be kept.
+    Copy any other files you want to keep. To reattach retained volumes, create a
+    sandbox with the same name, matching mount paths, and compatible volume
+    settings. Use "sbx volume rm" to delete retained volumes. Sandbox removal
+    cannot be undone. With --cloud, deletes
     the sandbox in Docker Sandboxes Cloud. This action cannot be undone. Once the
     server accepts the request, rm waits up to 60 seconds per sandbox for the
     deletion. A removal still completing after that exits 0. Verify it later with
@@ -82,7 +90,7 @@ usage: sbx rm [SANDBOX...] [flags]
 @x help
       usage: help for rm
 @y
-      usage: help for rm
+      usage: rm に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -98,7 +106,7 @@ usage: sbx rm [SANDBOX...] [flags]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:

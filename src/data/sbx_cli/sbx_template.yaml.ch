@@ -40,7 +40,7 @@ description: |-
     several minutes. See https://docs.docker.com/ai/sandboxes/ for details.
 @y
     Cloud snapshots and loads typically produce multi-GB artifacts and take
-    several minutes. See https://docs.docker.com/ai/sandboxes/ for details.
+    several minutes. See __HOSTURL____SUBDIR__/ai/sandboxes/ for details.
 @z
 
 @x
@@ -54,7 +54,7 @@ usage: sbx template COMMAND
 @x help
       usage: help for template
 @y
-      usage: help for template
+      usage: template に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -70,7 +70,7 @@ usage: sbx template COMMAND
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:

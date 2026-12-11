@@ -16,7 +16,7 @@ usage: sbx daemon log-level [COMMAND]
 @x help
       usage: help for log-level
 @y
-      usage: help for log-level
+      usage: log-level に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -32,7 +32,7 @@ usage: sbx daemon log-level [COMMAND]
 @x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 % see_also:

@@ -60,7 +60,7 @@ usage: sbx policy deny COMMAND
 @x help
       usage: help for deny
 @y
-      usage: help for deny
+      usage: deny に関するヘルプを表示します。
 @z
 
 % inherited_options:
@@ -73,10 +73,10 @@ usage: sbx policy deny COMMAND
         Dispatch to Docker Cloud Sandboxes API instead of local sandboxd (supported by a growing set of verbs — run 'sbx --cloud --help' for the current list)
 @z
 
-@x
+@x debug
       usage: Enable debug logging
 @y
-      usage: Enable debug logging
+      usage: デバッグログを有効にします。
 @z
 
 @x no-input
