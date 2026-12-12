@@ -14,6 +14,84 @@ description:
 @z
 
 @x
+keywords: gordon, ai assistant, docker ai, docker desktop
+@y
+keywords: gordon, ai assistant, docker ai, docker desktop
+@z
+
+@x
+  - title: "Docker Desktop"
+    description: "Use Gordon to work with containers from Docker Desktop."
+    link: /ai/gordon/how-to/docker-desktop/
+    icon: box
+@y
+  - title: "Docker Desktop"
+    description: "Docker Desktop から Gordon を使ってコンテナーを操作します。"
+    link: __SUBDIR__/ai/gordon/how-to/docker-desktop/
+    icon: box
+@z
+
+@x
+  - title: "CLI"
+    description: "Use Gordon from your terminal with `docker ai`."
+    link: /ai/gordon/how-to/cli/
+    icon: terminal
+@y
+  - title: "CLI"
+    description: "端末から `docker ai` により Gordon を利用します。"
+    link: __SUBDIR__/ai/gordon/how-to/cli/
+    icon: terminal
+@z
+
+@x
+  - title: "Permissions"
+    description: "Configure approvals for the actions Gordon takes."
+    link: /ai/gordon/how-to/permissions/
+    icon: settings
+@y
+  - title: "パーミッション"
+    description: "Gordon が処理するアクションへの承認を設定します。"
+    link: __SUBDIR__/ai/gordon/how-to/permissions/
+    icon: settings
+@z
+
+@x
+  - title: "Configure tools"
+    description: "Configure the tools Gordon can use."
+    link: /ai/gordon/how-to/configure-tools/
+    icon: settings
+@y
+  - title: "設定ツール"
+    description: "Gordon が利用するツールを設定します。"
+    link: __SUBDIR__/ai/gordon/how-to/configure-tools/
+    icon: settings
+@z
+
+@x
+  - title: "Use cases"
+    description: "Explore Docker tasks you can work on with Gordon."
+    link: /ai/gordon/use-cases/
+    icon: book-open
+@y
+  - title: "ユースケース"
+    description: "Gordon を使って動作する Docker タスクを確認します。"
+    link: __SUBDIR__/ai/gordon/use-cases/
+    icon: book-open
+@z
+
+@x
+  - title: "Usage limits"
+    description: "Understand plan limits for Gordon."
+    link: /ai/gordon/usage-limits/
+    icon: search
+@y
+  - title: "利用上限"
+    description: "Gordon に対する利用上限について理解します。"
+    link: __SUBDIR__/ai/gordon/usage-limits/
+    icon: search
+@z
+
+@x
 {{< summary-bar feature_name="Gordon" >}}
 @y
 {{< summary-bar feature_name="Gordon" >}}
@@ -27,6 +105,12 @@ your permission.
 Gordon is an AI-powered assistant that takes action on your Docker workflows.
 It analyzes your environment, proposes solutions, and executes commands with
 your permission.
+@z
+
+@x
+## Explore the docs
+@y
+## ドキュメントの確認 {#explore-the-docs}
 @z
 
 @x
