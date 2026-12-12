@@ -241,7 +241,6 @@ copyfiles = \
 	build-ui-jaeger-screenshot.png \
 	hyperv-enabled.png             \
 	virtualization-enabled.png     \
-	whale-x.svg                    \
 	wsl2-enabled.png
 
 thisdir = ${shell echo $(subdir) | sed -e "s|^src/||" -e "s|^src|\.|"}

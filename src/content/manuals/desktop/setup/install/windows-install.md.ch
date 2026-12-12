@@ -536,9 +536,9 @@ Docker Desktop を起動するには、以下を実行します。
 @z
 
 @x
-2. The Docker menu ({{< inline-image src="images/whale-x.svg" alt="whale menu" >}}) displays the Docker Subscription Service Agreement.
+2. The Docker menu displays the Docker Subscription Service Agreement.
 @y
-2. Docker メニュー ({{< inline-image src="images/whale-x.svg" alt="クジラメニュー" >}}) には、Docker Subscription Service Agreement（サブスクリプションサービス契約）画面が表示されます。
+2. Docker メニューには、Docker Subscription Service Agreement（サブスクリプションサービス契約）画面が表示されます。
 @z
 
 @x

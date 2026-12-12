@@ -6,7 +6,6 @@ copyfiles = \
 	build-ui-jaeger-screenshot.png \
 	hyperv-enabled.png             \
 	virtualization-enabled.png     \
-	whale-x.svg                    \
 	wsl2-enabled.png
 
 include $(top_srcdir)/build-aux/common.mk

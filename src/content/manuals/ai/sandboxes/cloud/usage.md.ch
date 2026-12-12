@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
+% snip 対応
 
 @x
 title: Use cloud sandboxes
@@ -55,15 +55,7 @@ Create a sandbox and attach to its agent:
 Create a sandbox and attach to its agent:
 @z
 
-@x
-```console
-$ sbx --cloud run --new claude --name cloud-project
-```
-@y
-```console
-$ sbx --cloud run --new claude --name cloud-project
-```
-@z
+% snip command...
 
 @x
 Launches that bake a kit template also create a fresh sandbox.
@@ -77,15 +69,7 @@ To create the sandbox without opening an agent session, use `create`:
 To create the sandbox without opening an agent session, use `create`:
 @z
 
-@x
-```console
-$ sbx --cloud create --name cloud-project claude
-```
-@y
-```console
-$ sbx --cloud create --name cloud-project claude
-```
-@z
+% snip command...
 
 @x
 The command prints the cloud sandbox ID.
@@ -153,15 +137,7 @@ For example:
 For example:
 @z
 
-@x
-```console
-$ sbx --cloud create --name cloud-project --cpus 4 --memory 8g claude
-```
-@y
-```console
-$ sbx --cloud create --name cloud-project --cpus 4 --memory 8g claude
-```
-@z
+% snip command...
 
 @x
 If you specify only CPU or memory, the CLI selects the matching value for the
@@ -193,15 +169,7 @@ Attach to an existing sandbox by ID or name:
 Attach to an existing sandbox by ID or name:
 @z
 
-@x
-```console
-$ sbx --cloud attach cloud-project
-```
-@y
-```console
-$ sbx --cloud attach cloud-project
-```
-@z
+% snip command...
 
 @x
 Run the agent with `--name` to reuse an existing sandbox. If the sandbox
@@ -211,15 +179,7 @@ Run the agent with `--name` to reuse an existing sandbox. If the sandbox
 doesn't exist, the command creates it:
 @z
 
-@x
-```console
-$ sbx --cloud run claude --name cloud-project
-```
-@y
-```console
-$ sbx --cloud run claude --name cloud-project
-```
-@z
+% snip command...
 
 @x
 Without `--name`, an interactive run offers existing sandboxes for that agent
@@ -255,15 +215,7 @@ For scripts or terminals without interactive input, start the sandbox without
 opening an agent session:
 @z
 
-@x
-```console
-$ sbx --cloud run --detach claude --name cloud-task
-```
-@y
-```console
-$ sbx --cloud run --detach claude --name cloud-task
-```
-@z
+% snip command...
 
 @x
 A detached run with `--name` reuses the named sandbox and starts it if stopped.
@@ -303,15 +255,7 @@ List cloud sandboxes separately from local sandboxes:
 List cloud sandboxes separately from local sandboxes:
 @z
 
-@x
-```console
-$ sbx --cloud ls
-```
-@y
-```console
-$ sbx --cloud ls
-```
-@z
+% snip command...
 
 @x
 Most cloud commands accept either the sandbox name or the `sbx_`-prefixed ID
@@ -329,15 +273,7 @@ Inspect a sandbox's state, template, resources, timeout settings, and
 published port URLs:
 @z
 
-@x
-```console
-$ sbx --cloud inspect cloud-project
-```
-@y
-```console
-$ sbx --cloud inspect cloud-project
-```
-@z
+% snip command...
 
 @x
 Use `--format json` or `--format yaml` for structured output. For example,
@@ -347,15 +283,7 @@ Use `--format json` or `--format yaml` for structured output. For example,
 retrieve the published port URLs in a script:
 @z
 
-@x
-```console
-$ sbx --cloud inspect cloud-project --format json | jq -r '.ports[]? | .url // empty'
-```
-@y
-```console
-$ sbx --cloud inspect cloud-project --format json | jq -r '.ports[]? | .url // empty'
-```
-@z
+% snip command...
 
 @x
 ## Run commands
@@ -369,15 +297,7 @@ Run a command inside a cloud sandbox:
 Run a command inside a cloud sandbox:
 @z
 
-@x
-```console
-$ sbx --cloud exec cloud-project pwd
-```
-@y
-```console
-$ sbx --cloud exec cloud-project pwd
-```
-@z
+% snip command...
 
 @x
 ## Connect with SSH
@@ -391,17 +311,7 @@ Configure cloud SSH access and connect with your SSH client:
 Configure cloud SSH access and connect with your SSH client:
 @z
 
-@x
-```console
-$ sbx --cloud setup ssh
-$ ssh sbx_01abc123@sbx_cloud
-```
-@y
-```console
-$ sbx --cloud setup ssh
-$ ssh sbx_01abc123@sbx_cloud
-```
-@z
+% snip command...
 
 @x
 Replace the example with `ssh <sandbox-id>@sbx_cloud`, using the
@@ -441,17 +351,7 @@ Use `sbx --cloud cp` to copy files or directories between the client machine
 and a cloud sandbox. Use absolute sandbox paths:
 @z
 
-@x
-```console
-$ sbx --cloud cp ./src cloud-project:/home/agent/workspace/src
-$ sbx --cloud cp cloud-project:/home/agent/workspace/result.json ./result.json
-```
-@y
-```console
-$ sbx --cloud cp ./src cloud-project:/home/agent/workspace/src
-$ sbx --cloud cp cloud-project:/home/agent/workspace/result.json ./result.json
-```
-@z
+% snip command...
 
 @x
 Cloud copies don't preserve permissions or timestamps. Set executable
@@ -511,15 +411,7 @@ Expose a TCP service by specifying its sandbox port:
 Expose a TCP service by specifying its sandbox port:
 @z
 
-@x
-```console
-$ sbx --cloud port publish cloud-project 8080
-```
-@y
-```console
-$ sbx --cloud port publish cloud-project 8080
-```
-@z
+% snip command...
 
 @x
 The command returns a public HTTPS URL assigned by the cloud control plane.
@@ -539,17 +431,7 @@ List or remove exposed ports:
 List or remove exposed ports:
 @z
 
-@x
-```console
-$ sbx --cloud port ls cloud-project
-$ sbx --cloud port unpublish cloud-project 8080
-```
-@y
-```console
-$ sbx --cloud port ls cloud-project
-$ sbx --cloud port unpublish cloud-project 8080
-```
-@z
+% snip command...
 
 @x
 Treat an exposed URL as a public endpoint. Apply authentication in the service
@@ -571,15 +453,7 @@ Set the time-to-live and the action taken when it lapses during creation:
 Set the time-to-live and the action taken when it lapses during creation:
 @z
 
-@x
-```console
-$ sbx --cloud create --name cloud-project --ttl 2h --on-timeout delete claude
-```
-@y
-```console
-$ sbx --cloud create --name cloud-project --ttl 2h --on-timeout delete claude
-```
-@z
+% snip command...
 
 @x
 The default time-to-live is one hour. If you omit `--on-timeout`, the server
@@ -623,17 +497,7 @@ Inspect or extend the expiration. Extensions cannot move expiration beyond
 24 hours from creation:
 @z
 
-@x
-```console
-$ sbx --cloud ttl cloud-project
-$ sbx --cloud ttl +30m cloud-project
-```
-@y
-```console
-$ sbx --cloud ttl cloud-project
-$ sbx --cloud ttl +30m cloud-project
-```
-@z
+% snip command...
 
 @x
 A stopped sandbox has no running time-to-live, so `sbx --cloud ttl` reports
@@ -661,15 +525,7 @@ Stop a cloud sandbox while preserving its memory and filesystem:
 Stop a cloud sandbox while preserving its memory and filesystem:
 @z
 
-@x
-```console
-$ sbx --cloud stop cloud-project
-```
-@y
-```console
-$ sbx --cloud stop cloud-project
-```
-@z
+% snip command...
 
 @x
 The command returns when the stop request is accepted. Check `sbx --cloud ls`
@@ -687,15 +543,7 @@ To resume the sandbox and connect to its agent:
 To resume the sandbox and connect to its agent:
 @z
 
-@x
-```console
-$ sbx --cloud attach cloud-project
-```
-@y
-```console
-$ sbx --cloud attach cloud-project
-```
-@z
+% snip command...
 
 @x
 You can also use `sbx --cloud run claude --name cloud-project`, or run the agent
@@ -739,15 +587,7 @@ Remove a sandbox when you no longer need its state:
 Remove a sandbox when you no longer need its state:
 @z
 
-@x
-```console
-$ sbx --cloud rm cloud-project
-```
-@y
-```console
-$ sbx --cloud rm cloud-project
-```
-@z
+% snip command...
 
 @x
 Removal asks for confirmation, deletes the cloud sandbox, and can't be undone.
@@ -771,15 +611,7 @@ Pass `--rm` to an interactive `run` to remove the sandbox when the agent
 session ends:
 @z
 
-@x
-```console
-$ sbx --cloud run --rm claude
-```
-@y
-```console
-$ sbx --cloud run --rm claude
-```
-@z
+% snip command...
 
 @x
 The detach gesture is turned off for that session, and you can't combine
@@ -815,19 +647,7 @@ Create a volume, then attach it at sandbox creation:
 Create a volume, then attach it at sandbox creation:
 @z
 
-@x
-```console
-$ sbx --cloud volume create dependency-cache
-$ sbx --cloud create --name cloud-project \
-    --volume dependency-cache:/workspace/cache claude
-```
-@y
-```console
-$ sbx --cloud volume create dependency-cache
-$ sbx --cloud create --name cloud-project \
-    --volume dependency-cache:/workspace/cache claude
-```
-@z
+% snip command...
 
 @x
 Use an absolute mount path without `..` components or a trailing slash, such
@@ -845,17 +665,7 @@ The root directory of a newly created volume is owned by `root`. Change its
 ownership after attaching it so the agent can write to it:
 @z
 
-@x
-```console
-$ sbx --cloud exec cloud-project \
-    sudo chown agent:agent /workspace/cache
-```
-@y
-```console
-$ sbx --cloud exec cloud-project \
-    sudo chown agent:agent /workspace/cache
-```
-@z
+% snip command...
 
 @x
 Volume data is saved as a snapshot when a sandbox exits, not continuously.
@@ -889,17 +699,7 @@ include those files. Managed cloud secrets stay in the secret store. See
 [Authenticate cloud agents](credentials.md).
 @z
 
-@x
-```console
-$ sbx --cloud template save cloud-project cloud-template
-$ sbx --cloud create --name cloud-copy --template cloud-template
-```
-@y
-```console
-$ sbx --cloud template save cloud-project cloud-template
-$ sbx --cloud create --name cloud-copy --template cloud-template
-```
-@z
+% snip command...
 
 @x
 By default, saving a template captures disk state, and sandboxes created from
@@ -937,17 +737,7 @@ Cloud templates have a separate store. To use a local template in the cloud,
 upload its tar file with a name that is unique in your account:
 @z
 
-@x
-```console
-$ sbx --cloud template load my-template.tar cloud-template \
-  --cpus 2 --memory-mib 4096
-```
-@y
-```console
-$ sbx --cloud template load my-template.tar cloud-template \
-  --cpus 2 --memory-mib 4096
-```
-@z
+% snip command...
 
 @x
 Both resource flags are required and must match a
@@ -991,19 +781,7 @@ arguments to kits supplied with `--kit`.
 For example, configure a mixin that declares a `version` argument:
 @z
 
-@x
-```console
-$ sbx --cloud create --name cloud-tools claude \
-    --kit docker.io/<NAMESPACE>/company-cli:1.0.0 \
-    --kit-arg company-cli.version=1.2
-```
-@y
-```console
-$ sbx --cloud create --name cloud-tools claude \
-    --kit docker.io/<NAMESPACE>/company-cli:1.0.0 \
-    --kit-arg company-cli.version=1.2
-```
-@z
+% snip command...
 
 @x
 Replace the kit reference and argument with those from your kit's
@@ -1044,7 +822,7 @@ To declare reusable cloud configuration in a file, see
 before loading it into a cloud sandbox. Use the same Docker account you use
 with `sbx`.
 @y
-[Connect an MCP server in Docker Agentic Platform](manuals/agentic-platform/mcp.md)
+[Connect an MCP server in Docker Agentic Platform](/manuals/agentic-platform/mcp.md)
 before loading it into a cloud sandbox. Use the same Docker account you use
 with `sbx`.
 @z
@@ -1057,15 +835,7 @@ Load the connected server into a running cloud sandbox, using its name from
 the console:
 @z
 
-@x
-```console
-$ sbx --cloud mcp load <server-name> --sandbox cloud-project
-```
-@y
-```console
-$ sbx --cloud mcp load <server-name> --sandbox cloud-project
-```
-@z
+% snip command...
 
 @x
 The server name is resolved by the MCP gateway associated with your Docker
@@ -1085,17 +855,7 @@ List servers reported by existing cloud sandbox gateways, or inspect one
 sandbox's gateway:
 @z
 
-@x
-```console
-$ sbx --cloud mcp ls
-$ sbx --cloud mcp ls cloud-project
-```
-@y
-```console
-$ sbx --cloud mcp ls
-$ sbx --cloud mcp ls cloud-project
-```
-@z
+% snip command...
 
 @x
 The account listing shows servers reported by gateways, with the sandboxes
@@ -1119,15 +879,7 @@ Check the CLI, Docker sign-in, cloud API connectivity, and account access:
 Check the CLI, Docker sign-in, cloud API connectivity, and account access:
 @z
 
-@x
-```console
-$ sbx --cloud diagnose
-```
-@y
-```console
-$ sbx --cloud diagnose
-```
-@z
+% snip command...
 
 @x
 These checks don't require a local sandbox daemon. For local diagnostics,
@@ -1135,62 +887,4 @@ see [Troubleshooting](../troubleshooting.md).
 @y
 These checks don't require a local sandbox daemon. For local diagnostics,
 see [Troubleshooting](../troubleshooting.md).
-@z
-
-@x
-## Known limitations
-@y
-## Known limitations
-@z
-
-@x
-### Docker exec and healthchecks
-@y
-### Docker exec and healthchecks
-@z
-
-@x
-When running Docker inside a cloud sandbox, `docker exec` can access the
-sandbox VM filesystem instead of the target container's filesystem. This also
-affects `docker compose exec` and Docker healthchecks, which use the same
-execution path.
-@y
-When running Docker inside a cloud sandbox, `docker exec` can access the
-sandbox VM filesystem instead of the target container's filesystem. This also
-affects `docker compose exec` and Docker healthchecks, which use the same
-execution path.
-@z
-
-@x
-Commands can fail because application files, binaries, or mounted data aren't
-found. They can also succeed while reading or writing the wrong files. A
-successful exit status doesn't confirm that the command used the target
-container's filesystem.
-@y
-Commands can fail because application files, binaries, or mounted data aren't
-found. They can also succeed while reading or writing the wrong files. A
-successful exit status doesn't confirm that the command used the target
-container's filesystem.
-@z
-
-@x
-Healthchecks can report incorrect results. Compose services that depend on
-`condition: service_healthy` can remain blocked even when the service they
-need is running.
-@y
-Healthchecks can report incorrect results. Compose services that depend on
-`condition: service_healthy` can remain blocked even when the service they
-need is running.
-@z
-
-@x
-A container's main process, started by `docker run`, uses the correct
-filesystem. Where your workflow supports it, run setup or readiness checks
-as a container's main command. This avoids the affected exec path for that
-command but doesn't restore exec behavior or ongoing health monitoring.
-@y
-A container's main process, started by `docker run`, uses the correct
-filesystem. Where your workflow supports it, run setup or readiness checks
-as a container's main command. This avoids the affected exec path for that
-command but doesn't restore exec behavior or ongoing health monitoring.
 @z

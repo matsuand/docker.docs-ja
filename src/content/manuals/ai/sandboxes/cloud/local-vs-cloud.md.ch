@@ -1,16 +1,14 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Compare local and cloud sandboxes
 linkTitle: Local and cloud
 description: Compare local and cloud Docker Sandboxes, including workspaces, host integrations, ports, secrets, storage, and lifecycle behavior.
 keywords: docker sandboxes, local sandbox, cloud sandbox, sbx cloud, comparison
 @y
-title: Compare local and cloud sandboxes
-linkTitle: Local and cloud
+title: ローカルとクラウドのサンドボックス比較
+linkTitle: ローカルとクラウド
 description: Compare local and cloud Docker Sandboxes, including workspaces, host integrations, ports, secrets, storage, and lifecycle behavior.
 keywords: docker sandboxes, local sandbox, cloud sandbox, sbx cloud, comparison
 @z
@@ -52,17 +50,7 @@ choose an environment and identify workflows that need cloud-specific setup.
 | MCP servers | Uses servers registered in the local MCP store | Uses servers connected through Docker Agentic Platform |
 | Storage | Persists in the local sandbox and its attached host resources | Persists in the cloud sandbox and optional cloud volumes |
 | Lifetime | Persists across stops until you remove it | Expires according to its time-to-live and timeout action |
-| Billing | No metered sandbox compute charge | [Pay-as-you-go compute](manuals/agentic-platform/signup.md#billing) |
-@z
-
-@x
-If your workflow runs Docker inside the sandbox, review the
-[Docker exec and healthcheck limitation](usage.md#docker-exec-and-healthchecks).
-It can affect container setup, debugging, and Compose service readiness.
-@y
-If your workflow runs Docker inside the sandbox, review the
-[Docker exec and healthcheck limitation](usage.md#docker-exec-and-healthchecks).
-It can affect container setup, debugging, and Compose service readiness.
+| Billing | No metered sandbox compute charge | [Pay-as-you-go compute](/manuals/agentic-platform/signup.md#billing) |
 @z
 
 @x

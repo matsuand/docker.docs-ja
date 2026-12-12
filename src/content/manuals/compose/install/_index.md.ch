@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
 description: Learn how to install Docker Compose. Compose is available natively on
@@ -55,20 +55,20 @@ Docker Desktop is available for:
 - [Windows](/manuals/desktop/setup/install/windows-install.md)
 @y
 Docker Desktop は以下の環境において利用可能です。
-- [Linux](manuals/desktop/setup/install/linux/_index.md)
-- [Mac](manuals/desktop/setup/install/mac-install.md)
-- [Windows](manuals/desktop/setup/install/windows-install.md)
+- [Linux](/manuals/desktop/setup/install/linux/_index.md)
+- [Mac](/manuals/desktop/setup/install/mac-install.md)
+- [Windows](/manuals/desktop/setup/install/windows-install.md)
 @z
 
 @x
 > [!TIP]
 > 
-> If you have already installed Docker Desktop, you can check which version of Compose you have by selecting **About Docker Desktop** from the Docker menu {{< inline-image src="../../desktop/images/whale-x.svg" alt="whale menu" >}}.
+> If you have already installed Docker Desktop, you can check which version of Compose you have by selecting **About Docker Desktop** from the Docker menu.
 @y
 > [!TIP]
 > 
 > すでに Docker Desktop をインストールしている場合は、Compose のバージョンが何であるかを確認してください。
-> 確認方法は Docker メニュー {{< inline-image src="../../desktop/images/whale-x.svg" alt="whale menu" >}} の **About Docker Desktop** を選びます。
+> 確認方法は Docker メニューの **About Docker Desktop** を選びます。
 @z
 
 @x

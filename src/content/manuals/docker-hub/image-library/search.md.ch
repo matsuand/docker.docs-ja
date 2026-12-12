@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 description: Discover how to browse and search Docker Hub's extensive resources.
 keywords: Docker Hub, Hub, explore, search, image library
@@ -174,7 +172,7 @@ To learn more about extensions, see [Docker
 Extensions](/manuals/extensions/_index.md).
 @y
 To learn more about extensions, see [Docker
-Extensions](manuals/extensions/_index.md).
+Extensions](/manuals/extensions/_index.md).
 @z
 
 @x
@@ -189,7 +187,7 @@ which run AI coding agents in isolated microVM sandboxes. A kit packages what
 an agent needs to run in a sandbox, such as its image, tools, credentials,
 network rules, and startup commands. In the v2 format, kits have two kinds:
 @y
-Docker Hub hosts kits for [Docker Sandboxes](manuals/ai/sandboxes/_index.md),
+Docker Hub hosts kits for [Docker Sandboxes](/manuals/ai/sandboxes/_index.md),
 which run AI coding agents in isolated microVM sandboxes. A kit packages what
 an agent needs to run in a sandbox, such as its image, tools, credentials,
 network rules, and startup commands. In the v2 format, kits have two kinds:
@@ -206,17 +204,17 @@ network rules, and startup commands. In the v2 format, kits have two kinds:
 @z
 
 @x
-For these kits, see the [v2 reference](/manuals/ai/sandboxes/customize/kits-v2.md).
-The experimental v3 format uses workloads and mixins, and adds sets for
-publishing a composition as one kit. See the
-[Kits overview](/manuals/ai/sandboxes/customize/_index.md) for the v3 model and
-version compatibility.
+Docker recommends the v3 format for new kits. V3 uses workloads and mixins,
+and supports publishing them together as a kit set. See the
+[Kits overview](/manuals/ai/sandboxes/customize/_index.md) for v3 and version
+compatibility. V2 remains supported. See the
+[v2 reference](/manuals/ai/sandboxes/customize/kits-v2.md) for details.
 @y
-For these kits, see the [v2 reference](manuals/ai/sandboxes/customize/kits-v2.md).
-The experimental v3 format uses workloads and mixins, and adds sets for
-publishing a composition as one kit. See the
-[Kits overview](manuals/ai/sandboxes/customize/_index.md) for the v3 model and
-version compatibility.
+Docker recommends the v3 format for new kits. V3 uses workloads and mixins,
+and supports publishing them together as a kit set. See the
+[Kits overview](/manuals/ai/sandboxes/customize/_index.md) for v3 and version
+compatibility. V2 remains supported. See the
+[v2 reference](/manuals/ai/sandboxes/customize/kits-v2.md) for details.
 @z
 
 @x
@@ -412,7 +410,7 @@ To learn more about plugins, see [Docker Engine managed plugin
 system](/manuals/engine/extend/_index.md).
 @y
 To learn more about plugins, see [Docker Engine managed plugin
-system](manuals/engine/extend/_index.md).
+system](/manuals/engine/extend/_index.md).
 @z
 
 @x

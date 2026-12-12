@@ -1,7 +1,7 @@
 ##
 ## This is part of Japanese translation version for Docker's Documantation.
 ##
-SUBDIRS = images linux
+SUBDIRS = linux
 
 bases = \
 	_index.md                          \
