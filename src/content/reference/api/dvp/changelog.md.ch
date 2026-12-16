@@ -2,25 +2,15 @@
 %This is part of Japanese translation version for Docker's Documantation.
 
 @x
----
 description: Docker Verified Publisher API changelog
 title: Docker Verified Publisher API changelog
 linkTitle: Changelog
 keywords: docker dvp, dvp, whats new, release notes, api, changelog
-weight: 2
-toc_min: 1
-toc_max: 2
----
 @y
----
 description: Docker Verified Publisher API changelog
 title: Docker Verified Publisher API changelog
 linkTitle: Changelog
 keywords: docker dvp, dvp, whats new, release notes, api, changelog
-weight: 2
-toc_min: 1
-toc_max: 2
----
 @z
 
 @x
@@ -32,9 +22,55 @@ issues for Docker Verified Publisher API.
 @z
 
 @x
----
+## 2026-12-15
 @y
----
+## 2026-12-15
+@z
+
+@x
+### New
+@y
+### New
+@z
+
+@x
+- Rename the API to Docker Verified Publishers API and release version 1.1.0
+- Add the `GET /namespaces/{namespace}/reports` and
+  `GET /namespaces/{namespace}/reports/{filename}` endpoints
+- Add the `POST /v2/auth/token` endpoint
+@y
+- Rename the API to Docker Verified Publishers API and release version 1.1.0
+- Add the `GET /namespaces/{namespace}/reports` and
+  `GET /namespaces/{namespace}/reports/{filename}` endpoints
+- Add the `POST /v2/auth/token` endpoint
+@z
+
+@x
+### Deprecated
+@y
+### Deprecated
+@z
+
+@x
+- Deprecate the discovery and namespace data endpoints. See
+  [Deprecated endpoints](deprecated.md).
+- Deprecate the `POST /v2/users/login` endpoint
+@y
+- Deprecate the discovery and namespace data endpoints. See
+  [Deprecated endpoints](deprecated.md).
+- Deprecate the `POST /v2/users/login` endpoint
+@z
+
+@x
+### Changed
+@y
+### Changed
+@z
+
+@x
+- Change the base URL to `https://hub.docker.com/api/publisher/proxylytics/v1`
+@y
+- Change the base URL to `https://hub.docker.com/api/publisher/proxylytics/v1`
 @z
 
 @x

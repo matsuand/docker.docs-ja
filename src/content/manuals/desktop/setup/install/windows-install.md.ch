@@ -689,6 +689,7 @@ If Microsoft Store access is blocked due to security policies:
 - `--installation-dir=<path>`: Changes the default installation location (`C:\Program Files\Docker\Docker`)
 - `--backend=<backend name>`: Selects the default backend to use for Docker Desktop: `wsl-2` (default), `hyper-v`, `windows`, or `docker-vmm` (x86_64 only). With version 4.97 and later, `docker-vmm` can be combined with the `--user` flag. `hyper-v` and `windows` can't be combined with `--user`.
 - `--always-run-service`: After installation completes, starts `com.docker.service` and sets the service startup type to Automatic. This circumvents the need for administrator privileges, which are otherwise necessary to start `com.docker.service`. `com.docker.service` is required by Windows containers and Hyper-V backend.
+- `--disable-analytics`: Prevents the installer from sending anonymous usage data. Available with Docker Desktop 4.103 and later.
 @y
 - `--user`: Docker Desktop を個別ユーザーモードで `%LOCALAPPDATA%\Programs\DockerDesktop` にインストールします。この場合は管理者権限を必要としません。たいていはこのモードが推奨されます。詳しくは [インストールモード](#installation-modes) を参照してください。
 - `--quiet`: インストーラーの起動時に情報出力を省略します。
@@ -702,6 +703,7 @@ If Microsoft Store access is blocked due to security policies:
   これによって管理者権限がなくても稼働できるようになります。
   これがなかった場合 `com.docker.service` の起動には管理者権限が必要です。
   `com.docker.service` は Windows コンテナーと Hyper-V バックエンドのために必要となります。
+- `--disable-analytics`: Prevents the installer from sending anonymous usage data. Available with Docker Desktop 4.103 and later.
 @z
 
 @x

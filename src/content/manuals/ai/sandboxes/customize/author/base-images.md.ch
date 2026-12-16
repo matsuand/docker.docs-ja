@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Base images for sandbox workloads
 linkTitle: Base images
@@ -46,7 +44,7 @@ To save and reuse an environment you've configured interactively, see
 [Save a sandbox as a template](/manuals/ai/sandboxes/usage.md#saving-a-sandbox-as-a-template).
 @y
 To save and reuse an environment you've configured interactively, see
-[Save a sandbox as a template](manuals/ai/sandboxes/usage.md#saving-a-sandbox-as-a-template).
+[Save a sandbox as a template](/manuals/ai/sandboxes/usage.md#saving-a-sandbox-as-a-template).
 @z
 
 @x
@@ -116,17 +114,17 @@ table remain available as previously published images.
 @z
 
 @x
-To package an agent that Docker doesn't provide, start from
-`docker.io/sbx/shell-image:latest`. This base image provides a development
-environment without a pre-installed agent, so you can add your agent's tooling
-on top. Use `docker.io/sbx/shell-docker-image:latest` if your workload needs
-Docker Engine inside the sandbox.
+To package your own agent, use the Docker Hardened Image
+`dhi.io/sbx-templates:shell` in your Dockerfile's `FROM` instruction.
+Use `dhi.io/sbx-templates:shell-docker` if your workload needs Docker Engine
+inside the sandbox. Sign in to the registry with `docker login dhi.io`
+before building.
 @y
-To package an agent that Docker doesn't provide, start from
-`docker.io/sbx/shell-image:latest`. This base image provides a development
-environment without a pre-installed agent, so you can add your agent's tooling
-on top. Use `docker.io/sbx/shell-docker-image:latest` if your workload needs
-Docker Engine inside the sandbox.
+To package your own agent, use the Docker Hardened Image
+`dhi.io/sbx-templates:shell` in your Dockerfile's `FROM` instruction.
+Use `dhi.io/sbx-templates:shell-docker` if your workload needs Docker Engine
+inside the sandbox. Sign in to the registry with `docker login dhi.io`
+before building.
 @z
 
 @x
@@ -174,7 +172,7 @@ kit's capabilities and add tools, [compose a kit set](/manuals/ai/sandboxes/cust
 `FROM` inherits the image's files and settings. If the image is also a
 published kit, its capabilities don't carry over. Declare network access,
 credentials, storage, and hooks in your own descriptor. To keep an existing
-kit's capabilities and add tools, [compose a kit set](manuals/ai/sandboxes/customize/author/kit-sets.md).
+kit's capabilities and add tools, [compose a kit set](/manuals/ai/sandboxes/customize/author/kit-sets.md).
 @z
 
 @x
@@ -184,7 +182,7 @@ a v3 kit, including when you use a Docker template image as its base. See
 @y
 Your descriptor determines the kit format version. A v3 descriptor creates
 a v3 kit, including when you use a Docker template image as its base. See
-[Version compatibility](manuals/ai/sandboxes/customize/_index.md#version-compatibility).
+[Version compatibility](/manuals/ai/sandboxes/customize/_index.md#version-compatibility).
 @z
 
 @x
@@ -376,7 +374,7 @@ The following requirements help you prepare that image. For a step-by-step
 example, follow [Build an agent workload](/manuals/ai/sandboxes/customize/author/build-an-agent.md).
 @y
 The following requirements help you prepare that image. For a step-by-step
-example, follow [Build an agent workload](manuals/ai/sandboxes/customize/author/build-an-agent.md).
+example, follow [Build an agent workload](/manuals/ai/sandboxes/customize/author/build-an-agent.md).
 @z
 
 @x

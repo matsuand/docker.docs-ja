@@ -728,11 +728,11 @@ The agent's container image must provide:
 @z
 
 @x
-Build on top of `docker.io/sbx/shell-docker-image:latest` to get these base
-requirements.
+The [Docker Hardened shell templates](author/base-images.md#build-a-custom-agent-on-a-shell-image)
+provide the `agent` account, home directory, and sudo configuration.
 @y
-Build on top of `docker.io/sbx/shell-docker-image:latest` to get these base
-requirements.
+The [Docker Hardened shell templates](author/base-images.md#build-a-custom-agent-on-a-shell-image)
+provide the `agent` account, home directory, and sudo configuration.
 @z
 
 @x

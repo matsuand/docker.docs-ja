@@ -1,22 +1,18 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
+% __SUBDIR__ 対応
+
 @x
----
 description: Deprecated Docker Verified Publisher API endpoints
 keywords: deprecated
 title: Deprecated Docker Verified Publisher API endpoints
 linkTitle: Deprecated
-weight: 3
----
 @y
----
 description: Deprecated Docker Verified Publisher API endpoints
 keywords: deprecated
 title: Deprecated Docker Verified Publisher API endpoints
 linkTitle: Deprecated
-weight: 3
----
 @z
 
 @x
@@ -68,25 +64,69 @@ The endpoint may be removed, disabled, or change behavior in a future release.
 @z
 
 @x
----
+| Status     | Feature                                                                                               | Date       |
+|------------|-------------------------------------------------------------------------------------------------------|------------|
+| Deprecated | [Deprecate discovery and namespace data endpoints](#deprecate-discovery-and-namespace-data-endpoints) | 2026-12-15 |
+| Deprecated | [Deprecate legacy login endpoint](#deprecate-legacy-login-endpoint)                                   | 2026-12-15 |
+|            | [Create deprecation log table](#create-deprecation-log-table)                                         | 2025-06-27 |
 @y
----
+| Status     | Feature                                                                                               | Date       |
+|------------|-------------------------------------------------------------------------------------------------------|------------|
+| Deprecated | [Deprecate discovery and namespace data endpoints](#deprecate-discovery-and-namespace-data-endpoints) | 2026-12-15 |
+| Deprecated | [Deprecate legacy login endpoint](#deprecate-legacy-login-endpoint)                                   | 2026-12-15 |
+|            | [Create deprecation log table](#create-deprecation-log-table)                                         | 2025-06-27 |
 @z
 
 @x
-| Status | Feature                                                       | Date       |
-|--------|---------------------------------------------------------------|------------|
-|        | [Create deprecation log table](#create-deprecation-log-table) | 2025-06-27 |
+### Deprecate discovery and namespace data endpoints
 @y
-| Status | Feature                                                       | Date       |
-|--------|---------------------------------------------------------------|------------|
-|        | [Create deprecation log table](#create-deprecation-log-table) | 2025-06-27 |
+### Deprecate discovery and namespace data endpoints
 @z
 
 @x
----
+Deprecate the following endpoints. Use the
+[Get namespace reports](/reference/api/dvp/latest/operations/getReports/) endpoint instead.
 @y
----
+Deprecate the following endpoints. Use the
+[Get namespace reports](__SUBDIR__/reference/api/dvp/latest/operations/getReports/) endpoint instead.
+@z
+
+@x
+- `GET /`
+- `GET /namespaces`
+- `GET /namespaces/{namespace}`
+- `GET /namespaces/{namespace}/pulls`
+- `GET /namespaces/{namespace}/repos/{repo}/pulls`
+- `GET /namespaces/{namespace}/pulls/exports/years`
+- `GET /namespaces/{namespace}/pulls/exports/years/{year}/{timespantype}`
+- `GET /namespaces/{namespace}/pulls/exports/years/{year}/{timespantype}/{timespan}`
+- `GET /namespaces/{namespace}/pulls/exports/years/{year}/{timespantype}/{timespan}/{dataview}`
+- `GET /repos/pulls`
+@y
+- `GET /`
+- `GET /namespaces`
+- `GET /namespaces/{namespace}`
+- `GET /namespaces/{namespace}/pulls`
+- `GET /namespaces/{namespace}/repos/{repo}/pulls`
+- `GET /namespaces/{namespace}/pulls/exports/years`
+- `GET /namespaces/{namespace}/pulls/exports/years/{year}/{timespantype}`
+- `GET /namespaces/{namespace}/pulls/exports/years/{year}/{timespantype}/{timespan}`
+- `GET /namespaces/{namespace}/pulls/exports/years/{year}/{timespantype}/{timespan}/{dataview}`
+- `GET /repos/pulls`
+@z
+
+@x
+### Deprecate legacy login endpoint
+@y
+### Deprecate legacy login endpoint
+@z
+
+@x
+Deprecate `POST /v2/users/login`, replaced by
+[Create access token](/reference/api/dvp/latest/operations/AuthCreateAccessToken/).
+@y
+Deprecate `POST /v2/users/login`, replaced by
+[Create access token](__SUBDIR__/reference/api/dvp/latest/operations/AuthCreateAccessToken/).
 @z
 
 @x

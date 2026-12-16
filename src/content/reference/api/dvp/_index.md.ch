@@ -2,15 +2,7 @@
 %This is part of Japanese translation version for Docker's Documantation.
 
 @x
----
-title: DVP Data API
-build:
-  render: never
----
+title: Docker Verified Publishers API
 @y
----
-title: DVP Data API
-build:
-  render: never
----
+title: Docker Verified Publishers API
 @z

@@ -43,6 +43,122 @@ For more frequently asked questions, see the [FAQs](/manuals/desktop/troubleshoo
 @z
 
 @x
+## 4.103.0
+@y
+## 4.103.0
+@z
+
+@x
+{{< release-date date="2026-12-15" >}}
+@y
+{{< release-date date="2026-12-15" >}}
+@z
+
+@x
+{{< desktop-install-v2 all=true win_arm_release="Early Access" version="4.103.0" build_path="/249122/" >}}
+@y
+{{< desktop-install-v2 all=true win_arm_release="早期アクセス" version="4.103.0" build_path="/249122/" >}}
+@z
+
+@x
+### New {#41030-new}
+@y
+### 新機能 {#41030-new}
+@z
+
+@x
+- Docker Desktop has a fresh new look with a refreshed interface that brings a cleaner, more modern feel to your development experience.
+@y
+- Docker Desktop has a fresh new look with a refreshed interface that brings a cleaner, more modern feel to your development experience.
+@z
+
+@x
+### Updates {#41030-updates}
+@y
+### 機能更新 {#41030-updates}
+@z
+
+@x
+- Docker Offload `v0.8.10`
+- Docker Agent `v1.170.0`
+- Docker Model Runner `v1.2.11`
+- [Credential helpers v0.9.14](https://github.com/docker/docker-credential-helpers/releases/tag/v0.9.14)
+- [Docker Engine v29.10.2](https://docs.docker.com/engine/release-notes/29/#29102)
+@y
+- Docker Offload `v0.8.10`
+- Docker Agent `v1.170.0`
+- Docker Model Runner `v1.2.11`
+- [Credential helpers v0.9.14](https://github.com/docker/docker-credential-helpers/releases/tag/v0.9.14)
+- [Docker Engine v29.10.2](https://docs.docker.com/engine/release-notes/29/#29102)
+@z
+
+@x
+### Bug fixes and enhancements {#41030-bug-fixes-and-enhancements}
+@y
+### バグフィックスと拡張 {#41030-bug-fixes-and-enhancements}
+@z
+
+@x
+#### For all platforms {#41030-for-all-platforms}
+@y
+#### 全プラットフォーム向け {#41030-for-all-platforms}
+@z
+
+@x
+- Fixed proxy settings, that are locked by an administrator in the Admin Console, being incorrectly displayed as editable in **Settings**.
+- Fixed the support form link to redirect users to `app.docker.com/support/desktop` instead of the deprecated `hub.docker.com` URL.
+- Removed the Diffusers inference backend in Docker Model Runner.
+- Fixed an issue where sandboxing tools such as bubblewrap, used by Claude Code's sandbox, couldn't mount `/proc` inside containers with Enhanced Container Isolation enabled.
+- Fixed high CPU usage and battery drain when a Docker Offload cloud sandbox failed.
+@y
+- Fixed proxy settings, that are locked by an administrator in the Admin Console, being incorrectly displayed as editable in **Settings**.
+- Fixed the support form link to redirect users to `app.docker.com/support/desktop` instead of the deprecated `hub.docker.com` URL.
+- Removed the Diffusers inference backend in Docker Model Runner.
+- Fixed an issue where sandboxing tools such as bubblewrap, used by Claude Code's sandbox, couldn't mount `/proc` inside containers with Enhanced Container Isolation enabled.
+- Fixed high CPU usage and battery drain when a Docker Offload cloud sandbox failed.
+@z
+
+@x
+#### For Mac {#41030-for-mac}
+@y
+#### Mac 向け {#41030-for-mac}
+@z
+
+@x
+- Fixed a bug where publishing the same privileged port (below `1024`) on several loopback IPs failed with **address already in use**. Fixes [docker/desktop-feedback#817](https://github.com/docker/desktop-feedback/issues/817).
+@y
+- Fixed a bug where publishing the same privileged port (below `1024`) on several loopback IPs failed with **address already in use**. Fixes [docker/desktop-feedback#817](https://github.com/docker/desktop-feedback/issues/817).
+@z
+
+@x
+#### For Windows {#41030-for-windows}
+@y
+#### Windows 向け {#41030-for-windows}
+@z
+
+@x
+- Reduced the memory the Windows installer uses while unpacking, which could make silent installs fail with exit code 2 in memory-restricted deployment environments.
+- Fixed the **WSL is unresponsive** dialog on Windows to provide clearer recovery instructions, including when to select **Restart** and how to use `wsl --shutdown`.
+- Added a **Share anonymous installer usage data** option to the EXE installer and a `--disable-analytics` command line flag. In-app updates also pass it when analytics is disabled in the app.
+@y
+- Reduced the memory the Windows installer uses while unpacking, which could make silent installs fail with exit code 2 in memory-restricted deployment environments.
+- Fixed the **WSL is unresponsive** dialog on Windows to provide clearer recovery instructions, including when to select **Restart** and how to use `wsl --shutdown`.
+- Added a **Share anonymous installer usage data** option to the EXE installer and a `--disable-analytics` command line flag. In-app updates also pass it when analytics is disabled in the app.
+@z
+
+@x
+### Security
+@y
+### セキュリティ {#security}
+@z
+
+@x
+- Fixed an issue in Enhanced Container Isolation where sensitive VM device nodes under `/dev` were world-accessible to unprivileged container processes.
+@y
+- Fixed an issue in Enhanced Container Isolation where sensitive VM device nodes under `/dev` were world-accessible to unprivileged container processes.
+@z
+
+@x
 ## 4.102.0
 @y
 ## 4.102.0

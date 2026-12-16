@@ -1,44 +1,76 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
+% __SUBDIR__ 対応
+
 @x
 openapi: 3.2.0
 info:
-  title: DVP Data API
-  version: 1.0.0
+  title: Docker Verified Publishers API
+  version: 1.1.0
   x-logo:
     url: https://docs.docker.com/assets/images/logo-docker-main.png
     href: /reference
   description: |
-    The Docker DVP Data API allows [Docker Verified Publishers](https://docs.docker.com/docker-hub/publish/) to view image pull analytics data for their namespaces. Analytics data can be retrieved in a CSV as raw data, or in a summary format.
+    The Docker Verified Publishers API lets [Docker Verified Publishers](https://docs.docker.com/docker-hub/publish/) retrieve image pull analytics for their namespaces.
 @y
 openapi: 3.2.0
 info:
-  title: DVP Data API
-  version: 1.0.0
+  title: Docker Verified Publishers API
+  version: 1.1.0
   x-logo:
     url: https://docs.docker.com/assets/images/logo-docker-main.png
     href: /reference
   description: |
-    The Docker DVP Data API allows [Docker Verified Publishers](https://docs.docker.com/docker-hub/publish/) to view image pull analytics data for their namespaces. Analytics data can be retrieved in a CSV as raw data, or in a summary format.
+    The Docker Verified Publishers API lets [Docker Verified Publishers](https://docs.docker.com/docker-hub/publish/) retrieve image pull analytics for their namespaces.
 @z
 
 @x
-    #### Summary data
+    #### Reports
 @y
-    #### Summary data
+    #### Reports
 @z
 
 @x
-    In your summary data CSV, you will have access to the data points listed below. You can request summary data for a complete week (Monday through Sunday) or for a complete month (available on the first day of the following month). 
+    Reports are CSV files, optionally gzip-compressed, that Docker generates for each namespace every week or month. Use the reports endpoints to list the reports available for a namespace and to download them. Report types are:
 @y
-    In your summary data CSV, you will have access to the data points listed below. You can request summary data for a complete week (Monday through Sunday) or for a complete month (available on the first day of the following month). 
+    Reports are CSV files, optionally gzip-compressed, that Docker generates for each namespace every week or month. Use the reports endpoints to list the reports available for a namespace and to download them. Report types are:
 @z
 
 @x
-    There are two levels of summary data:
+    - `consuming_domains`
+    - `benchmark`
+    - `impressions`
+    - `technographics`
+    - `technographic_domains`
+    - `trend`
+    - `summary`
 @y
-    There are two levels of summary data:
+    - `consuming_domains`
+    - `benchmark`
+    - `impressions`
+    - `technographics`
+    - `technographic_domains`
+    - `trend`
+    - `summary`
+@z
+
+@x
+    #### Deprecated endpoints
+@y
+    #### Deprecated endpoints
+@z
+
+@x
+    The discovery and namespace data endpoints are deprecated and should no longer be used. They return the data points listed below as raw or summary data.
+@y
+    The discovery and namespace data endpoints are deprecated and should no longer be used. They return the data points listed below as raw or summary data.
+@z
+
+@x
+    Summary data can be requested for a complete week (Monday through Sunday) or for a complete month (available on the first day of the following month). There are two levels of summary data:
+@y
+    Summary data can be requested for a complete week (Monday through Sunday) or for a complete month (available on the first day of the following month). There are two levels of summary data:
 @z
 
 @x
@@ -70,15 +102,9 @@ info:
 @z
 
 @x
-    #### Raw data
+    Raw data can be requested for a complete week (Monday through Sunday) or for a complete month (available on the first day of the following month). Each action is represented as a single row. The raw data contains the following data points:
 @y
-    #### Raw data
-@z
-
-@x
-    In your raw data CSV you will have access to the data points listed below. You can request raw data for a complete week (Monday through Sunday) or for a complete month (available on the first day of the following month). **Note:** each action is represented as a single row.
-@y
-    In your raw data CSV you will have access to the data points listed below. You can request raw data for a complete week (Monday through Sunday) or for a complete month (available on the first day of the following month). **Note:** each action is represented as a single row.
+    Raw data can be requested for a complete week (Monday through Sunday) or for a complete month (available on the first day of the following month). Each action is represented as a single row. The raw data contains the following data points:
 @z
 
 @x
@@ -96,7 +122,7 @@ info:
       - Version check
     - User-Agent
 servers:
-  - url: https://hub.docker.com/api/publisher/analytics/v1
+  - url: https://hub.docker.com/api/publisher/proxylytics/v1
 security:
   - HubAuth: []
 tags:
@@ -104,6 +130,10 @@ tags:
     summary: Authentication Endpoints
     kind: nav
     description: Authentication Endpoints reference.
+  - name: reports
+    summary: Reports
+    kind: nav
+    description: Reports reference.
   - name: namespaces
     summary: Namespace data
     kind: nav
@@ -136,6 +166,7 @@ x-tagGroups:
   - name: API
     tags:
       - authentication
+      - reports
       - discovery
       - namespaces
   - name: Models
@@ -154,6 +185,7 @@ paths:
         - authentication
       summary: Create an authentication token
       operationId: PostUsersLogin
+      deprecated: true
       description: |
         Creates and returns a bearer token in JWT format that you can use to
         authenticate with Docker Hub APIs.
@@ -172,7 +204,7 @@ paths:
       - Version check
     - User-Agent
 servers:
-  - url: https://hub.docker.com/api/publisher/analytics/v1
+  - url: https://hub.docker.com/api/publisher/proxylytics/v1
 security:
   - HubAuth: []
 tags:
@@ -180,6 +212,10 @@ tags:
     summary: Authentication Endpoints
     kind: nav
     description: Authentication Endpoints reference.
+  - name: reports
+    summary: Reports
+    kind: nav
+    description: Reports reference.
   - name: namespaces
     summary: Namespace data
     kind: nav
@@ -212,6 +248,7 @@ x-tagGroups:
   - name: API
     tags:
       - authentication
+      - reports
       - discovery
       - namespaces
   - name: Models
@@ -230,6 +267,7 @@ paths:
         - authentication
       summary: Create an authentication token
       operationId: PostUsersLogin
+      deprecated: true
       description: |
         Creates and returns a bearer token in JWT format that you can use to
         authenticate with Docker Hub APIs.
@@ -243,6 +281,12 @@ paths:
 
 @x
         Most Docker Hub APIs require this token either to consume or to get detailed information. For example, to list images in a private repository.
+@y
+        Most Docker Hub APIs require this token either to consume or to get detailed information. For example, to list images in a private repository.
+@z
+
+@x
+        Deprecated: Use [Create access token](/reference/api/dvp/latest/operations/AuthCreateAccessToken/) instead.
       requestBody:
         content:
           application/json:
@@ -276,7 +320,7 @@ paths:
         When a user has 2FA enabled, this is the second call to perform after
         `/v2/users/login` call.
 @y
-        Most Docker Hub APIs require this token either to consume or to get detailed information. For example, to list images in a private repository.
+        Deprecated: Use [Create access token](__SUBDIR__/reference/api/dvp/latest/operations/AuthCreateAccessToken/) instead.
       requestBody:
         content:
           application/json:
@@ -345,12 +389,308 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PostUsers2FALoginErrorResponse"
+  /v2/auth/token:
+    servers:
+      - url: https://hub.docker.com
+    post:
+      security: []
+      tags:
+        - authentication
+      summary: Create access token
+      operationId: AuthCreateAccessToken
+      description: |
+        Creates and returns a short-lived access token in JWT format for use as a bearer when calling Docker APIs.
+@y
+        Most Docker Hub APIs require this token either to consume or to get detailed information. For example, to list images in a private repository.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Users2FALoginRequest"
+        description: Login details.
+        required: true
+      responses:
+        "200":
+          description: Authentication successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PostUsersLoginSuccessResponse"
+        "401":
+          description: Authentication failed or second factor required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PostUsers2FALoginErrorResponse"
+  /v2/auth/token:
+    servers:
+      - url: https://hub.docker.com
+    post:
+      security: []
+      tags:
+        - authentication
+      summary: Create access token
+      operationId: AuthCreateAccessToken
+      description: |
+        Creates and returns a short-lived access token in JWT format for use as a bearer when calling Docker APIs.
+@z
+
+@x
+        If successful, the access token returned should be used in the HTTP Authorization header like
+        `Authorization: Bearer {access_token}`.
+@y
+        If successful, the access token returned should be used in the HTTP Authorization header like
+        `Authorization: Bearer {access_token}`.
+@z
+
+@x
+        If your organization has SSO enforced, you must use a personal access token (PAT) instead of a password.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuthCreateTokenRequest"
+        description: Request to create access token
+        required: true
+      responses:
+        "200":
+          description: Authentication successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthCreateTokenResponse"
+        "401":
+          description: Authentication failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /namespaces/{namespace}/reports:
+    get:
+      tags:
+        - reports
+      summary: Get namespace reports
+      operationId: getReports
+      description: |
+        Returns the reports available for a namespace. Each report is a CSV file, optionally gzip-compressed, generated on a weekly or monthly cadence. You can filter results by report type, period, and (for benchmark reports) aggregation, and optionally paginate them.
+@y
+        If your organization has SSO enforced, you must use a personal access token (PAT) instead of a password.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuthCreateTokenRequest"
+        description: Request to create access token
+        required: true
+      responses:
+        "200":
+          description: Authentication successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthCreateTokenResponse"
+        "401":
+          description: Authentication failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /namespaces/{namespace}/reports:
+    get:
+      tags:
+        - reports
+      summary: Get namespace reports
+      operationId: getReports
+      description: |
+        Returns the reports available for a namespace. Each report is a CSV file, optionally gzip-compressed, generated on a weekly or monthly cadence. You can filter results by report type, period, and (for benchmark reports) aggregation, and optionally paginate them.
+@z
+
+@x
+        By default, with no `page` query parameter, all matching reports are returned in a `ResponseReports` object. Passing `page` switches the response to a `PaginatedReportsResponse`, which also includes the `page`, `page_size`, and `total` fields.
+      parameters:
+        - in: path
+          name: namespace
+          schema:
+            type: string
+          required: true
+          description: Namespace
+        - in: query
+          name: type
+          schema:
+            $ref: "#/components/schemas/ReportType"
+          required: false
+          description: Filter by report type
+        - in: query
+          name: year
+          schema:
+            type: integer
+          required: false
+          description: Filter by year, for example 2025
+        - in: query
+          name: timespan
+          schema:
+            type: string
+            enum:
+              - monthly
+              - weekly
+          required: false
+          description: "Filter by report cadence: `monthly` or `weekly`"
+        - in: query
+          name: month
+          schema:
+            type: integer
+          required: false
+          description: Filter by month (1-12). Only matches monthly reports. Combine with `timespan=monthly` to restrict results to monthly reports only.
+        - in: query
+          name: week
+          schema:
+            type: integer
+          required: false
+          description: Filter by ISO week number (1-53). Only matches weekly reports. Combine with `timespan=weekly` to restrict results to weekly reports only.
+        - in: query
+          name: aggregation
+          schema:
+            $ref: "#/components/schemas/AggregationType"
+          required: false
+          description: Filter benchmark reports by aggregation level. Only valid when `type=benchmark`. Mutually exclusive with `repository` when `aggregation=namespace`, and with `namespace` when `aggregation=repository`.
+        - in: query
+          name: namespace
+          schema:
+            type: string
+          required: false
+          description: Filter benchmark reports by namespace. Only valid when `type=benchmark`. Mutually exclusive with `repository`.
+        - in: query
+          name: repository
+          schema:
+            type: string
+          required: false
+          description: Filter benchmark reports by repository. Only valid when `type=benchmark`. Mutually exclusive with `namespace`.
+        - in: query
+          name: page
+          schema:
+            type: integer
+          required: false
+          description: Page number, starting at 1. When omitted or 0, pagination is disabled and every matching report is returned.
+        - in: query
+          name: page_size
+          schema:
+            type: integer
+          required: false
+          description: "Number of reports per page (default: 25, max: 100). Only applies when `page` is set."
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ResponseReports"
+                  - $ref: "#/components/schemas/PaginatedReportsResponse"
+              examples:
+                unpaginated:
+                  summary: Default (no page parameter)
+                  value:
+                    reports:
+                      - type: trend
+                        year: 2025
+                        month: 1
+                        url: https://hub.docker.com/api/publisher/proxylytics/v1/namespaces/acme/reports/dvp_trend_monthly_2025_01.csv
+                paginated:
+                  summary: page query parameter set
+                  value:
+                    reports:
+                      - type: trend
+                        year: 2025
+                        month: 1
+                        url: https://hub.docker.com/api/publisher/proxylytics/v1/namespaces/acme/reports/dvp_trend_monthly_2025_01.csv
+                    page: 1
+                    page_size: 25
+                    total: 1
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Missing or invalid access token, the caller cannot read the namespace's reports, or no report type is enabled for the namespace
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /namespaces/{namespace}/reports/{filename}:
+    get:
+      tags:
+        - reports
+      summary: Get namespace report
+      operationId: getReport
+      description: |
+        Redirects to a pre-signed, time-limited download URL for a specific report file. The filename must match one of the values returned by `GET /namespaces/{namespace}/reports`. It encodes the report type, cadence (monthly or weekly), and period, for example `dvp_trend_weekly_2025_01_01.csv.gz` or `dvp_benchmark_repository_library-nginx_monthly_2025_01.csv`.
+      parameters:
+        - in: path
+          name: namespace
+          schema:
+            type: string
+          required: true
+          description: Namespace
+        - in: path
+          name: filename
+          schema:
+            type: string
+          required: true
+          description: Report filename, for example `dvp_trend_weekly_2025_01_01.csv.gz`
+      responses:
+        "302":
+          description: Redirect to a pre-signed download URL for the report
+          headers:
+            Location:
+              description: Pre-signed download URL for the report
+              schema:
+                type: string
+                format: uri
+        "400":
+          description: Missing or invalid filename, or the filename doesn't match a supported report format
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Missing or invalid access token, the caller cannot read the namespace's reports, or the report type is not enabled for the namespace
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: The report file does not exist
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
   /:
     get:
       tags:
         - discovery
       summary: Get namespaces and repos
       description: Gets a list of your namespaces and repos which have data available.
+      deprecated: true
       operationId: getNamespaces
       responses:
         "200":
@@ -365,6 +705,7 @@ paths:
         - discovery
       summary: Get user's namespaces
       description: Get metadata associated with the namespaces the user has access to, including extra repos associated with the namespaces.
+      deprecated: true
       operationId: getUserNamespaces
       responses:
         "200":
@@ -402,6 +743,7 @@ paths:
         - discovery
       summary: Get namespace
       description: Gets metadata associated with specified namespace, including extra repos associated with the namespace.
+      deprecated: true
       operationId: getNamespace
       parameters:
         - in: path
@@ -423,6 +765,7 @@ paths:
         - namespaces
       summary: Get pull data
       description: Gets pulls for the given namespace.
+      deprecated: true
       operationId: getNamespacePulls
       parameters:
         - in: path
@@ -464,6 +807,7 @@ paths:
         - namespaces
       summary: Get pull data
       description: Gets pulls for the given repo.
+      deprecated: true
       operationId: getRepoPulls
       parameters:
         - in: path
@@ -511,6 +855,7 @@ paths:
         - namespaces
       summary: Get years with data
       description: Gets a list of years that have data for the given namespace.
+      deprecated: true
       operationId: getNamespaceYears
       parameters:
         - in: path
@@ -532,6 +877,7 @@ paths:
         - namespaces
       summary: Get timespans with data
       description: Gets a list of timespans of the given type that have data for the given namespace and year.
+      deprecated: true
       operationId: getNamespaceTimespans
       parameters:
         - in: path
@@ -565,6 +911,7 @@ paths:
         - namespaces
       summary: Get namespace metadata for timespan
       description: Gets info about data for the given namespace and timespan.
+      deprecated: true
       operationId: getNamespaceTimespanMetadata
       parameters:
         - in: path
@@ -606,6 +953,7 @@ paths:
         - namespaces
       summary: Get namespace data for timespan
       description: Gets a list of URLs that can be used to download the pull data for the given namespace and timespan.
+      deprecated: true
       operationId: getNamespaceDataByTimespan
       parameters:
         - in: path
@@ -659,6 +1007,7 @@ paths:
         - namespaces
       summary: Get pull data for multiple repos
       description: Gets pull for the given repos.
+      deprecated: true
       operationId: getManyReposPulls
       parameters:
         - in: query
@@ -696,6 +1045,119 @@ paths:
                 $ref: "#/components/schemas/ReposPullData"
 components:
   schemas:
+    AuthCreateTokenRequest:
+      examples:
+        - identifier: myusername
+          secret: dckr_pat_124509ugsdjga93
+      description: Request to create access token
+      type: object
+      required:
+        - identifier
+        - secret
+      properties:
+        identifier:
+          description: The identifier of the account to create an access token for. If using a password or personal access token, this must be a username. If using an organization access token, this must be an organization name.
+          type: string
+          example: myusername
+        secret:
+          description: The secret of the account to create an access token for. This can be a password, personal access token, or organization access token.
+          type: string
+          example: dckr_pat_124509ugsdjga93
+    AuthCreateTokenResponse:
+      examples:
+        - access_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+      type: object
+      properties:
+        access_token:
+          description: The access token. This expires in 10 minutes.
+          type: string
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+    ErrorResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          description: Description of the error.
+        details:
+          $ref: "#/components/schemas/ErrorResponseDetails"
+    ErrorResponseDetails:
+      type: object
+      description: Additional information about the error.
+    ReportType:
+      type: string
+      enum:
+        - consuming_domains
+        - benchmark
+        - impressions
+        - technographics
+        - technographic_domains
+        - trend
+        - summary
+    AggregationType:
+      type: string
+      enum:
+        - namespace
+        - repository
+    ReportModel:
+      type: object
+      properties:
+        type:
+          allOf:
+            - $ref: "#/components/schemas/ReportType"
+          description: Type of report. `consuming_domains` lists the domains consuming the namespace's content. `technographic_domains` lists the domains behind the namespace's technographic data.
+        year:
+          type: integer
+          description: Year the report covers, for example 2025.
+        month:
+          type: integer
+          description: Month the report covers (1-12). For weekly reports, this is the month in which the week starts.
+        week:
+          type: integer
+          description: ISO week number the report covers. Only set for weekly reports, omitted for monthly reports.
+        aggregation:
+          allOf:
+            - $ref: "#/components/schemas/AggregationType"
+          description: Aggregation level of the report. Only set for benchmark reports.
+        namespace:
+          type: string
+          description: Namespace the benchmark report is scoped to. Only set for benchmark reports with `aggregation=namespace`.
+        repository:
+          type: string
+          description: Repository the benchmark report is scoped to. Only set for benchmark reports with `aggregation=repository`.
+        url:
+          type: string
+          description: URL to fetch the report with `GET /namespaces/{namespace}/reports/{filename}`.
+    ResponseReports:
+      type: object
+      additionalProperties: false
+      properties:
+        reports:
+          type: array
+          description: All reports matching the request filters.
+          items:
+            $ref: "#/components/schemas/ReportModel"
+    PaginatedReportsResponse:
+      type: object
+      required:
+        - reports
+        - page
+        - page_size
+        - total
+      properties:
+        reports:
+          type: array
+          description: Reports on the current page.
+          items:
+            $ref: "#/components/schemas/ReportModel"
+        page:
+          type: integer
+          description: Current page number, starting at 1.
+        page_size:
+          type: integer
+          description: Number of reports per page.
+        total:
+          type: integer
+          description: Total number of reports matching the request filters, across all pages.
     UsersLoginRequest:
       examples:
         - username: myusername
@@ -724,33 +1186,191 @@ components:
           description: |
             Created authentication token.
 @y
-        Most Docker Hub APIs require this token either to consume or to get detailed information. For example, to list images in a private repository.
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/Users2FALoginRequest"
-        description: Login details.
-        required: true
+        By default, with no `page` query parameter, all matching reports are returned in a `ResponseReports` object. Passing `page` switches the response to a `PaginatedReportsResponse`, which also includes the `page`, `page_size`, and `total` fields.
+      parameters:
+        - in: path
+          name: namespace
+          schema:
+            type: string
+          required: true
+          description: Namespace
+        - in: query
+          name: type
+          schema:
+            $ref: "#/components/schemas/ReportType"
+          required: false
+          description: Filter by report type
+        - in: query
+          name: year
+          schema:
+            type: integer
+          required: false
+          description: Filter by year, for example 2025
+        - in: query
+          name: timespan
+          schema:
+            type: string
+            enum:
+              - monthly
+              - weekly
+          required: false
+          description: "Filter by report cadence: `monthly` or `weekly`"
+        - in: query
+          name: month
+          schema:
+            type: integer
+          required: false
+          description: Filter by month (1-12). Only matches monthly reports. Combine with `timespan=monthly` to restrict results to monthly reports only.
+        - in: query
+          name: week
+          schema:
+            type: integer
+          required: false
+          description: Filter by ISO week number (1-53). Only matches weekly reports. Combine with `timespan=weekly` to restrict results to weekly reports only.
+        - in: query
+          name: aggregation
+          schema:
+            $ref: "#/components/schemas/AggregationType"
+          required: false
+          description: Filter benchmark reports by aggregation level. Only valid when `type=benchmark`. Mutually exclusive with `repository` when `aggregation=namespace`, and with `namespace` when `aggregation=repository`.
+        - in: query
+          name: namespace
+          schema:
+            type: string
+          required: false
+          description: Filter benchmark reports by namespace. Only valid when `type=benchmark`. Mutually exclusive with `repository`.
+        - in: query
+          name: repository
+          schema:
+            type: string
+          required: false
+          description: Filter benchmark reports by repository. Only valid when `type=benchmark`. Mutually exclusive with `namespace`.
+        - in: query
+          name: page
+          schema:
+            type: integer
+          required: false
+          description: Page number, starting at 1. When omitted or 0, pagination is disabled and every matching report is returned.
+        - in: query
+          name: page_size
+          schema:
+            type: integer
+          required: false
+          description: "Number of reports per page (default: 25, max: 100). Only applies when `page` is set."
       responses:
         "200":
-          description: Authentication successful
+          description: OK
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PostUsersLoginSuccessResponse"
+                oneOf:
+                  - $ref: "#/components/schemas/ResponseReports"
+                  - $ref: "#/components/schemas/PaginatedReportsResponse"
+              examples:
+                unpaginated:
+                  summary: Default (no page parameter)
+                  value:
+                    reports:
+                      - type: trend
+                        year: 2025
+                        month: 1
+                        url: https://hub.docker.com/api/publisher/proxylytics/v1/namespaces/acme/reports/dvp_trend_monthly_2025_01.csv
+                paginated:
+                  summary: page query parameter set
+                  value:
+                    reports:
+                      - type: trend
+                        year: 2025
+                        month: 1
+                        url: https://hub.docker.com/api/publisher/proxylytics/v1/namespaces/acme/reports/dvp_trend_monthly_2025_01.csv
+                    page: 1
+                    page_size: 25
+                    total: 1
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         "401":
-          description: Authentication failed or second factor required
+          description: Missing or invalid access token, the caller cannot read the namespace's reports, or no report type is enabled for the namespace
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PostUsers2FALoginErrorResponse"
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /namespaces/{namespace}/reports/{filename}:
+    get:
+      tags:
+        - reports
+      summary: Get namespace report
+      operationId: getReport
+      description: |
+        Redirects to a pre-signed, time-limited download URL for a specific report file. The filename must match one of the values returned by `GET /namespaces/{namespace}/reports`. It encodes the report type, cadence (monthly or weekly), and period, for example `dvp_trend_weekly_2025_01_01.csv.gz` or `dvp_benchmark_repository_library-nginx_monthly_2025_01.csv`.
+      parameters:
+        - in: path
+          name: namespace
+          schema:
+            type: string
+          required: true
+          description: Namespace
+        - in: path
+          name: filename
+          schema:
+            type: string
+          required: true
+          description: Report filename, for example `dvp_trend_weekly_2025_01_01.csv.gz`
+      responses:
+        "302":
+          description: Redirect to a pre-signed download URL for the report
+          headers:
+            Location:
+              description: Pre-signed download URL for the report
+              schema:
+                type: string
+                format: uri
+        "400":
+          description: Missing or invalid filename, or the filename doesn't match a supported report format
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Missing or invalid access token, the caller cannot read the namespace's reports, or the report type is not enabled for the namespace
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: The report file does not exist
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
   /:
     get:
       tags:
         - discovery
       summary: Get namespaces and repos
       description: Gets a list of your namespaces and repos which have data available.
+      deprecated: true
       operationId: getNamespaces
       responses:
         "200":
@@ -765,6 +1385,7 @@ components:
         - discovery
       summary: Get user's namespaces
       description: Get metadata associated with the namespaces the user has access to, including extra repos associated with the namespaces.
+      deprecated: true
       operationId: getUserNamespaces
       responses:
         "200":
@@ -802,6 +1423,7 @@ components:
         - discovery
       summary: Get namespace
       description: Gets metadata associated with specified namespace, including extra repos associated with the namespace.
+      deprecated: true
       operationId: getNamespace
       parameters:
         - in: path
@@ -823,6 +1445,7 @@ components:
         - namespaces
       summary: Get pull data
       description: Gets pulls for the given namespace.
+      deprecated: true
       operationId: getNamespacePulls
       parameters:
         - in: path
@@ -864,6 +1487,7 @@ components:
         - namespaces
       summary: Get pull data
       description: Gets pulls for the given repo.
+      deprecated: true
       operationId: getRepoPulls
       parameters:
         - in: path
@@ -911,6 +1535,7 @@ components:
         - namespaces
       summary: Get years with data
       description: Gets a list of years that have data for the given namespace.
+      deprecated: true
       operationId: getNamespaceYears
       parameters:
         - in: path
@@ -932,6 +1557,7 @@ components:
         - namespaces
       summary: Get timespans with data
       description: Gets a list of timespans of the given type that have data for the given namespace and year.
+      deprecated: true
       operationId: getNamespaceTimespans
       parameters:
         - in: path
@@ -965,6 +1591,7 @@ components:
         - namespaces
       summary: Get namespace metadata for timespan
       description: Gets info about data for the given namespace and timespan.
+      deprecated: true
       operationId: getNamespaceTimespanMetadata
       parameters:
         - in: path
@@ -1006,6 +1633,7 @@ components:
         - namespaces
       summary: Get namespace data for timespan
       description: Gets a list of URLs that can be used to download the pull data for the given namespace and timespan.
+      deprecated: true
       operationId: getNamespaceDataByTimespan
       parameters:
         - in: path
@@ -1059,6 +1687,7 @@ components:
         - namespaces
       summary: Get pull data for multiple repos
       description: Gets pull for the given repos.
+      deprecated: true
       operationId: getManyReposPulls
       parameters:
         - in: query
@@ -1096,6 +1725,119 @@ components:
                 $ref: "#/components/schemas/ReposPullData"
 components:
   schemas:
+    AuthCreateTokenRequest:
+      examples:
+        - identifier: myusername
+          secret: dckr_pat_124509ugsdjga93
+      description: Request to create access token
+      type: object
+      required:
+        - identifier
+        - secret
+      properties:
+        identifier:
+          description: The identifier of the account to create an access token for. If using a password or personal access token, this must be a username. If using an organization access token, this must be an organization name.
+          type: string
+          example: myusername
+        secret:
+          description: The secret of the account to create an access token for. This can be a password, personal access token, or organization access token.
+          type: string
+          example: dckr_pat_124509ugsdjga93
+    AuthCreateTokenResponse:
+      examples:
+        - access_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+      type: object
+      properties:
+        access_token:
+          description: The access token. This expires in 10 minutes.
+          type: string
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+    ErrorResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          description: Description of the error.
+        details:
+          $ref: "#/components/schemas/ErrorResponseDetails"
+    ErrorResponseDetails:
+      type: object
+      description: Additional information about the error.
+    ReportType:
+      type: string
+      enum:
+        - consuming_domains
+        - benchmark
+        - impressions
+        - technographics
+        - technographic_domains
+        - trend
+        - summary
+    AggregationType:
+      type: string
+      enum:
+        - namespace
+        - repository
+    ReportModel:
+      type: object
+      properties:
+        type:
+          allOf:
+            - $ref: "#/components/schemas/ReportType"
+          description: Type of report. `consuming_domains` lists the domains consuming the namespace's content. `technographic_domains` lists the domains behind the namespace's technographic data.
+        year:
+          type: integer
+          description: Year the report covers, for example 2025.
+        month:
+          type: integer
+          description: Month the report covers (1-12). For weekly reports, this is the month in which the week starts.
+        week:
+          type: integer
+          description: ISO week number the report covers. Only set for weekly reports, omitted for monthly reports.
+        aggregation:
+          allOf:
+            - $ref: "#/components/schemas/AggregationType"
+          description: Aggregation level of the report. Only set for benchmark reports.
+        namespace:
+          type: string
+          description: Namespace the benchmark report is scoped to. Only set for benchmark reports with `aggregation=namespace`.
+        repository:
+          type: string
+          description: Repository the benchmark report is scoped to. Only set for benchmark reports with `aggregation=repository`.
+        url:
+          type: string
+          description: URL to fetch the report with `GET /namespaces/{namespace}/reports/{filename}`.
+    ResponseReports:
+      type: object
+      additionalProperties: false
+      properties:
+        reports:
+          type: array
+          description: All reports matching the request filters.
+          items:
+            $ref: "#/components/schemas/ReportModel"
+    PaginatedReportsResponse:
+      type: object
+      required:
+        - reports
+        - page
+        - page_size
+        - total
+      properties:
+        reports:
+          type: array
+          description: Reports on the current page.
+          items:
+            $ref: "#/components/schemas/ReportModel"
+        page:
+          type: integer
+          description: Current page number, starting at 1.
+        page_size:
+          type: integer
+          description: Number of reports per page.
+        total:
+          type: integer
+          description: Total number of reports matching the request filters, across all pages.
     UsersLoginRequest:
       examples:
         - username: myusername
@@ -1471,7 +2213,7 @@ components:
       scheme: bearer
       bearerFormat: JWT
       description: |
-        JWT Bearer Authentication is required to access the Docker DVP Data API.  
+        JWT Bearer Authentication is required to access the Docker Verified Publishers API.  
 @y
             This token can be used in the HTTP Authorization header as a JWT to authenticate with the Docker Hub APIs.
           type: string
@@ -1818,7 +2560,7 @@ components:
       scheme: bearer
       bearerFormat: JWT
       description: |
-        JWT Bearer Authentication is required to access the Docker DVP Data API.  
+        JWT Bearer Authentication is required to access the Docker Verified Publishers API.  
 @z
 
 @x

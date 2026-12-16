@@ -18,10 +18,10 @@
 @z
 
 @x
-    "label": "DVP Data API",
+    "label": "Docker Verified Publishers API",
     "root": "/reference/api/dvp"
 @y
-    "label": "DVP Data API",
+    "label": "Docker Verified Publishers API",
     "root": "/reference/api/dvp"
 @z
 
