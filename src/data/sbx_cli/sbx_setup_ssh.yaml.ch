@@ -21,14 +21,16 @@ description: |-
 
 @x
     No SSH client key is needed — authentication is handled by the daemon's local
-    socket or named pipe (OS user boundary) combined with an active Docker login. Sign in first
-    (sbx login). On macOS and Windows, use --auto-create to install the fixed codex.sbx and
-    claude.sbx desktop profiles. Sandboxes are created with the standard resource defaults.
+    socket or named pipe (OS user boundary) combined with a Docker sign-in on machines
+    that require one. On those machines, sign in first (sbx login). On macOS and Windows,
+    use --auto-create to install the fixed codex.sbx and claude.sbx desktop profiles.
+    Sandboxes are created with the standard resource defaults.
 @y
     No SSH client key is needed — authentication is handled by the daemon's local
-    socket or named pipe (OS user boundary) combined with an active Docker login. Sign in first
-    (sbx login). On macOS and Windows, use --auto-create to install the fixed codex.sbx and
-    claude.sbx desktop profiles. Sandboxes are created with the standard resource defaults.
+    socket or named pipe (OS user boundary) combined with a Docker sign-in on machines
+    that require one. On those machines, sign in first (sbx login). On macOS and Windows,
+    use --auto-create to install the fixed codex.sbx and claude.sbx desktop profiles.
+    Sandboxes are created with the standard resource defaults.
 @z
 
 @x

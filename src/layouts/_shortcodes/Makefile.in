@@ -272,8 +272,6 @@ copyfiles = \
 	interactive-diagram.markdown.md \
 	question.html                   \
 	question.markdown.md            \
-	recipe-list.html                \
-	recipe-list.markdown.md         \
 	release-date.html               \
 	setting-metadata.markdown.md    \
 	summary-bar.markdown.md         \

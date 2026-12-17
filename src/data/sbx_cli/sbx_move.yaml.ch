@@ -211,10 +211,10 @@ usage: sbx move SANDBOX [flags]
 
 @x ttl
       usage: |
-        Time-to-live for the destination cloud sandbox (15s to 24h, e.g. 30m, 2h; units are case-insensitive; only with --to cloud; default: server-side)
+        Time-to-live for the destination cloud sandbox (e.g. 30m, 2h; units are case-insensitive), from 15s up to your account's maximum (only with --to cloud; default: server-side)
 @y
       usage: |
-        Time-to-live for the destination cloud sandbox (15s to 24h, e.g. 30m, 2h; units are case-insensitive; only with --to cloud; default: server-side)
+        Time-to-live for the destination cloud sandbox (e.g. 30m, 2h; units are case-insensitive), from 15s up to your account's maximum (only with --to cloud; default: server-side)
 @z
 
 % inherited_options:

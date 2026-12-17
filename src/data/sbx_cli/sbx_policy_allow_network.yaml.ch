@@ -15,26 +15,26 @@ description: |-
 
 @x
     RESOURCES is a comma-separated list of hostnames, domains, IP addresses, or
-    CIDR prefixes. Rules apply to TCP by default; use --protocol to select UDP or
-    both transports. Supports exact domains (example.com), wildcard subdomains
-    (*.example.com), multi-label wildcards (**.example.com), single-character
-    globs (api?.example.com), character classes (api[12].example.com,
-    api[!1].example.com), and optional port suffixes (example.com:443). An IPv6
-    address takes a port in brackets ([2001:db8::1]:443) or a CIDR prefix
-    (2001:db8::1/128); a bare one is refused. Use "**" to allow all hosts. A bare
-    "*", an escaped glob character such as "\*", and any other pattern outside
-    these forms are rejected rather than stored as a rule that matches nothing.
+    CIDR prefixes. Rules apply to TCP by default. Use --protocol to select UDP or
+    both transports.
 @y
     RESOURCES is a comma-separated list of hostnames, domains, IP addresses, or
-    CIDR prefixes. Rules apply to TCP by default; use --protocol to select UDP or
-    both transports. Supports exact domains (example.com), wildcard subdomains
-    (*.example.com), multi-label wildcards (**.example.com), single-character
-    globs (api?.example.com), character classes (api[12].example.com,
-    api[!1].example.com), and optional port suffixes (example.com:443). An IPv6
-    address takes a port in brackets ([2001:db8::1]:443) or a CIDR prefix
-    (2001:db8::1/128); a bare one is refused. Use "**" to allow all hosts. A bare
-    "*", an escaped glob character such as "\*", and any other pattern outside
-    these forms are rejected rather than stored as a rule that matches nothing.
+    CIDR prefixes. Rules apply to TCP by default. Use --protocol to select UDP or
+    both transports.
+@z
+
+@x
+    Host patterns support only * and ** as wildcards. For example, use
+    *.example.com for a subdomain or **.example.com for multiple labels.
+    Use "**" to allow all hosts. A bare "*" is not valid.
+    Add a port with example.com:443 or [2001:db8::1]:443.
+    For an IPv6 address on any port, use a CIDR prefix such as 2001:db8::1/128.
+@y
+    Host patterns support only * and ** as wildcards. For example, use
+    *.example.com for a subdomain or **.example.com for multiple labels.
+    Use "**" to allow all hosts. A bare "*" is not valid.
+    Add a port with example.com:443 or [2001:db8::1]:443.
+    For an IPv6 address on any port, use a CIDR prefix such as 2001:db8::1/128.
 @z
 
 @x

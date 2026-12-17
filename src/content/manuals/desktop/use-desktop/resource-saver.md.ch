@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 description: Understand what Docker Desktop Resource Saver mode is and how to configure it
 keywords: Docker Dashboard, resource saver, manage, containers, gui, dashboard, user manual
@@ -54,10 +52,10 @@ experience.
 @z
 
 @x
-Resource Saver is enabled by default but can be disabled by navigating to the **Resources** tab, in **Settings**. You can also configure the idle
+Resource Saver is enabled by default but can be disabled by navigating to the **Resource saver** section in **Settings**. You can also configure the idle
 timer as shown below.
 @y
-Resource Saver is enabled by default but can be disabled by navigating to the **Resources** tab, in **Settings**. You can also configure the idle
+Resource Saver is enabled by default but can be disabled by navigating to the **Resource saver** section in **Settings**. You can also configure the idle
 timer as shown below.
 @z
 
@@ -172,7 +170,7 @@ stop the Linux VM on WSL, exit from Resource Saver mode is immediate (there's
 no exit delay).
 @y
 To reduce memory utilization on WSL, enable WSL's `autoMemoryReclaim` feature as described in the
-[Docker  Desktop WSL docs](manuals/desktop/features/wsl/_index.md). Finally, since Docker Desktop does not
+[Docker  Desktop WSL docs](/manuals/desktop/features/wsl/_index.md). Finally, since Docker Desktop does not
 stop the Linux VM on WSL, exit from Resource Saver mode is immediate (there's
 no exit delay).
 @z

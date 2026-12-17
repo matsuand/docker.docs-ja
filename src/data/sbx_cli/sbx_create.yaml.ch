@@ -60,14 +60,16 @@ description: |-
 @z
 
 @x
-    Cloud sandboxes have no host workspace, so no path follows the agent. Sizing
-    comes from --cpus and --memory and must land on a billable shape; without them
-    a cloud sandbox gets 2 CPUs and 4 GiB. A template named with -t / --template
+    Cloud sandboxes have no host workspace, so no path follows the agent.
+    Use --type included for the allocation provided by your account, or select a paid
+    shape by name. Without --type, the kit or template supplies the sizing unless
+    explicit dimensions are requested. A template named with -t / --template
     must already exist in the cloud registry.
 @y
-    Cloud sandboxes have no host workspace, so no path follows the agent. Sizing
-    comes from --cpus and --memory and must land on a billable shape; without them
-    a cloud sandbox gets 2 CPUs and 4 GiB. A template named with -t / --template
+    Cloud sandboxes have no host workspace, so no path follows the agent.
+    Use --type included for the allocation provided by your account, or select a paid
+    shape by name. Without --type, the kit or template supplies the sizing unless
+    explicit dimensions are requested. A template named with -t / --template
     must already exist in the cloud registry.
 @z
 
@@ -153,10 +155,10 @@ usage: sbx create AGENT|SANDBOX_KIT [PATH...] [flags]
 
 @x image-ref
       usage: |
-        OCI image reference for inline-mode cloud create (mutually exclusive with --template; requires --cpus and --memory)
+        OCI image reference for a cloud sandbox; use --type or both --cpus and --memory (cannot be combined with --template)
 @y
       usage: |
-        OCI image reference for inline-mode cloud create (mutually exclusive with --template; requires --cpus and --memory)
+        OCI image reference for a cloud sandbox; use --type or both --cpus and --memory (cannot be combined with --template)
 @z
 
 @x kit
@@ -283,6 +285,14 @@ usage: sbx create AGENT|SANDBOX_KIT [PATH...] [flags]
 @y
       usage: |
         Cloud sandbox time-to-live before it times out (e.g. 30m, 2h, 1h30m; units are case-insensitive), up to your account's maximum, or 'none' for a sandbox with no deadline. 'none' needs an account that allows it and --on-timeout stop, which it selects when the flag is omitted (cloud only; default: server-side)
+@z
+
+@x type
+      usage: |
+        Cloud sandbox type: included, micro, small, medium, large, xl (cloud only; cannot be combined with --cpus or --memory)
+@y
+      usage: |
+        Cloud sandbox type: included, micro, small, medium, large, xl (cloud only; cannot be combined with --cpus or --memory)
 @z
 
 @x volume
@@ -423,6 +433,14 @@ example: |4-
 @y
       # Create a named cloud sandbox with a mixin baked in
       sbx --cloud create --name my-project claude --kit ./my-mixin/
+@z
+
+@x
+      # Create an included-tier cloud sandbox for claude
+      sbx --cloud create --type included claude
+@y
+      # Create an included-tier cloud sandbox for claude
+      sbx --cloud create --type included claude
 @z
 
 @x

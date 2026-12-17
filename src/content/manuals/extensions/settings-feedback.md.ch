@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 description: Extensions
 keywords: Docker Extensions, Docker Desktop, Linux, Mac, Windows, feedback
@@ -13,6 +11,16 @@ description: Extensions
 keywords: Docker Extensions, Docker Desktop, Linux, Mac, Windows, feedback
 title: Settings and feedback for Docker Extensions
 linkTitle: Settings and feedback
+@z
+
+@x
+> [!IMPORTANT]
+>
+> Docker Extensions is only available in the classic UI.
+@y
+> [!IMPORTANT]
+>
+> Docker Extensions はクラシック UI においてのみ利用可能です。
 @z
 
 @x
@@ -57,12 +65,12 @@ Docker Extensions is switched off by default. To change your settings:
 @y
 > [!NOTE]
 >
-> If you are an [organization owner](manuals/accounts/organization/manage/manage-a-team.md#what-is-an-organization-owner), you can turn off extensions for your users. Open the `settings-store.json` file, and set `"extensionsEnabled"` to `false`.
+> If you are an [organization owner](/manuals/accounts/organization/manage/manage-a-team.md#what-is-an-organization-owner), you can turn off extensions for your users. Open the `settings-store.json` file, and set `"extensionsEnabled"` to `false`.
 > The `settings-store.json` file is located at:
 >   - `~/Library/Group Containers/group.com.docker/settings-store.json` on Mac
 >   - `C:\Users\[USERNAME]\AppData\Roaming\Docker\settings-store.json` on Windows
 >
-> This can also be done with [Hardened Docker Desktop](manuals/desktop/enterprise/hardened-desktop/_index.md)
+> This can also be done with [Hardened Docker Desktop](/manuals/desktop/enterprise/hardened-desktop/_index.md)
 @z
 
 @x

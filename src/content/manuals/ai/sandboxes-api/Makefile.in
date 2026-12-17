@@ -295,15 +295,13 @@ target_alias = @target_alias@
 top_build_prefix = @top_build_prefix@
 top_builddir = @top_builddir@
 top_srcdir = @top_srcdir@
-SUBDIRS = cookbook
+SUBDIRS = go-sdk http-api
 bases = \
-	_index.md         \
-	authentication.md \
-	concepts.md       \
-	errors.md         \
-	get-started.md    \
-	install.md        \
-	limits.md
+	_index.md          \
+	authentication.md  \
+	cloud-vs-local.md  \
+	connect.md         \
+	troubleshooting.md
 
 thisdir = ${shell echo $(subdir) | sed -e "s|^src/||" -e "s|^src|\.|"}
 abs_thisdir = @abs_srcdir@

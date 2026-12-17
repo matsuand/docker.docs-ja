@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
 title: Synchronized file shares
@@ -21,6 +21,16 @@ keyword: mutagen, file sharing, docker desktop, bind mounts
 {{< summary-bar feature_name="Synchronized file sharing" >}}
 @y
 {{< summary-bar feature_name="Synchronized file sharing" >}}
+@z
+
+@x
+> [!IMPORTANT]
+>
+> MCP Toolkit is only available in the classic UI.
+@y
+> [!IMPORTANT]
+>
+> MCP Toolkit is only available in the classic UI.
 @z
 
 @x
@@ -38,13 +48,13 @@ Synchronized file shares is an alternative file sharing mechanism that provides 
 @x
 Synchronized file shares is ideal for developers who: 
 - Have large repositories or monorepos with 100 000 files or more totaling hundreds of megabytes or even gigabytes.
-- Are using virtual filesystems, such as VirtioFS and gRPC FUSE which are no longer scaling well with their codebases.
+- Are using virtual filesystems, such as VirtioFS and gRPC FUSE which are no longer scaling well with their codebases. 
 - Regularly encounter performance limitations.
 - Don't want to worry about file ownership or spend time resolving conflicting file-ownership information when modifying multiple containers.
 @y
 Synchronized file shares is ideal for developers who: 
 - Have large repositories or monorepos with 100 000 files or more totaling hundreds of megabytes or even gigabytes.
-- Are using virtual filesystems, such as VirtioFS and gRPC FUSE which are no longer scaling well with their codebases.
+- Are using virtual filesystems, such as VirtioFS and gRPC FUSE which are no longer scaling well with their codebases. 
 - Regularly encounter performance limitations.
 - Don't want to worry about file ownership or spend time resolving conflicting file-ownership information when modifying multiple containers.
 @z
@@ -64,7 +74,7 @@ A Synchronized file share behaves just like a virtual file share, but takes adva
 @x
 After creating a file share instance, any container using a bind mount that points to a location on the host filesystem matching the specified synchronized file share location, or a subdirectory within it,  utilizes the Synchronized File Shares feature. Bind mounts that don't satisfy this condition are passed to the normal virtual filesystem [bind-mounting mechanism](/manuals/engine/storage/bind-mounts.md), for example VirtioFS or gRPC-FUSE.
 @y
-After creating a file share instance, any container using a bind mount that points to a location on the host filesystem matching the specified synchronized file share location, or a subdirectory within it,  utilizes the Synchronized File Shares feature. Bind mounts that don't satisfy this condition are passed to the normal virtual filesystem [bind-mounting mechanism](manuals/engine/storage/bind-mounts.md), for example VirtioFS or gRPC-FUSE.
+After creating a file share instance, any container using a bind mount that points to a location on the host filesystem matching the specified synchronized file share location, or a subdirectory within it,  utilizes the Synchronized File Shares feature. Bind mounts that don't satisfy this condition are passed to the normal virtual filesystem [bind-mounting mechanism](/manuals/engine/storage/bind-mounts.md), for example VirtioFS or gRPC-FUSE.
 @z
 
 @x
@@ -80,11 +90,11 @@ After creating a file share instance, any container using a bind mount that poin
 @x
 > [!IMPORTANT]
 >
-> Synchronized file shares isn't available when using Windows containers.
+> Synchronized file shares isn't available when using Windows containers. 
 @y
 > [!IMPORTANT]
 >
-> Synchronized file shares isn't available when using Windows containers.
+> Synchronized file shares isn't available when using Windows containers. 
 @z
 
 @x
@@ -96,14 +106,14 @@ After creating a file share instance, any container using a bind mount that poin
 @x
 To create a file share instance:
 1. Sign in to Docker Desktop.
-2. In **Settings**, navigate to the **File sharing** tab within the **Resources** section. 
-3. In the **Synchronized file shares** section, select **Create share**.
+2. Navigate to **Settings** then select **File sharing**. 
+3. In the **Synchronized file shares** section, select **Create share**. In the new UI, select **Manage** first.
 4. Select a host folder to share. The synchronized file share should initialize and be usable.
 @y
 To create a file share instance:
 1. Sign in to Docker Desktop.
-2. In **Settings**, navigate to the **File sharing** tab within the **Resources** section. 
-3. In the **Synchronized file shares** section, select **Create share**.
+2. Navigate to **Settings** then select **File sharing**. 
+3. In the **Synchronized file shares** section, select **Create share**. In the new UI, select **Manage** first.
 4. Select a host folder to share. The synchronized file share should initialize and be usable.
 @z
 
@@ -122,11 +132,11 @@ When the status indicator displays **Watching for filesystem changes**, your fil
 @x
 > [!NOTE]
 >
-> When you create a new service, setting the [bind mount option consistency](/reference/cli/docker/service/create/#options-for-bind-mounts) to `:consistent` bypasses Synchronized file shares.
+> When you create a new service, setting the [bind mount option consistency](/reference/cli/docker/service/create/#options-for-bind-mounts) to `:consistent` bypasses Synchronized file shares. 
 @y
 > [!NOTE]
 >
-> When you create a new service, setting the [bind mount option consistency](__SUBDIR__/reference/cli/docker/service/create/#options-for-bind-mounts) to `:consistent` bypasses Synchronized file shares.
+> When you create a new service, setting the [bind mount option consistency](__SUBDIR__/reference/cli/docker/service/create/#options-for-bind-mounts) to `:consistent` bypasses Synchronized file shares. 
 @z
 
 @x
@@ -226,7 +236,7 @@ In general, use your `.syncignore` file to exclude items that aren't critical to
 @x
 - POSIX-style Windows paths are not supported. Avoid setting the [`COMPOSE_CONVERT_WINDOWS_PATHS`](/manuals/compose/how-tos/environment-variables/envvars.md#compose_convert_windows_paths) environment variable in Docker Compose.
 @y
-- POSIX-style Windows paths are not supported. Avoid setting the [`COMPOSE_CONVERT_WINDOWS_PATHS`](manuals/compose/how-tos/environment-variables/envvars.md#compose_convert_windows_paths) environment variable in Docker Compose.
+- POSIX-style Windows paths are not supported. Avoid setting the [`COMPOSE_CONVERT_WINDOWS_PATHS`](/manuals/compose/how-tos/environment-variables/envvars.md#compose_convert_windows_paths) environment variable in Docker Compose.
 @z
 
 @x

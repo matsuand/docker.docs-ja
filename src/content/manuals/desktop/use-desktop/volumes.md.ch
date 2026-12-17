@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 description: Understand what you can do with the Volumes view on Docker Dashboard
 keywords: Docker Desktop Dashboard, manage, containers, gui, dashboard, volumes, user manual
@@ -18,7 +16,7 @@ linkTitle: Volumes
 @x
 The **Volumes** view in Docker Desktop lets you create, inspect, delete, clone, empty, export, and import [Docker volumes](/manuals/engine/storage/volumes.md). You can also browse files and folders in volumes and see which containers are using them.
 @y
-The **Volumes** view in Docker Desktop lets you create, inspect, delete, clone, empty, export, and import [Docker volumes](manuals/engine/storage/volumes.md). You can also browse files and folders in volumes and see which containers are using them.
+The **Volumes** view in Docker Desktop lets you create, inspect, delete, clone, empty, export, and import [Docker volumes](/manuals/engine/storage/volumes.md). You can also browse files and folders in volumes and see which containers are using them.
 @z
 
 @x
@@ -63,18 +61,20 @@ doing the following:
 
 @x
 - Filter volumes by name: Use the **Search** field.
-- Filter volumes by status: To the right of the search bar, filter volumes by
+- In the classic UI, filter volumes by status: To the right of the search bar, filter volumes by
   **In use** or **Unused**.
 - Sort volumes: Select a column name to sort the volumes.
-- Customize columns: To the right of the search bar, choose what volume
-  information to display.
 @y
 - Filter volumes by name: Use the **Search** field.
-- Filter volumes by status: To the right of the search bar, filter volumes by
+- In the classic UI, filter volumes by status: To the right of the search bar, filter volumes by
   **In use** or **Unused**.
 - Sort volumes: Select a column name to sort the volumes.
-- Customize columns: To the right of the search bar, choose what volume
-  information to display.
+@z
+
+@x
+The **Disk** tab in the **Resources** view provides a detailed look at how much disk usage your volumes take up and what is safe to reclaim.
+@y
+The **Disk** tab in the **Resources** view provides a detailed look at how much disk usage your volumes take up and what is safe to reclaim.
 @z
 
 @x
@@ -89,7 +89,7 @@ You use the following steps to create an empty volume. Alternatively, if you
 that doesn't yet exist, Docker creates the volume for you.
 @y
 You use the following steps to create an empty volume. Alternatively, if you
-[start a container with a volume](manuals/engine/storage/volumes.md#start-a-container-with-a-volume)
+[start a container with a volume](/manuals/engine/storage/volumes.md#start-a-container-with-a-volume)
 that doesn't yet exist, Docker creates the volume for you.
 @z
 
@@ -112,7 +112,7 @@ To create a volume:
 @x
 To use the volume with a container, see [Use volumes](/manuals/engine/storage/volumes.md#start-a-container-with-a-volume).
 @y
-To use the volume with a container, see [Use volumes](manuals/engine/storage/volumes.md#start-a-container-with-a-volume).
+To use the volume with a container, see [Use volumes](/manuals/engine/storage/volumes.md#start-a-container-with-a-volume).
 @z
 
 @x
@@ -158,6 +158,12 @@ The **Stored data** tab displays the files and folders in the volume and their f
 @z
 
 @x
+In the classic UI:
+@y
+In the classic UI:
+@z
+
+@x
 - Right-click a file or folder to save it, select **Save as...**, and then specify a location to download it to.
 - To delete a file or folder from the volume, right-click it, select **Delete**, and then confirm.
 - To edit a text file directly, double-click it to open it in the built-in editor. Unsaved changes are indicated in the editor, and you can save them back to the volume.
@@ -183,6 +189,16 @@ The **Exports** tab lets you export the volume, view a log of past exports, and 
 ## Clone a volume
 @y
 ## Clone a volume
+@z
+
+@x
+> [!IMPORTANT]
+>
+> Only available in the classic UI.
+@y
+> [!IMPORTANT]
+>
+> Only available in the classic UI.
 @z
 
 @x
@@ -276,6 +292,16 @@ To delete multiple volumes:
 @z
 
 @x
+> [!IMPORTANT]
+>
+> Only available in the classic UI.
+@y
+> [!IMPORTANT]
+>
+> Only available in the classic UI.
+@z
+
+@x
 Emptying a volume deletes all a volume's data, but doesn't delete the volume.
 When emptying a volume used by one or more running containers, the containers
 are temporarily stopped while Docker empties the data, and then restarted when
@@ -309,6 +335,16 @@ To empty a volume:
 ## Export a volume
 @y
 ## Export a volume
+@z
+
+@x
+> [!IMPORTANT]
+>
+> Only available in the classic UI.
+@y
+> [!IMPORTANT]
+>
+> Only available in the classic UI.
 @z
 
 @x
@@ -545,6 +581,16 @@ You can either [export a volume now](#export-a-volume-now) or [schedule a recurr
 ## Import a volume
 @y
 ## Import a volume
+@z
+
+@x
+> [!IMPORTANT]
+>
+> Only available in the classic UI.
+@y
+> [!IMPORTANT]
+>
+> Only available in the classic UI.
 @z
 
 @x
@@ -612,5 +658,5 @@ To import a volume:
 - [Use volumes](/manuals/engine/storage/volumes.md)
 @y
 - [Persisting container data](https://docs.docker.com/learn/content/keep-data-with-volumes-and-bind-mounts/)
-- [Use volumes](manuals/engine/storage/volumes.md)
+- [Use volumes](/manuals/engine/storage/volumes.md)
 @z

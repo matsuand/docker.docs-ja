@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Create an exception using the GUI
 description: Create an exception for a vulnerability in an image using the Docker Scout Dashboard or Docker Desktop.
@@ -20,7 +18,7 @@ vulnerabilities found in container images. Exceptions let you acknowledge
 accepted risks or address false positives in image analysis.
 @y
 The Docker Scout Dashboard and Docker Desktop provide a user-friendly interface
-for creating [exceptions](manuals/scout/explore/exceptions.md) for
+for creating [exceptions](/manuals/scout/explore/exceptions.md) for
 vulnerabilities found in container images. Exceptions let you acknowledge
 accepted risks or address false positives in image analysis.
 @z
@@ -56,6 +54,14 @@ Dashboard or Docker Desktop:
 @z
 
 @x
+{{< tabs >}}
+{{< tab name="Docker Scout Dashboard" >}}
+@y
+{{< tabs >}}
+{{< tab name="Docker Scout Dashboard" >}}
+@z
+
+@x
 1. Go to the [Images page](https://scout.docker.com/reports/images).
 2. Select the image tag that contains the vulnerability you want to create an
    exception for.
@@ -193,4 +199,58 @@ in the Docker Scout Dashboard.
 {{% /create_panel.inline %}}
 @y
 {{% /create_panel.inline %}}
+@z
+
+@x
+{{< /tab >}}
+{{< tab name="Docker Desktop" >}}
+@y
+{{< /tab >}}
+{{< tab name="Docker Desktop" >}}
+@z
+
+@x
+> [!IMPORTANT]
+>
+> Only available in the classic UI.
+@y
+> [!IMPORTANT]
+>
+> Only available in the classic UI.
+@z
+
+@x
+1. Open the **Images** view in Docker Desktop.
+2. Open the **Hub** tab.
+3. Select the image tag that contains the vulnerability you want to create an
+   exception for.
+4. Select the layer that contains the vulnerability you want to create an
+   exception for.
+5. In the **Vulnerabilities** tab, find the vulnerability you want to create an
+   exception for.
+6. Select the **Create exception** button next to the vulnerability.
+@y
+1. Open the **Images** view in Docker Desktop.
+2. Open the **Hub** tab.
+3. Select the image tag that contains the vulnerability you want to create an
+   exception for.
+4. Select the layer that contains the vulnerability you want to create an
+   exception for.
+5. In the **Vulnerabilities** tab, find the vulnerability you want to create an
+   exception for.
+6. Select the **Create exception** button next to the vulnerability.
+@z
+
+@x
+{{% create_panel.inline / %}}
+@y
+{{% create_panel.inline / %}}
+@z
+
+@x
+{{< /tab >}}
+{{< /tabs >}}
+@y
+{{< /tab >}}
+{{< /tabs >}}
 @z

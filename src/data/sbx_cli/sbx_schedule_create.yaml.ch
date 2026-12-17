@@ -24,6 +24,14 @@ description: |-
 @z
 
 @x
+    Each run is sized from the kit unless --type or --cpus and --memory say otherwise:
+    --type micro, small, medium, large or xl picks a paid size.
+@y
+    Each run is sized from the kit unless --type or --cpus and --memory say otherwise:
+    --type micro, small, medium, large or xl picks a paid size.
+@z
+
+@x
 usage: sbx schedule create KIT [flags]
 @y
 usage: sbx schedule create KIT [flags]
@@ -149,6 +157,14 @@ usage: sbx schedule create KIT [flags]
 @y
       usage: |
         IANA time zone the cron expression is evaluated in, e.g. Europe/Berlin
+@z
+
+@x type
+      usage: |
+        Paid cloud sandbox shape: micro, small, medium, large, xl (cloud only; cannot be combined with --cpus or --memory)
+@y
+      usage: |
+        Paid cloud sandbox shape: micro, small, medium, large, xl (cloud only; cannot be combined with --cpus or --memory)
 @z
 
 @x workdir

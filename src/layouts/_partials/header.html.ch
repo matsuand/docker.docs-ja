@@ -14,9 +14,9 @@
 @z
 
 @x
-        >Search or ask</span
+          >Search or ask</span
 @y
-        >検索や質問</span
+          >検索や質問</span
 @z
 
 @x

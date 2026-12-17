@@ -12,6 +12,16 @@ title: マーケットプレースの Extensions
 @z
 
 @x
+> [!IMPORTANT]
+>
+> Docker Extensions is only available in the classic UI.
+@y
+> [!IMPORTANT]
+>
+> Docker Extensions はクラシック UI においてのみ利用可能です。
+@z
+
+@x
 There are two types of extensions available in the Extensions Marketplace:
 - Docker-reviewed extensions
 - Self-published extensions

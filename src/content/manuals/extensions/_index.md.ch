@@ -54,6 +54,16 @@ keywords: Docker Extensions, Docker Desktop, Linux, Mac, Windows
 @z
 
 @x
+> [!IMPORTANT]
+>
+> Docker Extensions is only available in the classic UI.
+@y
+> [!IMPORTANT]
+>
+> Docker Extensions はクラシック UI においてのみ利用可能です。
+@z
+
+@x
 Docker Extensions let you use third-party tools within Docker Desktop to extend its functionality.
 @y
 Docker Extensions は Docker Desktop 内において、サードパーティ製ツールを利用することで、機能拡張を行うものです。

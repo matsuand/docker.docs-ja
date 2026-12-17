@@ -16,15 +16,15 @@ description: |-
 @x
     --name, --description, --cron, --timezone and --enabled change only those settings.
     Any other flag, or KIT, rebuilds what each run executes from the flags given, so
-    restate --prompt or --command and every run flag to keep: --static-mcp, the
-    network flags, --max-run-duration, --cpus, --memory, --platform, --env and
-    --workdir not given again are reset, with a warning. Without KIT, the schedule's current kit is resolved again.
+    restate --prompt or --command and the run settings you want to keep. A schedule
+    stores dimensions, not a type name; restate its sizing to keep it when rebuilding.
+    Without KIT, the schedule's current kit is resolved again.
 @y
     --name, --description, --cron, --timezone and --enabled change only those settings.
     Any other flag, or KIT, rebuilds what each run executes from the flags given, so
-    restate --prompt or --command and every run flag to keep: --static-mcp, the
-    network flags, --max-run-duration, --cpus, --memory, --platform, --env and
-    --workdir not given again are reset, with a warning. Without KIT, the schedule's current kit is resolved again.
+    restate --prompt or --command and the run settings you want to keep. A schedule
+    stores dimensions, not a type name; restate its sizing to keep it when rebuilding.
+    Without KIT, the schedule's current kit is resolved again.
 @z
 
 @x
@@ -153,6 +153,14 @@ usage: sbx schedule update SCHEDULE_ID [KIT] [flags]
 @y
       usage: |
         IANA time zone the cron expression is evaluated in, e.g. Europe/Berlin
+@z
+
+@x type
+      usage: |
+        Paid cloud sandbox shape: micro, small, medium, large, xl (cloud only; cannot be combined with --cpus or --memory)
+@y
+      usage: |
+        Paid cloud sandbox shape: micro, small, medium, large, xl (cloud only; cannot be combined with --cpus or --memory)
 @z
 
 @x workdir

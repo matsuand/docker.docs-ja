@@ -235,7 +235,8 @@ AC_CONFIG_FILES([
 	src/content/manuals/ai/sandboxes/security/Makefile
 	src/content/manuals/ai/sandboxes/workflows/Makefile
 	src/content/manuals/ai/sandboxes-api/Makefile
-	src/content/manuals/ai/sandboxes-api/cookbook/Makefile
+	src/content/manuals/ai/sandboxes-api/go-sdk/Makefile
+	src/content/manuals/ai/sandboxes-api/http-api/Makefile
 	src/content/manuals/ai/skills/Makefile
 	src/content/manuals/build/Makefile
 	src/content/manuals/build/bake/Makefile

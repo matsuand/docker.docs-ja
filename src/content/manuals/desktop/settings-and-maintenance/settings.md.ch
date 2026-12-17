@@ -30,11 +30,13 @@ To open **Settings** either:
 @z
 
 @x
-- Select the Docker menu and then **Settings**.
-- Select the **Settings** icon from the Docker Desktop Dashboard.
+- Select the Docker menu and then **Settings**
+- In the new UI, available with version 4.103 and later, select **Settings** in the left-hand sidebar of the Docker Desktop Dashboard.
+- In the classic UI, select the **Settings** icon in the top-right corner of the Docker Desktop Dashboard.
 @y
-- Select the Docker menu and then **Settings**.
-- Select the **Settings** icon from the Docker Desktop Dashboard.
+- Select the Docker menu and then **Settings**
+- In the new UI, available with version 4.103 and later, select **Settings** in the left-hand sidebar of the Docker Desktop Dashboard.
+- In the classic UI, select the **Settings** icon in the top-right corner of the Docker Desktop Dashboard.
 @z
 
 @x
@@ -70,6 +72,7 @@ Configure startup behavior, UI appearance, terminal preferences, and feature def
 @x
 | Setting                                                           | Description                                                                | Default            | Platform     | Notes                                 |
 | ----------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------ | ------------ | ------------------------------------- |
+| **Classic UI**                                          | Lets you choose which version of the UI you want to work in. | New UI shows | All | Available with version 4.103 and later. |
 | **Start Docker Desktop when you sign in to your computer**        | Automatically start Docker Desktop when you sign in to your machine.        | Disabled           | All          | Recommended for frequent users.        |
 | **Open Docker Dashboard when Docker Desktop starts**              | Automatically open the dashboard when starting Docker Desktop.              | Disabled           | All          |                                       |
 | **Dashboard theme**                               | Apply a **Light** or **Dark** theme to Docker Desktop. | **Use system settings**. | All |                                   |
@@ -94,6 +97,7 @@ Configure startup behavior, UI appearance, terminal preferences, and feature def
 @y
 | Setting                                                           | Description                                                                | Default            | Platform     | Notes                                 |
 | ----------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------ | ------------ | ------------------------------------- |
+| **Classic UI**                                          | Lets you choose which version of the UI you want to work in. | New UI shows | All | Available with version 4.103 and later. |
 | **Start Docker Desktop when you sign in to your computer**        | Automatically start Docker Desktop when you sign in to your machine.        | Disabled           | All          | Recommended for frequent users.        |
 | **Open Docker Dashboard when Docker Desktop starts**              | Automatically open the dashboard when starting Docker Desktop.              | Disabled           | All          |                                       |
 | **Dashboard theme**                               | Apply a **Light** or **Dark** theme to Docker Desktop. | **Use system settings**. | All |                                   |
@@ -483,10 +487,10 @@ From the AI features section, you can configure settings for:
 
 @x
 - [Gordon](/manuals/ai/gordon/_index.md), the AI-powered assistant that takes action on your Docker workflows.
-- [Docker Model Runner](/manuals/ai/model-runner/_index.md), which makes it easy to manage, run, and deploy AI models using Docker.
+- [Docker Model Runner](/manuals/ai/model-runner/_index.md), which makes it easy to manage, run, and deploy AI models using Docker. The Docker Model Runner view is only visible in the classic UI. 
 @y
 - [Gordon](/manuals/ai/gordon/_index.md), the AI-powered assistant that takes action on your Docker workflows.
-- [Docker Model Runner](/manuals/ai/model-runner/_index.md), which makes it easy to manage, run, and deploy AI models using Docker.
+- [Docker Model Runner](/manuals/ai/model-runner/_index.md), which makes it easy to manage, run, and deploy AI models using Docker. The Docker Model Runner view is only visible in the classic UI. 
 @z
 
 @x
@@ -728,6 +732,16 @@ To see the full list of possible configuration options, see the
 @z
 
 @x
+> [!NOTE]
+>
+> Docker Extensions is only visible in the sidebar in the classic UI. 
+@y
+> [!NOTE]
+>
+> Docker Extensions is only visible in the sidebar in the classic UI. 
+@z
+
+@x
 Enable Docker Extensions and control which extensions are available to install and run.
 @y
 Enable Docker Extensions and control which extensions are available to install and run.
@@ -775,7 +789,7 @@ Enable [Docker Offload v1](/manuals/offload/v1/_index.md) and configure idle tim
 | Setting             | Description                               | Notes                                 |
 | ------------------- | ----------------------------------------- | ------------------------------------- |
 | **Enable Docker Offload** | Run your containers in the cloud using [Docker Offload v1](/manuals/offload/v1/_index.md).  | Requires sign-in and an Offload subscription |
-| **Idle timeout** | Set the duration of time between no activity and Docker Offload entering idle mode. For details about idle timeout, see [Session management and idle state](manuals/offload/v1/core-concepts.md#session-management-and-idle-state). | |
+| **Idle timeout** | Set the duration of time between no activity and Docker Offload entering idle mode. For details about idle timeout, see [Session management and idle state](/manuals/offload/v1/core-concepts.md#session-management-and-idle-state). | |
 | **Enable GPU support** | Let your workloads use cloud GPU if available. | |
 @z
 
@@ -850,7 +864,7 @@ Reconfigure CLI tool installation paths and privileged system permissions. With 
 | ------------------- | ----------------------------------------- | ------------------------------------- |
 | CLI tools installation — **System** | Install Docker CLI tools to `/usr/local/bin`. | Requires password with version 4.89.0 and later. |
 | CLI tools installation — **User** | Install Docker CLI tools to `$HOME/.docker/bin`. This is the default with version 4.89.0 and later. | Automatically added to your PATH in version 4.89.0 and later. |
-| **Allow the default Docker socket to be used** | Creates `/var/run/docker.sock` which some third party clients may use to communicate with Docker Desktop. For more information, see [permission requirements for macOS](manuals/desktop/setup/install/mac-permission-requirements.md#installing-symlinks). | Requires password |
+| **Allow the default Docker socket to be used** | Creates `/var/run/docker.sock` which some third party clients may use to communicate with Docker Desktop. For more information, see [permission requirements for macOS](/manuals/desktop/setup/install/mac-permission-requirements.md#installing-symlinks). | Requires password |
 | **Allow privileged port mapping** | Starts the privileged helper process which binds the ports that are between 1 and 1024. For more information, see [permission requirements for macOS](/manuals/desktop/setup/install/mac-permission-requirements.md#binding-privileged-ports). | Available with version 4.88.0 and earlier. Requires password |
 | **Allow privileged port forwarding to external machines** | Allows privileged ports (1 to 1024) to be exposed to other machines on your local network. When turned off, privileged ports are only reachable through loopback addresses. For more information, see [permission requirements for Mac](/manuals/desktop/setup/install/mac-permission-requirements.md#binding-privileged-ports). | Available with version 4.97 and later. Doesn't require a password |
 @z

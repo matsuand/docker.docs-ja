@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 % snip 対応
 
 @x
@@ -26,18 +26,6 @@ keywords: Docker MCP Toolkit, MCP server, MCP client, AI agents
 {{< summary-bar feature_name="Docker MCP Toolkit" >}}
 @y
 {{< summary-bar feature_name="Docker MCP Toolkit" >}}
-@z
-
-@x
-> [!NOTE]
-> This page describes the MCP Toolkit interface in Docker Desktop 4.62 and
-> later. Earlier versions have a different UI. Upgrade to follow these
-> instructions exactly.
-@y
-> [!NOTE]
-> This page describes the MCP Toolkit interface in Docker Desktop 4.62 and
-> later. Earlier versions have a different UI. Upgrade to follow these
-> instructions exactly.
 @z
 
 @x
@@ -720,8 +708,8 @@ MCP servers:
 - [MCP Catalog](/manuals/desktop/features/mcp-catalog-and-toolkit/catalog.md)
 - [MCP Gateway](/manuals/desktop/features/mcp-catalog-and-toolkit/mcp-gateway.md)
 @y
-- [MCP Profiles](manuals/desktop/features/mcp-catalog-and-toolkit/profiles.md)
-- [MCP Toolkit](manuals/desktop/features/mcp-catalog-and-toolkit/toolkit.md)
-- [MCP Catalog](manuals/desktop/features/mcp-catalog-and-toolkit/catalog.md)
-- [MCP Gateway](manuals/desktop/features/mcp-catalog-and-toolkit/mcp-gateway.md)
+- [MCP Profiles](/manuals/desktop/features/mcp-catalog-and-toolkit/profiles.md)
+- [MCP Toolkit](/manuals/desktop/features/mcp-catalog-and-toolkit/toolkit.md)
+- [MCP Catalog](/manuals/desktop/features/mcp-catalog-and-toolkit/catalog.md)
+- [MCP Gateway](/manuals/desktop/features/mcp-catalog-and-toolkit/mcp-gateway.md)
 @z

@@ -17,7 +17,6 @@ copyfiles = \
 	sync-cli-docs.sh              \
 	sync-governance-api.sh        \
 	sync-kit-capabilities.py      \
-	sync-sandboxes-docs.py        \
 	test_sync_kit_capabilities.py \
 	validate-whats-new.mjs        \
 	vendor                        \
@@ -30,7 +29,6 @@ copydirs = \
 	api-docs  \
 	redesign  \
 	releaser  \
-	sandboxes \
 	test
 
 .PHONY: all _copydirs

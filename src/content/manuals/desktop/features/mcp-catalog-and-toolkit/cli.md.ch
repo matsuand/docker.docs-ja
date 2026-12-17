@@ -1,7 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
 % snip 対応
 
 @x
@@ -20,16 +19,6 @@ keywords: docker mcp, cli, profiles, servers, catalog, gateway
 {{< summary-bar feature_name="Docker MCP Toolkit" >}}
 @y
 {{< summary-bar feature_name="Docker MCP Toolkit" >}}
-@z
-
-@x
-> [!NOTE]
-> The `docker mcp` commands documented here are available in Docker Desktop
-> 4.62 and later. Earlier versions may not support all commands shown.
-@y
-> [!NOTE]
-> The `docker mcp` commands documented here are available in Docker Desktop
-> 4.62 and later. Earlier versions may not support all commands shown.
 @z
 
 @x
@@ -205,7 +194,7 @@ If the server requires OAuth authentication, authorize it in Docker Desktop
 after adding. See [OAuth authentication](/manuals/desktop/features/mcp-catalog-and-toolkit/toolkit.md#oauth-authentication).
 @y
 If the server requires OAuth authentication, authorize it in Docker Desktop
-after adding. See [OAuth authentication](manuals/desktop/features/mcp-catalog-and-toolkit/toolkit.md#oauth-authentication).
+after adding. See [OAuth authentication](/manuals/desktop/features/mcp-catalog-and-toolkit/toolkit.md#oauth-authentication).
 @z
 
 @x
@@ -443,7 +432,7 @@ them, see [Custom catalogs](/manuals/desktop/features/mcp-catalog-and-toolkit/ca
 @y
 Custom catalogs let you curate a focused collection of servers for your team
 or organization. For an overview of what custom catalogs are and when to use
-them, see [Custom catalogs](manuals/desktop/features/mcp-catalog-and-toolkit/catalog.md#custom-catalogs).
+them, see [Custom catalogs](/manuals/desktop/features/mcp-catalog-and-toolkit/catalog.md#custom-catalogs).
 @z
 
 @x
@@ -595,7 +584,7 @@ For [Dynamic MCP](/manuals/desktop/features/mcp-catalog-and-toolkit/dynamic-mcp.
 agents discover and add servers during conversations, this limits what agents
 can find to your curated set.
 @y
-For [Dynamic MCP](manuals/desktop/features/mcp-catalog-and-toolkit/dynamic-mcp.md), where
+For [Dynamic MCP](/manuals/desktop/features/mcp-catalog-and-toolkit/dynamic-mcp.md), where
 agents discover and add servers during conversations, this limits what agents
 can find to your curated set.
 @z
@@ -620,8 +609,8 @@ To enable specific servers from your catalog without using a profile:
 - [MCP Catalog](/manuals/desktop/features/mcp-catalog-and-toolkit/catalog.md)
 - [MCP Gateway](/manuals/desktop/features/mcp-catalog-and-toolkit/mcp-gateway.md)
 @y
-- [Get started with MCP Toolkit](manuals/desktop/features/mcp-catalog-and-toolkit/get-started.md)
-- [MCP Profiles](manuals/desktop/features/mcp-catalog-and-toolkit/profiles.md)
-- [MCP Catalog](manuals/desktop/features/mcp-catalog-and-toolkit/catalog.md)
-- [MCP Gateway](manuals/desktop/features/mcp-catalog-and-toolkit/mcp-gateway.md)
+- [Get started with MCP Toolkit](/manuals/desktop/features/mcp-catalog-and-toolkit/get-started.md)
+- [MCP Profiles](/manuals/desktop/features/mcp-catalog-and-toolkit/profiles.md)
+- [MCP Catalog](/manuals/desktop/features/mcp-catalog-and-toolkit/catalog.md)
+- [MCP Gateway](/manuals/desktop/features/mcp-catalog-and-toolkit/mcp-gateway.md)
 @z

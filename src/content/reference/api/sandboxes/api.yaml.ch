@@ -1,19 +1,27 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
+% __SUBDIR__ 対応
+
 @x
 openapi: 3.2.0
 info:
-  title: Docker Sandboxes API
+  title: Legacy Docker Sandboxes API
   version: v1
   description: |-
-    Use this API to create sandboxes, run processes, work with files, and manage sandbox resources. Start with a kit through the SDK, or use the HTTP operations here directly.
+    This reference is for existing integrations using connect.docker.com/sandboxes. For new integrations, see the [Sandboxes API and SDK](/ai/sandboxes-api/).
 @y
 openapi: 3.2.0
 info:
-  title: Docker Sandboxes API
+  title: Legacy Docker Sandboxes API
   version: v1
   description: |-
+    This reference is for existing integrations using connect.docker.com/sandboxes. For new integrations, see the [Sandboxes API and SDK](__SUBDIR__/ai/sandboxes-api/).
+@z
+
+@x
+    Use this API to create sandboxes, run processes, work with files, and manage sandbox resources. Start with a kit through the SDK, or use the HTTP operations here directly.
+@y
     Use this API to create sandboxes, run processes, work with files, and manage sandbox resources. Start with a kit through the SDK, or use the HTTP operations here directly.
 @z
 
@@ -45,7 +53,6 @@ info:
     Lists use pageSize and pageToken. Continue with nextPageToken until it is empty. Supported filters and ordering are listed on each operation. Resource names contain immutable identifiers; displayName is a label. A 64-bit integer is returned as a JSON string; inputs accept a number or a string.
   contact:
     name: Docker Cloud Sandboxes
-    url: https://github.com/docker/sandboxes-api
 servers:
   - url: https://connect.docker.com/sandboxes
     description: The API base URL. Append the /v1 paths while preserving this URL's path prefix.
@@ -74,7 +81,6 @@ paths:
     Lists use pageSize and pageToken. Continue with nextPageToken until it is empty. Supported filters and ordering are listed on each operation. Resource names contain immutable identifiers; displayName is a label. A 64-bit integer is returned as a JSON string; inputs accept a number or a string.
   contact:
     name: Docker Cloud Sandboxes
-    url: https://github.com/docker/sandboxes-api
 servers:
   - url: https://connect.docker.com/sandboxes
     description: The API base URL. Append the /v1 paths while preserving this URL's path prefix.

@@ -17,13 +17,13 @@ description: |-
     The SOURCE column shows where the value came from.
     RESTART identifies settings that require 'sbx daemon restart' for
     existing daemon-side consumers. Long values and descriptions are truncated to
-    keep the table readable; use --no-trunc or --format json for complete output. Use
+    fit the terminal width; use --no-trunc or --format json for complete output. Use
     'sbx settings get KEY' to print one value in full.
 @y
     The SOURCE column shows where the value came from.
     RESTART identifies settings that require 'sbx daemon restart' for
     existing daemon-side consumers. Long values and descriptions are truncated to
-    keep the table readable; use --no-trunc or --format json for complete output. Use
+    fit the terminal width; use --no-trunc or --format json for complete output. Use
     'sbx settings get KEY' to print one value in full.
 @z
 

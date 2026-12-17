@@ -20,7 +20,7 @@
 @z
 
 @x
-    {{ partial "ui-icon.html" (dict "name" "bot") }} Ask Docker
+    {{ partial "ask-icon.html" }} Ask Docker
 @y
-    {{ partial "ui-icon.html" (dict "name" "bot") }} Docker に尋ねる
+    {{ partial "ask-icon.html" }} Docker に尋ねる
 @z

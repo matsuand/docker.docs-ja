@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Connect T3 Code to a sandbox
 linkTitle: T3 Code
@@ -85,11 +83,11 @@ Node.js 18 or later, which all standard agent templates do:
 
 @x
 ```console
-$ sbx run claude --kit docker.io/sbx/t3code-kit:latest
+$ sbx run claude --kit docker.io/sbx/t3code:latest
 ```
 @y
 ```console
-$ sbx run claude --kit docker.io/sbx/t3code-kit:latest
+$ sbx run claude --kit docker.io/sbx/t3code:latest
 ```
 @z
 
@@ -100,7 +98,7 @@ A sandbox built from a custom
 the kit above, which installs it for you:
 @y
 A sandbox built from a custom
-[base image](manuals/ai/sandboxes/customize/author/base-images.md) without
+[base image](/manuals/ai/sandboxes/customize/author/base-images.md) without
 `libatomic1` needs it installed before the first connection, unless you apply
 the kit above, which installs it for you:
 @z

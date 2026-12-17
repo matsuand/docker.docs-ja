@@ -1,160 +1,142 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
-title: Docker Sandboxes API and SDK
+title: Docker Sandboxes SDK
 linkTitle: Sandboxes API and SDK
-description: Use the Docker Sandboxes API and TypeScript SDK to manage cloud sandboxes programmatically.
-keywords: docker sandboxes API, cloud sandboxes API, sandbox SDK, TypeScript SDK, JavaScript
+description: Create sandboxes and run commands from your application with the SDK or REST API.
+keywords: Docker Sandboxes, Cloud, REST API, Go SDK
 @y
-title: Docker Sandbox API と SDK
-linkTitle: Sandbox API と SDK
-description: Docker Sandbox API と TypeScript SDK を使ってクラウドサンドボックスをプログラムを使って管理します。
-keywords: docker sandboxes API, cloud sandboxes API, sandbox SDK, TypeScript SDK, JavaScript
+title: Docker Sandboxes SDK
+linkTitle: Sandboxes API and SDK
+description: Create sandboxes and run commands from your application with the SDK or REST API.
+keywords: Docker Sandboxes, Cloud, REST API, Go SDK
 @z
 
 % grid:
 
 @x
-  - title: "SDK cookbook"
-    description: "Follow examples for processes, files, storage, networking, and other sandbox operations."
-    link: /ai/sandboxes-api/cookbook/
+  - title: Get started with Go
+    description: Install the Go SDK and run your first command in a local sandbox.
+    link: /ai/sandboxes-api/go-sdk/get-started/
     icon: code
 @y
-  - title: "SDK cookbook"
-    description: "Follow examples for processes, files, storage, networking, and other sandbox operations."
-    link: __SUBDIR__/ai/sandboxes-api/cookbook/
+  - title: Get started with Go
+    description: Install the Go SDK and run your first command in a local sandbox.
+    link: __SUBDIR__/ai/sandboxes-api/go-sdk/get-started/
     icon: code
 @z
 
 @x
-  - title: "API concepts"
-    description: "Choose a kit or image, identify resources, and wait for actions to finish."
-    link: /ai/sandboxes-api/concepts/
-    icon: book-open
+  - title: Get started with the REST API
+    description: Create a sandbox, run a command, and clean up with the REST API.
+    link: /ai/sandboxes-api/http-api/get-started/
+    icon: terminal
 @y
-  - title: "API concepts"
-    description: "Choose a kit or image, identify resources, and wait for actions to finish."
-    link: __SUBDIR__/ai/sandboxes-api/concepts/
-    icon: book-open
+  - title: Get started with the REST API
+    description: Create a sandbox, run a command, and clean up with the REST API.
+    link: __SUBDIR__/ai/sandboxes-api/http-api/get-started/
+    icon: terminal
 @z
 
 @x
-  - title: "Authentication and authorization"
-    description: "Authenticate requests and understand which permissions your application needs."
-    link: /ai/sandboxes-api/authentication/
-    icon: settings
+Use the Go SDK or REST API to create and manage isolated sandboxes from your
+application. Run agents, tools, and jobs on your machine or in Docker Cloud
+Sandboxes.
 @y
-  - title: "Authentication and authorization"
-    description: "Authenticate requests and understand which permissions your application needs."
-    link: __SUBDIR__/ai/sandboxes-api/authentication/
-    icon: settings
+Use the Go SDK or REST API to create and manage isolated sandboxes from your
+application. Run agents, tools, and jobs on your machine or in Docker Cloud
+Sandboxes.
 @z
 
 @x
-  - title: "Errors and retries"
-    description: "Handle failures and retry requests without duplicating work."
-    link: /ai/sandboxes-api/errors/
-    icon: search
+```go
+package main
 @y
-  - title: "Errors and retries"
-    description: "Handle failures and retry requests without duplicating work."
-    link: __SUBDIR__/ai/sandboxes-api/errors/
-    icon: search
+```go
+package main
 @z
 
 @x
-  - title: "Compute sizes and limits"
-    description: "Choose resources and handle account quotas and request rate limits."
-    link: /ai/sandboxes-api/limits/
-    icon: cloud
+import (
+    "context"
+    "fmt"
 @y
-  - title: "Compute sizes and limits"
-    description: "Choose resources and handle account quotas and request rate limits."
-    link: __SUBDIR__/ai/sandboxes-api/limits/
-    icon: cloud
+import (
+    "context"
+    "fmt"
 @z
 
 @x
-Use the Docker Sandboxes API to create cloud sandboxes, run commands, and
-transfer files from your applications and automated workflows. You can also
-manage related resources, including images, snapshots, volumes, and secrets.
+    sandbox "github.com/docker/sandbox-sdk/go"
+)
 @y
-Use the Docker Sandboxes API to create cloud sandboxes, run commands, and
-transfer files from your applications and automated workflows. You can also
-manage related resources, including images, snapshots, volumes, and secrets.
+    sandbox "github.com/docker/sandbox-sdk/go"
+)
 @z
 
 @x
-To try it, [run your first cloud sandbox](get-started.md) with the TypeScript
-SDK. The tutorial uses a bundled kit that supplies a shell environment for
-running commands.
+func main() {
+    ctx := context.Background()
 @y
-To try it, [run your first cloud sandbox](get-started.md) with the TypeScript
-SDK. The tutorial uses a bundled kit that supplies a shell environment for
-running commands.
+func main() {
+    ctx := context.Background()
 @z
 
 @x
-## Activate cloud access
+    box, _ := sandbox.CreateSandbox(ctx)
+    defer box.Delete(ctx)
 @y
-## Activate cloud access
+    box, _ := sandbox.CreateSandbox(ctx)
+    defer box.Delete(ctx)
 @z
 
 @x
-To use the API or SDK, [activate a Docker Agentic Platform subscription](/manuals/agentic-platform/signup.md#activate-cloud-access).
-Use the same Docker account to [authenticate your application](authentication.md).
+    out, _ := box.Command("echo", "hello world").CombinedOutput(ctx)
+    fmt.Println(string(out))
+}
+```
 @y
-To use the API or SDK, [activate a Docker Agentic Platform subscription](manuals/agentic-platform/signup.md#activate-cloud-access).
-Use the same Docker account to [authenticate your application](authentication.md).
+    out, _ := box.Command("echo", "hello world").CombinedOutput(ctx)
+    fmt.Println(string(out))
+}
+```
 @z
 
 @x
-Cloud compute is billed separately from your Docker subscription. See
-[Billing](/manuals/agentic-platform/signup.md#billing) for details.
+This Go program starts a local sandbox, runs `echo`, and prints what the command
+returns. It deletes the sandbox on exit.
 @y
-Cloud compute is billed separately from your Docker subscription. See
-[Billing](manuals/agentic-platform/signup.md#billing) for details.
+This Go program starts a local sandbox, runs `echo`, and prints what the command
+returns. It deletes the sandbox on exit.
 @z
 
 @x
-## Choose an interface
+{{< grid cols=2 level=2 >}}
 @y
-## Choose an interface
+{{< grid cols=2 level=2 >}}
 @z
 
 @x
-Use the TypeScript SDK in your JavaScript or TypeScript application. The SDK
-provides typed requests and responses, waits for sandboxes to start or stop,
-and handles file transfers and interactive processes.
-See [Install the SDK](install.md) for installation instructions.
+Python and TypeScript SDKs are coming soon.
 @y
-Use the TypeScript SDK in your JavaScript or TypeScript application. The SDK
-provides typed requests and responses, waits for sandboxes to start or stop,
-and handles file transfers and interactive processes.
-See [Install the SDK](install.md) for installation instructions.
+Python and TypeScript SDKs are coming soon.
 @z
 
 @x
-You can also call the REST API directly from any language or HTTP tool.
-See the [API reference](/reference/api/sandboxes/latest/) for operations,
-request fields, responses, and the downloadable OpenAPI specification.
+Report issues in the [Docker Sandboxes SDK issue tracker](https://github.com/docker/sandbox-sdk/issues).
 @y
-You can also call the REST API directly from any language or HTTP tool.
-See the [API reference](__SUBDIR__/reference/api/sandboxes/latest/) for operations,
-request fields, responses, and the downloadable OpenAPI specification.
+Report issues in the [Docker Sandboxes SDK issue tracker](https://github.com/docker/sandbox-sdk/issues).
 @z
 
 @x
-To run agents from your terminal, see [Docker Sandboxes](../sandboxes/_index.md).
+> [!NOTE]
+>
+> This API is experimental. Features, interfaces, and behavior may change.
 @y
-To run agents from your terminal, see [Docker Sandboxes](../sandboxes/_index.md).
-@z
-
-@x
-## Explore the docs
-@y
-## Explore the docs
+> [!NOTE]
+>
+> This API is experimental. Features, interfaces, and behavior may change.
 @z

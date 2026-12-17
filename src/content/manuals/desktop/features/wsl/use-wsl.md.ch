@@ -32,9 +32,9 @@ For the best development experience, store your code inside your default Linux d
 @z
 
 @x
-Before you begin, make sure you have enabled WSL 2 integration in Docker Desktop under **Settings** > **Resources** > **WSL Integration**.
+Before you begin, make sure you have enabled WSL 2 integration in Docker Desktop under **Settings** > **VM resources**.
 @y
-Before you begin, make sure you have enabled WSL 2 integration in Docker Desktop under **Settings** > **Resources** > **WSL Integration**.
+Before you begin, make sure you have enabled WSL 2 integration in Docker Desktop under **Settings** > **VM resources**.
 @z
 
 @x

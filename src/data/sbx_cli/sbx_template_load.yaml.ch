@@ -32,9 +32,13 @@ description: |-
 @z
 
 @x
-    Cloud uploads require --cpus and --memory-mib to match a billable sandbox shape:
+    Cloud uploads need a billable sandbox shape. Name it with --type, or give
+    --cpus and --memory-mib that match it exactly; --type cannot be combined with
+    either sizing flag:
 @y
-    Cloud uploads require --cpus and --memory-mib to match a billable sandbox shape:
+    Cloud uploads need a billable sandbox shape. Name it with --type, or give
+    --cpus and --memory-mib that match it exactly; --type cannot be combined with
+    either sizing flag:
 @z
 
 @x
@@ -77,10 +81,10 @@ usage: sbx template load FILE [flags]
 
 @x cpus
       usage: |
-        vCPUs; with --memory-mib must name a billable shape (required with --cloud)
+        vCPUs; with --memory-mib must name a billable shape (with --cloud, required unless --type is set)
 @y
       usage: |
-        vCPUs; with --memory-mib must name a billable shape (required with --cloud)
+        vCPUs; with --memory-mib must name a billable shape (with --cloud, required unless --type is set)
 @z
 
 @x description
@@ -97,10 +101,18 @@ usage: sbx template load FILE [flags]
 
 @x memory-mib
       usage: |
-        Memory in MiB; --cpus/--memory-mib must name a billable shape: micro (1 vCPU / 2048 MiB), small (2 vCPU / 4096 MiB), medium (4 vCPU / 8192 MiB), large (8 vCPU / 16384 MiB), xl (16 vCPU / 32768 MiB) (required with --cloud)
+        Memory in MiB; --cpus/--memory-mib must name a billable shape: micro (1 vCPU / 2048 MiB), small (2 vCPU / 4096 MiB), medium (4 vCPU / 8192 MiB), large (8 vCPU / 16384 MiB), xl (16 vCPU / 32768 MiB) (with --cloud, required unless --type is set)
 @y
       usage: |
-        Memory in MiB; --cpus/--memory-mib must name a billable shape: micro (1 vCPU / 2048 MiB), small (2 vCPU / 4096 MiB), medium (4 vCPU / 8192 MiB), large (8 vCPU / 16384 MiB), xl (16 vCPU / 32768 MiB) (required with --cloud)
+        Memory in MiB; --cpus/--memory-mib must name a billable shape: micro (1 vCPU / 2048 MiB), small (2 vCPU / 4096 MiB), medium (4 vCPU / 8192 MiB), large (8 vCPU / 16384 MiB), xl (16 vCPU / 32768 MiB) (with --cloud, required unless --type is set)
+@z
+
+@x type
+      usage: |
+        Paid cloud sandbox shape: micro, small, medium, large, xl (cloud only; cannot be combined with --cpus or --memory-mib)
+@y
+      usage: |
+        Paid cloud sandbox shape: micro, small, medium, large, xl (cloud only; cannot be combined with --cpus or --memory-mib)
 @z
 
 % inherited_options:
@@ -141,34 +153,32 @@ example: |4-
 
 @x
       # Use the loaded image as a template
-      sbx run --pull never -t myimage:v1.0 claude
 @y
       # Use the loaded image as a template
-      sbx run --pull never -t myimage:v1.0 claude
 @z
 
 @x
       # Cloud: upload a tar as a cloud-managed template (disk capture, faster load)
-      sbx --cloud template load /tmp/myimage.tar my-template --cpus 2 --memory-mib 4096
 @y
       # Cloud: upload a tar as a cloud-managed template (disk capture, faster load)
-      sbx --cloud template load /tmp/myimage.tar my-template --cpus 2 --memory-mib 4096
+@z
+
+@x
+      # Cloud: the same shape, sized explicitly
+@y
+      # Cloud: the same shape, sized explicitly
 @z
 
 @x
       # Cloud: capture memory + disk + microVM checkpoint for sub-second resume
-      sbx --cloud template load /tmp/myimage.tar my-template --cpus 2 --memory-mib 4096 --capture-mode all
 @y
       # Cloud: capture memory + disk + microVM checkpoint for sub-second resume
-      sbx --cloud template load /tmp/myimage.tar my-template --cpus 2 --memory-mib 4096 --capture-mode all
 @z
 
 @x
       # Cloud: with a description
-      sbx --cloud template load /tmp/myimage.tar my-template --cpus 2 --memory-mib 4096 --description "Nightly baseline"
 @y
       # Cloud: with a description
-      sbx --cloud template load /tmp/myimage.tar my-template --cpus 2 --memory-mib 4096 --description "Nightly baseline"
 @z
 
 % see_also:

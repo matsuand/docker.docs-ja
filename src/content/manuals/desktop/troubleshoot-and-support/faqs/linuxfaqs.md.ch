@@ -6,13 +6,11 @@ description: Frequently asked questions for Docker Desktop for Linux
 keywords: desktop, linux, faqs
 title: FAQs for Docker Desktop for Linux
 linkTitle: Linux
-tags: [FAQ]
 @y
 description: Frequently asked questions for Docker Desktop for Linux
 keywords: desktop, linux, faqs
 title: FAQs for Docker Desktop for Linux
 linkTitle: Linux
-tags: [FAQ]
 @z
 
 @x
@@ -228,15 +226,15 @@ Docker Desktop stores Linux containers and images in a single, large "disk image
 @z
 
 @x
-To locate the disk image file, select **Settings** from the Docker Desktop Dashboard then **Advanced** from the **Resources** tab.
+To locate the disk image file, select **Settings** from the Docker Desktop Dashboard then **VM resources**.
 @y
-To locate the disk image file, select **Settings** from the Docker Desktop Dashboard then **Advanced** from the **Resources** tab.
+To locate the disk image file, select **Settings** from the Docker Desktop Dashboard then **VM resources**.
 @z
 
 @x
-The **Advanced** tab displays the location of the disk image. It also displays the maximum size of the disk image and the actual space the disk image is consuming. Note that other tools might display space usage of the file in terms of the maximum file size, and not the actual file size.
+The maximum size of the disk image and the actual space the disk image is consuming is also shown. Note that other tools might display space usage of the file in terms of the maximum file size, and not the actual file size.
 @y
-The **Advanced** tab displays the location of the disk image. It also displays the maximum size of the disk image and the actual space the disk image is consuming. Note that other tools might display space usage of the file in terms of the maximum file size, and not the actual file size.
+The maximum size of the disk image and the actual space the disk image is consuming is also shown. Note that other tools might display space usage of the file in terms of the maximum file size, and not the actual file size.
 @z
 
 @x
@@ -274,9 +272,9 @@ To move the disk image file to a different location:
 @z
 
 @x
-1. Select **Settings** then **Advanced** from the **Resources** tab.
+1. Select **Settings** then **VM resources**.
 @y
-1. Select **Settings** then **Advanced** from the **Resources** tab.
+1. Select **Settings** then **VM resources**.
 @z
 
 @x
@@ -446,9 +444,9 @@ To reduce the maximum size of the disk image file:
 @z
 
 @x
-1. From Docker Desktop Dashboard select **Settings** then **Advanced** from the **Resources** tab.
+1. From Docker Desktop Dashboard select **Settings** then **VM resources**.
 @y
-1. From Docker Desktop Dashboard select **Settings** then **Advanced** from the **Resources** tab.
+1. From Docker Desktop Dashboard select **Settings** then **VM resources**.
 @z
 
 @x

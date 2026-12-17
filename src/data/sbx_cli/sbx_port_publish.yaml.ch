@@ -39,8 +39,14 @@ description: |-
 
 @x
     When publishing without a HOST_PORT, an ephemeral port is allocated automatically.
+    Publishing the same spec in a later command reuses that port rather than
+    allocating another. A new port is allocated each time the sandbox starts, so
+    it can change.
 @y
     When publishing without a HOST_PORT, an ephemeral port is allocated automatically.
+    Publishing the same spec in a later command reuses that port rather than
+    allocating another. A new port is allocated each time the sandbox starts, so
+    it can change.
 @z
 
 @x

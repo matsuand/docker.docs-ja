@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 description: How to uninstall Docker Desktop
 keywords: Windows, uninstall, Mac, Linux, Docker Desktop
@@ -26,7 +24,7 @@ linkTitle: Uninstall
 >
 > Uninstalling Docker Desktop destroys Docker containers, images, volumes, and
 > other Docker-related data local to the machine, and removes the files generated
-> by the application. To preserve important data before uninstalling, refer to the [back up and restore data](manuals/desktop/settings-and-maintenance/backup-and-restore.md) section.
+> by the application. To preserve important data before uninstalling, refer to the [back up and restore data](/manuals/desktop/settings-and-maintenance/backup-and-restore.md) section.
 @z
 
 @x
@@ -134,9 +132,9 @@ C:\Users\<your user name>\.docker
 @z
 
 @x
-#### From the GUI
+#### From the classic GUI
 @y
-#### From the GUI
+#### From the classic GUI
 @z
 
 @x

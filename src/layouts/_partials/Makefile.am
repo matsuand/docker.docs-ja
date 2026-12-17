@@ -26,6 +26,7 @@ include $(top_srcdir)/build-aux/main.mk
 
 copyfiles = \
 	aside.html                      \
+	ask-icon.html                   \
 	breadcrumbs.html                \
 	content-default.html            \
 	gordon-chat.html                \

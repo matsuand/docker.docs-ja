@@ -73,10 +73,10 @@
             change.
 @z
 
-@x l.62
-          >API version
+@x l.64
+            >API version
 @y
-          >API バージョン
+            >API バージョン
 @z
 
 @x
@@ -88,36 +88,16 @@
 @z
 
 @x
-        ><a href="{{ ref . $api.manual }}">Product manual</a
+        <a href="{{ ref . $api.manual }}">Product manual</a
         ><a href="{{ $api.sourceURL }}">Download OpenAPI specification</a
         ><a href="{{ partial "utils/markdown-url.html" . }}">Markdown</a>
 @y
-        ><a href="{{ ref . $api.manual }}">製品マニュアル</a
+        <a href="{{ ref . $api.manual }}">製品マニュアル</a
         ><a href="{{ $api.sourceURL }}">OpenAPI 仕様のダウンロード</a
         ><a href="{{ partial "utils/markdown-url.html" . }}">マークダウン</a>
 @z
 
-@x
-            User-operated API
-@y
-            User-operated API
-@z
-
-@x
-            Hosted API
-@y
-            Hosted API
-@z
-
-@x
-          API {{ $api.version }} · {{ len $api.operations }} operations ·
-          {{ len $api.schemas }} named schemas
-@y
-          API {{ $api.version }} · {{ len $api.operations }} operations ·
-          {{ len $api.schemas }} named schemas
-@z
-
-@x
+@x l.86
           <h2 id="api-overview-title">Overview</h2>
 @y
           <h2 id="api-overview-title">Overview</h2>
@@ -137,13 +117,13 @@
               Connecting to the {{ $api.title }} API
 @z
 
-@x l.142
+@x l.133
         <h2>Operations</h2>
 @y
         <h2>Operations</h2>
 @z
 
-@x l.154
+@x l.145
             <a class="api-operation-row" href="{{ .url }}" data-api-filter-item
 @y
             <a class="api-operation-row" href="__SUBDIR__{{ .url }}" data-api-filter-item

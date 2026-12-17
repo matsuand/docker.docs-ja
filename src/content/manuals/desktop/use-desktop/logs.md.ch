@@ -14,9 +14,13 @@ linkTitle: Logs
 @z
 
 @x
-{{< summary-bar feature_name="Desktop logs" >}}
+> [!IMPORTANT]
+>
+> The **Logs** view is only available in the classic UI.
 @y
-{{< summary-bar feature_name="Desktop logs" >}}
+> [!IMPORTANT]
+>
+> The **Logs** view is only available in the classic UI.
 @z
 
 @x

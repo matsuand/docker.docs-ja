@@ -1,7 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
 % snip 対応
 
 @x
@@ -37,23 +36,21 @@ Kubernetes サーバーは Docker インスタンス内において単一ある�
 @z
 
 @x
-1. Open the Docker Desktop Dashboard and select the **Kubernetes** view. 
-2. Select **Create cluster**.
-3. Choose your cluster type:
+1. In **Settings** > **Kubernetes**, select **Enable Kubernetes**.
+2. Choose your cluster provisioning method:
    - **Kubeadm** creates a single-node cluster and the version is set by Docker Desktop.
    - **kind** creates a multi-node cluster and you can set the version and number of nodes.
    For more detailed information on each cluster type, see [Cluster provisioning method](#cluster-provisioning-method).
-4. Optional: Select **Show system containers (advanced)** to view internal containers when using Docker commands.
-5. Select **Create**. 
+3. Optional: Select **Show system containers (advanced)** to view internal containers when using Docker commands.
+4. Select **Apply**.
 @y
-1. Open the Docker Desktop Dashboard and select the **Kubernetes** view. 
-2. Select **Create cluster**.
-3. Choose your cluster type:
+1. In **Settings** > **Kubernetes**, select **Enable Kubernetes**.
+2. Choose your cluster provisioning method:
    - **Kubeadm** creates a single-node cluster and the version is set by Docker Desktop.
    - **kind** creates a multi-node cluster and you can set the version and number of nodes.
    For more detailed information on each cluster type, see [Cluster provisioning method](#cluster-provisioning-method).
-4. Optional: Select **Show system containers (advanced)** to view internal containers when using Docker commands.
-5. Select **Create**. 
+3. Optional: Select **Show system containers (advanced)** to view internal containers when using Docker commands.
+4. Select **Apply**.
 @z
 
 @x
@@ -126,7 +123,7 @@ version, it's slower to provision than `kind`, and it's not supported by [Enhanc
 meaning that if ECI is enabled the cluster works but it's not protected by ECI.
 @y
 `kubeadm` is the older provisioner. It supports a single-node cluster, you can't select the kubernetes
-version, it's slower to provision than `kind`, and it's not supported by [Enhanced Container Isolation](manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/index.md) (ECI),
+version, it's slower to provision than `kind`, and it's not supported by [Enhanced Container Isolation](/manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/index.md) (ECI),
 meaning that if ECI is enabled the cluster works but it's not protected by ECI.
 @z
 
@@ -178,11 +175,11 @@ When a Kubernetes cluster is enabled, the **Kubernetes** view displays a live da
 
 @x
 - A namespace selector at the top
-- A real-time list of resources - pods, services, deployments - in the selected namespace
+- A real-time list of resources - nodes, pods, services, deployments - in the selected namespace
 - Automatic updates when resources are created, deleted, or modified
 @y
 - A namespace selector at the top
-- A real-time list of resources - pods, services, deployments - in the selected namespace
+- A real-time list of resources - nodes, pods, services, deployments - in the selected namespace
 - Automatic updates when resources are created, deleted, or modified
 @z
 

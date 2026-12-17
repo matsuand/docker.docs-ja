@@ -23,35 +23,15 @@ The **Containers** view lists all running and stopped containers and application
 @z
 
 @x
-## Toolbar and grid
-@y
-## ツールバーとグリッド {#toolbar-and-grid}
-@z
-
-@x
 Use the **Search** field to find a specific container or Compose project by name.
 @y
 **Search** (検索) 欄を利用すれば、コンテナーや Compose プロジェクトを名前検索することができます。
 @z
 
 @x
-The toolbar also lets you:
+The toolbar also lets you show either all, running, or stopped containers.
 @y
-ツールバーでは他にも以下のことができます。
-@z
-
-@x
-- Toggle **Only show running containers** to hide stopped containers from the grid.
-- Customize the grid using the **Columns** button. You can show, hide, or reorder columns, including live stats like CPU %, memory usage/limit, memory %, disk read/write, network I/O, PIDs, and last-started time. Column choices persist between sessions.
-- Select multiple containers or Compose projects using the row checkboxes, then use the bulk actions toolbar to start, pause, stop, or delete everything selected at once.
-@y
-- **Only show running containers** (実行中コンテナーのみ表示) のトグルスイッチにより、停止中コンテナーをグリッドから非表示にできます。
-- **Columns** (カラム) ボタンを使ってグリッド表示をカスタマイズできます。
-  各カラムの表示/非表示、並べ替えを行います。
-  これ以外にも CPU %、メモリ利用状況/上限、メモリ %、ディスク読み書き、ネットワーク I/O、PID、最終起動時間、といった稼働情報を確認できます。
-  カラムの表示設定はセッションが変わっても維持されます。
-- 各行のチェックボックスを複数チェックすることにより、コンテナーや Compose プロジェクトを複数選択できます。
-  そしてツールバーでの一括操作を通じて、複数選択したものに対しての起動、一時停止、停止、削除をいっきに行うことができます。
+The toolbar also lets you show either all, running, or stopped containers.
 @z
 
 @x
@@ -74,63 +54,46 @@ Use the **Search** field to find a specific container by name.
 @z
 
 @x
-From the **Containers** view you can:
+From the **Containers** view, you can:
 @y
 **Containers** (コンテナー) 画面では以下のことを行います。
 @z
 
 @x
 - Start, stop, pause, resume, or restart containers
-- View image packages and CVEs
+- View the associated Docker image
 - Delete containers
-- Open a terminal in the container
 - Open the port exposed by the container in a browser
-- Copy the `docker run` command for reuse or modification
-- Use [Docker Debug](#execdebug)
+- Run a Compose project
 @y
 - コンテナーの起動、停止、復元、再起動。
-- イメージのパッケージや CVE の確認。
+- 関連する Docker イメージの表示。
 - コンテナーの削除。
-- コンテナー上でのターミナル起動。
-- ブラウザー上でコンテナーが受け付けているポートへのアクセス。
-- 再利用や修正のための `docker run` コマンドのコピー。
-- [Docker Debug](#execdebug) の利用。
+- ブラウザー上に公開するコンテナーのポート。
+- Compose プロジェクトの実行。
 @z
 
 @x
-From a Compose project's row, you get a similar set of actions scoped to the whole project: start/stop, pause, restart, view details, delete, and if [VS Code](https://code.visualstudio.com/) is set as your default editor, **Open in VS Code**.
+From a Compose project's row, you get a similar set of actions scoped to the whole project: start/stop, pause, restart, view details, delete.
 @y
 Compose プロジェクトの行では、プロジェクト全体に関する操作を行うことができます。
 起動/停止、一時停止、再起動、詳細表示、削除などです。
-デフォルトエディターとして [VS Code](https://code.visualstudio.com/) を利用している場合は **Open in VS Code** (VS Code で開く) を実行できます。
 @z
 
 @x
-If [Gordon](/manuals/ai/gordon/_index.md) is available, each row can surface AI-suggested diagnostic questions and flag detected issues, such as "Container exited with an error" or "Container keeps restarting."
+The **Disk** tab in the **Resources** view provides a detailed look at how much disk usage your containers take up and what is safe to reclaim.
 @y
-[Gordon](/manuals/ai/gordon/_index.md) が利用可能な場合、各行には AI が提案する診断結果の質問が表示されます。
-また "Container exited with an error" (コンテナーが異常終了) や "Container keeps restarting" (コンテナーは再起動の繰り返し中) など、検出された問題にフラグが立てられます。
+The **Disk** tab in the **Resources** view provides a detailed look at how much disk usage your containers take up and what is safe to reclaim.
 @z
 
 @x
-## Resource usage
+In the classic UI:
+- If [Gordon](/manuals/ai/gordon/_index.md) is available, each row can surface AI-suggested diagnostic questions and flag detected issues, such as "Container exited with an error" or "Container keeps restarting."
+- You can monitor your containers' CPU and memory usage over time. This can help you understand if something is wrong with your containers or if you need to allocate additional resources. 
 @y
-## リソース利用状況 {#resource-usage}
-@z
-
-@x
-From the **Containers** view you can monitor your containers' CPU and memory usage over time. This can help you understand if something is wrong with your containers or if you need to allocate additional resources. 
-@y
-**Containers** (コンテナー) 画面からは、コンテナーの CPU やメモリの使用状況を継続して監視することができます。
-この機能を利用すれば、コンテナーに不具合があった場合に確認することができます。
-そして必要に応じて新たなリソースを追加で割り当てることもできます。
-@z
-
-@x
-When you [inspect a container](#inspect-a-container), the **Stats** tab displays further information about a container's resource utilization. You can see how much CPU, memory, network and disk space your container is using over time.
-@y
-[コンテナーの確認](#inspect-a-container) を行うにあたって、**Stats** (統計情報) タブを表示すると、コンテナーのリソース利用状況についての詳細情報を確認することができます。
-CPU メモリがどれくらいあるのか、ネットワークやディスクスペースをどれだけ利用しているのかを継続して確認することができます。
+In the classic UI:
+- If [Gordon](/manuals/ai/gordon/_index.md) is available, each row can surface AI-suggested diagnostic questions and flag detected issues, such as "Container exited with an error" or "Container keeps restarting."
+- You can monitor your containers' CPU and memory usage over time. This can help you understand if something is wrong with your containers or if you need to allocate additional resources. 
 @z
 
 @x
@@ -143,13 +106,6 @@ CPU メモリがどれくらいあるのか、ネットワークやディスク�
 You can obtain detailed information about the container when you select it.
 @y
 コンテナーを選択すれば、コンテナーの詳細情報を見ることができます。
-@z
-
-@x
-From here, you can use the quick action buttons to perform various actions such as pause, resume, start or stop, or explore the **Logs**, **Inspect**, **Bind mounts**, **Debug**, **Files**, and **Stats** tabs. 
-@y
-そこから先では簡単なボタン操作によって、いろいろな処理を実行できます。
-たとえば一時停止、再開、起動または停止ができるほか、**Logs** (ログ) 参照、**Inspect** (確認)、**Bind mounts** (バインド)、**Debug** (デバッグ)、**Files** (ファイル)、**Stats** (統計情報) といったタブ画面が用意されています。
 @z
 
 @x
@@ -174,7 +130,7 @@ Select **Logs** to view output from the container in real time. While viewing lo
   your clipboard.
 - Show timestamps
 - Use the **Clear terminal** icon in the top right-hand corner to clear the
-  logs terminal. 
+  logs terminal. Available in the classic UI.
 - Select and view external links that may be in your logs. 
 @y
 - `Cmd + f`/`Ctrl + f` を実行すると検索バーが開くので、特定エントリーを検索することができます。
@@ -201,35 +157,45 @@ You can refine your view by:
 @z
 
 @x
-### Inspect
+### Info
 @y
-### Inspect
+### Info
 @z
 
 @x
-Select **Inspect** to view low-level information about the container. It displays the local path, version number of the image, SHA-256, port mapping, and other details.
+Select **Info** (**Inspect** in the classic UI) to view low-level information about the container. It displays the local path, version number of the image, SHA-256, port mapping, and other details.
 @y
-**Inspect** を利用すると、コンテナーにおけるログレベルごとの情報を確認できます。
-そこにはローカルパス、イメージのバージョン番号、SHA-256、ポートマッピング、といった情報が表示されます。
+Select **Info** (**Inspect** in the classic UI) to view low-level information about the container. It displays the local path, version number of the image, SHA-256, port mapping, and other details.
 @z
 
 @x
-### Exec/Debug
+### Stats
 @y
-### Exec/Debug
+### Stats
 @z
 
 @x
-If you have not enabled Docker Debug in settings, the **Exec** tab displays. It lets you quickly run commands within your running container.
+The **Stats** tab displays information about a container's resource utilization. You can see how much CPU, memory, network and disk space your container is using over time. The **Resources** view in the left-hand sidebar offers stats on your total usage from all your running containers.
 @y
-設定として Docker Debug を有効にしていない場合は **Exec** (実行) タブが表示されます。
-そこでは、実行コンテナー内でのコマンド実行をすばやく行うことができます。
+The **Stats** tab displays information about a container's resource utilization. You can see how much CPU, memory, network and disk space your container is using over time. The **Resources** view in the left-hand sidebar offers stats on your total usage from all your running containers.
 @z
 
 @x
-Using the **Exec** tab is the same as running one of the following commands:
+### Shell
 @y
-**Exec** (実行) タブを使うことは、以下のコマンドを実行させることと同じです。
+### Shell
+@z
+
+@x
+If you have not enabled Docker Debug in settings, the **Shell** tab is shown (**Exec** tab in the classic UI). It lets you quickly run commands within your running container.
+@y
+If you have not enabled Docker Debug in settings, the **Shell** tab is shown (**Exec** tab in the classic UI). It lets you quickly run commands within your running container.
+@z
+
+@x
+Using the **Shell** tab is the same as running one of the following commands:
+@y
+Using the **Shell** tab is the same as running one of the following commands:
 @z
 
 @x
@@ -237,25 +203,25 @@ Using the **Exec** tab is the same as running one of the following commands:
 - `docker exec -it <container-id> cmd.exe` when accessing Windows containers
 @y
 - `docker exec -it <container-id> /bin/sh`
-- `docker exec -it <container-id> cmd.exe` (Windows コンテナーへのアクセス時)
+- `docker exec -it <container-id> cmd.exe` when accessing Windows containers
 @z
 
 @x
 For more details, see the [`docker exec` CLI reference](/reference/cli/docker/container/exec/).
 @y
-詳しくは [CLI リファレンスの `docker exec`](__SUBDIR__/reference/cli/docker/container/exec/) を参照してください。
+For more details, see the [`docker exec` CLI reference](__SUBDIR__/reference/cli/docker/container/exec/).
 @z
 
 @x
 If you have enabled Docker Debug in settings, or toggled on **Debug mode** to the right of the tab options, the **Debug** tab displays. 
 @y
-Docker Debug を有効にしていた場合、あるいはタブオプションの右にあるトグル **Debug mode** (デバッグモード) をオンにしていた場合は、**Debug** (デバッグ) タブが表示されます。
+If you have enabled Docker Debug in settings, or toggled on **Debug mode** to the right of the tab options, the **Debug** tab displays. 
 @z
 
 @x
 Debug mode has several advantages, such as:
 @y
-デバッグモードには以下のような特徴があります。
+Debug mode has several advantages, such as:
 @z
 
 @x
@@ -264,27 +230,24 @@ Debug mode has several advantages, such as:
 - The ability to access containers that don't have a shell, for example, slim or
   distroless containers.
 @y
-- カスタマイズ可能なツールボックスが提供されます。
-  このツールボックスにはあらかじめインストール済みの Linux 標準ツール、たとえば `vim`、`nano`、`htop`、`curl` などが用意されています。
-  詳しくは [CLI リファレンスの `docker debug`](__SUBDIR__/reference/cli/docker/debug/) を参照してください。
-- シェルを持たないコンテナー、たとえばスリムなもの、ディストロに依存しないものへアクセスする機能が提供されます。
+- A customizable toolbox. The toolbox comes with many standard Linux tools
+  pre-installed, such as `vim`, `nano`, `htop`, and `curl`. For more details, see the [`docker debug` CLI reference](__SUBDIR__/reference/cli/docker/debug/).
+- The ability to access containers that don't have a shell, for example, slim or
+  distroless containers.
 @z
 
 @x
 To use debug mode:
 @y
-デバッグモードを利用するには以下を行います。
+To use debug mode:
 @z
 
 @x
-- Hover over your running container and under the **Actions** column, select the **Show container actions**
-menu. From the drop-down menu, select **Use Docker Debug**.
-- Or, select the container and then select the **Debug** tab. 
+- In the new UI, select the container, then turn on the **Debug mode** toggle on the **Shell** tab.
+- In the classic UI, select the container and then select the **Debug** tab.
 @y
-- 実行中コンテナーの上の **Actions** カラムにマウスを移動します。
-  そして **Show container actions** (コンテナーアクション表示) メニューを選択します。
-  ドロップダウンメニューの中から **Use Docker Debug** (Docker Debug の利用) を選択します。
-- またはコンテナーを選択してから **Debug** タブを開きます。
+- In the new UI, select the container, then turn on the **Debug mode** toggle on the **Shell** tab.
+- In the classic UI, select the container and then select the **Debug** tab.
 @z
 
 @x
@@ -292,7 +255,9 @@ To use debug mode by default, navigate to
 the **General** tab in **Settings** and select the **Enable Docker Debug by
 default** option.
 @y
-デフォルトでデバッグモードを有効にするには **Settings** (設定) 画面の **General** (一般) タブを開いて、**Enable Docker Debug by default** (デフォルトで Docker Debug を有効) オプションを有効にします。
+To use debug mode by default, navigate to
+the **General** tab in **Settings** and select the **Enable Docker Debug by
+default** option.
 @z
 
 @x

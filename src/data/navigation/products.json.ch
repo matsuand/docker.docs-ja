@@ -38,9 +38,9 @@
 @z
 
 @x
-    "references": ["/reference/api/sandboxes"]
+    "references": ["/reference/api/sandboxes"],
 @y
-    "references": ["/reference/api/sandboxes"]
+    "references": ["/reference/api/sandboxes"],
 @z
 
 @x

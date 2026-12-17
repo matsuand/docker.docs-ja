@@ -2,16 +2,14 @@
 ## This is part of Japanese translation version for Docker's Documantation.
 ##
 
-SUBDIRS = cookbook
+SUBDIRS = go-sdk http-api
 
 bases = \
-	_index.md         \
-	authentication.md \
-	concepts.md       \
-	errors.md         \
-	get-started.md    \
-	install.md        \
-	limits.md
+	_index.md          \
+	authentication.md  \
+	cloud-vs-local.md  \
+	connect.md         \
+	troubleshooting.md
 
 include $(top_srcdir)/build-aux/common.mk
 include $(top_srcdir)/build-aux/main.mk

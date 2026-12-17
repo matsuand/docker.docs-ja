@@ -14,11 +14,11 @@ description: |-
 @z
 
 @x
-    Use --json to print the complete setting record, including its source, type,
-    default, and description.
+    Use --format json or --format yaml to show the complete setting record,
+    including its source, type, default, and description.
 @y
-    Use --json to print the complete setting record, including its source, type,
-    default, and description.
+    Use --format json or --format yaml to show the complete setting record,
+    including its source, type, default, and description.
 @z
 
 @x

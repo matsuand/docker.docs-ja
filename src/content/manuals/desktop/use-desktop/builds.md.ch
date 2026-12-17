@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
 title: Explore the Builds view in Docker Desktop
@@ -38,23 +38,25 @@ connected to the same cloud builder.
 @z
 
 @x
+> [!NOTE]
+>
+> Windows container image builds use the legacy builder and do not appear in the **Builds** view. Only BuildKit-powered builds are shown here.
+@y
+> [!NOTE]
+>
+> Windows container image builds use the legacy builder and do not appear in the **Builds** view. Only BuildKit-powered builds are shown here.
+@z
+
+@x
 ## Show build list
 @y
 ## Show build list
 @z
 
 @x
-Open the **Builds** view from the Docker Dashboard to access:
+The **Builds** view displays your build history and builds currently in progress.
 @y
-Open the **Builds** view from the Docker Dashboard to access:
-@z
-
-@x
-- **Build history**: Completed builds with access to logs, dependencies, traces, and more
-- **Active builds**: Builds currently in progress
-@y
-- **Build history**: Completed builds with access to logs, dependencies, traces, and more
-- **Active builds**: Builds currently in progress
+The **Builds** view displays your build history and builds currently in progress.
 @z
 
 @x
@@ -64,15 +66,25 @@ Only builds from active, running builders are listed. Builds from removed or sto
 @z
 
 @x
-If Gordon is available, build history rows can offer AI-suggested questions, such as "Why did this build fail?"
+In the classic UI, if Gordon is available, build history rows can offer AI-suggested questions, such as "Why did this build fail?"
 @y
-If Gordon is available, build history rows can offer AI-suggested questions, such as "Why did this build fail?"
+In the classic UI, if Gordon is available, build history rows can offer AI-suggested questions, such as "Why did this build fail?"
 @z
 
 @x
 ### Builder settings
 @y
 ### Builder settings
+@z
+
+@x
+> [!IMPORTANT]
+>
+> Only available in the classic UI.
+@y
+> [!IMPORTANT]
+>
+> Only available in the classic UI.
 @z
 
 @x
@@ -89,6 +101,16 @@ Docker Desktop settings.
 ### Import builds
 @y
 ### Import builds
+@z
+
+@x
+> [!IMPORTANT]
+>
+> Only available in the classic UI.
+@y
+> [!IMPORTANT]
+>
+> Only available in the classic UI.
 @z
 
 @x
@@ -109,7 +131,7 @@ for the `docker/build-push-action` and `docker/bake-action` GitHub Actions
 includes a link to download the build records, for inspecting CI jobs with
 Docker Desktop.
 @y
-The [build summary](manuals/build/ci/github-actions/build-summary.md)
+The [build summary](/manuals/build/ci/github-actions/build-summary.md)
 for the `docker/build-push-action` and `docker/bake-action` GitHub Actions
 includes a link to download the build records, for inspecting CI jobs with
 Docker Desktop.
@@ -138,20 +160,42 @@ The **Info** tab displays details about the build.
 @x
 If you're inspecting a multi-platform build, the drop-down menu in the
 top-right of this tab lets you filter the information down to a specific
-platform:
+platform.
 @y
 If you're inspecting a multi-platform build, the drop-down menu in the
 top-right of this tab lets you filter the information down to a specific
-platform:
+platform.
 @z
 
 @x
-The **Source details** section shows information about the frontend
+{{< tabs >}}
+{{< tab name="New UI" >}}
+@y
+{{< tabs >}}
+{{< tab name="New UI" >}}
+@z
+
+@x
+The **Info** tab also provides information on total build time, cache, total steps, and more. 
+@y
+The **Info** tab also provides information on total build time, cache, total steps, and more. 
+@z
+
+@x
+{{< /tab >}}
+{{< tab name="Classic UI" >}}
+@y
+{{< /tab >}}
+{{< tab name="Classic UI" >}}
+@z
+
+@x
+In the classic UI, the **Source details** section shows information about the
 [frontend](/manuals/build/buildkit/frontend.md) and, if available,
 the source code repository used for the build.
 @y
-The **Source details** section shows information about the frontend
-[frontend](manuals/build/buildkit/frontend.md) and, if available,
+In the classic UI, the **Source details** section shows information about the
+[frontend](/manuals/build/buildkit/frontend.md) and, if available,
 the source code repository used for the build.
 @z
 
@@ -162,10 +206,10 @@ the source code repository used for the build.
 @z
 
 @x
-The **Build timing** section of the Info tab contains charts
+The **Build timing** section of the **Info** tab contains charts
 showing a breakdown of the build execution from various angles.
 @y
-The **Build timing** section of the Info tab contains charts
+The **Build timing** section of the **Info** tab contains charts
 showing a breakdown of the build execution from various angles.
 @z
 
@@ -211,8 +255,8 @@ operations are defined as follows:
 | HTTP                 | Remote artifact downloads using `ADD`.                                                                                                                                          |
 | Git                  | Same as **HTTP** but for Git URLs.                                                                                                                                              |
 | Result exports       | Time spent exporting the build results.                                                                                                                                         |
-| SBOM                 | Time spent generating the [SBOM attestation](manuals/build/metadata/attestations/sbom.md).                                                                                                 |
-| Idle                 | Idle time for build workers, which can happen if you have configured a [max parallelism limit](manuals/build/buildkit/configure.md#max-parallelism).                              |
+| SBOM                 | Time spent generating the [SBOM attestation](/manuals/build/metadata/attestations/sbom.md).                                                                                                 |
+| Idle                 | Idle time for build workers, which can happen if you have configured a [max parallelism limit](/manuals/build/buildkit/configure.md#max-parallelism).                              |
 @z
 
 @x
@@ -288,7 +332,7 @@ For more information about attestations, see [Build attestations](/manuals/build
 Attestations are metadata records attached to a container image.
 The metadata describes something about the image,
 for example how it was built or what packages it contains.
-For more information about attestations, see [Build attestations](manuals/build/metadata/attestations/_index.md).
+For more information about attestations, see [Build attestations](/manuals/build/metadata/attestations/_index.md).
 @z
 
 @x
@@ -348,16 +392,6 @@ and view it in [Jaeger](https://www.jaegertracing.io/):
 @z
 
 @x
-   <video controls>
-     <source src="/assets/video/build-jaeger-export.mp4" type="video/mp4" />
-   </video>
-@y
-   <video controls>
-     <source src="/assets/video/build-jaeger-export.mp4" type="video/mp4" />
-   </video>
-@z
-
-@x
 4. Go to <http://localhost:16686> in your browser to open Jaeger UI.
 @y
 4. Go to <http://localhost:16686> in your browser to open Jaeger UI.
@@ -379,6 +413,14 @@ Now you can analyze the build trace using the Jaeger UI:
 ![Jaeger UI screenshot](../images/build-ui-jaeger-screenshot.png "Screenshot of a build trace in the Jaeger UI")
 @y
 ![Jaeger UI screenshot](../images/build-ui-jaeger-screenshot.png "Screenshot of a build trace in the Jaeger UI")
+@z
+
+@x
+{{< /tab >}}
+{{< /tabs >}}
+@y
+{{< /tab >}}
+{{< /tabs >}}
 @z
 
 @x
@@ -393,7 +435,7 @@ the **Source** tab shows the [frontend](/manuals/build/buildkit/frontend.md)
 used to create the build.
 @y
 When inspecting a successful completed build or an ongoing active build,
-the **Source** tab shows the [frontend](manuals/build/buildkit/frontend.md)
+the **Source** tab shows the [frontend](/manuals/build/buildkit/frontend.md)
 used to create the build.
 @z
 
@@ -422,9 +464,9 @@ For active builds, the logs are updated in real-time.
 @z
 
 @x
-You can toggle between a **List view** and a **Plain-text view** of a build log.
+In the classic UI, you can toggle between a **List view** and a **Plain-text view** of a build log.
 @y
-You can toggle between a **List view** and a **Plain-text view** of a build log.
+In the classic UI, you can toggle between a **List view** and a **Plain-text view** of a build log.
 @z
 
 @x
@@ -451,6 +493,16 @@ The **Copy** button lets you copy the plain-text version of the log to your clip
 ### Build history
 @y
 ### Build history
+@z
+
+@x
+> [!IMPORTANT]
+>
+> Only available in the classic UI.
+@y
+> [!IMPORTANT]
+>
+> Only available in the classic UI.
 @z
 
 @x
@@ -483,6 +535,16 @@ or using the **Past builds** list below the chart.
 ## Manage builders
 @y
 ## Manage builders
+@z
+
+@x
+> [!IMPORTANT]
+>
+> Only available in the classic UI.
+@y
+> [!IMPORTANT]
+>
+> Only available in the classic UI.
 @z
 
 @x
@@ -506,5 +568,5 @@ The **Builder** tab in **Settings** lets you:
 @x
 For more information about managing builders, see [Change settings](/manuals/desktop/settings-and-maintenance/settings.md#builders)
 @y
-For more information about managing builders, see [Change settings](manuals/desktop/settings-and-maintenance/settings.md#builders)
+For more information about managing builders, see [Change settings](/manuals/desktop/settings-and-maintenance/settings.md#builders)
 @z

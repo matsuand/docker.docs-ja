@@ -35,6 +35,12 @@ usage: sbx daemon log-level [COMMAND]
       usage: デバッグログを有効にします。
 @z
 
+@x
+example: '  sbx daemon log-level'
+@y
+example: '  sbx daemon log-level'
+@z
+
 % see_also:
 
 @x

@@ -12,6 +12,16 @@ title: Non-marketplace extensions
 @z
 
 @x
+> [!IMPORTANT]
+>
+> Docker Extensions is only available in the classic UI.
+@y
+> [!IMPORTANT]
+>
+> Docker Extensions はクラシック UI においてのみ利用可能です。
+@z
+
+@x
 ## Install an extension not available in the Marketplace
 @y
 ## Install an extension not available in the Marketplace

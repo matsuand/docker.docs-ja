@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
 url: /ai/mcp-catalog-and-toolkit/catalog/
@@ -21,6 +21,16 @@ keywords: docker hub, mcp, mcp servers, ai agents, catalog, custom catalog, dock
 {{< summary-bar feature_name="Docker MCP Catalog" >}}
 @y
 {{< summary-bar feature_name="Docker MCP Catalog" >}}
+@z
+
+@x
+> [!IMPORTANT]
+>
+> MCP Catalog is only available in the classic UI.
+@y
+> [!IMPORTANT]
+>
+> MCP Catalog はクラシック UI においてのみ利用可能です。
 @z
 
 @x
@@ -42,7 +52,7 @@ them from the catalog. Each server runs as an isolated container, making it
 portable and consistent across different environments.
 @y
 The catalog serves as the source of available MCP servers. When you add servers
-to your [profiles](manuals/desktop/features/mcp-catalog-and-toolkit/profiles.md), you select
+to your [profiles](/manuals/desktop/features/mcp-catalog-and-toolkit/profiles.md), you select
 them from the catalog. Each server runs as an isolated container, making it
 portable and consistent across different environments.
 @z
@@ -293,7 +303,7 @@ Creating and managing custom catalogs requires the CLI. See
 in the CLI how-to for step-by-step instructions, including:
 @y
 Creating and managing custom catalogs requires the CLI. See
-[Custom catalogs](manuals/desktop/features/mcp-catalog-and-toolkit/cli.md#custom-catalogs)
+[Custom catalogs](/manuals/desktop/features/mcp-catalog-and-toolkit/cli.md#custom-catalogs)
 in the CLI how-to for step-by-step instructions, including:
 @z
 

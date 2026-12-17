@@ -58,15 +58,13 @@ description: |-
 @z
 
 @x
-    When the Runtime backend is off, pruning also removes images from deleted
-    sandboxes if nothing else needs them. Run prune again to retry failed image
-    cleanup. Unrelated images are left alone. Secrets scoped to each deleted
-    sandbox are also removed.
+    Pruning also removes images from deleted sandboxes if nothing else needs
+    them. Unrelated images are left alone. Secrets scoped to each deleted sandbox
+    are also removed.
 @y
-    When the Runtime backend is off, pruning also removes images from deleted
-    sandboxes if nothing else needs them. Run prune again to retry failed image
-    cleanup. Unrelated images are left alone. Secrets scoped to each deleted
-    sandbox are also removed.
+    Pruning also removes images from deleted sandboxes if nothing else needs
+    them. Unrelated images are left alone. Secrets scoped to each deleted sandbox
+    are also removed.
 @z
 
 @x

@@ -80,9 +80,9 @@ description: |-
 @z
 
 @x
-usage: sbx env run [PATH...] [-- ARG...] [flags]
+usage: sbx env run [flags] [PATH...] [-- ARG...]
 @y
-usage: sbx env run [PATH...] [-- ARG...] [flags]
+usage: sbx env run [flags] [PATH...] [-- ARG...]
 @z
 
 % options:
@@ -175,6 +175,14 @@ usage: sbx env run [PATH...] [-- ARG...] [flags]
 @y
       usage: |
         Cloud sandbox time-to-live before it times out (e.g. 30m, 2h, 1h30m; units are case-insensitive), up to your account's maximum, or 'none' for a sandbox with no deadline. 'none' needs an account that allows it and --on-timeout stop, which it selects when the flag is omitted (cloud only; default: server-side). Only applies when the sandbox is created; 'sbx --cloud env run' refuses it when attaching to an existing one
+@z
+
+@x type
+      usage: |
+        Cloud sandbox type: included, micro, small, medium, large, xl (cloud only; only applies when creating a sandbox; cannot be combined with sandboxOptions.cpus or sandboxOptions.memory in sbxenv.yaml)
+@y
+      usage: |
+        Cloud sandbox type: included, micro, small, medium, large, xl (cloud only; only applies when creating a sandbox; cannot be combined with sandboxOptions.cpus or sandboxOptions.memory in sbxenv.yaml)
 @z
 
 % inherited_options:

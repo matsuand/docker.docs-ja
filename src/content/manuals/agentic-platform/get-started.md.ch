@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Get started with Docker Agentic Platform
 linkTitle: Get started
@@ -379,7 +377,7 @@ and push changes to a repository. Include a
 needs to push changes.
 @y
 To keep files outside the sandbox, use the CLI to
-[transfer files](manuals/ai/sandboxes/cloud/usage.md#transfer-files), or commit
+[transfer files](/manuals/ai/sandboxes/cloud/usage.md#transfer-files), or commit
 and push changes to a repository. Include a
 [GitHub credential](secrets.md#github-credential) when launching a sandbox that
 needs to push changes.
@@ -465,12 +463,12 @@ changed afterward.
 To run a task from your own terminal, follow the
 [cloud CLI walkthrough](/manuals/ai/sandboxes/cloud/_index.md#get-started).
 For programmatic workflows, see the
-[Sandboxes API quickstart](/manuals/ai/sandboxes-api/get-started.md).
+[Sandboxes API quickstart](/manuals/ai/sandboxes-api/http-api/get-started.md).
 @y
 To run a task from your own terminal, follow the
-[cloud CLI walkthrough](manuals/ai/sandboxes/cloud/_index.md#get-started).
+[cloud CLI walkthrough](/manuals/ai/sandboxes/cloud/_index.md#get-started).
 For programmatic workflows, see the
-[Sandboxes API quickstart](manuals/ai/sandboxes-api/get-started.md).
+[Sandboxes API quickstart](/manuals/ai/sandboxes-api/http-api/get-started.md).
 @z
 
 @x

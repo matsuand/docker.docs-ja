@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Kits
 description: Use sandbox kits and share environments as kit sets composed from workloads and mixins.
@@ -64,7 +62,7 @@ environments. Use the environment file for the choices involved in setting up
 your sandbox.
 @y
 To keep the configuration for a sandbox in an editable, shareable file, use a
-[sandbox environment file](manuals/ai/sandboxes/configuration/environment-files.md).
+[sandbox environment file](/manuals/ai/sandboxes/configuration/environment-files.md).
 It selects kits alongside workspace paths, resources, credentials, and lifecycle
 commands. Keep a tool's requirements in its kit so they follow the tool across
 environments. Use the environment file for the choices involved in setting up
@@ -72,11 +70,11 @@ your sandbox.
 @z
 
 @x
-Docker recommends v3 kits. This section covers v3. For the supported v2
+Docker recommends v3 kits. This section covers v3. For the deprecated v2
 format, see [Kits v2](/manuals/ai/sandboxes/customize/kits-v2.md).
 @y
-Docker recommends v3 kits. This section covers v3. For the supported v2
-format, see [Kits v2](manuals/ai/sandboxes/customize/kits-v2.md).
+Docker recommends v3 kits. This section covers v3. For the deprecated v2
+format, see [Kits v2](/manuals/ai/sandboxes/customize/kits-v2.md).
 @z
 
 @x
@@ -236,9 +234,9 @@ See [Use kits](/manuals/ai/sandboxes/customize/use-kits.md) for how to run kits
 and add mixins. To customize and publish your own combination, see
 [Compose a kit set](/manuals/ai/sandboxes/customize/author/kit-sets.md).
 @y
-See [Use kits](manuals/ai/sandboxes/customize/use-kits.md) for how to run kits
+See [Use kits](/manuals/ai/sandboxes/customize/use-kits.md) for how to run kits
 and add mixins. To customize and publish your own combination, see
-[Compose a kit set](manuals/ai/sandboxes/customize/author/kit-sets.md).
+[Compose a kit set](/manuals/ai/sandboxes/customize/author/kit-sets.md).
 @z
 
 @x
@@ -268,11 +266,11 @@ V1 and v2 kits cannot be combined with v3 kits.
 @x
 A kit's capabilities can require a later release or a local sandbox. See
 [Kit capability support](/manuals/ai/sandboxes/customize/author/capabilities.md)
-for details. V2 remains supported and is not deprecated.
+for details. The v1 and v2 formats are deprecated and no longer maintained.
 @y
 A kit's capabilities can require a later release or a local sandbox. See
-[Kit capability support](manuals/ai/sandboxes/customize/author/capabilities.md)
-for details. V2 remains supported and is not deprecated.
+[Kit capability support](/manuals/ai/sandboxes/customize/author/capabilities.md)
+for details. The v1 and v2 formats are deprecated and no longer maintained.
 @z
 
 @x
@@ -289,9 +287,9 @@ for details. V2 remains supported and is not deprecated.
 - Explore the [sandbox-kit-spec repository](https://github.com/docker/sandbox-kit-spec)
   for the authoritative v3 specification, build frontend, and examples.
 @y
-- [Use kits](manuals/ai/sandboxes/customize/use-kits.md) to run a published environment or combine
+- [Use kits](/manuals/ai/sandboxes/customize/use-kits.md) to run a published environment or combine
   a workload with mixins.
-- [Author kits](manuals/ai/sandboxes/customize/author/_index.md) to build an agent environment,
+- [Author kits](/manuals/ai/sandboxes/customize/author/_index.md) to build an agent environment,
   package a tool, or combine kits into a set to share with your team.
 - Explore the [sandbox-kit-spec repository](https://github.com/docker/sandbox-kit-spec)
   for the authoritative v3 specification, build frontend, and examples.
@@ -302,5 +300,5 @@ To save an environment you've configured inside a sandbox,
 see [Save a sandbox as a template](/manuals/ai/sandboxes/usage.md#saving-a-sandbox-as-a-template).
 @y
 To save an environment you've configured inside a sandbox,
-see [Save a sandbox as a template](manuals/ai/sandboxes/usage.md#saving-a-sandbox-as-a-template).
+see [Save a sandbox as a template](/manuals/ai/sandboxes/usage.md#saving-a-sandbox-as-a-template).
 @z

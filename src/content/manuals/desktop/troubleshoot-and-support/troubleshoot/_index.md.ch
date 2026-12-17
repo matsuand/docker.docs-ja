@@ -1,8 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md �����N�ւ� (no slash) �Ή�
-% snip �Ή�
+% snip 対応 (一部)
 
 @x
 description:
@@ -44,10 +43,12 @@ To navigate to **Troubleshoot** either:
 
 @x
 - Select the Docker menu and then **Troubleshoot**.
-- Select the **question mark** icon near the top-right corner of the Docker Desktop Dashboard.
+- In the new UI, available in version 4.103.0 and later, select **Troubleshoot** in the left-hand sidebar of the Docker Desktop Dashboard.
+- In the classic UI, select the **question mark** icon near the top-right corner of the Docker Desktop Dashboard.
 @y
 - Select the Docker menu and then **Troubleshoot**.
-- Select the **question mark** icon near the top-right corner of the Docker Desktop Dashboard.
+- In the new UI, available in version 4.103.0 and later, select **Troubleshoot** in the left-hand sidebar of the Docker Desktop Dashboard.
+- In the classic UI, select the **question mark** icon near the top-right corner of the Docker Desktop Dashboard.
 @z
 
 @x
@@ -60,18 +61,6 @@ The **Troubleshoot** menu contains the following options:
 - **Restart Docker Desktop**
 @y
 - **Restart Docker Desktop**
-@z
-
-@x
-- **Support**
-@y
-- **Support**
-@z
-
-@x
-- **Reset Kubernetes cluster**. Select to delete all stacks and Kubernetes resources. For more information, see [Kubernetes](/manuals/desktop/settings-and-maintenance/settings.md#kubernetes).
-@y
-- **Reset Kubernetes cluster**. Select to delete all stacks and Kubernetes resources. For more information, see [Kubernetes](manuals/desktop/settings-and-maintenance/settings.md#kubernetes).
 @z
 
 @x
@@ -89,9 +78,19 @@ The **Troubleshoot** menu contains the following options:
 @z
 
 @x
-If you are a Mac user, you also have the option to **Uninstall** Docker Desktop from your system.
+In the classic UI, you also have the following options:
 @y
-If you are a Mac user, you also have the option to **Uninstall** Docker Desktop from your system.
+In the classic UI, you also have the following options:
+@z
+
+@x
+- **Reset Kubernetes cluster**. Deletes all stacks and Kubernetes resources.
+- Contact **Support**.
+- Mac users: **Uninstall** Docker Desktop from your system.
+@y
+- **Reset Kubernetes cluster**. Deletes all stacks and Kubernetes resources.
+- Contact **Support**.
+- Mac users: **Uninstall** Docker Desktop from your system.
 @z
 
 @x
@@ -117,6 +116,38 @@ If you are a Mac user, you also have the option to **Uninstall** Docker Desktop 
 @z
 
 @x
+{{< tabs >}}
+{{< tab name="New UI" >}}
+@y
+{{< tabs >}}
+{{< tab name="New UI" >}}
+@z
+
+@x
+1. From **Troubleshoot**, select **Gather diagnostics**. This opens a pop-up modal and kicks off the diagnostics process.
+2. When the diagnostics collection process is complete, select **Submit to Docker** to upload it to Docker and get a diagnostic ID. You can select **View report** to see the contents of the bundle before sending it.
+3. When the diagnostics are uploaded, Docker Desktop prints a diagnostic ID. Copy this ID.
+4. Use your diagnostics ID to get help:
+   - If you have a Docker subscription and are signed in, select your profile in the bottom-left corner of the Dashboard and then select **Support**. This opens the Docker Desktop support form. Fill in the information required and add the ID you copied in step three to the **Diagnostics ID field**. Then, select **Submit** to request Docker Desktop support.
+   - If you don't have a Docker subscription, select **Report a Bug** to open a new Docker Desktop issue on GitHub. Complete the information required and ensure you add the diagnostic ID you copied in step three.
+@y
+1. From **Troubleshoot**, select **Gather diagnostics**. This opens a pop-up modal and kicks off the diagnostics process.
+2. When the diagnostics collection process is complete, select **Submit to Docker** to upload it to Docker and get a diagnostic ID. You can select **View report** to see the contents of the bundle before sending it.
+3. When the diagnostics are uploaded, Docker Desktop prints a diagnostic ID. Copy this ID.
+4. Use your diagnostics ID to get help:
+   - If you have a Docker subscription and are signed in, select your profile in the bottom-left corner of the Dashboard and then select **Support**. This opens the Docker Desktop support form. Fill in the information required and add the ID you copied in step three to the **Diagnostics ID field**. Then, select **Submit** to request Docker Desktop support.
+   - If you don't have a Docker subscription, select **Report a Bug** to open a new Docker Desktop issue on GitHub. Complete the information required and ensure you add the diagnostic ID you copied in step three.
+@z
+
+@x
+{{< /tab >}}
+{{< tab name="Classic UI" >}}
+@y
+{{< /tab >}}
+{{< tab name="Classic UI" >}}
+@z
+
+@x
 1. From **Troubleshoot**, select **Get support**. This opens the in-app Support page and starts collecting the diagnostics.
 2. When the diagnostics collection process is complete, select **Upload to get a Diagnostic ID**.
 3. When the diagnostics are uploaded, Docker Desktop prints a diagnostic ID. Copy this ID.
@@ -130,6 +161,14 @@ If you are a Mac user, you also have the option to **Uninstall** Docker Desktop 
 4. Use your diagnostics ID to get help:
    - If you have a Docker subscription and are signed in, select **Contact support**. This opens the Docker Desktop support form. Fill in the information required and add the ID you copied in step three to the **Diagnostics ID field**. Then, select **Submit** to request Docker Desktop support.
    - If you don't have a Docker subscription, select **Report a Bug** to open a new Docker Desktop issue on GitHub. Complete the information required and ensure you add the diagnostic ID you copied in step three.
+@z
+
+@x
+{{< /tab >}}
+{{< /tabs >}}
+@y
+{{< /tab >}}
+{{< /tabs >}}
 @z
 
 @x
@@ -167,7 +206,7 @@ In some cases, it's useful to run the diagnostics yourself, for instance, if the
 @x
 Run the [`docker desktop diagnose`](/manuals/desktop/features/desktop-cli.md) command to create and upload diagnostics:
 @y
-Run the [`docker desktop diagnose`](manuals/desktop/features/desktop-cli.md) command to create and upload diagnostics:
+Run the [`docker desktop diagnose`](/manuals/desktop/features/desktop-cli.md) command to create and upload diagnostics:
 @z
 
 % snip command...
@@ -204,24 +243,15 @@ Alternatively, you can use the `com.docker.diagnose` tool:
 1. Locate the `com.docker.diagnose` tool:
 @z
 
-@x
-   ```console
+@x within command
    # For all-user installations
-   $ C:\Program Files\Docker\Docker\resources\com.docker.diagnose.exe
 @y
-   ```console
-   # For all-user installations
-   $ C:\Program Files\Docker\Docker\resources\com.docker.diagnose.exe
+   # 全ユーザー向けインストールの場合
 @z
-
 @x
    # For per-user installations
-   $ %LOCALAPPDATA%\Programs\DockerDesktop\resources\com.docker.diagnose.exe
-   ```
 @y
-   # For per-user installations
-   $ %LOCALAPPDATA%\Programs\DockerDesktop\resources\com.docker.diagnose.exe
-   ```
+   # 個別ユーザー向けインストールの場合
 @z
 
 @x
@@ -514,7 +544,7 @@ $ docker desktop diagnose
 Refer to the [Read the daemon logs](/manuals/engine/daemon/logs.md) section
 to learn how to view the Docker Daemon logs.
 @y
-Refer to the [Read the daemon logs](manuals/engine/daemon/logs.md) section
+Refer to the [Read the daemon logs](/manuals/engine/daemon/logs.md) section
 to learn how to view the Docker Daemon logs.
 @z
 
@@ -529,5 +559,5 @@ to learn how to view the Docker Daemon logs.
 - [Get support for Docker products](/manuals/support/_index.md)
 @y
 - View specific [troubleshoot topics](topics.md).
-- [Get support for Docker products](manuals/support/_index.md)
+- [Get support for Docker products](/manuals/support/_index.md)
 @z

@@ -36,6 +36,16 @@ Docker Model Runner (DMR) lets you run and manage AI models locally using Docker
 @z
 
 @x
+> [!IMPORTANT]
+>
+> Docker Model Runner is only available in the classic UI.
+@y
+> [!IMPORTANT]
+>
+> Docker Model Runner はクラシック UI においてのみ利用可能です。
+@z
+
+@x
 1. In the settings view, go to the **AI** tab.
 1. Select the **Enable Docker Model Runner** setting.
 1. If you use Windows with a supported NVIDIA GPU, you also see and can select

@@ -233,18 +233,18 @@ Docker VMM is available on Linux with Docker Desktop 4.98 and later.
 - A restart of Docker Desktop may be required after switching to Docker VMM.
 - On Windows, when a container bind mounts a directory that isn't shared, Docker
   Desktop asks you to share it. If you decline, you see a `not shared from the
-  host` error. To share the directory, go to **Settings** > **Resources** >
+  host` error. To share the directory, go to **Settings** >
   **File sharing** and add it.
 - On Mac and Linux, to use a directory outside the default shared directories in
-  a container, add it under **Settings** > **Resources** > **File sharing**.
+  a container, add it under **Settings** > **File sharing**.
 @y
 - A restart of Docker Desktop may be required after switching to Docker VMM.
 - On Windows, when a container bind mounts a directory that isn't shared, Docker
   Desktop asks you to share it. If you decline, you see a `not shared from the
-  host` error. To share the directory, go to **Settings** > **Resources** >
+  host` error. To share the directory, go to **Settings** >
   **File sharing** and add it.
 - On Mac and Linux, to use a directory outside the default shared directories in
-  a container, add it under **Settings** > **Resources** > **File sharing**.
+  a container, add it under **Settings** > **File sharing**.
 @z
 
 @x
@@ -420,7 +420,7 @@ The following table summarizes how Docker VMM differs from WSL 2 and Hyper-V:
 | Windows Home                       | Supported                                         | Not supported                                 | Supported                                     |
 | `docker-users` group membership    | Only if you turn on hosts file updates            | Required                                      | Not required                                  |
 | Runs the Linux VM with             | The WSL 2 utility VM                              | Hyper-V                                       | Windows Hypervisor Platform                   |
-| CPU, memory, and swap limits       | Set in `.wslconfig`                               | Set in **Settings** > **Resources**           | Set in **Settings** > **Resources**           |
+| CPU, memory, and swap limits       | Set in `.wslconfig`                               | Set in **Settings** > **VM resources**           | Set in **Settings** > **VM resources**           |
 | Docker in WSL distributions        | Full WSL integration                              | Not available                                 | Docker CLI only                               |
 | GPU passthrough (`--gpus`)         | Supported, with NVIDIA GPUs                       | Not supported                                 | Not supported                                 |
 @y
@@ -430,7 +430,7 @@ The following table summarizes how Docker VMM differs from WSL 2 and Hyper-V:
 | Windows Home                       | Supported                                         | Not supported                                 | Supported                                     |
 | `docker-users` group membership    | Only if you turn on hosts file updates            | Required                                      | Not required                                  |
 | Runs the Linux VM with             | The WSL 2 utility VM                              | Hyper-V                                       | Windows Hypervisor Platform                   |
-| CPU, memory, and swap limits       | Set in `.wslconfig`                               | Set in **Settings** > **Resources**           | Set in **Settings** > **Resources**           |
+| CPU, memory, and swap limits       | Set in `.wslconfig`                               | Set in **Settings** > **VM resources**           | Set in **Settings** > **VM resources**           |
 | Docker in WSL distributions        | Full WSL integration                              | Not available                                 | Docker CLI only                               |
 | GPU passthrough (`--gpus`)         | Supported, with NVIDIA GPUs                       | Not supported                                 | Not supported                                 |
 @z
@@ -454,10 +454,10 @@ With Docker VMM, as with Hyper-V, Docker Desktop runs in its own VM, separate fr
 @z
 
 @x
-- Docker VMM uses the **CPU limit**, **Memory limit**, and **Swap** settings in **Settings** > **Resources** > **Advanced**.
+- Docker VMM uses the **CPU limit**, **Memory limit**, and **Swap** settings in **Settings** > **VM resources**.
 - Your WSL distributions keep using the limits in your `.wslconfig` file.
 @y
-- Docker VMM uses the **CPU limit**, **Memory limit**, and **Swap** settings in **Settings** > **Resources** > **Advanced**.
+- Docker VMM uses the **CPU limit**, **Memory limit**, and **Swap** settings in **Settings** > **VM resources**.
 - Your WSL distributions keep using the limits in your `.wslconfig` file.
 @z
 
@@ -498,9 +498,9 @@ Docker VMM can't bind-mount files that are stored inside a WSL distribution, suc
 @z
 
 @x
-With Docker VMM, you can use the Docker CLI from your WSL 2 distributions, but not full WSL integration. `docker` and `docker compose` work without any setup, but there's no Docker socket in the distribution, and you can only bind-mount files that are stored on Windows drives. The **WSL integration** page in **Settings** > **Resources** applies only to the WSL 2 engine. For more information and the other limitations, see [Use Docker from WSL distributions with Docker VMM](/manuals/desktop/features/wsl/_index.md#use-docker-from-wsl-distributions-with-docker-vmm).
+With Docker VMM, you can use the Docker CLI from your WSL 2 distributions, but not full WSL integration. `docker` and `docker compose` work without any setup, but there's no Docker socket in the distribution, and you can only bind-mount files that are stored on Windows drives. The **WSL integration** page in **Settings** > **VM resources** applies only to the WSL 2 engine. For more information and the other limitations, see [Use Docker from WSL distributions with Docker VMM](/manuals/desktop/features/wsl/_index.md#use-docker-from-wsl-distributions-with-docker-vmm).
 @y
-With Docker VMM, you can use the Docker CLI from your WSL 2 distributions, but not full WSL integration. `docker` and `docker compose` work without any setup, but there's no Docker socket in the distribution, and you can only bind-mount files that are stored on Windows drives. The **WSL integration** page in **Settings** > **Resources** applies only to the WSL 2 engine. For more information and the other limitations, see [Use Docker from WSL distributions with Docker VMM](/manuals/desktop/features/wsl/_index.md#use-docker-from-wsl-distributions-with-docker-vmm).
+With Docker VMM, you can use the Docker CLI from your WSL 2 distributions, but not full WSL integration. `docker` and `docker compose` work without any setup, but there's no Docker socket in the distribution, and you can only bind-mount files that are stored on Windows drives. The **WSL integration** page in **Settings** > **VM resources** applies only to the WSL 2 engine. For more information and the other limitations, see [Use Docker from WSL distributions with Docker VMM](/manuals/desktop/features/wsl/_index.md#use-docker-from-wsl-distributions-with-docker-vmm).
 @z
 
 @x
@@ -540,7 +540,7 @@ Each VMM stores its data in a separate disk image. Images, containers, and volum
 @z
 
 @x
-By default, Docker VMM stores its disk image in `%LOCALAPPDATA%\Docker\vm-data`. To move it, go to **Settings** > **Resources** > **Advanced** and change **Disk image location**.
+By default, Docker VMM stores its disk image in `%LOCALAPPDATA%\Docker\vm-data`. To move it, go to **Settings** > **VM resources** and change **Disk image location**.
 @y
-By default, Docker VMM stores its disk image in `%LOCALAPPDATA%\Docker\vm-data`. To move it, go to **Settings** > **Resources** > **Advanced** and change **Disk image location**.
+By default, Docker VMM stores its disk image in `%LOCALAPPDATA%\Docker\vm-data`. To move it, go to **Settings** > **VM resources** and change **Disk image location**.
 @z

@@ -2,7 +2,23 @@
 %This is part of Japanese translation version for Docker's Documantation.
 
 @x
-          >Copy as prompt</span
+{{- $label := "Copy as prompt" -}}
+{{- $failure := "Could not copy. Select and copy the section text instead." -}}
 @y
-          >Copy as prompt</span
+{{- $label := "Copy as prompt" -}}
+{{- $failure := "Could not copy. Select and copy the section text instead." -}}
+@z
+
+@x
+  {{- $label = "Copy prompt" -}}
+  {{- $failure = "Could not copy. Expand the prompt and copy the text." -}}
+@y
+  {{- $label = "Copy prompt" -}}
+  {{- $failure = "Could not copy. Expand the prompt and copy the text." -}}
+@z
+
+@x
+        View prompt
+@y
+        View prompt
 @z

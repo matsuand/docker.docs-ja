@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 description: Understand what you can do with the Images view on Docker Dashboard
 keywords: Docker Dashboard, manage, containers, gui, dashboard, images, user manual
@@ -16,15 +14,9 @@ linkTitle: Images
 @z
 
 @x
-The **Images** view displays a list of your Docker images and allows you to run an image as a container, pull the latest version of an image from Docker Hub, and inspect images. It also displays a summary of image vulnerabilities. In addition, the **Images** view contains clean-up options to remove unwanted images from the disk to reclaim space. If you are signed in, you can also see the images you and your organization have shared on Docker Hub.
+The **Images** view displays a list of your Docker images and allows you to run an image as a container, pull the latest version of an image from Docker Hub, and inspect images.
 @y
-The **Images** view displays a list of your Docker images and allows you to run an image as a container, pull the latest version of an image from Docker Hub, and inspect images. It also displays a summary of image vulnerabilities. In addition, the **Images** view contains clean-up options to remove unwanted images from the disk to reclaim space. If you are signed in, you can also see the images you and your organization have shared on Docker Hub.
-@z
-
-@x
-By default, the **Images** view displays a list of all Docker images on your local disk. You can view Docker Hub images once you've signed in to Docker Hub.
-@y
-By default, the **Images** view displays a list of all Docker images on your local disk. You can view Docker Hub images once you've signed in to Docker Hub.
+The **Images** view displays a list of your Docker images and allows you to run an image as a container, pull the latest version of an image from Docker Hub, and inspect images.
 @z
 
 @x
@@ -37,6 +29,34 @@ By default, the **Images** view displays a list of all Docker images on your loc
 Use the **Search** field to search for any specific image.
 @y
 Use the **Search** field to search for any specific image.
+@z
+
+@x
+{{< tabs >}}
+{{< tab name="New UI" >}}
+@y
+{{< tabs >}}
+{{< tab name="New UI" >}}
+@z
+
+@x
+Select the checkbox on one or more images to select them, then use the bulk **Delete** action to remove them all at once.
+@y
+Select the checkbox on one or more images to select them, then use the bulk **Delete** action to remove them all at once.
+@z
+
+@x
+The **Disk** tab in the **Resources** view provides a detailed look at how much disk usage your images take up and what is safe to reclaim.
+@y
+The **Disk** tab in the **Resources** view provides a detailed look at how much disk usage your images take up and what is safe to reclaim.
+@z
+
+@x
+{{< /tab >}}
+{{< tab name="Classic UI" >}}
+@y
+{{< /tab >}}
+{{< tab name="Classic UI" >}}
 @z
 
 @x
@@ -92,9 +112,9 @@ Above the grid, a header shows the total number of images, the disk space they u
 @z
 
 @x
-Select the checkbox on one or more images to select them, then use the bulk **Delete** action to remove them all at once. While images are selected, the toolbar shows how much disk space you'd reclaim by deleting them.
+Select the checkbox on one or more images to select them, then use the bulk **Delete** action to remove them all at once. In the classic UI, while images are selected, the toolbar shows how much disk space you'd reclaim by deleting them.
 @y
-Select the checkbox on one or more images to select them, then use the bulk **Delete** action to remove them all at once. While images are selected, the toolbar shows how much disk space you'd reclaim by deleting them.
+Select the checkbox on one or more images to select them, then use the bulk **Delete** action to remove them all at once. In the classic UI, while images are selected, the toolbar shows how much disk space you'd reclaim by deleting them.
 @z
 
 @x
@@ -104,15 +124,23 @@ If Gordon is available, each image row can surface AI-suggested diagnostic quest
 @z
 
 @x
+{{< /tab >}}
+{{< /tabs >}}
+@y
+{{< /tab >}}
+{{< /tabs >}}
+@z
+
+@x
 ## Run an image as a container
 @y
 ## Run an image as a container
 @z
 
 @x
-From the **Images view**, hover over an image and select **Run**.
+Select the image from the list, select the **More options** button and select **Run**. In the classic UI, hover over the image and select **Run**.
 @y
-From the **Images view**, hover over an image and select **Run**.
+Select the image from the list, select the **More options** button and select **Run**. In the classic UI, hover over the image and select **Run**.
 @z
 
 @x
@@ -122,10 +150,10 @@ When prompted you can either:
 @z
 
 @x
-- Select the **Optional settings** drop-down to specify a name, port, volumes, environment variables and select **Run**
+- Specify a name, port, volumes, environment variables and select **Run**
 - Select **Run** without specifying any optional settings.
 @y
-- Select the **Optional settings** drop-down to specify a name, port, volumes, environment variables and select **Run**
+- Specify a name, port, volumes, environment variables and select **Run**
 - Select **Run** without specifying any optional settings.
 @z
 
@@ -136,13 +164,26 @@ When prompted you can either:
 @z
 
 @x
-To inspect an image, select the image row, or select **View packages and CVEs** from its actions menu. The image's detail page shows information such as:
+To inspect an image, select the image row. In the new UI, the image's detail page has **Info** and **Used by** tabs:
 @y
-To inspect an image, select the image row, or select **View packages and CVEs** from its actions menu. The image's detail page shows information such as:
+To inspect an image, select the image row. In the new UI, the image's detail page has **Info** and **Used by** tabs:
 @z
 
 @x
-- Image history (with a copy button)
+- The **Info** tab shows the repository, architecture, size, creation date, `CMD`, `ENTRYPOINT`, exposed ports, environment variables, and labels.
+- The **Used by** tab lists the containers using this image.
+@y
+- The **Info** tab shows the repository, architecture, size, creation date, `CMD`, `ENTRYPOINT`, exposed ports, environment variables, and labels.
+- The **Used by** tab lists the containers using this image.
+@z
+
+@x
+In the classic UI, the detail page shows:
+@y
+In the classic UI, the detail page shows:
+@z
+
+@x
 - Image ID
 - Date the image was created
 - Size of the image
@@ -151,7 +192,6 @@ To inspect an image, select the image row, or select **View packages and CVEs** 
 - Vulnerabilities found
 - Packages inside the image
 @y
-- Image history (with a copy button)
 - Image ID
 - Date the image was created
 - Size of the image
@@ -162,9 +202,9 @@ To inspect an image, select the image row, or select **View packages and CVEs** 
 @z
 
 @x
-From an image's row, you can also select **View container usage** to jump to the Containers view, filtered to containers using that image.
+In the classic UI, you can also select **View container usage** to jump to the Containers view, filtered to containers using that image.
 @y
-From an image's row, you can also select **View container usage** to jump to the Containers view, filtered to containers using that image.
+In the classic UI, you can also select **View container usage** to jump to the Containers view, filtered to containers using that image.
 @z
 
 @x
@@ -234,19 +274,25 @@ To remove an individual image, select the bin icon on its row. To remove several
 @z
 
 @x
-## Docker Hub repositories
+## My Hub tab
 @y
-## Docker Hub repositories
+## My Hub tab
 @z
 
 @x
-The **Images** view also allows you to manage and interact with images in Docker Hub repositories.
-By default, when you go to **Images** in Docker Desktop, you see a list of images that exist in your local image store.
+> [!IMPORTANT]
+>
+> This tab is only available in the classic UI. In the new UI, use the search interface to pull images from Hub.
+@y
+> [!IMPORTANT]
+>
+> This tab is only available in the classic UI. In the new UI, use the search interface to pull images from Hub.
+@z
+
+@x
 The **Local** and **My Hub** tabs near the top toggles between viewing images in your local image store,
 and images in remote Docker Hub repositories that you have access to.
 @y
-The **Images** view also allows you to manage and interact with images in Docker Hub repositories.
-By default, when you go to **Images** in Docker Desktop, you see a list of images that exist in your local image store.
 The **Local** and **My Hub** tabs near the top toggles between viewing images in your local image store,
 and images in remote Docker Hub repositories that you have access to.
 @z

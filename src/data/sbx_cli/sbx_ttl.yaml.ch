@@ -14,25 +14,23 @@ description: |-
 @z
 
 @x
-    With one argument, prints the current expiration and the maximum
-    remaining time before the sandbox's hard 24h-from-creation ceiling.
+    With one argument, prints the current expiration.
 @y
-    With one argument, prints the current expiration and the maximum
-    remaining time before the sandbox's hard 24h-from-creation ceiling.
+    With one argument, prints the current expiration.
 @z
 
 @x
     With two arguments — a duration prefixed with '+' followed by a sandbox
-    ID or name — extends the TTL by that amount, subject to the server-enforced
-    ceiling. The server cannot shorten an expiration, so DURATION must be
-    positive. Units are Go's duration units (h, m, s, ms, us, ns), in either
-    case (+2h, +2H, +1h30m).
+    ID or name — extends the TTL by that amount. The server sets the maximum
+    remaining time and refuses an extension past it. The server cannot shorten
+    an expiration, so DURATION must be positive. Units are Go's duration units
+    (h, m, s, ms, us, ns), in either case (+2h, +2H, +1h30m).
 @y
     With two arguments — a duration prefixed with '+' followed by a sandbox
-    ID or name — extends the TTL by that amount, subject to the server-enforced
-    ceiling. The server cannot shorten an expiration, so DURATION must be
-    positive. Units are Go's duration units (h, m, s, ms, us, ns), in either
-    case (+2h, +2H, +1h30m).
+    ID or name — extends the TTL by that amount. The server sets the maximum
+    remaining time and refuses an extension past it. The server cannot shorten
+    an expiration, so DURATION must be positive. Units are Go's duration units
+    (h, m, s, ms, us, ns), in either case (+2h, +2H, +1h30m).
 @z
 
 @x
