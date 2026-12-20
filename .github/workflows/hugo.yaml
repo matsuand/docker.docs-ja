@@ -92,7 +92,7 @@ jobs:
       - name: Build pagefind
         run: |
           cd build/src
-          npx pagefind@v1.5.2
+          npx pagefind@v1.6.0
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
