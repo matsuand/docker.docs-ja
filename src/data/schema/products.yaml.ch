@@ -3,7 +3,7 @@
 
 @x
 sandboxes:
-  page: /manuals/ai/sandboxes
+  page: /manuals/sandboxes
   name: Docker Sandboxes
   description: >-
     Docker Sandboxes run AI coding agents in isolated environments on your machine
@@ -14,7 +14,7 @@ sandboxes:
   operatingSystem: macOS, Windows, Linux
 @y
 sandboxes:
-  page: /manuals/ai/sandboxes
+  page: /manuals/sandboxes
   name: Docker Sandboxes
   description: >-
     Docker Sandboxes run AI coding agents in isolated environments on your machine

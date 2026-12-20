@@ -2,39 +2,27 @@
 %This is part of Japanese translation version for Docker's Documantation.
 
 @x
-    "label": "Docker Agentic Platform",
-    "root": "/manuals/agentic-platform",
+    "label": "Sandboxes web console",
+    "root": "/manuals/sandboxes-web",
 @y
-    "label": "Docker Agentic Platform",
-    "root": "/manuals/agentic-platform",
+    "label": "Sandboxes web console",
+    "root": "/manuals/sandboxes-web",
 @z
 
 @x
     "label": "Docker Sandboxes",
-    "root": "/manuals/ai/sandboxes",
+    "root": "/manuals/sandboxes",
 @y
     "label": "Docker Sandboxes",
-    "root": "/manuals/ai/sandboxes",
-@z
-
-@x
-    "references": [
-      "/reference/cli/sbx",
-      "/reference/api/ai-governance-audit-logs",
-      "/reference/api/ai-governance"
-@y
-    "references": [
-      "/reference/cli/sbx",
-      "/reference/api/ai-governance-audit-logs",
-      "/reference/api/ai-governance"
+    "root": "/manuals/sandboxes",
 @z
 
 @x
     "label": "Sandboxes API and SDK",
-    "root": "/manuals/ai/sandboxes-api",
+    "root": "/manuals/sandboxes-api",
 @y
     "label": "Sandboxes API and SDK",
-    "root": "/manuals/ai/sandboxes-api",
+    "root": "/manuals/sandboxes-api",
 @z
 
 @x
@@ -315,10 +303,10 @@
 
 @x
     "label": "AI governance",
-    "root": "/manuals/ai/governance",
+    "root": "/manuals/ai-governance",
 @y
     "label": "AI governance",
-    "root": "/manuals/ai/governance",
+    "root": "/manuals/ai-governance",
 @z
 
 @x
@@ -335,4 +323,18 @@
 @y
     "label": "Get Docker",
     "root": "/get-docker",
+@z
+
+@x
+    "label": "Sandboxes CLI",
+    "root": "/manuals/sandboxes-cli",
+@y
+    "label": "Sandboxes CLI",
+    "root": "/manuals/sandboxes-cli",
+@z
+
+@x
+    "references": ["/reference/cli/sbx"]
+@y
+    "references": ["/reference/cli/sbx"]
 @z

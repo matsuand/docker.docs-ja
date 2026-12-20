@@ -9,14 +9,14 @@ info:
   title: Legacy Docker Sandboxes API
   version: v1
   description: |-
-    This reference is for existing integrations using connect.docker.com/sandboxes. For new integrations, see the [Sandboxes API and SDK](/ai/sandboxes-api/).
+    This reference is for existing integrations using connect.docker.com/sandboxes. For new integrations, see the [Sandboxes API and SDK](/sandboxes-api/).
 @y
 openapi: 3.2.0
 info:
   title: Legacy Docker Sandboxes API
   version: v1
   description: |-
-    This reference is for existing integrations using connect.docker.com/sandboxes. For new integrations, see the [Sandboxes API and SDK](__SUBDIR__/ai/sandboxes-api/).
+    This reference is for existing integrations using connect.docker.com/sandboxes. For new integrations, see the [Sandboxes API and SDK](__SUBDIR__/sandboxes-api/).
 @z
 
 @x

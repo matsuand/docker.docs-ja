@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
 description: Learn about Docker Hub's trusted content.
@@ -113,7 +113,7 @@ few or no packages containing CVEs.
 The images exemplify [Dockerfile best practices](/manuals/build/building/best-practices.md)
 and provide clear documentation to serve as a reference for other Dockerfile authors.
 @y
-The images exemplify [Dockerfile best practices](manuals/build/building/best-practices.md)
+The images exemplify [Dockerfile best practices](/manuals/build/building/best-practices.md)
 and provide clear documentation to serve as a reference for other Dockerfile authors.
 @z
 
@@ -388,7 +388,7 @@ If you're experiencing failed pulls of Docker Official Images, check whether
 the `DOCKER_CONTENT_TRUST` environment variable is set to `1`. Docker Content
 Trust is being retired and the service is no longer reliable for pulls. To
 resolve pull failures, unset `DOCKER_CONTENT_TRUST`. For more information, see
-[Docker Content Trust (DCT)](manuals/retired.md#docker-content-trust-dct).
+[Docker Content Trust (DCT)](/manuals/retired.md#docker-content-trust-dct).
 @z
 
 @x
@@ -413,12 +413,16 @@ as OCI artifacts in Docker Hub.
 DHI is designed to reduce vulnerabilities and simplify compliance while fitting
 into existing Docker workflows with little to no retooling required. Docker
 maintains near-zero CVEs in DHI images, and DHI images and charts include
-signed security metadata such as SBOMs and provenance attestations.
+signed security metadata such as SBOMs and provenance attestations. You can
+view this metadata on Docker Hub. For more information, see [Security
+metadata](./security-metadata.md).
 @y
 DHI is designed to reduce vulnerabilities and simplify compliance while fitting
 into existing Docker workflows with little to no retooling required. Docker
 maintains near-zero CVEs in DHI images, and DHI images and charts include
-signed security metadata such as SBOMs and provenance attestations.
+signed security metadata such as SBOMs and provenance attestations. You can
+view this metadata on Docker Hub. For more information, see [Security
+metadata](./security-metadata.md).
 @z
 
 @x

@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Configure Docker Offload v1
 linktitle: Configure
@@ -52,9 +50,9 @@ usage](/manuals/offload/v1/usage.md).
 @y
 For organization owners, you can manage Docker Offload v1 settings for all users in
 your organization. For more details, see [Manage Docker
-products](manuals/accounts/organization/manage/manage-products.md). To view
+products](/manuals/accounts/organization/manage/manage-products.md). To view
 usage for Docker Offload v1, see [Docker Offload v1
-usage](manuals/offload/v1/usage.md).
+usage](/manuals/offload/v1/usage.md).
 @z
 
 @x
@@ -91,14 +89,14 @@ allowed by your organization. To manage this setting:
 
 @x
 To use `docker offload create` and `docker --cloud`, turn off **Enable Docker
-Offload** and make sure your account has a Docker Agentic Platform
+Offload** and make sure your account has a Docker Sandboxes
 subscription. Turning off the setting alone doesn't grant access. For what
 changes, see [Docker Offload](/manuals/offload/_index.md).
 @y
 To use `docker offload create` and `docker --cloud`, turn off **Enable Docker
-Offload** and make sure your account has a Docker Agentic Platform
+Offload** and make sure your account has a Docker Sandboxes
 subscription. Turning off the setting alone doesn't grant access. For what
-changes, see [Docker Offload](manuals/offload/_index.md).
+changes, see [Docker Offload](/manuals/offload/_index.md).
 @z
 
 @x

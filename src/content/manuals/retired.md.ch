@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
 title: Deprecated and retired Docker products and features
@@ -38,7 +38,7 @@ open-source projects that have been deprecated, retired, or transitioned.
 >
 > This page does not cover deprecated and removed Docker Engine features.
 > For a detailed list of deprecated Docker Engine features, refer to the
-> [Docker Engine Deprecated Features documentation](manuals/engine/deprecated.md).
+> [Docker Engine Deprecated Features documentation](/manuals/engine/deprecated.md).
 @z
 
 @x
@@ -73,8 +73,8 @@ more modern workflows that integrate more closely with Docker Desktop.
 @y
 Docker Machine was a tool for provisioning and managing Docker hosts across
 various platforms, including virtual machines and cloud providers. It is no
-longer maintained, and users are encouraged to use [Docker Desktop](manuals/desktop/_index.md)
-or [Docker Engine](manuals/engine/_index.md) directly on supported platforms.
+longer maintained, and users are encouraged to use [Docker Desktop](/manuals/desktop/_index.md)
+or [Docker Engine](/manuals/engine/_index.md) directly on supported platforms.
 Machine's approach to creating and configuring hosts has been superseded by
 more modern workflows that integrate more closely with Docker Desktop.
 @z
@@ -96,7 +96,7 @@ tutorials, but it is not recommended for new installations.
 Docker Toolbox was used on older systems where Docker Desktop could not run. It
 bundled Docker Machine, Docker Engine, and Docker Compose into a single
 installer. Toolbox is no longer maintained and is effectively replaced by
-[Docker Desktop](manuals/desktop/_index.md) on current systems. References to
+[Docker Desktop](/manuals/desktop/_index.md) on current systems. References to
 Docker Toolbox occasionally appear in older documentation or community
 tutorials, but it is not recommended for new installations.
 @z
@@ -215,12 +215,12 @@ project requirements.
 Docker Desktop sandboxes let users run AI coding agents in isolated microVMs
 through the `docker sandbox` command. The `docker sandbox` plugin was removed
 in Docker Desktop 4.80.0. Use the standalone
-[`sbx` CLI](/manuals/ai/sandboxes/_index.md) instead.
+[`sbx` CLI](/manuals/sandboxes-cli/_index.md) instead.
 @y
 Docker Desktop sandboxes let users run AI coding agents in isolated microVMs
 through the `docker sandbox` command. The `docker sandbox` plugin was removed
 in Docker Desktop 4.80.0. Use the standalone
-[`sbx` CLI](manuals/ai/sandboxes/_index.md) instead.
+[`sbx` CLI](/manuals/sandboxes-cli/_index.md) instead.
 @z
 
 @x
@@ -234,7 +234,7 @@ The following Docker Scout features have been retired or deprecated. For
 details, see the [Scout platform release notes](/manuals/scout/release-notes/platform.md).
 @y
 The following Docker Scout features have been retired or deprecated. For
-details, see the [Scout platform release notes](manuals/scout/release-notes/platform.md).
+details, see the [Scout platform release notes](/manuals/scout/release-notes/platform.md).
 @z
 
 @x
@@ -291,14 +291,14 @@ details, see the [Scout platform release notes](manuals/scout/release-notes/plat
 - Native Amazon ECR integration: automatically analyzed images pushed to ECR
   registries using a CloudFormation stack. Retired September 1, 2026. Docker
   Scout still supports ECR through
-  [`docker scout watch`](manuals/scout/integrations/registry.md).
+  [`docker scout watch`](/manuals/scout/integrations/registry.md).
 - Native Azure Container Registry integration: automatically analyzed images
   pushed to ACR registries using an ARM template. Retired September 1, 2026.
   Docker Scout still supports ACR through
-  [`docker scout watch`](manuals/scout/integrations/registry.md).
+  [`docker scout watch`](/manuals/scout/integrations/registry.md).
 - Policies page in the Dashboard: the `docker scout policy`
   CLI continues to work. Retired September 1, 2026. See
-  [Evaluate policies](manuals/scout/policy/local.md).
+  [Evaluate policies](/manuals/scout/policy/local.md).
 - SonarQube integration: surfaced SonarQube quality gate results as a Docker
   Scout policy. Retired September 1, 2026.
 @z
@@ -352,7 +352,7 @@ and Business subscriptions and offer similar functionality without requiring
 separate add-on purchases.
 @y
 Docker recommends transitioning to [Organization Access Tokens
-(OATs)](manuals/security/access-tokens/organization-access-tokens.md), which provide secure,
+(OATs)](/manuals/security/access-tokens/organization-access-tokens.md), which provide secure,
 programmatic access to Docker Hub with granular repository permissions, token
 expiration, and better security auditing. OATs are included with Docker Team
 and Business subscriptions and offer similar functionality without requiring
@@ -460,7 +460,7 @@ v1 is no longer maintained, and users should migrate to Compose v2.
 @x
 [Compose v2 Documentation](/manuals/compose/_index.md)
 @y
-[Compose v2 Documentation](manuals/compose/_index.md)
+[Compose v2 Documentation](/manuals/compose/_index.md)
 @z
 
 @x

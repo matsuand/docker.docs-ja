@@ -1,0 +1,1010 @@
+%This is the change file for the original Docker's Documentation file.
+%This is part of Japanese translation version for Docker's Documantation.
+
+@x
+title: Use cloud sandboxes
+description: Create and manage Docker cloud sandboxes with the sbx CLI, including file transfer, commands, ports, storage, and lifecycle controls.
+keywords: docker sandboxes, cloud sandbox, sbx cloud, cloud ports, sandbox ttl
+@y
+title: Use cloud sandboxes
+description: Create and manage Docker cloud sandboxes with the sbx CLI, including file transfer, commands, ports, storage, and lifecycle controls.
+keywords: docker sandboxes, cloud sandbox, sbx cloud, cloud ports, sandbox ttl
+@z
+
+@x
+Use the `--cloud` flag with supported `sbx` commands to create and manage
+sandboxes on Docker-managed infrastructure. Cloud operations use cloud IDs,
+names, resources, and lifecycle controls rather than the local sandbox daemon.
+@y
+Use the `--cloud` flag with supported `sbx` commands to create and manage
+sandboxes on Docker-managed infrastructure. Cloud operations use cloud IDs,
+names, resources, and lifecycle controls rather than the local sandbox daemon.
+@z
+
+@x
+## Create a sandbox
+@y
+## Create a sandbox
+@z
+
+@x
+For a coding agent, [choose a model source](../start.md) when you launch it.
+The following example uses Claude Code with your own provider.
+@y
+For a coding agent, [choose a model source](../start.md) when you launch it.
+The following example uses Claude Code with your own provider.
+@z
+
+@x
+Create a sandbox and attach to its agent:
+@y
+Create a sandbox and attach to its agent:
+@z
+
+@x
+```console
+$ sbx --cloud run --new claude --name cloud-project
+```
+@y
+```console
+$ sbx --cloud run --new claude --name cloud-project
+```
+@z
+
+@x
+This pay-as-you-go sandbox has a one-hour time limit by default. To set a
+deadline or run without one, see [Manage cloud sandbox lifetimes](lifetimes.md).
+@y
+This pay-as-you-go sandbox has a one-hour time limit by default. To set a
+deadline or run without one, see [Manage cloud sandbox lifetimes](lifetimes.md).
+@z
+
+@x
+Launches that bake a kit template also create a fresh sandbox.
+@y
+Launches that bake a kit template also create a fresh sandbox.
+@z
+
+@x
+To create the sandbox without opening an agent session, use `create`:
+@y
+To create the sandbox without opening an agent session, use `create`:
+@z
+
+@x
+```console
+$ sbx --cloud create --name cloud-project claude
+```
+@y
+```console
+$ sbx --cloud create --name cloud-project claude
+```
+@z
+
+@x
+The command prints the cloud sandbox ID.
+@y
+The command prints the cloud sandbox ID.
+@z
+
+@x
+Cloud sandbox names must be 2–63 characters long, contain only ASCII letters,
+numbers, and hyphens, and start and end with a letter or number. The name
+`default` is reserved. Periods accepted in local sandbox names aren't accepted
+in the cloud.
+@y
+Cloud sandbox names must be 2–63 characters long, contain only ASCII letters,
+numbers, and hyphens, and start and end with a letter or number. The name
+`default` is reserved. Periods accepted in local sandbox names aren't accepted
+in the cloud.
+@z
+
+@x
+Cloud creation doesn't accept workspace paths. For example,
+`sbx --cloud run claude .` returns an error because `.` refers to the local
+filesystem.
+@y
+Cloud creation doesn't accept workspace paths. For example,
+`sbx --cloud run claude .` returns an error because `.` refers to the local
+filesystem.
+@z
+
+@x
+### Choose resources and platform
+@y
+### Choose resources and platform
+@z
+
+@x
+On sbx +, you can use one included cloud sandbox per account. If
+`sbx --cloud run --help` lists `included` among the values for `--type`, you can
+select it when creating a cloud sandbox with `run`, `create`, `env run`,
+or `env create`. For example:
+@y
+On sbx +, you can use one included cloud sandbox per account. If
+`sbx --cloud run --help` lists `included` among the values for `--type`, you can
+select it when creating a cloud sandbox with `run`, `create`, `env run`,
+or `env create`. For example:
+@z
+
+@x
+```console
+$ sbx run --cloud --type included claude
+```
+@y
+```console
+$ sbx run --cloud --type included claude
+```
+@z
+
+@x
+The service allocates the resources for this type. Omit `--cpus` and
+`--memory` when using `--type`. A single published workload kit such as
+`claude` can run on included compute when the cloud service can pull its
+image. If the CLI must upload an image, choose a pay-as-you-go size. This
+applies when you combine a v3 workload kit with a v3 mixin such as
+`docker/inference`. To [use Docker AI Models on included compute](/manuals/sandboxes/get-started.md#use-your-included-sandbox),
+launch from the web console.
+@y
+The service allocates the resources for this type. Omit `--cpus` and
+`--memory` when using `--type`. A single published workload kit such as
+`claude` can run on included compute when the cloud service can pull its
+image. If the CLI must upload an image, choose a pay-as-you-go size. This
+applies when you combine a v3 workload kit with a v3 mixin such as
+`docker/inference`. To [use Docker AI Models on included compute](/manuals/sandboxes/get-started.md#use-your-included-sandbox),
+launch from the web console.
+@z
+
+@x
+For pay-as-you-go compute, the default is 2 CPUs and 4 GiB of memory.
+Use a size name with `--type` to select a different configuration. Cloud
+`schedule create`, `schedule update`, and `template load` accept only the
+pay-as-you-go sizes in this table.
+@y
+For pay-as-you-go compute, the default is 2 CPUs and 4 GiB of memory.
+Use a size name with `--type` to select a different configuration. Cloud
+`schedule create`, `schedule update`, and `template load` accept only the
+pay-as-you-go sizes in this table.
+@z
+
+@x
+| Size | CPUs | Memory |
+| --- | --- | --- |
+| micro | 1 | 2 GiB |
+| small | 2 | 4 GiB |
+| medium | 4 | 8 GiB |
+| large | 8 | 16 GiB |
+| xl | 16 | 32 GiB |
+@y
+| Size | CPUs | Memory |
+| --- | --- | --- |
+| micro | 1 | 2 GiB |
+| small | 2 | 4 GiB |
+| medium | 4 | 8 GiB |
+| large | 8 | 16 GiB |
+| xl | 16 | 32 GiB |
+@z
+
+@x
+For example, `--type medium` selects 4 CPUs and 8 GiB of memory:
+@y
+For example, `--type medium` selects 4 CPUs and 8 GiB of memory:
+@z
+
+@x
+```console
+$ sbx --cloud create --name cloud-project --type medium claude
+```
+@y
+```console
+$ sbx --cloud create --name cloud-project --type medium claude
+```
+@z
+
+@x
+You can also specify resources with `--cpus` and `--memory`. If you specify
+only one, the CLI selects the matching value for the other. Unsupported
+combinations are rejected.
+@y
+You can also specify resources with `--cpus` and `--memory`. If you specify
+only one, the CLI selects the matching value for the other. Unsupported
+combinations are rejected.
+@z
+
+@x
+Use `--platform linux/amd64` or `--platform linux/arm64` to select an
+architecture supported by your account. This matters when you plan to
+[move the sandbox to your machine](move.md): the architectures must match.
+@y
+Use `--platform linux/amd64` or `--platform linux/arm64` to select an
+architecture supported by your account. This matters when you plan to
+[move the sandbox to your machine](move.md): the architectures must match.
+@z
+
+@x
+## Reuse a sandbox
+@y
+## Reuse a sandbox
+@z
+
+@x
+Attach to an existing sandbox by ID or name:
+@y
+Attach to an existing sandbox by ID or name:
+@z
+
+@x
+```console
+$ sbx --cloud attach cloud-project
+```
+@y
+```console
+$ sbx --cloud attach cloud-project
+```
+@z
+
+@x
+Run the agent with `--name` to reuse an existing sandbox. If the sandbox
+doesn't exist, the command creates it:
+@y
+Run the agent with `--name` to reuse an existing sandbox. If the sandbox
+doesn't exist, the command creates it:
+@z
+
+@x
+```console
+$ sbx --cloud run claude --name cloud-project
+```
+@y
+```console
+$ sbx --cloud run claude --name cloud-project
+```
+@z
+
+@x
+Without `--name`, an interactive run offers existing sandboxes for that agent
+and an option to create another.
+@y
+Without `--name`, an interactive run offers existing sandboxes for that agent
+and an option to create another.
+@z
+
+@x
+Reusing a sandbox keeps its creation settings. Flags such as `--cpus`,
+`--memory`, `--platform`, `--ttl`, `--env`, and `--allow-network` are rejected
+when resuming. Use `--new` to create a sandbox with different settings. If you
+also pass `--name`, choose an unused name to avoid a name conflict.
+@y
+Reusing a sandbox keeps its creation settings. Flags such as `--cpus`,
+`--memory`, `--platform`, `--ttl`, `--env`, and `--allow-network` are rejected
+when resuming. Use `--new` to create a sandbox with different settings. If you
+also pass `--name`, choose an unused name to avoid a name conflict.
+@z
+
+@x
+## Run without attaching
+@y
+## Run without attaching
+@z
+
+@x
+For scripts or terminals without interactive input, start the sandbox without
+opening an agent session:
+@y
+For scripts or terminals without interactive input, start the sandbox without
+opening an agent session:
+@z
+
+@x
+```console
+$ sbx --cloud run --detach claude --name cloud-task
+```
+@y
+```console
+$ sbx --cloud run --detach claude --name cloud-task
+```
+@z
+
+@x
+A detached run with `--name` reuses the named sandbox and starts it if stopped.
+If the sandbox doesn't exist, or you omit `--name`, it creates a sandbox.
+Use `sbx --cloud exec` to run commands and `sbx --cloud rm --force` for
+unattended cleanup. An interactive agent session requires `run` or `attach`
+from a terminal.
+@y
+A detached run with `--name` reuses the named sandbox and starts it if stopped.
+If the sandbox doesn't exist, or you omit `--name`, it creates a sandbox.
+Use `sbx --cloud exec` to run commands and `sbx --cloud rm --force` for
+unattended cleanup. An interactive agent session requires `run` or `attach`
+from a terminal.
+@z
+
+@x
+To detach from an interactive `run` or `attach` session while leaving the
+agent running, press `Ctrl+\`. Reconnect with `sbx --cloud attach <sandbox-name>`.
+Reconnecting joins the existing agent session. Use `--detach-keys` with `run`
+or `attach` to change the detach gesture, for example `--detach-keys ctrl-x,ctrl-d`.
+@y
+To detach from an interactive `run` or `attach` session while leaving the
+agent running, press `Ctrl+\`. Reconnect with `sbx --cloud attach <sandbox-name>`.
+Reconnecting joins the existing agent session. Use `--detach-keys` with `run`
+or `attach` to change the detach gesture, for example `--detach-keys ctrl-x,ctrl-d`.
+@z
+
+@x
+## List and inspect sandboxes
+@y
+## List and inspect sandboxes
+@z
+
+@x
+List cloud sandboxes separately from local sandboxes:
+@y
+List cloud sandboxes separately from local sandboxes:
+@z
+
+@x
+```console
+$ sbx --cloud ls
+```
+@y
+```console
+$ sbx --cloud ls
+```
+@z
+
+@x
+Most cloud commands accept either the sandbox name or the `sbx_`-prefixed ID
+shown in the output.
+@y
+Most cloud commands accept either the sandbox name or the `sbx_`-prefixed ID
+shown in the output.
+@z
+
+@x
+During a [maintenance restart](/manuals/sandboxes/lifecycle.md#maintenance-restarts),
+`sbx --cloud ls` shows the sandbox as `stopping`, then `starting`, before
+it returns to `running`.
+@y
+During a [maintenance restart](/manuals/sandboxes/lifecycle.md#maintenance-restarts),
+`sbx --cloud ls` shows the sandbox as `stopping`, then `starting`, before
+it returns to `running`.
+@z
+
+@x
+Inspect a sandbox's state, template, resources, timeout settings, and
+published port URLs:
+@y
+Inspect a sandbox's state, template, resources, timeout settings, and
+published port URLs:
+@z
+
+@x
+```console
+$ sbx --cloud inspect cloud-project
+```
+@y
+```console
+$ sbx --cloud inspect cloud-project
+```
+@z
+
+@x
+Use `--format json` or `--format yaml` for structured output. For example,
+retrieve the published port URLs in a script:
+@y
+Use `--format json` or `--format yaml` for structured output. For example,
+retrieve the published port URLs in a script:
+@z
+
+@x
+```console
+$ sbx --cloud inspect cloud-project --format json | jq -r '.ports[]? | .url // empty'
+```
+@y
+```console
+$ sbx --cloud inspect cloud-project --format json | jq -r '.ports[]? | .url // empty'
+```
+@z
+
+@x
+## Run commands
+@y
+## Run commands
+@z
+
+@x
+Run a command inside a cloud sandbox:
+@y
+Run a command inside a cloud sandbox:
+@z
+
+@x
+```console
+$ sbx --cloud exec cloud-project pwd
+```
+@y
+```console
+$ sbx --cloud exec cloud-project pwd
+```
+@z
+
+@x
+## Connect with SSH
+@y
+## Connect with SSH
+@z
+
+@x
+Configure cloud SSH access and connect with your SSH client:
+@y
+Configure cloud SSH access and connect with your SSH client:
+@z
+
+@x
+```console
+$ sbx --cloud setup ssh
+$ ssh sbx_01abc123@sbx_cloud
+```
+@y
+```console
+$ sbx --cloud setup ssh
+$ ssh sbx_01abc123@sbx_cloud
+```
+@z
+
+@x
+Replace the example with `ssh <sandbox-id>@sbx_cloud`, using the
+`sbx_`-prefixed ID from `sbx --cloud ls`.
+@y
+Replace the example with `ssh <sandbox-id>@sbx_cloud`, using the
+`sbx_`-prefixed ID from `sbx --cloud ls`.
+@z
+
+@x
+After upgrading the CLI, rerun `sbx --cloud setup ssh` to refresh the
+generated cloud SSH configuration.
+@y
+After upgrading the CLI, rerun `sbx --cloud setup ssh` to refresh the
+generated cloud SSH configuration.
+@z
+
+@x
+Cloud SSH honors your host's configured upstream proxy. If the proxy refuses
+SSH connections, see [Cloud SSH proxy configuration](../configuration/upstream-proxy.md#cloud-ssh).
+@y
+Cloud SSH honors your host's configured upstream proxy. If the proxy refuses
+SSH connections, see [Cloud SSH proxy configuration](../configuration/upstream-proxy.md#cloud-ssh).
+@z
+
+@x
+## Transfer files
+@y
+## Transfer files
+@z
+
+@x
+Use `sbx --cloud cp` to copy files or directories between the client machine
+and a cloud sandbox. Use absolute sandbox paths:
+@y
+Use `sbx --cloud cp` to copy files or directories between the client machine
+and a cloud sandbox. Use absolute sandbox paths:
+@z
+
+@x
+```console
+$ sbx --cloud cp ./src cloud-project:/home/agent/workspace/src
+$ sbx --cloud cp cloud-project:/home/agent/workspace/result.json ./result.json
+```
+@y
+```console
+$ sbx --cloud cp ./src cloud-project:/home/agent/workspace/src
+$ sbx --cloud cp cloud-project:/home/agent/workspace/result.json ./result.json
+```
+@z
+
+@x
+Cloud copies don't preserve permissions or timestamps. Set executable
+permissions after downloading a program.
+@y
+Cloud copies don't preserve permissions or timestamps. Set executable
+permissions after downloading a program.
+@z
+
+@x
+Cloud copies don't preserve empty directories or symbolic links themselves.
+Symbolic links are handled differently depending on the transfer:
+@y
+Cloud copies don't preserve empty directories or symbolic links themselves.
+Symbolic links are handled differently depending on the transfer:
+@z
+
+@x
+- Uploading a symbolic link as the source copies its target automatically.
+- Uploading a directory skips symbolic links inside it unless you pass
+  `-L` (`--follow-link`) to copy their targets.
+- Downloading a symbolic link to a file requires `-L` to copy its target.
+- Downloading a directory skips symbolic links, even with `-L`.
+@y
+- Uploading a symbolic link as the source copies its target automatically.
+- Uploading a directory skips symbolic links inside it unless you pass
+  `-L` (`--follow-link`) to copy their targets.
+- Downloading a symbolic link to a file requires `-L` to copy its target.
+- Downloading a directory skips symbolic links, even with `-L`.
+@z
+
+@x
+Copying creates a point-in-time transfer. It doesn't mount or synchronize the
+local path. For source control workflows, you can also clone a remote
+repository from inside the sandbox and push changes to the remote. Configure
+[cloud credentials](/manuals/sandboxes-cli/configuration/credentials/_index.md#store-a-secret) before creating a sandbox that needs access
+to a private repository. The [cloud walkthrough](_index.md#get-started) shows a
+public repository example.
+@y
+Copying creates a point-in-time transfer. It doesn't mount or synchronize the
+local path. For source control workflows, you can also clone a remote
+repository from inside the sandbox and push changes to the remote. Configure
+[cloud credentials](/manuals/sandboxes-cli/configuration/credentials/_index.md#store-a-secret) before creating a sandbox that needs access
+to a private repository. The [cloud walkthrough](_index.md#get-started) shows a
+public repository example.
+@z
+
+@x
+## Expose a port
+@y
+## Expose a port
+@z
+
+@x
+Expose a TCP service by specifying its sandbox port:
+@y
+Expose a TCP service by specifying its sandbox port:
+@z
+
+@x
+```console
+$ sbx --cloud port publish cloud-project 8080
+```
+@y
+```console
+$ sbx --cloud port publish cloud-project 8080
+```
+@z
+
+@x
+The command returns a public HTTPS URL assigned by the cloud control plane.
+Cloud mode accepts a sandbox port number with an optional `/tcp` suffix, such
+as `8080/tcp`. Host IP addresses, host port bindings, and other protocols are
+rejected.
+@y
+The command returns a public HTTPS URL assigned by the cloud control plane.
+Cloud mode accepts a sandbox port number with an optional `/tcp` suffix, such
+as `8080/tcp`. Host IP addresses, host port bindings, and other protocols are
+rejected.
+@z
+
+@x
+List or remove exposed ports:
+@y
+List or remove exposed ports:
+@z
+
+@x
+```console
+$ sbx --cloud port ls cloud-project
+$ sbx --cloud port unpublish cloud-project 8080
+```
+@y
+```console
+$ sbx --cloud port ls cloud-project
+$ sbx --cloud port unpublish cloud-project 8080
+```
+@z
+
+@x
+Treat an exposed URL as a public endpoint. Apply authentication in the service
+and remove the exposure when you no longer need it.
+@y
+Treat an exposed URL as a public endpoint. Apply authentication in the service
+and remove the exposure when you no longer need it.
+@z
+
+@x
+## Stop or remove a sandbox
+@y
+## Stop or remove a sandbox
+@z
+
+@x
+Use the [CLI lifecycle commands](../usage.md#start-stop-and-remove) to stop,
+reconnect to, or remove a named cloud sandbox. You can also use its ID from
+`sbx --cloud ls`.
+@y
+Use the [CLI lifecycle commands](../usage.md#start-stop-and-remove) to stop,
+reconnect to, or remove a named cloud sandbox. You can also use its ID from
+`sbx --cloud ls`.
+@z
+
+@x
+After resuming, check the lifetime with `sbx --cloud ttl cloud-project`.
+To resume without opening a terminal, use
+`sbx --cloud run --detach claude --name cloud-project`.
+@y
+After resuming, check the lifetime with `sbx --cloud ttl cloud-project`.
+To resume without opening a terminal, use
+`sbx --cloud run --detach claude --name cloud-project`.
+@z
+
+@x
+If stop or resume reports that an existing sandbox was not found, the operation
+may be disabled for your account.
+@y
+If stop or resume reports that an existing sandbox was not found, the operation
+may be disabled for your account.
+@z
+
+@x
+For unattended removal, use `sbx --cloud rm --force cloud-project` to skip
+confirmation. Check `sbx --cloud ls` to verify removal.
+@y
+For unattended removal, use `sbx --cloud rm --force cloud-project` to skip
+confirmation. Check `sbx --cloud ls` to verify removal.
+@z
+
+@x
+### Remove a sandbox when the agent exits
+@y
+### Remove a sandbox when the agent exits
+@z
+
+@x
+Pass `--rm` to an interactive `run` to remove the sandbox when the agent
+session ends:
+@y
+Pass `--rm` to an interactive `run` to remove the sandbox when the agent
+session ends:
+@z
+
+@x
+```console
+$ sbx --cloud run --rm claude
+```
+@y
+```console
+$ sbx --cloud run --rm claude
+```
+@z
+
+@x
+The detach gesture is turned off for that session, and you can't combine
+`--rm` with `--detach`. If the session ends without completing, for example
+because the connection drops, the sandbox is kept and the CLI prints the
+command to remove it.
+@y
+The detach gesture is turned off for that session, and you can't combine
+`--rm` with `--detach`. If the session ends without completing, for example
+because the connection drops, the sandbox is kept and the CLI prints the
+command to remove it.
+@z
+
+@x
+## Use persistent volumes
+@y
+## Use persistent volumes
+@z
+
+@x
+Cloud volumes are experimental and preserve data independently of a sandbox.
+Each sandbox supports one volume, and each volume can be attached to one sandbox
+at a time.
+@y
+Cloud volumes are experimental and preserve data independently of a sandbox.
+Each sandbox supports one volume, and each volume can be attached to one sandbox
+at a time.
+@z
+
+@x
+Create a volume, then attach it at sandbox creation:
+@y
+Create a volume, then attach it at sandbox creation:
+@z
+
+@x
+```console
+$ sbx --cloud volume create dependency-cache
+$ sbx --cloud create --name cloud-project \
+    --volume dependency-cache:/workspace/cache claude
+```
+@y
+```console
+$ sbx --cloud volume create dependency-cache
+$ sbx --cloud create --name cloud-project \
+    --volume dependency-cache:/workspace/cache claude
+```
+@z
+
+@x
+The default volume holds about 100 MiB. For the lifetime options available
+with an attached volume, see [Set a deadline](lifetimes.md#set-a-deadline).
+@y
+The default volume holds about 100 MiB. For the lifetime options available
+with an attached volume, see [Set a deadline](lifetimes.md#set-a-deadline).
+@z
+
+@x
+Use an absolute mount path without `..` components or a trailing slash, such
+as `/workspace/cache`.
+@y
+Use an absolute mount path without `..` components or a trailing slash, such
+as `/workspace/cache`.
+@z
+
+@x
+The root directory of a newly created volume is owned by `root`. Change its
+ownership after attaching it so the agent can write to it:
+@y
+The root directory of a newly created volume is owned by `root`. Change its
+ownership after attaching it so the agent can write to it:
+@z
+
+@x
+```console
+$ sbx --cloud exec cloud-project \
+    sudo chown agent:agent /workspace/cache
+```
+@y
+```console
+$ sbx --cloud exec cloud-project \
+    sudo chown agent:agent /workspace/cache
+```
+@z
+
+@x
+Volume data is saved as a snapshot when a sandbox exits, not continuously.
+If the host fails, changes since the last snapshot can be lost. Stopping a
+sandbox keeps the volume attached. Remove the sandbox to release the volume
+for another sandbox.
+@y
+Volume data is saved as a snapshot when a sandbox exits, not continuously.
+If the host fails, changes since the last snapshot can be lost. Stopping a
+sandbox keeps the volume attached. Remove the sandbox to release the volume
+for another sandbox.
+@z
+
+@x
+## Customize a cloud sandbox
+@y
+## Customize a cloud sandbox
+@z
+
+@x
+### Save and reuse a template
+@y
+### Save and reuse a template
+@z
+
+@x
+Save a running cloud sandbox as a template to reuse its configured filesystem.
+Before saving, remove credentials written to the sandbox filesystem: snapshots
+include those files. Managed cloud secrets stay in the secret store. See
+[Authenticate cloud agents](/manuals/sandboxes-cli/configuration/credentials/_index.md#store-a-secret).
+@y
+Save a running cloud sandbox as a template to reuse its configured filesystem.
+Before saving, remove credentials written to the sandbox filesystem: snapshots
+include those files. Managed cloud secrets stay in the secret store. See
+[Authenticate cloud agents](/manuals/sandboxes-cli/configuration/credentials/_index.md#store-a-secret).
+@z
+
+@x
+```console
+$ sbx --cloud template save cloud-project cloud-template
+$ sbx --cloud create --name cloud-copy --template cloud-template
+```
+@y
+```console
+$ sbx --cloud template save cloud-project cloud-template
+$ sbx --cloud create --name cloud-copy --template cloud-template
+```
+@z
+
+@x
+By default, saving a template captures disk state, and sandboxes created from
+it cold-boot from that filesystem. To resume from the running sandbox's state
+instead, add `--capture-mode all` to `template save`. This captures memory,
+disk, and the microVM checkpoint, and takes longer to load.
+@y
+By default, saving a template captures disk state, and sandboxes created from
+it cold-boot from that filesystem. To resume from the running sandbox's state
+instead, add `--capture-mode all` to `template save`. This captures memory,
+disk, and the microVM checkpoint, and takes longer to load.
+@z
+
+@x
+The template supplies its CPU and memory configuration. Do not combine
+`--template` with an agent name, `--cpus`, or `--memory`. To launch an OCI image
+directly instead, use `--image-ref` with explicit CPU and memory values.
+@y
+The template supplies its CPU and memory configuration. Do not combine
+`--template` with an agent name, `--cpus`, or `--memory`. To launch an OCI image
+directly instead, use `--image-ref` with explicit CPU and memory values.
+@z
+
+@x
+### Import a local template
+@y
+### Import a local template
+@z
+
+@x
+Cloud templates have a separate store. To use a local template in the cloud,
+upload its tar file with a name that is unique in your account:
+@y
+Cloud templates have a separate store. To use a local template in the cloud,
+upload its tar file with a name that is unique in your account:
+@z
+
+@x
+```console
+$ sbx --cloud template load my-template.tar cloud-template \
+  --cpus 2 --memory-mib 4096
+```
+@y
+```console
+$ sbx --cloud template load my-template.tar cloud-template \
+  --cpus 2 --memory-mib 4096
+```
+@z
+
+@x
+Both resource flags are required and must match a
+[cloud size](#choose-resources-and-platform). Like `template save`,
+`template load` uses disk capture by default and accepts `--capture-mode all` to capture
+memory and checkpoint state as well. Uploading or saving large templates can
+take several minutes.
+@y
+Both resource flags are required and must match a
+[cloud size](#choose-resources-and-platform). Like `template save`,
+`template load` uses disk capture by default and accepts `--capture-mode all` to capture
+memory and checkpoint state as well. Uploading or saving large templates can
+take several minutes.
+@z
+
+@x
+### Customize with kits
+@y
+### Customize with kits
+@z
+
+@x
+Use a workload kit and add compatible tools with `--kit`. See
+[Run a kit](../use-kits.md#run-a-kit) for local and cloud launch commands and
+[Target a specific kit](../use-kits.md#target-a-specific-kit) to pass arguments
+when you create the sandbox. Configure [cloud secrets](../configuration/credentials/_index.md)
+for services your kit needs.
+@y
+Use a workload kit and add compatible tools with `--kit`. See
+[Run a kit](../use-kits.md#run-a-kit) for local and cloud launch commands and
+[Target a specific kit](../use-kits.md#target-a-specific-kit) to pass arguments
+when you create the sandbox. Configure [cloud secrets](../configuration/credentials/_index.md)
+for services your kit needs.
+@z
+
+@x
+To declare reusable cloud configuration in a file, see
+[Work on a project in a cloud sandbox with an environment file](environment-files.md).
+@y
+To declare reusable cloud configuration in a file, see
+[Work on a project in a cloud sandbox with an environment file](environment-files.md).
+@z
+
+@x
+## Load an MCP server
+@y
+## Load an MCP server
+@z
+
+@x
+Use a remote server's ID from the Docker MCP Catalog.
+[Select a server at launch](../mcp-gateway.md#quick-start) to create the
+sandbox with a gateway. You can then
+[attach more servers](../mcp-gateway.md#add-a-server-to-a-running-sandbox).
+@y
+Use a remote server's ID from the Docker MCP Catalog.
+[Select a server at launch](../mcp-gateway.md#quick-start) to create the
+sandbox with a gateway. You can then
+[attach more servers](../mcp-gateway.md#add-a-server-to-a-running-sandbox).
+@z
+
+@x
+To inspect the gateway for a particular sandbox, including requested and
+skipped servers:
+@y
+To inspect the gateway for a particular sandbox, including requested and
+skipped servers:
+@z
+
+@x
+```console
+$ sbx --cloud mcp ls cloud-project
+```
+@y
+```console
+$ sbx --cloud mcp ls cloud-project
+```
+@z
+
+@x
+To list the servers in use across cloud sandbox gateways, run
+`sbx --cloud mcp ls` without a sandbox name. This view omits skipped servers
+and connections that no sandbox uses.
+@y
+To list the servers in use across cloud sandbox gateways, run
+`sbx --cloud mcp ls` without a sandbox name. This view omits skipped servers
+and connections that no sandbox uses.
+@z
+
+@x
+## Diagnose cloud access
+@y
+## Diagnose cloud access
+@z
+
+@x
+Check the CLI, Docker sign-in, cloud API connectivity, and account access:
+@y
+Check the CLI, Docker sign-in, cloud API connectivity, and account access:
+@z
+
+@x
+```console
+$ sbx --cloud diagnose
+```
+@y
+```console
+$ sbx --cloud diagnose
+```
+@z
+
+@x
+These checks don't require a local sandbox daemon. For local diagnostics,
+see [Troubleshooting](../troubleshooting.md).
+@y
+These checks don't require a local sandbox daemon. For local diagnostics,
+see [Troubleshooting](../troubleshooting.md).
+@z
+
+@x
+## Adapt a local launch
+@y
+## Adapt a local launch
+@z
+
+@x
+When adapting a local `sbx run` or `sbx create` command, omit the host
+workspace path. Clone your project in the sandbox or [transfer the files](#transfer-files).
+Cloud launches also reject local options for clone mode and Git worktrees
+(`--clone` and `--branch`), host-backed skills, GPU, USB, display, and nested
+virtualization. For a service you want to reach from outside the sandbox,
+[publish a cloud port](#expose-a-port).
+@y
+When adapting a local `sbx run` or `sbx create` command, omit the host
+workspace path. Clone your project in the sandbox or [transfer the files](#transfer-files).
+Cloud launches also reject local options for clone mode and Git worktrees
+(`--clone` and `--branch`), host-backed skills, GPU, USB, display, and nested
+virtualization. For a service you want to reach from outside the sandbox,
+[publish a cloud port](#expose-a-port).
+@z
+
+@x
+If your local launch uses `--model` or `--provider`, remove those flags and
+[choose a model source](../start.md) for the cloud agent. If you launch from
+a file, see [Use a cloud environment](../configuration/environment-files.md#use-a-cloud-environment).
+Check any [network rules](network-policy.md#add-network-rules) your workload
+relies on, especially rules that restrict HTTP methods or paths.
+@y
+If your local launch uses `--model` or `--provider`, remove those flags and
+[choose a model source](../start.md) for the cloud agent. If you launch from
+a file, see [Use a cloud environment](../configuration/environment-files.md#use-a-cloud-environment).
+Check any [network rules](network-policy.md#add-network-rules) your workload
+relies on, especially rules that restrict HTTP methods or paths.
+@z

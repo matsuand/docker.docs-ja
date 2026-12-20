@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: View organization Insights for Docker Desktop
 linkTitle: Insights
@@ -75,6 +73,7 @@ To use Insights, you must meet the following requirements:
 
 @x
 - A Docker Business subscription
+- An organization owner or company owner role
 - Administrators must
   [enforce sign-in](/manuals/desktop/enterprise/enforce-sign-in/_index.md)
   for users
@@ -86,15 +85,16 @@ To use Insights, you must meet the following requirements:
   Management](/manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md).
 @y
 - A Docker Business subscription
+- An organization owner or company owner role
 - Administrators must
-  [enforce sign-in](manuals/desktop/enterprise/enforce-sign-in/_index.md)
+  [enforce sign-in](/manuals/desktop/enterprise/enforce-sign-in/_index.md)
   for users
 - Docker Desktop users must have
   [Send usage
-  statistics](manuals/desktop/enterprise/hardened-desktop/settings-management/settings-reference.md#send-usage-statistics)
+  statistics](/manuals/desktop/enterprise/hardened-desktop/settings-management/settings-reference.md#send-usage-statistics)
   enabled (`analyticsEnabled`). You can set this for every user through
   [Settings
-  Management](manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md).
+  Management](/manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md).
 @z
 
 @x
@@ -137,7 +137,7 @@ To use Insights, you must meet the following requirements:
 1. Select **Docker Desktop**, then **Desktop insights**.
 1. Select **Export Docker Desktop users**. The CSV file downloads
    automatically. It includes the standard
-   [member CSV fields](manuals/accounts/organization/manage/members.md#export-a-member-list-csv),
+   [member CSV fields](/manuals/accounts/organization/manage/members.md#export-a-member-list-csv),
    plus these Insights columns:
 @z
 
@@ -154,7 +154,7 @@ To use Insights, you must meet the following requirements:
    | Last Logged-in Date    | Last browser sign-in to Docker Hub or Docker Home                                                                                                                                           |
    | Docker Desktop Version | Last Docker Desktop version the user ran                                                                                                                                                    |
    | Last Seen Date         | Last time the user ran Docker Desktop                                                                                                                                                       |
-   | Opted Out Analytics    | Whether the user turned off [Send usage statistics](manuals/desktop/enterprise/hardened-desktop/settings-management/settings-reference.md#send-usage-statistics) |
+   | Opted Out Analytics    | Whether the user turned off [Send usage statistics](/manuals/desktop/enterprise/hardened-desktop/settings-management/settings-reference.md#send-usage-statistics) |
 @z
 
 @x
@@ -325,7 +325,7 @@ through the CLI or the GUI.
 | :-------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Most used version | Most used Docker Desktop version in your organization. |
 | Most used OS | Most used operating system. |
-| Versions by active users (graph) | Active users per Docker Desktop version. See the [Docker Desktop release notes](manuals/desktop/release-notes.md). |
+| Versions by active users (graph) | Active users per Docker Desktop version. See the [Docker Desktop release notes](/manuals/desktop/release-notes.md). |
 | Interface by active users (graph) | Active users by interface. A CLI user has run a `docker` command. A GUI user has used the Docker Desktop graphical interface. |
 @z
 
@@ -421,8 +421,8 @@ expect.
 - [Insights FAQs](/manuals/faqs/accounts.md#why-is-insights-data-missing-for-some-users)
   to troubleshoot missing data.
 @y
-- [Activity logs](manuals/accounts/organization/activity-logs.md) for a
+- [Activity logs](/manuals/accounts/organization/activity-logs.md) for a
   record of organization and repository changes.
-- [Insights FAQs](manuals/faqs/accounts.md#why-is-insights-data-missing-for-some-users)
+- [Insights FAQs](/manuals/faqs/accounts.md#why-is-insights-data-missing-for-some-users)
   to troubleshoot missing data.
 @z

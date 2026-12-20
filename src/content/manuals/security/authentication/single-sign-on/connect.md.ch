@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Set up single sign-on
 linkTitle: Setup
@@ -57,7 +55,7 @@ If you're unfamiliar with the SSO process, first review
 learn about how SSO works.
 @y
 If you're unfamiliar with the SSO process, first review
-[SSO overview](manuals/security/authentication/single-sign-on/_index.md) to
+[SSO overview](/manuals/security/authentication/single-sign-on/_index.md) to
 learn about how SSO works.
 @z
 
@@ -143,12 +141,14 @@ To add a domain:
 
 @x
 To confirm domain ownership, add a TXT record to your Domain Name System (DNS)
-host using the TXT Record Value from Docker. DNS propagation can take up to 72
-hours. Docker automatically checks for the record during this time.
+host using the TXT Record Value from Docker Home. DNS propagation can take up to
+72 hours. Domain verification checks for the record automatically during this
+time.
 @y
 To confirm domain ownership, add a TXT record to your Domain Name System (DNS)
-host using the TXT Record Value from Docker. DNS propagation can take up to 72
-hours. Docker automatically checks for the record during this time.
+host using the TXT Record Value from Docker Home. DNS propagation can take up to
+72 hours. Domain verification checks for the record automatically during this
+time.
 @z
 
 @x
@@ -768,12 +768,12 @@ you're using the CLI, you must authenticate using a personal access token.
 @z
 
 @x
-Each time a user signs in through SSO, Docker reads attributes from your
-IdP to set the user's identity and permissions. Docker SSO connections use
+Each time a user signs in through SSO, the sign-in flow reads attributes from
+your IdP to set the user's identity and permissions. Docker SSO connections use
 SAML 2.0 or Azure AD (OIDC).
 @y
-Each time a user signs in through SSO, Docker reads attributes from your
-IdP to set the user's identity and permissions. Docker SSO connections use
+Each time a user signs in through SSO, the sign-in flow reads attributes from
+your IdP to set the user's identity and permissions. Docker SSO connections use
 SAML 2.0 or Azure AD (OIDC).
 @z
 
@@ -826,13 +826,13 @@ SAML 2.0 or Azure AD (OIDC).
 @z
 
 @x
-If your organization uses SAML for SSO, Docker reads these attributes
-from the SAML assertion. Identity providers may use different names for
-the same attributes.
+If your organization uses SAML for SSO, the sign-in flow reads these
+attributes from the SAML assertion. Identity providers may use different names
+for the same attributes.
 @y
-If your organization uses SAML for SSO, Docker reads these attributes
-from the SAML assertion. Identity providers may use different names for
-the same attributes.
+If your organization uses SAML for SSO, the sign-in flow reads these
+attributes from the SAML assertion. Identity providers may use different names
+for the same attributes.
 @z
 
 @x
@@ -890,7 +890,7 @@ To add multiple IdPs:
 @y
 1. Use the same domain for each connection.
 1. Repeat steps 3-6 from the
-   [Set up an SSO connection](manuals/security/authentication/single-sign-on/connect.md#set-up-an-sso-connection)
+   [Set up an SSO connection](/manuals/security/authentication/single-sign-on/connect.md#set-up-an-sso-connection)
    procedures on this page. Repeat these steps for each IdP your organization
    intends to use.
 @z
@@ -930,12 +930,12 @@ For GitHub Actions, you can use an
 instead of storing a long-lived token.
 @y
 Before enforcing SSO, users accessing Docker through the CLI must
-[create a personal access token (PAT)](manuals/security/access-tokens/personal-access-tokens.md).
+[create a personal access token (PAT)](/manuals/security/access-tokens/personal-access-tokens.md).
 The PAT replaces their password for authentication. For CI/CD and other
 automation, replace passwords with a PAT or an
-[organization access token (OAT)](manuals/security/access-tokens/organization-access-tokens.md).
+[organization access token (OAT)](/manuals/security/access-tokens/organization-access-tokens.md).
 For GitHub Actions, you can use an
-[OIDC connection](manuals/security/authentication/oidc-connections/_index.md)
+[OIDC connection](/manuals/security/authentication/oidc-connections/_index.md)
 instead of storing a long-lived token.
 @z
 
@@ -981,10 +981,10 @@ you want to use 2FA, you must enable 2FA through your IdP.
 - [Troubleshoot SSO](/manuals/security/authentication/single-sign-on/troubleshoot-sso.md)
   issues.
 @y
-- [Provision users](manuals/security/provisioning/_index.md).
-- [Enforce sign-in](manuals/desktop/enterprise/enforce-sign-in/_index.md).
-- [Choose a PAT or OAT](manuals/security/access-tokens/_index.md).
-- [Set up OIDC connections for GitHub Actions](manuals/security/authentication/oidc-connections/_index.md).
-- [Troubleshoot SSO](manuals/security/authentication/single-sign-on/troubleshoot-sso.md)
+- [Provision users](/manuals/security/provisioning/_index.md).
+- [Enforce sign-in](/manuals/desktop/enterprise/enforce-sign-in/_index.md).
+- [Choose a PAT or OAT](/manuals/security/access-tokens/_index.md).
+- [Set up OIDC connections for GitHub Actions](/manuals/security/authentication/oidc-connections/_index.md).
+- [Troubleshoot SSO](/manuals/security/authentication/single-sign-on/troubleshoot-sso.md)
   issues.
 @z

@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Auto-provisioning
 linkTitle: Auto-provision
@@ -71,7 +69,7 @@ When auto-provisioning is enabled for a verified domain:
 - Company and organization owners receive email notifications when new users
   are added.
 - You may need to
-  [manage seats](manuals/accounts/organization/manage/manage-seats.md) to
+  [manage seats](/manuals/accounts/organization/manage/manage-seats.md) to
   accommodate new users.
 @z
 
@@ -82,9 +80,9 @@ When auto-provisioning is enabled for a verified domain:
 @z
 
 @x
-Auto-provisioning is configured per domain. To enable it:
+You configure auto-provisioning per domain. To enable it:
 @y
-Auto-provisioning is configured per domain. To enable it:
+You configure auto-provisioning per domain. To enable it:
 @z
 
 @x
@@ -163,8 +161,8 @@ To choose a different method to provision users, you can set up:
 - [Group mapping](/manuals/security/provisioning/scim/group-mapping.md) to
   assign users to teams automatically.
 @y
-- [SCIM provisioning](manuals/security/provisioning/scim/_index.md) for
+- [SCIM provisioning](/manuals/security/provisioning/scim/_index.md) for
   advanced user management.
-- [Group mapping](manuals/security/provisioning/scim/group-mapping.md) to
+- [Group mapping](/manuals/security/provisioning/scim/group-mapping.md) to
   assign users to teams automatically.
 @z

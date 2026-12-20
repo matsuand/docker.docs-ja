@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Manage Docker Offload sandboxes
 linktitle: Manage Offload sandboxes
@@ -228,13 +226,11 @@ place when something is holding it open.
 @z
 
 @x
-Your sandbox also appears in the [Docker Agentic Platform
-Console](https://agentic-platform.docker.com/) under your account, with a name
+Your sandbox also appears in the [Docker Sandboxes web console](https://sandboxes.docker.com/) under your account, with a name
 that starts with `offload-`. For how it's reported there, see [Docker Offload
 usage](usage.md#find-your-sandbox-in-the-console).
 @y
-Your sandbox also appears in the [Docker Agentic Platform
-Console](https://agentic-platform.docker.com/) under your account, with a name
+Your sandbox also appears in the [Docker Sandboxes web console](https://sandboxes.docker.com/) under your account, with a name
 that starts with `offload-`. For how it's reported there, see [Docker Offload
 usage](usage.md#find-your-sandbox-in-the-console).
 @z
@@ -782,11 +778,11 @@ start again when it resumes.
 @x
 This differs from using cloud sandboxes directly through the `sbx` CLI, where
 there's no path back to your machine. See [Compare local and cloud
-sandboxes](/manuals/ai/sandboxes/cloud/local-vs-cloud.md).
+sandboxes](/manuals/sandboxes/local-and-cloud.md).
 @y
 This differs from using cloud sandboxes directly through the `sbx` CLI, where
 there's no path back to your machine. See [Compare local and cloud
-sandboxes](manuals/ai/sandboxes/cloud/local-vs-cloud.md).
+sandboxes](/manuals/sandboxes/local-and-cloud.md).
 @z
 
 @x

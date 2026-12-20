@@ -7,6 +7,7 @@ bases = \
 	ai-governance.md             \
 	dhi.md                       \
 	docker-agentic-platform.md   \
+	docker-sandboxes.md          \
 	docker-verified-publisher.md \
 	docker.md
 

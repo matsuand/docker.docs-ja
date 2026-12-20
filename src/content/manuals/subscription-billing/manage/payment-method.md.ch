@@ -1,13 +1,11 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
-title: Add or update a payment method
+title: Add or replace a payment method
 linkTitle: Payment methods
 @y
-title: Add or update a payment method
+title: Add or replace a payment method
 linkTitle: Payment methods
 @z
 
@@ -46,10 +44,10 @@ by invoice.
 @z
 
 @x
-You can add or update a payment method at any time. All charges are in United
+You can add or replace a payment method at any time. All charges are in United
 States dollars (USD). Docker supports the following payment methods:
 @y
-You can add or update a payment method at any time. All charges are in United
+You can add or replace a payment method at any time. All charges are in United
 States dollars (USD). Docker supports the following payment methods:
 @z
 
@@ -96,11 +94,11 @@ example:
 @z
 
 @x
-Paid individual accounts and organizations follow the same procedures to add,
-update, or remove payment methods.
+Paid individual accounts and organizations follow the same procedures to
+add or replace payment methods.
 @y
-Paid individual accounts and organizations follow the same procedures to add,
-update, or remove payment methods.
+Paid individual accounts and organizations follow the same procedures to
+add or replace payment methods.
 @z
 
 @x
@@ -121,9 +119,9 @@ new payment method, you set it as the default.
 1. Sign in to [Docker Home](https://app.docker.com/).
 1. Select your username for an individual account, or select your organization
    name for an organization.
-1. Select **Billing** to go to the billing portal, then **Change** in the
-   **Payment method** tile.
-1. From the **Change payment method** modal, choose to add a card, a US bank
+1. Select **Billing** to go to the billing portal, then select **Change**
+   under **Payment method**.
+1. From the **Change payment method** dialog, choose to add a card, a US bank
    account, or a Stripe Link payment.
    - To pay with a card, enter your card information.
    - To pay with a US bank account, verify your **Email** and **Full name**.
@@ -137,9 +135,9 @@ new payment method, you set it as the default.
 1. Sign in to [Docker Home](https://app.docker.com/).
 1. Select your username for an individual account, or select your organization
    name for an organization.
-1. Select **Billing** to go to the billing portal, then **Change** in the
-   **Payment method** tile.
-1. From the **Change payment method** modal, choose to add a card, a US bank
+1. Select **Billing** to go to the billing portal, then select **Change**
+   under **Payment method**.
+1. From the **Change payment method** dialog, choose to add a card, a US bank
    account, or a Stripe Link payment.
    - To pay with a card, enter your card information.
    - To pay with a US bank account, verify your **Email** and **Full name**.
@@ -158,63 +156,29 @@ new payment method, you set it as the default.
 @z
 
 @x
-After adding one or more payment methods, you can set one as a default
-method.
+Your account always has a default payment method. To stop using one, switch
+to a saved payment method or add a new one.
 @y
-After adding one or more payment methods, you can set one as a default
-method.
+Your account always has a default payment method. To stop using one, switch
+to a saved payment method or add a new one.
 @z
 
 @x
-1. From **Billing**, go to the **Payment method** tile.
-1. Select **Change** to open the **Change payment method** modal, then select
-   **Change** next to your current default method.
-1. Choose the payment method you want to set as default.
-1. Verify your information, then select **Save as default**.
+1. From **Billing**, select **Change** under **Payment method**.
+1. In the **Change payment method** dialog, select a saved payment method
+   or enter a new one.
+1. Select **Save as default**.
 @y
-1. From **Billing**, go to the **Payment method** tile.
-1. Select **Change** to open the **Change payment method** modal, then select
-   **Change** next to your current default method.
-1. Choose the payment method you want to set as default.
-1. Verify your information, then select **Save as default**.
+1. From **Billing**, select **Change** under **Payment method**.
+1. In the **Change payment method** dialog, select a saved payment method
+   or enter a new one.
+1. Select **Save as default**.
 @z
 
 @x
-### Remove payment method
+Docker charges your default payment method for future renewals.
 @y
-### Remove payment method
-@z
-
-@x
-You can only remove secondary payment methods. To remove a secondary payment
-method:
-@y
-You can only remove secondary payment methods. To remove a secondary payment
-method:
-@z
-
-@x
-1. From **Billing**, go to the **Payment method** tile.
-1. Select **Change** to open the **Change payment method** modal.
-1. Select the **Actions** menu next to the payment method you want to remove,
-   then select **Remove**.
-1. Verify your billing details, then select **Save as default**.
-@y
-1. From **Billing**, go to the **Payment method** tile.
-1. Select **Change** to open the **Change payment method** modal.
-1. Select the **Actions** menu next to the payment method you want to remove,
-   then select **Remove**.
-1. Verify your billing details, then select **Save as default**.
-@z
-
-@x
-To remove your default payment method, first set a different payment method
-as default, or
-[downgrade to a free subscription](/manuals/subscription-billing/plans/docker.md#cancel-a-docker-plan).
-@y
-To remove your default payment method, first set a different payment method
-as default, or
-[downgrade to a free subscription](manuals/subscription-billing/plans/docker.md#cancel-a-docker-plan).
+Docker charges your default payment method for future renewals.
 @z
 
 @x
@@ -290,7 +254,7 @@ payment method:
 @z
 
 @x
-1. From **Billing**, go to the **Payment method** tile and select **Change**.
+1. From **Billing**, select **Change** under **Payment method**.
 1. Choose **US bank account** as your payment method.
 1. Verify your **Email** and **Full name**.
 1. Search for your bank, then select it to initiate the sign-in flow.
@@ -299,7 +263,7 @@ payment method:
 1. Select **Agree and continue**.
 1. Select an account to link and verify, then select **Connect account**.
 @y
-1. From **Billing**, go to the **Payment method** tile and select **Change**.
+1. From **Billing**, select **Change** under **Payment method**.
 1. Choose **US bank account** as your payment method.
 1. Verify your **Email** and **Full name**.
 1. Search for your bank, then select it to initiate the sign-in flow.

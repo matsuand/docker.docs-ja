@@ -72,11 +72,11 @@ license.
 @z
 
 @x
-When a user signs in to Docker Desktop or Docker Hub, Docker sends them to
-your IdP's sign-in page. The IdP accepts or denies the sign-in.
+When a user signs in to Docker Desktop or Docker Hub, the sign-in flow sends
+them to your IdP's sign-in page. The IdP accepts or denies the sign-in.
 @y
-When a user signs in to Docker Desktop or Docker Hub, Docker sends them to
-your IdP's sign-in page. The IdP accepts or denies the sign-in.
+When a user signs in to Docker Desktop or Docker Hub, the sign-in flow sends
+them to your IdP's sign-in page. The IdP accepts or denies the sign-in.
 @z
 
 @x
@@ -199,13 +199,13 @@ flowchart LR
 After you finish the setup, users sign in to Docker services with their
 company email address. When
 [Just-in-Time provisioning](/manuals/security/provisioning/just-in-time.md)
-is turned on, which is the default for an SSO connection, Docker adds each
+is turned on, which is the default for an SSO connection, JIT adds each
 user to your organization and team on first sign-in.
 @y
 After you finish the setup, users sign in to Docker services with their
 company email address. When
 [Just-in-Time provisioning](/manuals/security/provisioning/just-in-time.md)
-is turned on, which is the default for an SSO connection, Docker adds each
+is turned on, which is the default for an SSO connection, JIT adds each
 user to your organization and team on first sign-in.
 @z
 

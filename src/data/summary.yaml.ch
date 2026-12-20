@@ -343,20 +343,20 @@ Docker CLI OpenTelemetry:
 
 @x
 Docker Offload:
-  subscription: [Docker Agentic Platform]
+  subscription: [Docker Sandboxes]
   requires: Docker Desktop 4.97 or later
 @y
 Docker Offload:
-  subscription: [Docker Agentic Platform]
+  subscription: [Docker Sandboxes]
   requires: Docker Desktop 4.97 またはそれ以降
 @z
 
 @x
 Docker Offload plugin:
-  subscription: [Docker Agentic Platform]
+  subscription: [Docker Sandboxes]
 @y
 Docker Offload plugin:
-  subscription: [Docker Agentic Platform]
+  subscription: [Docker Sandboxes]
 @z
 
 @x

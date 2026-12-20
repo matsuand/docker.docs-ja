@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 description: >-
   Learn how Just-in-Time (JIT) provisioning creates and updates Docker
@@ -66,7 +64,7 @@ The following diagram shows SSO sign-in with and without JIT:
 @z
 
 @x
-```mermaid {title="SSO authentication with and without JIT provisioning" caption="With JIT, Docker adds users to organizations and teams at sign-in. Without it, only members can sign in. Highlighted steps happen only with JIT."}
+```mermaid {title="SSO authentication with and without JIT provisioning" caption="JIT provisioning adds users to organizations and teams at sign-in. Without it, only members can sign in. Highlighted steps happen only with JIT."}
 ---
 config:
   themeVariables:
@@ -97,7 +95,7 @@ flowchart LR
   member -->|Yes| ok
   member -->|No| denied(["Access denied"])
 @y
-```mermaid {title="SSO authentication with and without JIT provisioning" caption="With JIT, Docker adds users to organizations and teams at sign-in. Without it, only members can sign in. Highlighted steps happen only with JIT."}
+```mermaid {title="SSO authentication with and without JIT provisioning" caption="JIT provisioning adds users to organizations and teams at sign-in. Without it, only members can sign in. Highlighted steps happen only with JIT."}
 ---
 config:
   themeVariables:
@@ -146,24 +144,24 @@ flowchart LR
 @z
 
 @x
-When a user signs in with SSO, Docker looks for a Docker account with the
-email address your IdP sent. If none exists, Docker creates one and generates
+When a user signs in with SSO, JIT looks for a Docker account with the
+email address your IdP sent. If none exists, JIT creates one and generates
 a unique username from the user's email, name, and random numbers. If one
-exists, Docker updates the user's full name if it changed.
+exists, JIT updates the user's full name if it changed.
 @y
-When a user signs in with SSO, Docker looks for a Docker account with the
-email address your IdP sent. If none exists, Docker creates one and generates
+When a user signs in with SSO, JIT looks for a Docker account with the
+email address your IdP sent. If none exists, JIT creates one and generates
 a unique username from the user's email, name, and random numbers. If one
-exists, Docker updates the user's full name if it changed.
+exists, JIT updates the user's full name if it changed.
 @z
 
 @x
 If JIT is disabled, sign-in succeeds only for organization members and users
-with a pending invitation, which Docker accepts at sign-in. Everyone else sees
+with a pending invitation, which is accepted at sign-in. Everyone else sees
 an `Access denied` error and must ask an administrator for an invitation.
 @y
 If JIT is disabled, sign-in succeeds only for organization members and users
-with a pending invitation, which Docker accepts at sign-in. Everyone else sees
+with a pending invitation, which is accepted at sign-in. Everyone else sees
 an `Access denied` error and must ask an administrator for an invitation.
 @z
 
@@ -174,18 +172,18 @@ an `Access denied` error and must ask an administrator for an invitation.
 @z
 
 @x
-When you create an SSO connection, Docker turns on JIT provisioning by
-default. To set up JIT provisioning:
+JIT provisioning is on by default when you create an SSO connection. To set
+up JIT provisioning:
 @y
-When you create an SSO connection, Docker turns on JIT provisioning by
-default. To set up JIT provisioning:
+JIT provisioning is on by default when you create an SSO connection. To set
+up JIT provisioning:
 @z
 
 @x
 1. Set up an
    [SSO connection](/manuals/security/authentication/single-sign-on/connect.md)
    for your organization.
-1. Set the default organization and team that Docker uses for users
+1. Set the default organization and team that JIT assigns to users
    who sign in without IdP group mappings. You set these when you create the SSO
    connection.
 1. Optional. Set up
@@ -194,13 +192,13 @@ default. To set up JIT provisioning:
 1. Have your users sign in with SSO.
 @y
 1. Set up an
-   [SSO connection](manuals/security/authentication/single-sign-on/connect.md)
+   [SSO connection](/manuals/security/authentication/single-sign-on/connect.md)
    for your organization.
-1. Set the default organization and team that Docker uses for users
+1. Set the default organization and team that JIT assigns to users
    who sign in without IdP group mappings. You set these when you create the SSO
    connection.
 1. Optional. Set up
-   [group mapping](manuals/security/provisioning/scim/group-mapping.md#configure-group-mapping-with-sso)
+   [group mapping](/manuals/security/provisioning/scim/group-mapping.md#configure-group-mapping-with-sso)
    to assign users to organizations and teams from your IdP.
 1. Have your users sign in with SSO.
 @z
@@ -244,10 +242,10 @@ Disable JIT if you want SCIM to be the source of truth for provisioning.
 @y
 An SSO connection must keep at least one provisioning method enabled:
 JIT, SCIM, or both. You can disable JIT only while
-[SCIM is enabled](manuals/security/provisioning/scim/provision-scim.md#enable-scim-in-docker),
+[SCIM is enabled](/manuals/security/provisioning/scim/provision-scim.md#enable-scim-in-docker),
 and you can disable SCIM only while JIT is enabled. Before you add SCIM,
 review
-[how SCIM works with JIT](manuals/security/provisioning/scim/_index.md#choose-how-scim-works-with-jit).
+[how SCIM works with JIT](/manuals/security/provisioning/scim/_index.md#choose-how-scim-works-with-jit).
 Disable JIT if you want SCIM to be the source of truth for provisioning.
 @z
 
@@ -313,8 +311,8 @@ If you disabled JIT provisioning, you can turn it back on:
 - Review
   [Troubleshoot provisioning](/manuals/security/provisioning/troubleshoot-provisioning.md).
 @y
-- Set up [group mapping](manuals/security/provisioning/scim/group-mapping.md)
+- Set up [group mapping](/manuals/security/provisioning/scim/group-mapping.md)
   to automatically assign users to teams.
 - Review
-  [Troubleshoot provisioning](manuals/security/provisioning/troubleshoot-provisioning.md).
+  [Troubleshoot provisioning](/manuals/security/provisioning/troubleshoot-provisioning.md).
 @z

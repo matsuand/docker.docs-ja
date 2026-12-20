@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Manage SSO domains and connections
 linkTitle: Manage connections
@@ -134,13 +132,13 @@ To add a domain to an existing SSO connection:
 @x
 > [!NOTE]
 >
-> When you re-add a domain, Docker assigns a new TXT record value. You must
-> complete domain verification again with the new TXT record.
+> When you re-add a domain, domain verification assigns a new TXT record value.
+> You must complete domain verification again with the new TXT record.
 @y
 > [!NOTE]
 >
-> When you re-add a domain, Docker assigns a new TXT record value. You must
-> complete domain verification again with the new TXT record.
+> When you re-add a domain, domain verification assigns a new TXT record value.
+> You must complete domain verification again with the new TXT record.
 @z
 
 @x
@@ -248,13 +246,19 @@ To remove an SSO connection:
 @z
 
 @x
-Docker automatically provisions users through Just-in-Time (JIT) provisioning
-when they sign in via SSO. You can also manually manage users and configure
-different provisioning methods.
+Just-in-Time (JIT) provisioning adds users to your organization the first time
+they sign in with SSO, and it's on by default when you create an SSO
+connection. Owners of your organization or company manage its users. You choose
+the provisioning method and remove users who should no longer have access. To
+remove users who leave your identity provider, remove them manually, or use
+SCIM to remove them automatically. JIT doesn't remove them.
 @y
-Docker automatically provisions users through Just-in-Time (JIT) provisioning
-when they sign in via SSO. You can also manually manage users and configure
-different provisioning methods.
+Just-in-Time (JIT) provisioning adds users to your organization the first time
+they sign in with SSO, and it's on by default when you create an SSO
+connection. Owners of your organization or company manage its users. You choose
+the provisioning method and remove users who should no longer have access. To
+remove users who leave your identity provider, remove them manually, or use
+SCIM to remove them automatically. JIT doesn't remove them.
 @z
 
 @x
@@ -292,7 +296,7 @@ For more information on provisioning methods, see
 [Provision users](/manuals/security/provisioning/_index.md).
 @y
 For more information on provisioning methods, see
-[Provision users](manuals/security/provisioning/_index.md).
+[Provision users](/manuals/security/provisioning/_index.md).
 @z
 
 @x

@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
 title: Access token reference
@@ -53,7 +53,7 @@ Select at least one permission.
 A personal access token (PAT) has two separate access settings:
 repository permissions and Cloud Sandboxes access. You set both when
 you
-[create the token](manuals/security/access-tokens/personal-access-tokens.md#create).
+[create the token](/manuals/security/access-tokens/personal-access-tokens.md#create).
 Select at least one permission.
 @z
 
@@ -125,7 +125,7 @@ Cloud Sandboxes access is separate from the repository permission.
 - `sandbox:use`: The scope a PAT needs to authenticate to Cloud
   Sandboxes. Selecting **Allow Cloud Sandboxes access** adds this
   scope to the token. See
-  [Cloud Sandboxes authentication](/manuals/ai/sandboxes-api/authentication.md).
+  [Cloud Sandboxes authentication](/manuals/sandboxes-api/authentication.md).
 @y
 - **Allow Cloud Sandboxes access:** Select this in Docker Home to let
   the token create and use Docker Cloud Sandboxes. You can add it to
@@ -134,7 +134,7 @@ Cloud Sandboxes access is separate from the repository permission.
 - `sandbox:use`: The scope a PAT needs to authenticate to Cloud
   Sandboxes. Selecting **Allow Cloud Sandboxes access** adds this
   scope to the token. See
-  [Cloud Sandboxes authentication](manuals/ai/sandboxes-api/authentication.md).
+  [Cloud Sandboxes authentication](/manuals/sandboxes-api/authentication.md).
 @z
 
 @x
@@ -156,9 +156,9 @@ time if the OAT is active or inactive, but not expired.
 @y
 Scopes control what an organization access token (OAT) can do. You choose
 them when you
-[create](manuals/security/access-tokens/organization-access-tokens.md#create-an-organization-access-token)
+[create](/manuals/security/access-tokens/organization-access-tokens.md#create-an-organization-access-token)
 or
-[edit](manuals/security/access-tokens/organization-access-tokens.md#update-deactivate-or-delete)
+[edit](/manuals/security/access-tokens/organization-access-tokens.md#update-deactivate-or-delete)
 the token. In Docker
 Home, each scope shows its name and a short description while the value
 in the table is what the token carries. You can change OAT scopes at any
@@ -348,7 +348,7 @@ secret:
 @y
 An OAT can authenticate most Docker Hub API endpoints under
 `/v2/namespaces/{namespace}/repositories/`. First
-[create an OAT](manuals/security/access-tokens/organization-access-tokens.md#create-an-organization-access-token),
+[create an OAT](/manuals/security/access-tokens/organization-access-tokens.md#create-an-organization-access-token),
 then exchange it for a short-lived bearer token with the
 [Create access token](__SUBDIR__/reference/api/hub/latest/operations/AuthCreateAccessToken/)
 API. Use your organization name as the identifier and the OAT as the
@@ -500,7 +500,7 @@ the replacement endpoint instead:
 - [Create an OAT](/manuals/security/access-tokens/organization-access-tokens.md#create-an-organization-access-token)
 - [Choose a PAT or OAT](/manuals/security/access-tokens/_index.md)
 @y
-- [Create a PAT](manuals/security/access-tokens/personal-access-tokens.md#create)
-- [Create an OAT](manuals/security/access-tokens/organization-access-tokens.md#create-an-organization-access-token)
-- [Choose a PAT or OAT](manuals/security/access-tokens/_index.md)
+- [Create a PAT](/manuals/security/access-tokens/personal-access-tokens.md#create)
+- [Create an OAT](/manuals/security/access-tokens/organization-access-tokens.md#create-an-organization-access-token)
+- [Choose a PAT or OAT](/manuals/security/access-tokens/_index.md)
 @z

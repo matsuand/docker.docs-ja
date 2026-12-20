@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: SCIM provisioning overview
 linkTitle: SCIM
@@ -136,11 +134,11 @@ SCIM automates:
 @z
 
 @x
-Docker turns on Just-in-Time (JIT) provisioning when you configure an SSO
+Just-in-Time (JIT) provisioning is on by default when you configure an SSO
 connection. Before you enable SCIM, choose whether SCIM or JIT will own user
 provisioning.
 @y
-Docker turns on Just-in-Time (JIT) provisioning when you configure an SSO
+Just-in-Time (JIT) provisioning is on by default when you configure an SSO
 connection. Before you enable SCIM, choose whether SCIM or JIT will own user
 provisioning.
 @z
@@ -180,7 +178,7 @@ Configure and test SCIM before you
 If your IdP supports Provision on Demand, you can trigger an immediate sync
 for a user who needs access before the next scheduled synchronization.
 Configure and test SCIM before you
-[turn off JIT](manuals/security/provisioning/just-in-time.md#disable).
+[turn off JIT](/manuals/security/provisioning/just-in-time.md#disable).
 @z
 
 @x
@@ -280,7 +278,7 @@ SCIM as the only provisioning source, see
 SCIM links an existing account, including one created through JIT or added
 manually, when the IdP pushes a user with a matching email address. To use
 SCIM as the only provisioning source, see
-[Migrate JIT to SCIM](manuals/security/provisioning/scim/migrate-scim.md).
+[Migrate JIT to SCIM](/manuals/security/provisioning/scim/migrate-scim.md).
 @z
 
 @x
@@ -299,12 +297,12 @@ SCIM as the only provisioning source, see
 - [Troubleshoot provisioning](/manuals/security/provisioning/troubleshoot-provisioning.md)
   for SCIM, JIT, and attribute issues.
 @y
-- [Set up SCIM provisioning](manuals/security/provisioning/scim/provision-scim.md)
+- [Set up SCIM provisioning](/manuals/security/provisioning/scim/provision-scim.md)
   to enable SCIM in Docker and your identity provider.
-- [Migrate JIT to SCIM](manuals/security/provisioning/scim/migrate-scim.md)
+- [Migrate JIT to SCIM](/manuals/security/provisioning/scim/migrate-scim.md)
   to turn off JIT after SCIM is managing your users.
-- [Group mapping](manuals/security/provisioning/scim/group-mapping.md) to
+- [Group mapping](/manuals/security/provisioning/scim/group-mapping.md) to
   sync identity provider groups with Docker teams.
-- [Troubleshoot provisioning](manuals/security/provisioning/troubleshoot-provisioning.md)
+- [Troubleshoot provisioning](/manuals/security/provisioning/troubleshoot-provisioning.md)
   for SCIM, JIT, and attribute issues.
 @z

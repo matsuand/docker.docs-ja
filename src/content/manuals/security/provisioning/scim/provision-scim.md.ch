@@ -2,7 +2,6 @@
 %This is part of Japanese translation version for Docker's Documantation.
 
 % __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
-% snip 対応
 
 @x
 title: Set up SCIM provisioning
@@ -56,7 +55,7 @@ Docker supports the following SCIM attributes:
 | Attribute | Description |
 | :--- | :--- |
 | `userName` | User's primary email address, used as the unique identifier |
-| `externalId` | Identifier for the user in your IdP. Docker stores the value |
+| `externalId` | Identifier for the user in your IdP. SCIM stores the value |
 | `name.givenName` | User's first name |
 | `name.familyName` | User's surname |
 | `active` | Indicates whether a user is enabled. Set to `false` to deprovision a user |
@@ -64,7 +63,7 @@ Docker supports the following SCIM attributes:
 | Attribute | Description |
 | :--- | :--- |
 | `userName` | User's primary email address, used as the unique identifier |
-| `externalId` | Identifier for the user in your IdP. Docker stores the value |
+| `externalId` | Identifier for the user in your IdP. SCIM stores the value |
 | `name.givenName` | User's first name |
 | `name.familyName` | User's surname |
 | `active` | Indicates whether a user is enabled. Set to `false` to deprovision a user |
@@ -81,15 +80,15 @@ For additional details about supported attributes and SCIM, see
 @x
 > [!IMPORTANT]
 >
-> Docker turns on Just-in-Time (JIT) provisioning by default when you configure
-> SSO. Before setting up SCIM, review
+> Just-in-Time (JIT) provisioning is on by default when you configure SSO.
+> Before setting up SCIM, review
 > [how SCIM works with JIT](./_index.md#choose-how-scim-works-with-jit), then
 > decide which method manages provisioning.
 @y
 > [!IMPORTANT]
 >
-> Docker turns on Just-in-Time (JIT) provisioning by default when you configure
-> SSO. Before setting up SCIM, review
+> Just-in-Time (JIT) provisioning is on by default when you configure SSO.
+> Before setting up SCIM, review
 > [how SCIM works with JIT](./_index.md#choose-how-scim-works-with-jit), then
 > decide which method manages provisioning.
 @z
@@ -379,7 +378,7 @@ by adding optional SCIM attributes in your IdP. These attributes override
 default role and team values set in your SSO configuration.
 @y
 You can assign
-[Docker roles](manuals/security/roles-and-permissions/core-roles.md) to users
+[Docker roles](/manuals/security/roles-and-permissions/core-roles.md) to users
 by adding optional SCIM attributes in your IdP. These attributes override
 default role and team values set in your SSO configuration.
 @z
@@ -409,13 +408,13 @@ The following table lists the supported optional user-level attributes:
 | :--- | :--- | :--- |
 | `dockerRole` | `member`, `editor`, or `owner` | Overrides the default role. If unset, the user has the `member` role |
 | `dockerOrg` | Docker organization name, such as `moby` | Overrides the default organization. If `dockerOrg` and `dockerTeam` are set, the user is provisioned to the team in this organization |
-| `dockerTeam` | Docker Team name, such as `developers` | Provisions the user to the team in the default or specified organization. Docker creates the team if it doesn't exist. You can also use [group mapping](group-mapping.md) to assign users to multiple teams or organizations |
+| `dockerTeam` | Docker Team name, such as `developers` | Provisions the user to the team in the default or specified organization. SCIM creates the team if it doesn't exist. You can also use [group mapping](group-mapping.md) to assign users to multiple teams or organizations |
 @y
 | Attribute | Possible values | Notes |
 | :--- | :--- | :--- |
 | `dockerRole` | `member`, `editor`, or `owner` | Overrides the default role. If unset, the user has the `member` role |
 | `dockerOrg` | Docker organization name, such as `moby` | Overrides the default organization. If `dockerOrg` and `dockerTeam` are set, the user is provisioned to the team in this organization |
-| `dockerTeam` | Docker Team name, such as `developers` | Provisions the user to the team in the default or specified organization. Docker creates the team if it doesn't exist. You can also use [group mapping](group-mapping.md) to assign users to multiple teams or organizations |
+| `dockerTeam` | Docker Team name, such as `developers` | Provisions the user to the team in the default or specified organization. SCIM creates the team if it doesn't exist. You can also use [group mapping](group-mapping.md) to assign users to multiple teams or organizations |
 @z
 
 @x
@@ -467,7 +466,7 @@ you create custom SCIM attributes for Docker in your IdP.
 1. Select **Step 2** and configure the mapping from the user attribute to the
    Docker variables.
 @y
-1. Set up [SSO](manuals/security/authentication/single-sign-on/connect.md) and
+1. Set up [SSO](/manuals/security/authentication/single-sign-on/connect.md) and
    SCIM.
 1. In the Okta admin portal, go to **Directory**, select **Profile Editor**,
    and then **User (Default)**.
@@ -565,7 +564,7 @@ group will inherit these attributes upon provisioning.
    - If enabling, test group mappings carefully.
 1. Select **Save** to apply mappings.
 @y
-1. Complete the [SCIM provisioning setup](manuals/security/provisioning/scim/provision-scim.md#enable-scim-in-docker).
+1. Complete the [SCIM provisioning setup](/manuals/security/provisioning/scim/provision-scim.md#enable-scim-in-docker).
 1. In the Microsoft Entra admin center, open **Microsoft Entra ID** >
    **Enterprise Applications**, and select your SCIM application.
 1. Go to **Provisioning** > **Mappings** >
@@ -574,7 +573,7 @@ group will inherit these attributes upon provisioning.
    - `userPrincipalName` -> `userName`
    - `mail` -> `emails.value`
    - Optional. Map `dockerRole`, `dockerOrg`, or `dockerTeam` using one of the
-     [mapping methods](manuals/security/provisioning/scim/provision-scim.md#set-up-role-mapping).
+     [mapping methods](/manuals/security/provisioning/scim/provision-scim.md#set-up-role-mapping).
 1. Remove any unsupported attributes to prevent sync errors.
 1. Optional. Go to **Mappings** > **Provision Microsoft Entra ID Groups**:
    - If group provisioning causes errors, set **Enabled** to **No**.
@@ -748,7 +747,35 @@ If you're using direct mapping:
 1. Use Microsoft Graph API to assign attribute values. Example PATCH request:
 @z
 
-% snip code...
+@x
+```bash
+PATCH https://graph.microsoft.com/v1.0/users/{user-id}
+Content-Type: application/json
+@y
+```bash
+PATCH https://graph.microsoft.com/v1.0/users/{user-id}
+Content-Type: application/json
+@z
+
+@x
+{
+  "onPremisesExtensionAttributes": {
+    "extensionAttribute1": "owner",
+    "extensionAttribute2": "moby",
+    "extensionAttribute3": "developers"
+  }
+}
+```
+@y
+{
+  "onPremisesExtensionAttributes": {
+    "extensionAttribute1": "owner",
+    "extensionAttribute2": "moby",
+    "extensionAttribute3": "developers"
+  }
+}
+```
+@z
 
 @x
 > [!NOTE]
@@ -904,6 +931,6 @@ organization.
 - Set up [Group mapping](/manuals/security/provisioning/scim/group-mapping.md).
 - [Troubleshoot provisioning](/manuals/security/provisioning/troubleshoot-provisioning.md).
 @y
-- Set up [Group mapping](manuals/security/provisioning/scim/group-mapping.md).
-- [Troubleshoot provisioning](manuals/security/provisioning/troubleshoot-provisioning.md).
+- Set up [Group mapping](/manuals/security/provisioning/scim/group-mapping.md).
+- [Troubleshoot provisioning](/manuals/security/provisioning/troubleshoot-provisioning.md).
 @z

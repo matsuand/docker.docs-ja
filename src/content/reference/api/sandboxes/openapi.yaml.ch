@@ -20,9 +20,9 @@ info:
 @z
 
 @x
-    Cloud requests require a bearer token (`Authorization: Bearer <token>`). Local requests use the daemon socket and its Docker sign-in. See [Connect to a local or Cloud sandbox](/ai/sandboxes-api/connect/).
+    Cloud requests require a bearer token (`Authorization: Bearer <token>`). Local requests use the daemon socket and its Docker sign-in. See [Connect to a local or Cloud sandbox](/sandboxes-api/connect/).
 @y
-    Cloud requests require a bearer token (`Authorization: Bearer <token>`). Local requests use the daemon socket and its Docker sign-in. See [Connect to a local or Cloud sandbox](__SUBDIR__/ai/sandboxes-api/connect/).
+    Cloud requests require a bearer token (`Authorization: Bearer <token>`). Local requests use the daemon socket and its Docker sign-in. See [Connect to a local or Cloud sandbox](__SUBDIR__/sandboxes-api/connect/).
 @z
 
 @x

@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Map identity provider groups to Docker teams
 linkTitle: Group mapping
@@ -30,13 +28,13 @@ keywords: group mapping, SCIM, SSO, Docker teams, team management,
 @x
 Group mapping synchronizes groups from your identity provider (IdP) with teams
 in your Docker organization. For example, when you add a developer to the
-`moby:backend` group in your IdP, Docker adds them to the `backend` team in the
-`moby` organization.
+`moby:backend` group in your IdP, group mapping adds them to the `backend` team
+in the `moby` organization.
 @y
 Group mapping synchronizes groups from your identity provider (IdP) with teams
 in your Docker organization. For example, when you add a developer to the
-`moby:backend` group in your IdP, Docker adds them to the `backend` team in the
-`moby` organization.
+`moby:backend` group in your IdP, group mapping adds them to the `backend` team
+in the `moby` organization.
 @z
 
 @x
@@ -95,17 +93,17 @@ Group mapping uses IdP attributes to keep Docker Team membership synchronized:
 - With SAML SSO, the IdP sends group membership when a user signs in.
 - With SCIM, the IdP synchronizes group membership on its provisioning
   schedule.
-- Docker identifies users by email address. Each Docker account must have a
-  unique email address.
-- Docker creates teams when a mapped group references a team that doesn't
+- Group mapping identifies users by email address. Each Docker account must have
+  a unique email address.
+- Group mapping creates teams when a mapped group references a team that doesn't
   exist.
 @y
 - With SAML SSO, the IdP sends group membership when a user signs in.
 - With SCIM, the IdP synchronizes group membership on its provisioning
   schedule.
-- Docker identifies users by email address. Each Docker account must have a
-  unique email address.
-- Docker creates teams when a mapped group references a team that doesn't
+- Group mapping identifies users by email address. Each Docker account must have
+  a unique email address.
+- Group mapping creates teams when a mapped group references a team that doesn't
   exist.
 @z
 
@@ -168,9 +166,9 @@ For example:
 @z
 
 @x
-Docker creates teams automatically if they don't already exist when groups sync.
+Group mapping creates teams automatically if they don't already exist when groups sync.
 @y
-Docker creates teams automatically if they don't already exist when groups sync.
+Group mapping creates teams automatically if they don't already exist when groups sync.
 @z
 
 @x
@@ -268,9 +266,9 @@ To set up group mapping:
 @z
 
 @x
-The next time users sign in, Docker maps them to the teams you defined.
+The next time users sign in, group mapping assigns them to the teams you defined.
 @y
-The next time users sign in, Docker maps them to the teams you defined.
+The next time users sign in, group mapping assigns them to the teams you defined.
 @z
 
 @x
@@ -326,9 +324,9 @@ To set up group mapping:
 @z
 
 @x
-The next time users sign in, Docker maps them to the teams you defined.
+The next time users sign in, group mapping assigns them to the teams you defined.
 @y
-The next time users sign in, Docker maps them to the teams you defined.
+The next time users sign in, group mapping assigns them to the teams you defined.
 @z
 
 @x
@@ -512,11 +510,11 @@ Home, confirm that members appear in the mapped teams.
 @z
 
 @x
-After synchronization, Docker adds users to the organizations and teams mapped
-in the IdP.
+After synchronization, group mapping adds users to the organizations and teams
+mapped in the IdP.
 @y
-After synchronization, Docker adds users to the organizations and teams mapped
-in the IdP.
+After synchronization, group mapping adds users to the organizations and teams
+mapped in the IdP.
 @z
 
 @x
@@ -545,8 +543,8 @@ in the IdP.
 - [Enforce sign-in](/manuals/desktop/enterprise/enforce-sign-in/_index.md) for
   your organization.
 @y
-- [Assign roles](manuals/security/roles-and-permissions/core-roles.md) to
+- [Assign roles](/manuals/security/roles-and-permissions/core-roles.md) to
   organization members.
-- [Enforce sign-in](manuals/desktop/enterprise/enforce-sign-in/_index.md) for
+- [Enforce sign-in](/manuals/desktop/enterprise/enforce-sign-in/_index.md) for
   your organization.
 @z

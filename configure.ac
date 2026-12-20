@@ -207,37 +207,21 @@ AC_CONFIG_FILES([
 	src/content/manuals/accounts/organization/Makefile
 	src/content/manuals/accounts/organization/manage/Makefile
 	src/content/manuals/accounts/organization/setup/Makefile
-	src/content/manuals/agentic-platform/Makefile
-	src/content/manuals/agentic-platform/guides/Makefile
 	src/content/manuals/ai/Makefile
 	src/content/manuals/ai/docker-agent/Makefile
-	src/content/manuals/ai/governance/Makefile
-	src/content/manuals/ai/governance/local/Makefile
-	src/content/manuals/ai/governance/organization/Makefile
-	src/content/manuals/ai/governance/organization/audit/Makefile
-	src/content/manuals/ai/governance/organization/policies/Makefile
-	src/content/manuals/ai/governance/reference/Makefile
 	src/content/manuals/ai/gordon/Makefile
 	src/content/manuals/ai/gordon/concepts/Makefile
 	src/content/manuals/ai/gordon/images/Makefile
 	src/content/manuals/ai/gordon/how-to/Makefile
 	src/content/manuals/ai/model-runner/Makefile
 	src/content/manuals/ai/model-runner/images/Makefile
-	src/content/manuals/ai/sandboxes/Makefile
-	src/content/manuals/ai/sandboxes/agents/Makefile
-	src/content/manuals/ai/sandboxes/cloud/Makefile
-	src/content/manuals/ai/sandboxes/configuration/Makefile
-	src/content/manuals/ai/sandboxes/customize/Makefile
-	src/content/manuals/ai/sandboxes/customize/author/Makefile
-	src/content/manuals/ai/sandboxes/diagrams/Makefile
-	src/content/manuals/ai/sandboxes/images/Makefile
-	src/content/manuals/ai/sandboxes/integrations/Makefile
-	src/content/manuals/ai/sandboxes/security/Makefile
-	src/content/manuals/ai/sandboxes/workflows/Makefile
-	src/content/manuals/ai/sandboxes-api/Makefile
-	src/content/manuals/ai/sandboxes-api/go-sdk/Makefile
-	src/content/manuals/ai/sandboxes-api/http-api/Makefile
 	src/content/manuals/ai/skills/Makefile
+	src/content/manuals/ai-governance/Makefile
+	src/content/manuals/ai-governance/local/Makefile
+	src/content/manuals/ai-governance/organization/Makefile
+	src/content/manuals/ai-governance/organization/audit/Makefile
+	src/content/manuals/ai-governance/organization/policies/Makefile
+	src/content/manuals/ai-governance/reference/Makefile
 	src/content/manuals/build/Makefile
 	src/content/manuals/build/bake/Makefile
 	src/content/manuals/build/builders/Makefile
@@ -356,6 +340,25 @@ AC_CONFIG_FILES([
 	src/content/manuals/offload/Makefile
 	src/content/manuals/offload/v1/Makefile
 	src/content/manuals/offload/v1/images/Makefile
+	src/content/manuals/sandboxes/Makefile
+	src/content/manuals/sandboxes/credentials/Makefile
+	src/content/manuals/sandboxes/diagrams/Makefile
+	src/content/manuals/sandboxes/kits/Makefile
+	src/content/manuals/sandboxes/kits/author/Makefile
+	src/content/manuals/sandboxes/security/Makefile
+	src/content/manuals/sandboxes-api/Makefile
+	src/content/manuals/sandboxes-api/go-sdk/Makefile
+	src/content/manuals/sandboxes-api/http-api/Makefile
+	src/content/manuals/sandboxes-cli/Makefile
+	src/content/manuals/sandboxes-cli/agents/Makefile
+	src/content/manuals/sandboxes-cli/cloud/Makefile
+	src/content/manuals/sandboxes-cli/configuration/Makefile
+	src/content/manuals/sandboxes-cli/configuration/credentials/Makefile
+	src/content/manuals/sandboxes-cli/images/Makefile
+	src/content/manuals/sandboxes-cli/integrations/Makefile
+	src/content/manuals/sandboxes-cli/workflows/Makefile
+	src/content/manuals/sandboxes-web/Makefile
+	src/content/manuals/sandboxes-web/guides/Makefile
 	src/content/manuals/scout/Makefile
 	src/content/manuals/scout/deep-dive/Makefile
 	src/content/manuals/scout/explore/Makefile

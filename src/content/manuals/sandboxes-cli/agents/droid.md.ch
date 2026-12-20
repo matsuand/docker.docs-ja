@@ -1,0 +1,188 @@
+%This is the change file for the original Docker's Documentation file.
+%This is part of Japanese translation version for Docker's Documantation.
+
+@x
+title: Droid
+@y
+title: Droid
+@z
+
+@x
+description: |
+  Use Droid in Docker Sandboxes with API key or OAuth authentication.
+keywords: docker sandboxes, droid, factory, ai agent, sbx
+@y
+description: |
+  Use Droid in Docker Sandboxes with API key or OAuth authentication.
+keywords: docker sandboxes, droid, factory, ai agent, sbx
+@z
+
+@x
+{{% include "sandboxes-local-scope.md" %}}
+@y
+{{% include "sandboxes-local-scope.md" %}}
+@z
+
+@x
+Droid is a coding agent from Factory. See the [Droid documentation](https://docs.factory.ai/)
+@y
+Droid is a coding agent from Factory. See the [Droid documentation](https://docs.factory.ai/)
+@z
+
+@x
+## Quick start
+@y
+## Quick start
+@z
+
+@x
+Create a sandbox and run Droid for a project directory:
+@y
+Create a sandbox and run Droid for a project directory:
+@z
+
+@x
+```console
+$ sbx run droid ~/my-project
+```
+@y
+```console
+$ sbx run droid ~/my-project
+```
+@z
+
+@x
+The workspace parameter is optional and defaults to the current directory:
+@y
+The workspace parameter is optional and defaults to the current directory:
+@z
+
+@x
+```console
+$ cd ~/my-project
+$ sbx run droid
+```
+@y
+```console
+$ cd ~/my-project
+$ sbx run droid
+```
+@z
+
+@x
+## Authentication
+@y
+## Authentication
+@z
+
+@x
+Droid requires a [Factory account](https://factory.ai). Both authentication
+methods authenticate you to Factory's service directly — unlike other agents
+where you supply a model provider key, Factory manages model access through
+your Factory account.
+@y
+Droid requires a [Factory account](https://factory.ai). Both authentication
+methods authenticate you to Factory's service directly — unlike other agents
+where you supply a model provider key, Factory manages model access through
+your Factory account.
+@z
+
+@x
+**API key**: Store your Factory API key using
+[stored secrets](/manuals/sandboxes-cli/configuration/credentials/_index.md#store-a-secret):
+@y
+**API key**: Store your Factory API key using
+[stored secrets](/manuals/sandboxes-cli/configuration/credentials/_index.md#store-a-secret):
+@z
+
+@x
+```console
+$ sbx secret set droid
+```
+@y
+```console
+$ sbx secret set droid
+```
+@z
+
+@x
+**OAuth**: If no API key is set, Droid prompts you to authenticate
+interactively on first run. The proxy handles the OAuth flow, so credentials
+aren't stored inside the sandbox.
+@y
+**OAuth**: If no API key is set, Droid prompts you to authenticate
+interactively on first run. The proxy handles the OAuth flow, so credentials
+aren't stored inside the sandbox.
+@z
+
+@x
+## Configuration
+@y
+## Configuration
+@z
+
+@x
+Sandboxes don't pick up user-level configuration from your host. Only
+project-level configuration in the working directory is available inside the
+sandbox. See
+[Why doesn't the sandbox use my user-level agent configuration?](../faq.md#why-doesnt-the-sandbox-use-my-user-level-agent-configuration)
+for workarounds.
+@y
+Sandboxes don't pick up user-level configuration from your host. Only
+project-level configuration in the working directory is available inside the
+sandbox. See
+[Why doesn't the sandbox use my user-level agent configuration?](../faq.md#why-doesnt-the-sandbox-use-my-user-level-agent-configuration)
+for workarounds.
+@z
+
+@x
+### Default startup command
+@y
+### Default startup command
+@z
+
+@x
+The sandbox runs `droid` with no implicit flags. Args after `--` are passed
+straight through:
+@y
+The sandbox runs `droid` with no implicit flags. Args after `--` are passed
+straight through:
+@z
+
+@x
+```console
+$ sbx run droid -- exec "fix the build"
+```
+@y
+```console
+$ sbx run droid -- exec "fix the build"
+```
+@z
+
+@x
+## Base image
+@y
+## Base image
+@z
+
+@x
+Template: `docker/sandbox-templates:droid-docker`
+@y
+Template: `docker/sandbox-templates:droid-docker`
+@z
+
+@x
+Preconfigured to run without approval prompts. Authentication state is
+persisted across sandbox restarts.
+@y
+Preconfigured to run without approval prompts. Authentication state is
+persisted across sandbox restarts.
+@z
+
+@x
+See [Customize](/manuals/sandboxes/kits/_index.md) to pre-install tools or customize this
+environment.
+@y
+See [Customize](/manuals/sandboxes/kits/_index.md) to pre-install tools or customize this
+environment.
+@z

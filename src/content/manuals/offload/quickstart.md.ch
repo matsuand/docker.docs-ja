@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
 title: Docker Offload quickstart
@@ -35,14 +35,14 @@ Offload.
 
 @x
 It describes Docker Offload usage with `docker offload create` and
-`docker --cloud`, which requires a Docker Agentic Platform subscription. If you
+`docker --cloud`, which requires a Docker Sandboxes subscription. If you
 start Offload with `docker offload start` or the toggle in the Docker Desktop
 Dashboard header, see [Docker Offload v1](/manuals/offload/v1/_index.md).
 @y
 It describes Docker Offload usage with `docker offload create` and
-`docker --cloud`, which requires a Docker Agentic Platform subscription. If you
+`docker --cloud`, which requires a Docker Sandboxes subscription. If you
 start Offload with `docker offload start` or the toggle in the Docker Desktop
-Dashboard header, see [Docker Offload v1](manuals/offload/v1/_index.md).
+Dashboard header, see [Docker Offload v1](/manuals/offload/v1/_index.md).
 @z
 
 @x
@@ -56,15 +56,15 @@ Dashboard header, see [Docker Offload v1](manuals/offload/v1/_index.md).
   version to access the newest features and improvements in Docker Offload. On a
   host without Docker Desktop, [install the Docker Offload
   plugin](install.md) instead.
-- A Docker Agentic Platform subscription. To subscribe, see [Signup and
-  billing](/manuals/agentic-platform/signup.md).
+- A Docker Sandboxes subscription. To subscribe, see [Signup and
+  billing](/manuals/sandboxes-web/signup.md).
 @y
 - [Docker Desktop](__SUBDIR__/desktop/) 4.97 or later. Docker recommends using the latest
   version to access the newest features and improvements in Docker Offload. On a
   host without Docker Desktop, [install the Docker Offload
   plugin](install.md) instead.
-- A Docker Agentic Platform subscription. To subscribe, see [Signup and
-  billing](manuals/agentic-platform/signup.md).
+- A Docker Sandboxes subscription. To subscribe, see [Signup and
+  billing](/manuals/sandboxes-web/signup.md).
 @z
 
 @x
@@ -196,12 +196,10 @@ If you don't already have a sandbox, `docker --cloud` creates one.
 @z
 
 @x
-You can view your sandbox, including its hourly price, in the [Docker
-Agentic Platform Console](https://agentic-platform.docker.com/), where its name
+You can view your sandbox, including its hourly price, in the [Docker Sandboxes web console](https://sandboxes.docker.com/), where its name
 starts with `offload-`.
 @y
-You can view your sandbox, including its hourly price, in the [Docker
-Agentic Platform Console](https://agentic-platform.docker.com/), where its name
+You can view your sandbox, including its hourly price, in the [Docker Sandboxes web console](https://sandboxes.docker.com/), where its name
 starts with `offload-`.
 @z
 
@@ -416,9 +414,9 @@ $ docker offload rm
 @z
 
 @x
-The sandbox is removed from the Docker Agentic Platform console as well.
+The sandbox is removed from the Docker Sandboxes web console as well.
 @y
-The sandbox is removed from the Docker Agentic Platform console as well.
+The sandbox is removed from the Docker Sandboxes web console as well.
 @z
 
 @x

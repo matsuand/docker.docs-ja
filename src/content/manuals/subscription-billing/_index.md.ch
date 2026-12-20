@@ -32,15 +32,15 @@ keywords:
 @x
   - title: Plans
     description: >-
-      Compare billing models and tiers for Docker, Docker Hardened Images,
-      Docker Agentic Platform, AI Governance, and DVP.
+      Compare billing models and tiers for Docker, Docker Sandboxes, Docker
+      Hardened Images, AI Governance, and DVP.
     link: /subscription-billing/plans/
     icon: chart-column
 @y
   - title: Plans
     description: >-
-      Compare billing models and tiers for Docker, Docker Hardened Images,
-      Docker Agentic Platform, AI Governance, and DVP.
+      Compare billing models and tiers for Docker, Docker Sandboxes, Docker
+      Hardened Images, AI Governance, and DVP.
     link: __SUBDIR__/subscription-billing/plans/
     icon: chart-column
 @z

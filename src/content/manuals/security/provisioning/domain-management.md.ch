@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Add and manage domains
 description: Add, verify, and manage domains to control user access and enable auto-provisioning in Docker organizations
@@ -88,13 +86,13 @@ process uses DNS records to prove you control the domain.
 @x
 Verification confirms that you own the domain by adding a TXT record to your
 Domain Name System (DNS) host. It can take up to 72 hours for the DNS change to
-propagate. Docker automatically checks for the record and confirms ownership
-once the change is recognized.
+propagate. Domain verification checks for the record automatically and confirms
+ownership once the change is recognized.
 @y
 Verification confirms that you own the domain by adding a TXT record to your
 Domain Name System (DNS) host. It can take up to 72 hours for the DNS change to
-propagate. Docker automatically checks for the record and confirms ownership
-once the change is recognized.
+propagate. Domain verification checks for the record automatically and confirms
+ownership once the change is recognized.
 @z
 
 @x
@@ -272,7 +270,7 @@ To prevent unidentifiable users from accessing Docker Desktop,
 [enforce sign-in](/manuals/desktop/enterprise/enforce-sign-in/_index.md).
 @y
 To prevent unidentifiable users from accessing Docker Desktop,
-[enforce sign-in](manuals/desktop/enterprise/enforce-sign-in/_index.md).
+[enforce sign-in](/manuals/desktop/enterprise/enforce-sign-in/_index.md).
 @z
 
 @x
@@ -324,7 +322,7 @@ CSV file. For more information on bulk inviting users, see
 @y
 You can bulk invite uncaptured users to your organization using the exported
 CSV file. For more information on bulk inviting users, see
-[Manage organization members](manuals/accounts/organization/manage/members.md).
+[Manage organization members](/manuals/accounts/organization/manage/members.md).
 @z
 
 @x
@@ -339,7 +337,7 @@ existing Docker users to an organization when their email addresses match a
 verified domain. For domains that belong to an SSO connection, Just-in-Time
 (JIT) provisioning takes precedence over auto-provisioning.
 @y
-[Auto-provisioning](manuals/security/provisioning/auto-provisioning.md) adds
+[Auto-provisioning](/manuals/security/provisioning/auto-provisioning.md) adds
 existing Docker users to an organization when their email addresses match a
 verified domain. For domains that belong to an SSO connection, Just-in-Time
 (JIT) provisioning takes precedence over auto-provisioning.
@@ -350,7 +348,7 @@ To compare JIT, SCIM, and auto-provisioning, see the
 [user provisioning overview](/manuals/security/provisioning/_index.md).
 @y
 To compare JIT, SCIM, and auto-provisioning, see the
-[user provisioning overview](manuals/security/provisioning/_index.md).
+[user provisioning overview](/manuals/security/provisioning/_index.md).
 @z
 
 @x

@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
 description: >-
@@ -28,6 +28,258 @@ linkTitle: Announcements
 @z
 
 @x
+## Docker Sandboxes 0.55.0 security update: CVE-2026-136998
+@y
+## Docker Sandboxes 0.55.0 security update: CVE-2026-136998
+@z
+
+@x
+Docker Sandboxes 0.55.0 fixes a credential disclosure vulnerability affecting
+versions 0.43.0 up to, but not including, 0.55.0.
+@y
+Docker Sandboxes 0.55.0 fixes a credential disclosure vulnerability affecting
+versions 0.43.0 up to, but not including, 0.55.0.
+@z
+
+@x
+A modified third-party kit could reuse a previously approved service binding
+while changing its credential injection destination, causing the host proxy to
+send a stored provider credential to an attacker-controlled host. Exploitation
+required the user to have previously approved the service and subsequently
+launch the modified kit.
+@y
+A modified third-party kit could reuse a previously approved service binding
+while changing its credential injection destination, causing the host proxy to
+send a stored provider credential to an attacker-controlled host. Exploitation
+required the user to have previously approved the service and subsequently
+launch the modified kit.
+@z
+
+@x
+Upgrade to Docker Sandboxes
+[0.55.0](/manuals/sandboxes-cli/release-notes.md#0550) or later.
+@y
+Upgrade to Docker Sandboxes
+[0.55.0](/manuals/sandboxes-cli/release-notes.md#0550) or later.
+@z
+
+@x
+## Docker Desktop 4.97.0 security update: CVE-2026-114409
+@y
+## Docker Desktop 4.97.0 security update: CVE-2026-114409
+@z
+
+@x
+A vulnerability in Docker Desktop was fixed on October 26 in the
+[4.97.0](/manuals/desktop/release-notes.md#4970) release:
+@y
+A vulnerability in Docker Desktop was fixed on October 26 in the
+[4.97.0](/manuals/desktop/release-notes.md#4970) release:
+@z
+
+@x
+- Addressed [CVE-2026-114409](https://www.cve.org/cverecord?id=CVE-2026-114409),
+  where Docker Desktop could write third-party API keys and OAuth access tokens
+  in cleartext to local application logs and diagnostics bundles. This affected
+  Docker Desktop versions before 4.97.0 and was caused by insufficient IPC
+  payload redaction. An attacker with read access to these files could obtain
+  the credentials. These OAuth tokens are not Docker account tokens.
+@y
+- Addressed [CVE-2026-114409](https://www.cve.org/cverecord?id=CVE-2026-114409),
+  where Docker Desktop could write third-party API keys and OAuth access tokens
+  in cleartext to local application logs and diagnostics bundles. This affected
+  Docker Desktop versions before 4.97.0 and was caused by insufficient IPC
+  payload redaction. An attacker with read access to these files could obtain
+  the credentials. These OAuth tokens are not Docker account tokens.
+@z
+
+@x
+  Docker Desktop 4.94.0 and 4.95.0 addressed the known logging paths, but logs
+  containing credentials can remain after upgrading. Docker Desktop 4.97.0 fixes
+  the issue and includes cleanup of existing host logs and crash dumps.
+@y
+  Docker Desktop 4.94.0 and 4.95.0 addressed the known logging paths, but logs
+  containing credentials can remain after upgrading. Docker Desktop 4.97.0 fixes
+  the issue and includes cleanup of existing host logs and crash dumps.
+@z
+
+@x
+  If you've generated or shared diagnostics bundles with Docker Desktop 4.96.x
+  or earlier, or kept copies of Docker Desktop logs elsewhere, delete or
+  sanitize them.
+@y
+  If you've generated or shared diagnostics bundles with Docker Desktop 4.96.x
+  or earlier, or kept copies of Docker Desktop logs elsewhere, delete or
+  sanitize them.
+@z
+
+@x
+Update to Docker Desktop
+[4.97.0](/manuals/desktop/release-notes.md#4970).
+@y
+Update to Docker Desktop
+[4.97.0](/manuals/desktop/release-notes.md#4970).
+@z
+
+@x
+## Docker Desktop 4.97.0 security update: CVE-2026-99999
+@y
+## Docker Desktop 4.97.0 security update: CVE-2026-99999
+@z
+
+@x
+A vulnerability in Docker Desktop was fixed on October 26 in the
+[4.97.0](/manuals/desktop/release-notes.md#4970) release:
+@y
+A vulnerability in Docker Desktop was fixed on October 26 in the
+[4.97.0](/manuals/desktop/release-notes.md#4970) release:
+@z
+
+@x
+- Addressed [CVE-2026-99999](https://www.cve.org/cverecord?id=CVE-2026-99999),
+  a kernel vulnerability where a container could exploit bad IPv4 checksum
+  metadata via TUN or `AF_PACKET` to corrupt the VM's network stack.
+@y
+- Addressed [CVE-2026-99999](https://www.cve.org/cverecord?id=CVE-2026-99999),
+  a kernel vulnerability where a container could exploit bad IPv4 checksum
+  metadata via TUN or `AF_PACKET` to corrupt the VM's network stack.
+@z
+
+@x
+## Docker Sandboxes response to eMudhra CA compromise
+@y
+## Docker Sandboxes response to eMudhra CA compromise
+@z
+
+@x
+_Last updated October 21, 2026_
+@y
+_Last updated October 21, 2026_
+@z
+
+@x
+Following the eMudhra certificate authority compromise, Docker rebuilt the
+sandbox template images for all built-in kits with updated CA certificates.
+Refresh cached images and update existing sandboxes to receive this protection.
+@y
+Following the eMudhra certificate authority compromise, Docker rebuilt the
+sandbox template images for all built-in kits with updated CA certificates.
+Refresh cached images and update existing sandboxes to receive this protection.
+@z
+
+@x
+On October 20, 2026, researchers disclosed the compromise of private keys for
+eight eMudhra intermediate certificate authorities. An attacker with these keys
+could impersonate websites or services to clients that still trust the
+compromised certificates. See the
+[incident report](https://emudhra.we-have-a-problem.com/) for details.
+@y
+On October 20, 2026, researchers disclosed the compromise of private keys for
+eight eMudhra intermediate certificate authorities. An attacker with these keys
+could impersonate websites or services to clients that still trust the
+compromised certificates. See the
+[incident report](https://emudhra.we-have-a-problem.com/) for details.
+@z
+
+@x
+Updating the `sbx` CLI alone doesn't update existing sandboxes.
+@y
+Updating the `sbx` CLI alone doesn't update existing sandboxes.
+@z
+
+@x
+### Recreate sandboxes with updated images
+@y
+### Recreate sandboxes with updated images
+@z
+
+@x
+Recreate each sandbox using `--pull always` to fetch the updated images instead
+of reusing cached copies. For example, for a Codex sandbox, run these commands
+on your host:
+@y
+Recreate each sandbox using `--pull always` to fetch the updated images instead
+of reusing cached copies. For example, for a Codex sandbox, run these commands
+on your host:
+@z
+
+@x
+```console
+$ sbx stop <sandbox-name>
+$ sbx rm <sandbox-name>
+$ sbx create --name <sandbox-name> --pull always codex <workspace-path>
+```
+@y
+```console
+$ sbx stop <sandbox-name>
+$ sbx rm <sandbox-name>
+$ sbx create --name <sandbox-name> --pull always codex <workspace-path>
+```
+@z
+
+@x
+Replace `codex` with your agent and restore any options you used to create the
+sandbox, such as `--clone` or additional kits. Before removing a sandbox, save
+any files you need from inside it, including unpushed commits in clone mode.
+Removing a sandbox deletes its filesystem.
+@y
+Replace `codex` with your agent and restore any options you used to create the
+sandbox, such as `--clone` or additional kits. Before removing a sandbox, save
+any files you need from inside it, including unpushed commits in clone mode.
+Removing a sandbox deletes its filesystem.
+@z
+
+@x
+Use `--pull always` when creating additional sandboxes from built-in kits.
+Pulling updated images doesn't change sandboxes that already exist.
+@y
+Use `--pull always` when creating additional sandboxes from built-in kits.
+Pulling updated images doesn't change sandboxes that already exist.
+@z
+
+@x
+### Update CA certificates in existing sandboxes
+@y
+### Update CA certificates in existing sandboxes
+@z
+
+@x
+If you need to keep an existing sandbox, update its `ca-certificates` package.
+For Ubuntu-based Docker templates, run these commands on your host while the
+sandbox is running:
+@y
+If you need to keep an existing sandbox, update its `ca-certificates` package.
+For Ubuntu-based Docker templates, run these commands on your host while the
+sandbox is running:
+@z
+
+@x
+```console
+$ sbx exec <sandbox-name> -- sudo apt-get update
+$ sbx exec <sandbox-name> -- sudo apt-get install --only-upgrade -y ca-certificates
+```
+@y
+```console
+$ sbx exec <sandbox-name> -- sudo apt-get update
+$ sbx exec <sandbox-name> -- sudo apt-get install --only-upgrade -y ca-certificates
+```
+@z
+
+@x
+Restart applications in the sandbox after updating. Tools that bundle their
+own CA certificates may also need updates. See the incident report's
+[patched software versions](https://emudhra.we-have-a-problem.com/#developers).
+For custom templates, update the trust store using the base distribution's
+security updates and rebuild the images before creating more sandboxes.
+@y
+Restart applications in the sandbox after updating. Tools that bundle their
+own CA certificates may also need updates. See the incident report's
+[patched software versions](https://emudhra.we-have-a-problem.com/#developers).
+For custom templates, update the trust store using the base distribution's
+security updates and rebuild the images before creating more sandboxes.
+@z
+
+@x
 ## Docker Sandboxes 0.42.0 security update: CVE-2026-77179 and CVE-2026-79994
 @y
 ## Docker Sandboxes 0.42.0 security update: CVE-2026-77179 and CVE-2026-79994
@@ -35,10 +287,10 @@ linkTitle: Announcements
 
 @x
 Two vulnerabilities in Docker Sandboxes were fixed on September 7 in the
-[0.42.0](/manuals/ai/sandboxes/release-notes.md#0420) release:
+[0.42.0](https://github.com/docker/sbx-releases/releases/tag/v0.42.0) release:
 @y
 Two vulnerabilities in Docker Sandboxes were fixed on September 7 in the
-[0.42.0](manuals/ai/sandboxes/release-notes.md#0420) release:
+[0.42.0](https://github.com/docker/sbx-releases/releases/tag/v0.42.0) release:
 @z
 
 @x
@@ -76,12 +328,12 @@ Two vulnerabilities in Docker Sandboxes were fixed on September 7 in the
 @z
 
 @x
-If you can't update to [0.42.0](/manuals/ai/sandboxes/release-notes.md#0420) or
-later, use [clone mode](/manuals/ai/sandboxes/usage.md#clone-mode) and avoid
+If you can't update to [0.42.0](https://github.com/docker/sbx-releases/releases/tag/v0.42.0) or
+later, use [clone mode](/manuals/sandboxes-cli/usage.md#clone-mode) and avoid
 adding read-write host mounts.
 @y
-If you can't update to [0.42.0](manuals/ai/sandboxes/release-notes.md#0420) or
-later, use [clone mode](manuals/ai/sandboxes/usage.md#clone-mode) and avoid
+If you can't update to [0.42.0](https://github.com/docker/sbx-releases/releases/tag/v0.42.0) or
+later, use [clone mode](/manuals/sandboxes-cli/usage.md#clone-mode) and avoid
 adding read-write host mounts.
 @z
 
@@ -96,7 +348,7 @@ A vulnerability in Docker Desktop was fixed on August 10 in the
 [4.86.0](/manuals/desktop/release-notes.md#4860) release:
 @y
 A vulnerability in Docker Desktop was fixed on August 10 in the
-[4.86.0](manuals/desktop/release-notes.md#4860) release:
+[4.86.0](/manuals/desktop/release-notes.md#4860) release:
 @z
 
 @x
@@ -116,7 +368,7 @@ A vulnerability in Docker Desktop was fixed on April 27 in the
 [4.71.0](/manuals/desktop/release-notes.md#4710) release:
 @y
 A vulnerability in Docker Desktop was fixed on April 27 in the
-[4.71.0](manuals/desktop/release-notes.md#4710) release:
+[4.71.0](/manuals/desktop/release-notes.md#4710) release:
 @z
 
 @x
@@ -140,7 +392,7 @@ A vulnerability in Docker Desktop was fixed on April 7 in the
 [4.68.0](/manuals/desktop/release-notes.md#4680) release:
 @y
 A vulnerability in Docker Desktop was fixed on April 7 in the
-[4.68.0](manuals/desktop/release-notes.md#4680) release:
+[4.68.0](/manuals/desktop/release-notes.md#4680) release:
 @z
 
 @x
@@ -164,7 +416,7 @@ A vulnerability in Docker Desktop was fixed on March 30 in the
 [4.67.0](/manuals/desktop/release-notes.md#4670) release:
 @y
 A vulnerability in Docker Desktop was fixed on March 30 in the
-[4.67.0](manuals/desktop/release-notes.md#4670) release:
+[4.67.0](/manuals/desktop/release-notes.md#4670) release:
 @z
 
 @x
@@ -186,7 +438,7 @@ A vulnerability in Docker Desktop was fixed on February 23 in the
 [4.62.0](/manuals/desktop/release-notes.md#4620) release:
 @y
 A vulnerability in Docker Desktop was fixed on February 23 in the
-[4.62.0](manuals/desktop/release-notes.md#4620) release:
+[4.62.0](/manuals/desktop/release-notes.md#4620) release:
 @z
 
 @x
@@ -208,7 +460,7 @@ A vulnerability in Docker Desktop was fixed on February 23 in the
 [4.62.0](/manuals/desktop/release-notes.md#4620) release:
 @y
 A vulnerability in Docker Desktop was fixed on February 23 in the
-[4.62.0](manuals/desktop/release-notes.md#4620) release:
+[4.62.0](/manuals/desktop/release-notes.md#4620) release:
 @z
 
 @x
@@ -230,7 +482,7 @@ A vulnerability in Docker Desktop was fixed on December 4 in the
 [4.54.0](/manuals/desktop/release-notes.md#4540) release:
 @y
 A vulnerability in Docker Desktop was fixed on December 4 in the
-[4.54.0](manuals/desktop/release-notes.md#4540) release:
+[4.54.0](/manuals/desktop/release-notes.md#4540) release:
 @z
 
 @x
@@ -254,7 +506,7 @@ A vulnerability in Docker Desktop for Windows was fixed on October 23 in the
 [4.49.0](/manuals/desktop/release-notes.md#4490) release:
 @y
 A vulnerability in Docker Desktop for Windows was fixed on October 23 in the
-[4.49.0](manuals/desktop/release-notes.md#4490) release:
+[4.49.0](/manuals/desktop/release-notes.md#4490) release:
 @z
 
 @x
@@ -282,7 +534,7 @@ A vulnerability in Docker Desktop was fixed on September 25 in the
 [4.47.0](/manuals/desktop/release-notes.md#4470) release:
 @y
 A vulnerability in Docker Desktop was fixed on September 25 in the
-[4.47.0](manuals/desktop/release-notes.md#4470) release:
+[4.47.0](/manuals/desktop/release-notes.md#4470) release:
 @z
 
 @x
@@ -294,7 +546,7 @@ A vulnerability in Docker Desktop was fixed on September 25 in the
 @y
 - Fixed [CVE-2025-10657](https://www.cve.org/CVERecord?id=CVE-2025-10657) where
   the Enhanced Container Isolation
-  [Docker Socket command restrictions](manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/config.md#command-restrictions)
+  [Docker Socket command restrictions](/manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/config.md#command-restrictions)
   feature was not working properly in Docker Desktop 4.46.0 only (the
   configuration for it was being ignored).
 @z
@@ -316,7 +568,7 @@ A vulnerability in Docker Desktop was fixed on August 20 in the
 [4.44.3](/manuals/desktop/release-notes.md#4443) release:
 @y
 A vulnerability in Docker Desktop was fixed on August 20 in the
-[4.44.3](manuals/desktop/release-notes.md#4443) release:
+[4.44.3](/manuals/desktop/release-notes.md#4443) release:
 @z
 
 @x
@@ -382,7 +634,7 @@ A vulnerability in Docker Desktop was fixed on July 3 in the
 [4.43.0](/manuals/desktop/release-notes.md#4430) release:
 @y
 A vulnerability in Docker Desktop was fixed on July 3 in the
-[4.43.0](manuals/desktop/release-notes.md#4430) release:
+[4.43.0](/manuals/desktop/release-notes.md#4430) release:
 @z
 
 @x
@@ -412,7 +664,7 @@ Three vulnerabilities in Docker Desktop were fixed on April 28 in the
 [4.41.0](/manuals/desktop/release-notes.md#4410) release.
 @y
 Three vulnerabilities in Docker Desktop were fixed on April 28 in the
-[4.41.0](manuals/desktop/release-notes.md#4410) release.
+[4.41.0](/manuals/desktop/release-notes.md#4410) release.
 @z
 
 @x
@@ -446,7 +698,7 @@ Update to Docker Desktop
 [4.41.0](/manuals/desktop/release-notes.md#4410).
 @y
 Update to Docker Desktop
-[4.41.0](manuals/desktop/release-notes.md#4410).
+[4.41.0](/manuals/desktop/release-notes.md#4410).
 @z
 
 @x
@@ -468,7 +720,7 @@ on September 12 in the [4.34.2](/manuals/desktop/release-notes.md#4342) release.
 @y
 Two remote code execution (RCE) vulnerabilities in Docker Desktop related to
 Docker Extensions were reported by [Cure53](https://cure53.de/) and were fixed
-on September 12 in the [4.34.2](manuals/desktop/release-notes.md#4342) release.
+on September 12 in the [4.34.2](/manuals/desktop/release-notes.md#4342) release.
 @z
 
 @x
@@ -509,9 +761,9 @@ promptly, you can
 as a workaround.
 @y
 Update to Docker Desktop
-[4.34.2](manuals/desktop/release-notes.md#4342). If you are unable to update
+[4.34.2](/manuals/desktop/release-notes.md#4342). If you are unable to update
 promptly, you can
-[disable Docker Extensions](manuals/extensions/settings-feedback.md#turn-on-or-turn-off-extensions)
+[disable Docker Extensions](/manuals/extensions/settings-feedback.md#turn-on-or-turn-off-extensions)
 as a workaround.
 @z
 
@@ -538,12 +790,12 @@ administrators configuring SSO encourage users using the CLI
 in anticipation of this grace period ending.
 @y
 When
-[SSO enforcement](manuals/security/authentication/single-sign-on/connect.md)
+[SSO enforcement](/manuals/security/authentication/single-sign-on/connect.md)
 was first introduced, Docker provided a grace period to continue to let
 passwords be used on the Docker CLI when authenticating to Docker Hub. This was
 allowed so organizations could adopt SSO enforcement. It is recommended that
 administrators configuring SSO encourage users using the CLI
-[to switch over to Personal Access Tokens](manuals/security/authentication/single-sign-on/_index.md#prerequisites)
+[to switch over to Personal Access Tokens](/manuals/security/authentication/single-sign-on/_index.md#prerequisites)
 in anticipation of this grace period ending.
 @z
 
@@ -702,7 +954,7 @@ make sure to update to the latest versions, linked in the following table:
 | `runc`                 | >= [1.1.12](https://github.com/opencontainers/runc/releases/tag/v1.1.12)                                                          |
 | `BuildKit`             | >= [0.12.5](https://github.com/moby/buildkit/releases/tag/v0.12.5)                                                                |
 | `Moby (Docker Engine)` | >= [25.0.2](https://github.com/moby/moby/releases/tag/v25.0.2) and >= [24.0.9](https://github.com/moby/moby/releases/tag/v24.0.9) |
-| `Docker Desktop`       | >= [4.27.1](manuals/desktop/release-notes.md#4271)                                                                               |
+| `Docker Desktop`       | >= [4.27.1](/manuals/desktop/release-notes.md#4271)                                                                               |
 @z
 
 @x
@@ -742,18 +994,18 @@ practices to mitigate risk:
   [/build API endpoint](https://docs.docker.com/reference/api/engine/version/v1.44/#tag/Image/operation/ImageBuild).
 @y
 - Only use trusted Docker images (such as
-  [Docker Official Images](manuals/docker-hub/image-library/trusted-content.md#docker-official-images)).
+  [Docker Official Images](/manuals/docker-hub/image-library/trusted-content.md#docker-official-images)).
 - Don't build Docker images from untrusted sources or untrusted Dockerfiles.
 - If you are a Docker Business customer using Docker Desktop and unable to
   update to v4.27.1, make sure to enable
-  [Hardened Docker Desktop](manuals/desktop/enterprise/hardened-desktop/_index.md)
+  [Hardened Docker Desktop](/manuals/desktop/enterprise/hardened-desktop/_index.md)
   features such as:
-  - [Enhanced Container Isolation](manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/_index.md),
+  - [Enhanced Container Isolation](/manuals/desktop/enterprise/hardened-desktop/enhanced-container-isolation/_index.md),
     which mitigates the impact of CVE-2024-21626 in the case of running
     containers from malicious images.
-  - [Image Access Management](manuals/desktop/enterprise/hardened-desktop/image-access-management.md),
+  - [Image Access Management](/manuals/desktop/enterprise/hardened-desktop/image-access-management.md),
     and
-    [Registry Access Management](manuals/desktop/enterprise/hardened-desktop/registry-access-management.md),
+    [Registry Access Management](/manuals/desktop/enterprise/hardened-desktop/registry-access-management.md),
     which give organizations control over which images and repositories their
     users can access.
 - For CVE-2024-23650, CVE-2024-23651, CVE-2024-23652, and CVE-2024-23653, avoid
@@ -971,9 +1223,9 @@ updating to ensure full compatibility.
 @y
 As always, you should check Docker Desktop system requirements for your
 operating system
-([Windows](manuals/desktop/setup/install/windows-install.md#system-requirements),
-[Linux](manuals/desktop/setup/install/linux/_index.md#general-system-requirements),
-[Mac](manuals/desktop/setup/install/mac-install.md#system-requirements)) before
+([Windows](/manuals/desktop/setup/install/windows-install.md#system-requirements),
+[Linux](/manuals/desktop/setup/install/linux/_index.md#general-system-requirements),
+[Mac](/manuals/desktop/setup/install/mac-install.md#system-requirements)) before
 updating to ensure full compatibility.
 @z
 
@@ -1076,7 +1328,7 @@ correctly identifying the Text4Shell CVE. Scans before this date do not
 currently reflect the status of this vulnerability. Trigger scans by pushing
 new images to Docker Hub to view the status of the Text4Shell CVE in the
 vulnerability report. For detailed instructions, see
-[Scan images on Docker Hub](manuals/docker-hub/repos/manage/vulnerability-scanning.md).
+[Scan images on Docker Hub](/manuals/docker-hub/repos/manage/vulnerability-scanning.md).
 @z
 
 @x
@@ -1093,7 +1345,7 @@ Docker Official Images that may contain the vulnerable versions of Apache
 Commons Text:
 @y
 A number of
-[Docker Official Images](manuals/docker-hub/image-library/trusted-content.md#docker-official-images)
+[Docker Official Images](/manuals/docker-hub/image-library/trusted-content.md#docker-official-images)
 contain the vulnerable versions of Apache Commons Text. The following lists
 Docker Official Images that may contain the vulnerable versions of Apache
 Commons Text:
@@ -1226,7 +1478,7 @@ correctly identifying the Log4j 2 CVEs. Scans before this date do not currently
 reflect the status of this vulnerability. Trigger scans by pushing new images
 to Docker Hub to view the status of Log4j 2 CVE in the vulnerability report.
 For detailed instructions, see
-[Scan images on Docker Hub](manuals/docker-hub/repos/manage/vulnerability-scanning.md).
+[Scan images on Docker Hub](/manuals/docker-hub/repos/manage/vulnerability-scanning.md).
 @z
 
 @x
@@ -1251,7 +1503,7 @@ images may not be vulnerable for other reasons. Also review the guidelines
 published on the upstream websites.
 @y
 A number of
-[Docker Official Images](manuals/docker-hub/image-library/trusted-content.md#docker-official-images)
+[Docker Official Images](/manuals/docker-hub/image-library/trusted-content.md#docker-official-images)
 contain the vulnerable versions of Log4j 2 CVE-2021-44228. The following table
 lists Docker Official Images that may contain the vulnerable versions of Log4j
 2. Docker updated Log4j 2 in these images to the latest version. Some of these

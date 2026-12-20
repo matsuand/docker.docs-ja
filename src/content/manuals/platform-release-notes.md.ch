@@ -45,13 +45,13 @@ and subscriptions.
 
 @x
 - [Docker Offload](/manuals/offload/_index.md) is now included with a
-  [Docker Agentic Platform](/manuals/subscription-billing/plans/docker-agentic-platform.md)
+  [Docker Sandboxes](/manuals/subscription-billing/plans/docker-agentic-platform.md)
   subscription for individual accounts. You pay for the time the cloud
   sandbox runs. Organizations can still subscribe to
   [Docker Offload v1](/manuals/offload/v1/_index.md).
 @y
 - [Docker Offload](/manuals/offload/_index.md) is now included with a
-  [Docker Agentic Platform](/manuals/subscription-billing/plans/docker-agentic-platform.md)
+  [Docker Sandboxes](/manuals/subscription-billing/plans/docker-agentic-platform.md)
   subscription for individual accounts. You pay for the time the cloud
   sandbox runs. Organizations can still subscribe to
   [Docker Offload v1](/manuals/offload/v1/_index.md).
@@ -255,11 +255,11 @@ and subscriptions.
 
 @x
 - Accounts that already have cloud sandboxes skip
-  [Docker Agentic Platform](/manuals/subscription-billing/plans/docker-agentic-platform.md)
+  [Docker Sandboxes](/manuals/subscription-billing/plans/docker-agentic-platform.md)
   checkout.
 @y
 - Accounts that already have cloud sandboxes skip
-  [Docker Agentic Platform](/manuals/subscription-billing/plans/docker-agentic-platform.md)
+  [Docker Sandboxes](/manuals/subscription-billing/plans/docker-agentic-platform.md)
   checkout.
 @z
 
@@ -337,12 +337,12 @@ and subscriptions.
 
 @x
 - You can now subscribe to the
-  [Docker Agentic Platform](/manuals/subscription-billing/plans/docker-agentic-platform.md)
+  [Docker Sandboxes](/manuals/subscription-billing/plans/docker-agentic-platform.md)
   pay-as-you-go plan with an individual account to run agents in cloud
   sandboxes. Compute is metered by the second while a sandbox runs.
 @y
 - You can now subscribe to the
-  [Docker Agentic Platform](/manuals/subscription-billing/plans/docker-agentic-platform.md)
+  [Docker Sandboxes](/manuals/subscription-billing/plans/docker-agentic-platform.md)
   pay-as-you-go plan with an individual account to run agents in cloud
   sandboxes. Compute is metered by the second while a sandbox runs.
 @z
@@ -552,14 +552,14 @@ and subscriptions.
   now available. Administrators can purchase licenses through sales,
   [assign them to members](/manuals/accounts/organization/manage/manage-licenses.md),
   and enforce
-  [organization policies](/manuals/ai/governance/organization/policies/_index.md) for
+  [organization policies](/manuals/ai-governance/organization/policies/_index.md) for
   Docker AI products from Docker Home.
 @y
 - [AI Governance](/manuals/subscription-billing/plans/ai-governance.md) is
   now available. Administrators can purchase licenses through sales,
   [assign them to members](/manuals/accounts/organization/manage/manage-licenses.md),
   and enforce
-  [organization policies](/manuals/ai/governance/organization/policies/_index.md) for
+  [organization policies](/manuals/ai-governance/organization/policies/_index.md) for
   Docker AI products from Docker Home.
 @z
 

@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Manage usage and access for Docker products
 linkTitle: Products
@@ -70,10 +68,10 @@ you configure:
   available in Docker Desktop.
 @y
 - A member uses one seat on a Docker Team or Business
-  [subscription](manuals/subscription-billing/plans/_index.md). The seat
+  [subscription](/manuals/subscription-billing/plans/_index.md). The seat
   includes the products in the plan, such as Docker Desktop and Docker Hub.
 - Some products need a separate
-  [license](manuals/accounts/organization/manage/manage-licenses.md) that
+  [license](/manuals/accounts/organization/manage/manage-licenses.md) that
   you assign to teams or members.
 - After a member has a seat or license, the controls on this page set what
   they can do in each product, such as which Hub images they can pull,
@@ -100,7 +98,7 @@ see [Access tokens](/manuals/security/access-tokens/_index.md).
 @y
 This page covers product access, but does not cover access tokens.
 For organization access tokens,
-see [Access tokens](manuals/security/access-tokens/_index.md).
+see [Access tokens](/manuals/security/access-tokens/_index.md).
 @z
 
 @x
@@ -132,7 +130,7 @@ To manage Docker Desktop access:
 1. Manage members [manually](./members.md) or use
    [provisioning](../../../security/provisioning/_index.md).
 @y
-1. [Enforce sign-in](manuals/desktop/enterprise/enforce-sign-in/_index.md).
+1. [Enforce sign-in](/manuals/desktop/enterprise/enforce-sign-in/_index.md).
 1. Manage members [manually](./members.md) or use
    [provisioning](../../../security/provisioning/_index.md).
 @z
@@ -166,9 +164,9 @@ limits which registries Docker Desktop can reach.
 1. Sign in to [Docker Home](https://app.docker.com/) and select your
    organization, then select **Docker Desktop**.
 1. Select **Registry Access** to configure
-   [Registry Access Management](manuals/desktop/enterprise/hardened-desktop/registry-access-management.md).
+   [Registry Access Management](/manuals/desktop/enterprise/hardened-desktop/registry-access-management.md).
 1. Select **Image Access** to control
-   [Image Access Management](manuals/desktop/enterprise/hardened-desktop/image-access-management.md).
+   [Image Access Management](/manuals/desktop/enterprise/hardened-desktop/image-access-management.md).
 @z
 
 @x
@@ -194,7 +192,7 @@ users, builds, containers, images, and extensions.
 1. Sign in to [Docker Home](https://app.docker.com/) and select your
    organization.
 1. Select **Docker Desktop**, then
-   [**Desktop insights**](manuals/accounts/organization/insights.md).
+   [**Desktop insights**](/manuals/accounts/organization/insights.md).
 @z
 
 @x
@@ -369,7 +367,7 @@ To manage Docker Scout access:
    **Repository settings**. See
    [Repository settings](../../../scout/explore/dashboard.md#repository-settings).
 1. To manage Docker Scout for local images in Docker Desktop, use
-   [Settings Management](manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md)
+   [Settings Management](/manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md)
    and set **SBOM indexing** (`sbomIndexing`) to **Enabled**, **Disabled**,
    or **User defined**. **Enabled** indexes images when they are inspected
    in Docker Desktop or with Docker Scout CLI commands.
@@ -526,7 +524,7 @@ To set the Docker Offload v1 default inside Docker Desktop, use [Settings
 Management](/manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md):
 @y
 To set the Docker Offload v1 default inside Docker Desktop, use [Settings
-Management](manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md):
+Management](/manuals/desktop/enterprise/hardened-desktop/settings-management/_index.md):
 @z
 
 @x
@@ -556,7 +554,7 @@ For more details on Settings Management, see the [Settings
 reference](/manuals/desktop/enterprise/hardened-desktop/settings-management/settings-reference.md#enable-docker-offload).
 @y
 For more details on Settings Management, see the [Settings
-reference](manuals/desktop/enterprise/hardened-desktop/settings-management/settings-reference.md#enable-docker-offload).
+reference](/manuals/desktop/enterprise/hardened-desktop/settings-management/settings-reference.md#enable-docker-offload).
 @z
 
 @x
@@ -591,24 +589,24 @@ sessions, including how long they ran and which images they used.
 
 @x
 For setup and configuration, see
-[Docker Sandboxes](../../../ai/sandboxes/_index.md) and
-[AI Governance](../../../ai/governance/_index.md).
+[Docker Sandboxes](../../../sandboxes/_index.md) and
+[AI Governance](../../../ai-governance/_index.md).
 @y
 For setup and configuration, see
-[Docker Sandboxes](../../../ai/sandboxes/_index.md) and
-[AI Governance](../../../ai/governance/_index.md).
+[Docker Sandboxes](../../../sandboxes/_index.md) and
+[AI Governance](../../../ai-governance/_index.md).
 @z
 
 @x
 AI Governance is the separate paid subscription that adds the
 organization-level controls to
-[Docker Sandboxes](../../../ai/sandboxes/_index.md): policies for what
+[Docker Sandboxes](../../../sandboxes/_index.md): policies for what
 members' local sandboxes can reach on the network, mount from the filesystem,
 or call through MCP, plus sign-in enforcement and audit logs.
 @y
 AI Governance is the separate paid subscription that adds the
 organization-level controls to
-[Docker Sandboxes](../../../ai/sandboxes/_index.md): policies for what
+[Docker Sandboxes](../../../sandboxes/_index.md): policies for what
 members' local sandboxes can reach on the network, mount from the filesystem,
 or call through MCP, plus sign-in enforcement and audit logs.
 @z
@@ -629,20 +627,20 @@ Organization policies govern only members who hold an AI Governance license.
 - [Manage licenses](./manage-licenses.md): assign AI Governance licenses to
   teams or members, or turn on **Automatic license assignment** so members
   receive a license when they run `sbx login`.
-- [Organization policies](../../../ai/governance/organization/policies/create-manage.md):
+- [Organization policies](../../../ai-governance/organization/policies/create-manage.md):
   create network, filesystem, and MCP policies under **AI Platform** in Docker
   Home, and scope them to the whole organization or to specific teams.
-- [Sign-in enforcement](../../../ai/governance/organization/sign-in-enforcement.md):
+- [Sign-in enforcement](../../../ai-governance/organization/sign-in-enforcement.md):
   deploy a configuration through your endpoint management tooling so
   `sbx login` succeeds only for members of your organization.
 @y
 - [Manage licenses](./manage-licenses.md): assign AI Governance licenses to
   teams or members, or turn on **Automatic license assignment** so members
   receive a license when they run `sbx login`.
-- [Organization policies](../../../ai/governance/organization/policies/create-manage.md):
+- [Organization policies](../../../ai-governance/organization/policies/create-manage.md):
   create network, filesystem, and MCP policies under **AI Platform** in Docker
   Home, and scope them to the whole organization or to specific teams.
-- [Sign-in enforcement](../../../ai/governance/organization/sign-in-enforcement.md):
+- [Sign-in enforcement](../../../ai-governance/organization/sign-in-enforcement.md):
   deploy a configuration through your endpoint management tooling so
   `sbx login` succeeds only for members of your organization.
 @z
@@ -657,7 +655,7 @@ Organization policies govern only members who hold an AI Governance license.
 - [View licenses](./manage-licenses.md#view-licenses): the **Licenses** page
   shows how many AI Governance licenses you have, how many are assigned, and
   whether the assignments go to teams or to individual members.
-- [View and export audit events](../../../ai/governance/organization/audit/view-export.md):
+- [View and export audit events](../../../ai-governance/organization/audit/view-export.md):
   **AI Platform** > **Audit logs** shows the policy decisions Docker recorded
   for members' sandboxes, including who made the request, which resource it
   targeted, and whether Docker allowed or denied it.
@@ -665,7 +663,7 @@ Organization policies govern only members who hold an AI Governance license.
 - [View licenses](./manage-licenses.md#view-licenses): the **Licenses** page
   shows how many AI Governance licenses you have, how many are assigned, and
   whether the assignments go to teams or to individual members.
-- [View and export audit events](../../../ai/governance/organization/audit/view-export.md):
+- [View and export audit events](../../../ai-governance/organization/audit/view-export.md):
   **AI Platform** > **Audit logs** shows the policy decisions Docker recorded
   for members' sandboxes, including who made the request, which resource it
   targeted, and whether Docker allowed or denied it.

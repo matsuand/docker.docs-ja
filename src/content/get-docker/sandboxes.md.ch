@@ -94,20 +94,20 @@ Docker のパッケージリポジトリを追加して `sbx` をインストー
 
 @x
 Local sandboxes also require hardware virtualization. Before starting a local
-sandbox, follow the [platform prerequisites](/manuals/ai/sandboxes/install.md#prerequisites)
+sandbox, follow the [platform prerequisites](/manuals/sandboxes-cli/install.md#prerequisites)
 to set up Windows Hypervisor Platform or KVM where needed. Cloud sandboxes do
 not require local virtualization.
 @y
 ローカルのサンドボックスにおいてはハードウェア仮想化機能が必要です。
-ローカルのサンドボックスの利用にあたっては [プラットフォームの必須条件](manuals/ai/sandboxes/install.md#prerequisites) に従って、必要となる Windows ハイパーバイザーや KVM を設定してください。
+ローカルのサンドボックスの利用にあたっては [プラットフォームの必須条件](/manuals/sandboxes-cli/install.md#prerequisites) に従って、必要となる Windows ハイパーバイザーや KVM を設定してください。
 クラウドのサンドボックスでは、ローカルの仮想化機能は必要ありません。
 @z
 
 @x
 For manual downloads, machine-wide deployment, and troubleshooting, see the
-[full Sandboxes installation instructions](/manuals/ai/sandboxes/install.md).
+[full Sandboxes installation instructions](/manuals/sandboxes-cli/install.md).
 @y
-手動でのダウンロード、マシンごとのデプロイメント、トラブルシューティングについては [サンドボックスのインストール完全手順](manuals/ai/sandboxes/install.md) を参照してください。
+手動でのダウンロード、マシンごとのデプロイメント、トラブルシューティングについては [サンドボックスのインストール完全手順](/manuals/sandboxes-cli/install.md) を参照してください。
 @z
 
 @x
@@ -119,7 +119,9 @@ For manual downloads, machine-wide deployment, and troubleshooting, see the
 % snip command...
 
 @x
-The login command opens your browser to sign in to Docker.
+The login command opens your browser to sign in to Docker. Next,
+[start your first sandbox](/manuals/sandboxes/get-started.md).
 @y
 ログインコマンドを実行するとブラウザーが開くので Docker にサインインします。
+そして [はじめてのサンドボックス実行](/manuals/sandboxes/get-started.md) を進めます。
 @z

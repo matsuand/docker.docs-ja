@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Create and manage personal access tokens
 linkTitle: Personal access tokens
@@ -65,7 +63,7 @@ create a PAT, you must verify your email address.
 > [!TIP]
 >
 > For organization-wide automation, consider
-> [organization access tokens (OATs)](manuals/security/access-tokens/organization-access-tokens.md),
+> [organization access tokens (OATs)](/manuals/security/access-tokens/organization-access-tokens.md),
 > which aren't tied to individual user accounts.
 @z
 
@@ -138,7 +136,7 @@ To create a PAT:
        today.
    - **Access permissions:** Set a repository permission and, if you
      need it, Cloud Sandboxes access. Select at least
-     [one permission](manuals/security/access-tokens/reference.md#personal-access-token-permissions).
+     [one permission](/manuals/security/access-tokens/reference.md#personal-access-token-permissions).
      - **Repository permissions:** The default is **Repo Public
        Read-only**.
        - Select one level.
@@ -184,7 +182,7 @@ If sign-in fails with `Incorrect authentication credentials`, see
 [Why does sign-in fail with "Incorrect authentication credentials"?](/manuals/faqs/accounts.md#why-does-sign-in-fail-with-incorrect-authentication-credentials).
 @y
 If sign-in fails with `Incorrect authentication credentials`, see
-[Why does sign-in fail with "Incorrect authentication credentials"?](manuals/faqs/accounts.md#why-does-sign-in-fail-with-incorrect-authentication-credentials).
+[Why does sign-in fail with "Incorrect authentication credentials"?](/manuals/faqs/accounts.md#why-does-sign-in-fail-with-incorrect-authentication-credentials).
 @z
 
 @x
@@ -332,7 +330,7 @@ Best practices for fair use include:
 - Reuse tokens across similar use cases instead of creating many
   single-purpose tokens
 - Delete unused tokens regularly
-- Use [OATs](manuals/security/access-tokens/organization-access-tokens.md)
+- Use [OATs](/manuals/security/access-tokens/organization-access-tokens.md)
   for organization-wide automation
 - Monitor token usage to identify optimization opportunities
 @z
@@ -346,13 +344,13 @@ Best practices for fair use include:
 @x
 - [Choose a PAT or OAT](/manuals/security/access-tokens/_index.md)
 - [Look up PAT permissions](/manuals/security/access-tokens/reference.md#personal-access-token-permissions)
-- [Authenticate to Cloud Sandboxes](/manuals/ai/sandboxes-api/authentication.md)
+- [Authenticate to Cloud Sandboxes](/manuals/sandboxes-api/authentication.md)
 - [Create an OAT](/manuals/security/access-tokens/organization-access-tokens.md)
 - [Turn on two-factor authentication](/manuals/security/authentication/2fa/_index.md)
 @y
-- [Choose a PAT or OAT](manuals/security/access-tokens/_index.md)
-- [Look up PAT permissions](manuals/security/access-tokens/reference.md#personal-access-token-permissions)
-- [Authenticate to Cloud Sandboxes](manuals/ai/sandboxes-api/authentication.md)
-- [Create an OAT](manuals/security/access-tokens/organization-access-tokens.md)
-- [Turn on two-factor authentication](manuals/security/authentication/2fa/_index.md)
+- [Choose a PAT or OAT](/manuals/security/access-tokens/_index.md)
+- [Look up PAT permissions](/manuals/security/access-tokens/reference.md#personal-access-token-permissions)
+- [Authenticate to Cloud Sandboxes](/manuals/sandboxes-api/authentication.md)
+- [Create an OAT](/manuals/security/access-tokens/organization-access-tokens.md)
+- [Turn on two-factor authentication](/manuals/security/authentication/2fa/_index.md)
 @z

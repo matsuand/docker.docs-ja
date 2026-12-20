@@ -3,10 +3,11 @@
 ##
 
 bases = \
-	_index.md          \
-	catalogs.md        \
-	mirror.md          \
-	search.md          \
+	_index.md            \
+	catalogs.md          \
+	mirror.md            \
+	search.md            \
+	security-metadata.md \
 	trusted-content.md
 
 include $(top_srcdir)/build-aux/common.mk

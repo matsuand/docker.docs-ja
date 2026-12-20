@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Core concepts
 @y
@@ -72,19 +70,19 @@ sandboxes](sandboxes.md#work-with-local-and-cloud-containers).
 @z
 
 @x
-Docker Offload runs on the same cloud infrastructure as [cloud
-sandboxes](/manuals/ai/sandboxes/cloud/_index.md) in Docker Agentic Platform.
+Docker Offload runs on the same cloud infrastructure as [Docker cloud
+sandboxes](/manuals/sandboxes-cli/cloud/_index.md).
 @y
-Docker Offload runs on the same cloud infrastructure as [cloud
-sandboxes](manuals/ai/sandboxes/cloud/_index.md) in Docker Agentic Platform.
+Docker Offload runs on the same cloud infrastructure as [Docker cloud
+sandboxes](/manuals/sandboxes-cli/cloud/_index.md).
 @z
 
 @x
 A sandbox that Docker Offload creates belongs to your account and appears in
-the Docker Agentic Platform Console with a name that starts with `offload-`.
+the Docker Sandboxes web console with a name that starts with `offload-`.
 @y
 A sandbox that Docker Offload creates belongs to your account and appears in
-the Docker Agentic Platform Console with a name that starts with `offload-`.
+the Docker Sandboxes web console with a name that starts with `offload-`.
 @z
 
 @x
@@ -234,7 +232,7 @@ machine](sandboxes.md#connect-from-more-than-one-machine).
 @x
 | | Docker Offload | [Docker Offload v1](v1/_index.md) |
 | --- | --- | --- |
-| Subscription | Docker Agentic Platform, purchased by individual developers | Docker Offload v1, purchased by an organization with a Teams or Business subscription. |
+| Subscription | Docker Sandboxes, purchased by individual developers | Docker Offload v1, purchased by an organization with a Teams or Business subscription. |
 | Start with | `docker --cloud <command>` or `docker offload create` | `docker offload start`, or the Dashboard toggle |
 | On stop | Sandbox pauses and keeps its state | Environment is terminated and its contents are deleted |
 | Multiple machines | Connect to the same sandbox from more than one machine | One session per user at a time |
@@ -242,7 +240,7 @@ machine](sandboxes.md#connect-from-more-than-one-machine).
 @y
 | | Docker Offload | [Docker Offload v1](v1/_index.md) |
 | --- | --- | --- |
-| Subscription | Docker Agentic Platform, purchased by individual developers | Docker Offload v1, purchased by an organization with a Teams or Business subscription. |
+| Subscription | Docker Sandboxes, purchased by individual developers | Docker Offload v1, purchased by an organization with a Teams or Business subscription. |
 | Start with | `docker --cloud <command>` or `docker offload create` | `docker offload start`, or the Dashboard toggle |
 | On stop | Sandbox pauses and keeps its state | Environment is terminated and its contents are deleted |
 | Multiple machines | Connect to the same sandbox from more than one machine | One session per user at a time |

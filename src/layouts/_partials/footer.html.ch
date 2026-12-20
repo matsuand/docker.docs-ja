@@ -26,16 +26,16 @@
 @z
 
 @x
-        <a href="{{ relref . "/manuals/ai/sandboxes/_index.md" }}">Sandboxes</a>
+        <a href="{{ relref . "/manuals/sandboxes/_index.md" }}">Sandboxes</a>
 @y
-        <a href="{{ relref . "/manuals/ai/sandboxes/_index.md" }}">サンドボックス</a>
+        <a href="{{ relref . "/manuals/sandboxes/_index.md" }}">サンドボックス</a>
 @z
 
 @x
-        <a href="{{ relref . "/manuals/ai/governance/_index.md" }}"
+        <a href="{{ relref . "/manuals/ai-governance/_index.md" }}"
           >AI Governance</a
 @y
-        <a href="{{ relref . "/manuals/ai/governance/_index.md" }}"
+        <a href="{{ relref . "/manuals/ai-governance/_index.md" }}"
           >AI Governance</a
 @z
 

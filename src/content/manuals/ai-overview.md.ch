@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Docker AI overview
 linkTitle: Overview
@@ -14,58 +12,58 @@ description: Docker's AI tools help you build, run, and manage AI-powered applic
 @z
 
 @x
-keywords: docker, ai, gordon, docker agent, sandboxes, governance, agentic platform, model runner, mcp
+keywords: docker, ai, gordon, docker agent, sandboxes, governance, web console, model runner, mcp
 @y
-keywords: docker, ai, gordon, docker agent, sandboxes, governance, agentic platform, model runner, mcp
+keywords: docker, ai, gordon, docker agent, sandboxes, governance, web console, model runner, mcp
 @z
 
 % grid:
 
 @x
   - title: "Docker Sandboxes"
-    description: "Run coding agents in isolated environments with the `sbx` CLI."
-    link: /ai/sandboxes/
+    description: "Run coding agents in isolation on your computer or in the cloud."
+    link: /sandboxes/
     icon: terminal
 @y
   - title: "Docker Sandboxes"
-    description: "Run coding agents in isolated environments with the `sbx` CLI."
-    link: __SUBDIR__/ai/sandboxes/
+    description: "Run coding agents in isolation on your computer or in the cloud."
+    link: __SUBDIR__/sandboxes/
     icon: terminal
 @z
 
 @x
   - title: "Sandboxes API and SDK"
-    description: "Create and manage cloud sandboxes from your applications."
-    link: /ai/sandboxes-api/
+    description: "Create and manage local and cloud sandboxes from your applications."
+    link: /sandboxes-api/
     icon: code
 @y
   - title: "Sandboxes API and SDK"
-    description: "Create and manage cloud sandboxes from your applications."
-    link: __SUBDIR__/ai/sandboxes-api/
+    description: "Create and manage local and cloud sandboxes from your applications."
+    link: __SUBDIR__/sandboxes-api/
     icon: code
 @z
 
 @x
   - title: "AI governance"
     description: "Control sandbox access and audit actions with `sbx policy` and Docker Home."
-    link: /ai/governance/
+    link: /ai-governance/
     icon: settings
 @y
   - title: "AI governance"
     description: "Control sandbox access and audit actions with `sbx policy` and Docker Home."
-    link: __SUBDIR__/ai/governance/
+    link: __SUBDIR__/ai-governance/
     icon: settings
 @z
 
 @x
-  - title: "Docker Agentic Platform"
-    description: "Run agents in cloud sandboxes through an experimental web Console."
-    link: /agentic-platform/
+  - title: "Docker Sandboxes web console"
+    description: "Launch a cloud sandbox and work with your agent in the browser."
+    link: /sandboxes-web/
     icon: cloud
 @y
-  - title: "Docker Agentic Platform"
-    description: "Run agents in cloud sandboxes through an experimental web Console."
-    link: __SUBDIR__/agentic-platform/
+  - title: "Docker Sandboxes web console"
+    description: "Launch a cloud sandbox and work with your agent in the browser."
+    link: __SUBDIR__/sandboxes-web/
     icon: cloud
 @z
 
@@ -144,6 +142,12 @@ Each tool serves a different purpose.
 @z
 
 @x
+{{< grid >}}
+@y
+{{< grid >}}
+@z
+
+@x
 ## How these tools relate
 @y
 ## How these tools relate
@@ -187,30 +191,30 @@ catalog](https://github.com/docker/skills#readme) for current guidance.
 
 @x
 Docker Sandboxes provides isolated environments for running coding agents
-[locally](./ai/sandboxes/get-started.md) or
-[in the cloud](./ai/sandboxes/cloud/_index.md). Sandboxes is the isolation layer;
-the agents themselves are separate tools. Agent configuration and supported
+[locally](./sandboxes-cli/get-started.md) or
+[in the cloud](./sandboxes-cli/cloud/_index.md). For a supported coding agent,
+use your own model provider or [Docker AI Models](./sandboxes/models.md)
+with your Docker account's prepaid inference balance. Agent configuration and supported
 features differ between local and cloud sandboxes.
 @y
 Docker Sandboxes provides isolated environments for running coding agents
-[locally](./ai/sandboxes/get-started.md) or
-[in the cloud](./ai/sandboxes/cloud/_index.md). Sandboxes is the isolation layer;
-the agents themselves are separate tools. Agent configuration and supported
+[locally](./sandboxes-cli/get-started.md) or
+[in the cloud](./sandboxes-cli/cloud/_index.md). For a supported coding agent,
+use your own model provider or [Docker AI Models](./sandboxes/models.md)
+with your Docker account's prepaid inference balance. Agent configuration and supported
 features differ between local and cloud sandboxes.
 @z
 
 @x
-Docker Agentic Platform is an experimental service for running agents in
-Docker-managed cloud sandboxes. Its web Console provides kit selection,
-credentials, network policies, MCP tools, and sandbox lifecycle controls.
-[Activate a subscription](./agentic-platform/signup.md) to use cloud compute,
-billed on a pay-as-you-go basis.
+In the [Docker Sandboxes web console](/manuals/sandboxes-web/_index.md),
+you can launch a cloud sandbox, configure its tools and network access, and
+work in its terminal. The same [Docker Sandboxes plan](/manuals/sandboxes-web/signup.md#choose-a-plan)
+covers cloud compute and Docker inference in the CLI and the web console.
 @y
-Docker Agentic Platform is an experimental service for running agents in
-Docker-managed cloud sandboxes. Its web Console provides kit selection,
-credentials, network policies, MCP tools, and sandbox lifecycle controls.
-[Activate a subscription](./agentic-platform/signup.md) to use cloud compute,
-billed on a pay-as-you-go basis.
+In the [Docker Sandboxes web console](/manuals/sandboxes-web/_index.md),
+you can launch a cloud sandbox, configure its tools and network access, and
+work in its terminal. The same [Docker Sandboxes plan](/manuals/sandboxes-web/signup.md#choose-a-plan)
+covers cloud compute and Docker inference in the CLI and the web console.
 @z
 
 @x

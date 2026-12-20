@@ -1,8 +1,6 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% .md リンクへの (no slash) 対応
-
 @x
 title: Migrate JIT to SCIM
 linkTitle: Migrate
@@ -110,12 +108,12 @@ Before you migrate:
 @x
 1. Assign every user who should belong to the Docker organization to the
    Docker application in your IdP.
-1. Confirm that group-to-team mappings are configured and tested. See
+1. Confirm that you've configured and tested your group-to-team mappings. See
    [Group mapping](group-mapping.md).
 @y
 1. Assign every user who should belong to the Docker organization to the
    Docker application in your IdP.
-1. Confirm that group-to-team mappings are configured and tested. See
+1. Confirm that you've configured and tested your group-to-team mappings. See
    [Group mapping](group-mapping.md).
 @z
 
@@ -274,7 +272,7 @@ For more troubleshooting guidance, see
 [Troubleshoot provisioning](/manuals/security/provisioning/troubleshoot-provisioning.md).
 @y
 For more troubleshooting guidance, see
-[Troubleshoot provisioning](manuals/security/provisioning/troubleshoot-provisioning.md).
+[Troubleshoot provisioning](/manuals/security/provisioning/troubleshoot-provisioning.md).
 @z
 
 @x
@@ -312,9 +310,9 @@ After you turn off JIT:
 - [Enforce sign-in](/manuals/desktop/enterprise/enforce-sign-in/_index.md) for
   your organization.
 @y
-- Set up [group mapping](manuals/security/provisioning/scim/group-mapping.md).
-- [Assign roles](manuals/security/roles-and-permissions/core-roles.md) to
+- Set up [group mapping](/manuals/security/provisioning/scim/group-mapping.md).
+- [Assign roles](/manuals/security/roles-and-permissions/core-roles.md) to
   organization members.
-- [Enforce sign-in](manuals/desktop/enterprise/enforce-sign-in/_index.md) for
+- [Enforce sign-in](/manuals/desktop/enterprise/enforce-sign-in/_index.md) for
   your organization.
 @z

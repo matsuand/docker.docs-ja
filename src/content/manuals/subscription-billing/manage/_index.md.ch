@@ -1,7 +1,7 @@
 %This is the change file for the original Docker's Documentation file.
 %This is part of Japanese translation version for Docker's Documantation.
 
-% __SUBDIR__ 対応 / .md リンクへの (no slash) 対応
+% __SUBDIR__ 対応
 
 @x
 title: Manage billing
@@ -124,7 +124,7 @@ with the **View billing** or **Manage billing** permission. Without it, Docker
 Home shows **No access to billing**.
 @y
 For an organization, you must be an organization owner, or have a
-[custom role](manuals/security/roles-and-permissions/custom-roles/permissions-reference.md#billing)
+[custom role](/manuals/security/roles-and-permissions/custom-roles/permissions-reference.md#billing)
 with the **View billing** or **Manage billing** permission. Without it, Docker
 Home shows **No access to billing**.
 @z
@@ -156,9 +156,9 @@ The page also shows:
 * **Monthly subscriptions** when you have a monthly plan
 * **Annual subscriptions** when you have an annual plan
 * An alert for a
-  [failed payment](manuals/subscription-billing/manage/payment-method.md#failed-payments)
+  [failed payment](/manuals/subscription-billing/manage/payment-method.md#failed-payments)
   or a
-  [bank account waiting for verification](manuals/subscription-billing/manage/payment-method.md#verify-a-bank-account)
+  [bank account waiting for verification](/manuals/subscription-billing/manage/payment-method.md#verify-a-bank-account)
 @z
 
 @x
@@ -207,15 +207,15 @@ by period, product, and meter, and export a CSV.
 
 @x
 Plans that report usage appear here, including Docker Build Cloud minutes,
-Testcontainers Cloud minutes, and Docker Agentic Platform compute. With no
+Testcontainers Cloud minutes, and Docker Sandboxes compute. With no
 usage-based plan, the page shows **No usage-based products**. See
 [Plans](/manuals/subscription-billing/plans/_index.md#choose-a-plan)
 for which plans are metered.
 @y
 Plans that report usage appear here, including Docker Build Cloud minutes,
-Testcontainers Cloud minutes, and Docker Agentic Platform compute. With no
+Testcontainers Cloud minutes, and Docker Sandboxes compute. With no
 usage-based plan, the page shows **No usage-based products**. See
-[Plans](manuals/subscription-billing/plans/_index.md#choose-a-plan)
+[Plans](/manuals/subscription-billing/plans/_index.md#choose-a-plan)
 for which plans are metered.
 @z
 
