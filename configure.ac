@@ -347,7 +347,7 @@ AC_CONFIG_FILES([
 	src/content/manuals/sandboxes/kits/author/Makefile
 	src/content/manuals/sandboxes/security/Makefile
 	src/content/manuals/sandboxes-api/Makefile
-	src/content/manuals/sandboxes-api/go-sdk/Makefile
+	src/content/manuals/sandboxes-api/sdk/Makefile
 	src/content/manuals/sandboxes-api/http-api/Makefile
 	src/content/manuals/sandboxes-cli/Makefile
 	src/content/manuals/sandboxes-cli/agents/Makefile

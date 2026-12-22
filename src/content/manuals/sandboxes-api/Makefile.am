@@ -2,7 +2,7 @@
 ## This is part of Japanese translation version for Docker's Documantation.
 ##
 
-SUBDIRS = go-sdk http-api
+SUBDIRS = sdk http-api
 
 bases = \
 	_index.md          \

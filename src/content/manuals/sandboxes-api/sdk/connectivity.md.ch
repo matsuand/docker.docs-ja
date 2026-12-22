@@ -7,12 +7,12 @@
 title: Reach a service inside a sandbox
 linkTitle: Connectivity
 description: Publish a TCP port to reach a service inside a sandbox.
-keywords: Docker Sandboxes, published ports, endpoint, SSH, Go SDK
+keywords: Docker Sandboxes, published ports, endpoint, SSH, Go SDK, TypeScript SDK
 @y
 title: Reach a service inside a sandbox
 linkTitle: Connectivity
 description: Publish a TCP port to reach a service inside a sandbox.
-keywords: Docker Sandboxes, published ports, endpoint, SSH, Go SDK
+keywords: Docker Sandboxes, published ports, endpoint, SSH, Go SDK, TypeScript SDK
 @z
 
 @x
@@ -41,6 +41,14 @@ the URL or bindings returned by the SDK.
 Start your service and have it listen on the sandbox's network interface.
 With a [local or Cloud client](../connect.md), publish the port and read
 the URL or bindings returned by the SDK.
+@z
+
+@x
+{{< tabs group="sandboxes-sdk" persist=true >}}
+{{< tab name="Go" >}}
+@y
+{{< tabs group="sandboxes-sdk" persist=true >}}
+{{< tab name="Go" >}}
 @z
 
 @x
@@ -77,6 +85,58 @@ Connect to the service before the function returns. The deferred
 `DeletePort` call unpublishes the port when the function exits. To look up
 a published port by number, call `box.Port(ctx, 8080)`. To list all published
 ports, iterate over `box.Ports(ctx, sandbox.ListPortsOptions{})`.
+@z
+
+@x
+{{< /tab >}}
+{{< tab name="TypeScript" >}}
+@y
+{{< /tab >}}
+{{< tab name="TypeScript" >}}
+@z
+
+@x
+```typescript
+const port = await sandbox.createPort(8080);
+@y
+```typescript
+const port = await sandbox.createPort(8080);
+@z
+
+@x
+try {
+  console.log(port.url, port.bindings);
+  // Connect to the service here.
+} finally {
+  await port.delete();
+}
+```
+@y
+try {
+  console.log(port.url, port.bindings);
+  // Connect to the service here.
+} finally {
+  await port.delete();
+}
+```
+@z
+
+@x
+`port.delete()` unpublishes the port and leaves the service running.
+Use `await sandbox.port(8080)` to look up a published port or iterate over
+`sandbox.ports()` to list all published ports.
+@y
+`port.delete()` unpublishes the port and leaves the service running.
+Use `await sandbox.port(8080)` to look up a published port or iterate over
+`sandbox.ports()` to list all published ports.
+@z
+
+@x
+{{< /tab >}}
+{{< /tabs >}}
+@y
+{{< /tab >}}
+{{< /tabs >}}
 @z
 
 @x

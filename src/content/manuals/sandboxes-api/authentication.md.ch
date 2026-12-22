@@ -7,12 +7,12 @@
 title: Authenticate to Docker Sandboxes
 linkTitle: Cloud authentication
 description: Authenticate to Docker Cloud Sandboxes with a personal access token or use your Docker sign-in from inside a sandbox.
-keywords: Docker Sandboxes, authentication, bearer token, Go SDK
+keywords: Docker Sandboxes, authentication, bearer token, Go SDK, TypeScript SDK
 @y
 title: Authenticate to Docker Sandboxes
 linkTitle: Cloud authentication
 description: Authenticate to Docker Cloud Sandboxes with a personal access token or use your Docker sign-in from inside a sandbox.
-keywords: Docker Sandboxes, authentication, bearer token, Go SDK
+keywords: Docker Sandboxes, authentication, bearer token, Go SDK, TypeScript SDK
 @z
 
 @x
@@ -35,12 +35,22 @@ you can use your host's Docker sign-in instead.
 
 @x
 [Create a PAT](/manuals/security/access-tokens/personal-access-tokens.md) with
-**Allow Cloud Sandboxes access** selected (`sandbox:use`). Exchange the PAT
-for a short-lived bearer token to send with each API request.
+**Allow Cloud Sandboxes access** selected (`sandbox:use`). To resolve kits,
+including when you create a sandbox in the SDK quickstart, also select
+**Repo Read-only** under **Repository permissions**. The examples don't
+require write access.
 @y
 [Create a PAT](/manuals/security/access-tokens/personal-access-tokens.md) with
-**Allow Cloud Sandboxes access** selected (`sandbox:use`). Exchange the PAT
-for a short-lived bearer token to send with each API request.
+**Allow Cloud Sandboxes access** selected (`sandbox:use`). To resolve kits,
+including when you create a sandbox in the SDK quickstart, also select
+**Repo Read-only** under **Repository permissions**. The examples don't
+require write access.
+@z
+
+@x
+Exchange the PAT for a short-lived bearer token to send with each API request.
+@y
+Exchange the PAT for a short-lived bearer token to send with each API request.
 @z
 
 @x
@@ -54,9 +64,23 @@ In PowerShell, use `$env:DOCKER_API_USERNAME` and `$env:DOCKER_API_PAT`.
 @z
 
 @x
-### Go SDK
+<span id="go-sdk"></span>
 @y
-### Go SDK
+<span id="go-sdk"></span>
+@z
+
+@x
+### SDK
+@y
+### SDK
+@z
+
+@x
+{{< tabs group="sandboxes-sdk" persist=true >}}
+{{< tab name="Go" >}}
+@y
+{{< tabs group="sandboxes-sdk" persist=true >}}
+{{< tab name="Go" >}}
 @z
 
 @x
@@ -91,6 +115,70 @@ For a token that needs refreshing, provide a renewing token source to `TokenAuth
 If you already have a bearer token, pass
 `sandbox.TokenAuth(sandbox.StaticToken(token))` to `NewCloudClient`.
 For a token that needs refreshing, provide a renewing token source to `TokenAuth`.
+@z
+
+@x
+{{< /tab >}}
+{{< tab name="TypeScript" >}}
+@y
+{{< /tab >}}
+{{< tab name="TypeScript" >}}
+@z
+
+@x
+Pass your username and PAT to `Client.cloud`. The SDK exchanges the PAT
+for a bearer token.
+@y
+Pass your username and PAT to `Client.cloud`. The SDK exchanges the PAT
+for a bearer token.
+@z
+
+@x
+```typescript
+import { Client } from "@docker/sandbox-sdk";
+@y
+```typescript
+import { Client } from "@docker/sandbox-sdk";
+@z
+
+@x
+const username = process.env.DOCKER_API_USERNAME;
+const pat = process.env.DOCKER_API_PAT;
+@y
+const username = process.env.DOCKER_API_USERNAME;
+const pat = process.env.DOCKER_API_PAT;
+@z
+
+@x
+if (!username || !pat) {
+  throw new Error("Set DOCKER_API_USERNAME and DOCKER_API_PAT");
+}
+@y
+if (!username || !pat) {
+  throw new Error("Set DOCKER_API_USERNAME and DOCKER_API_PAT");
+}
+@z
+
+@x
+const client = Client.cloud({ username, pat });
+```
+@y
+const client = Client.cloud({ username, pat });
+```
+@z
+
+@x
+If you already have a bearer token, use `Client.cloud({ token })`.
+@y
+If you already have a bearer token, use `Client.cloud({ token })`.
+@z
+
+@x
+{{< /tab >}}
+{{< /tabs >}}
+@y
+{{< /tab >}}
+{{< /tabs >}}
 @z
 
 @x

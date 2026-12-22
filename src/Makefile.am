@@ -38,7 +38,8 @@ copyfiles = \
 	go.sum             \
 	netlify.toml       \
 	package-lock.json  \
-	pagefind.yml
+	pagefind.yml       \
+	sbxenv.yaml
 
 .PHONY: all _copydirs _copyfiles _npminstall
 all: _copydirs _copyfiles _npminstall

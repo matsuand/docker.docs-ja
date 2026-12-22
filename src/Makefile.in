@@ -331,7 +331,8 @@ copyfiles = \
 	go.sum             \
 	netlify.toml       \
 	package-lock.json  \
-	pagefind.yml
+	pagefind.yml       \
+	sbxenv.yaml
 
 all: all-recursive
 

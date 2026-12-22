@@ -34,17 +34,18 @@ to connect to the API.
 @x
 | Feature | Local | Cloud |
 | --- | :---: | :---: |
-| [Sandbox lifecycle](go-sdk/lifecycle.md) | Yes | Yes |
-| What happens when you [stop a sandbox](go-sdk/lifecycle.md#stop-restart-or-delete) | Processes end. Files persist. | Processes, memory, and files persist. |
-| [Process and file requests](go-sdk/lifecycle.md#check-a-stopped-sandbox) start a stopped sandbox | Yes | Only with auto-resume enabled |
-| [Kits, environment, and compute](go-sdk/environments.md) | Yes | Yes |
-| [Commands, output, and terminals](go-sdk/processes.md) | Yes | Yes |
-| [Track operations](go-sdk/operations.md) or [stream events over HTTP](/reference/api/sandboxes/latest/operations/getOperationEvents/) | Yes | Yes |
-| [TCP port publishing](go-sdk/connectivity.md#publish-a-tcp-port) | Yes | Yes |
-| [Managed volumes](go-sdk/volumes.md) | [Check support](#check-your-target) | Yes |
-| [Create and read stored secrets](go-sdk/secrets.md) | Yes | Yes |
-| [Rotate a stored secret](go-sdk/secrets.md#rotate-or-remove-the-credential) | No | Yes |
-| [Mount a local directory](go-sdk/volumes.md#mount-a-local-directory) | Yes | No |
+| [Sandbox lifecycle](sdk/lifecycle.md) | Yes | Yes |
+| What happens when you [stop a sandbox](sdk/lifecycle.md#stop-restart-or-delete) | Processes end. Files persist. | Processes, memory, and files persist. |
+| [Process and file requests](sdk/lifecycle.md#check-a-stopped-sandbox) start a stopped sandbox | Yes | Only with auto-resume enabled |
+| [Kits, environment, and compute](sdk/environments.md) | Yes | Yes |
+| [Commands, output, and terminals](sdk/processes.md) | Yes | Yes |
+| [Track operations](sdk/operations.md) or [stream events over HTTP](/reference/api/sandboxes/latest/operations/getOperationEvents/) | Yes | Yes |
+| [TCP port publishing](sdk/connectivity.md#publish-a-tcp-port) | Yes | Yes |
+| [Managed volumes](sdk/volumes.md) | [Check support](#check-your-target) | Yes |
+| [Create and read stored secrets](sdk/secrets.md) | Yes | Yes |
+| [Manage approved domains](sdk/secrets.md#approve-the-domains-a-secret-can-reach) | [Check support](#check-your-target) | [Check support](#check-your-target) |
+| [Rotate a stored secret](sdk/secrets.md#rotate-or-remove-the-credential) | No | Yes |
+| [Mount a local directory](sdk/volumes.md#mount-a-local-directory) | Yes | No |
 | Sandbox updates and deadlines | No | Yes |
 | [Transfer files](/reference/api/sandboxes/latest/operations/getSandboxFileContent/) or [archives](/reference/api/sandboxes/latest/operations/importSandboxFiles/) | [Use `sbx` nightly](connect.md#local) | Yes |
 | [Capture](/reference/api/sandboxes/latest/operations/createSnapshot/) or [restore snapshots](/reference/api/sandboxes/latest/operations/restoreSnapshot/) and [manage images](/reference/api/sandboxes/latest/operations/listImages/) | No | Yes |
@@ -56,17 +57,18 @@ to connect to the API.
 @y
 | Feature | Local | Cloud |
 | --- | :---: | :---: |
-| [Sandbox lifecycle](go-sdk/lifecycle.md) | Yes | Yes |
-| What happens when you [stop a sandbox](go-sdk/lifecycle.md#stop-restart-or-delete) | Processes end. Files persist. | Processes, memory, and files persist. |
-| [Process and file requests](go-sdk/lifecycle.md#check-a-stopped-sandbox) start a stopped sandbox | Yes | Only with auto-resume enabled |
-| [Kits, environment, and compute](go-sdk/environments.md) | Yes | Yes |
-| [Commands, output, and terminals](go-sdk/processes.md) | Yes | Yes |
-| [Track operations](go-sdk/operations.md) or [stream events over HTTP](__SUBDIR__/reference/api/sandboxes/latest/operations/getOperationEvents/) | Yes | Yes |
-| [TCP port publishing](go-sdk/connectivity.md#publish-a-tcp-port) | Yes | Yes |
-| [Managed volumes](go-sdk/volumes.md) | [Check support](#check-your-target) | Yes |
-| [Create and read stored secrets](go-sdk/secrets.md) | Yes | Yes |
-| [Rotate a stored secret](go-sdk/secrets.md#rotate-or-remove-the-credential) | No | Yes |
-| [Mount a local directory](go-sdk/volumes.md#mount-a-local-directory) | Yes | No |
+| [Sandbox lifecycle](sdk/lifecycle.md) | Yes | Yes |
+| What happens when you [stop a sandbox](sdk/lifecycle.md#stop-restart-or-delete) | Processes end. Files persist. | Processes, memory, and files persist. |
+| [Process and file requests](sdk/lifecycle.md#check-a-stopped-sandbox) start a stopped sandbox | Yes | Only with auto-resume enabled |
+| [Kits, environment, and compute](sdk/environments.md) | Yes | Yes |
+| [Commands, output, and terminals](sdk/processes.md) | Yes | Yes |
+| [Track operations](sdk/operations.md) or [stream events over HTTP](__SUBDIR__/reference/api/sandboxes/latest/operations/getOperationEvents/) | Yes | Yes |
+| [TCP port publishing](sdk/connectivity.md#publish-a-tcp-port) | Yes | Yes |
+| [Managed volumes](sdk/volumes.md) | [Check support](#check-your-target) | Yes |
+| [Create and read stored secrets](sdk/secrets.md) | Yes | Yes |
+| [Manage approved domains](sdk/secrets.md#approve-the-domains-a-secret-can-reach) | [Check support](#check-your-target) | [Check support](#check-your-target) |
+| [Rotate a stored secret](sdk/secrets.md#rotate-or-remove-the-credential) | No | Yes |
+| [Mount a local directory](sdk/volumes.md#mount-a-local-directory) | Yes | No |
 | Sandbox updates and deadlines | No | Yes |
 | [Transfer files](__SUBDIR__/reference/api/sandboxes/latest/operations/getSandboxFileContent/) or [archives](__SUBDIR__/reference/api/sandboxes/latest/operations/importSandboxFiles/) | [Use `sbx` nightly](connect.md#local) | Yes |
 | [Capture](__SUBDIR__/reference/api/sandboxes/latest/operations/createSnapshot/) or [restore snapshots](__SUBDIR__/reference/api/sandboxes/latest/operations/restoreSnapshot/) and [manage images](__SUBDIR__/reference/api/sandboxes/latest/operations/listImages/) | No | Yes |
@@ -86,24 +88,22 @@ to connect to the API.
 @x
 Your `sbx` version and daemon settings determine what the local API serves.
 In Cloud, support depends on the deployed API. The SDK version determines
-which Go methods and options your code can use.
+which methods and options your code can use.
 @y
 Your `sbx` version and daemon settings determine what the local API serves.
 In Cloud, support depends on the deployed API. The SDK version determines
-which Go methods and options your code can use.
+which methods and options your code can use.
 @z
 
 @x
 Send [`GET /v0/features`](/reference/api/sandboxes/latest/operations/getFeatures/)
-to your local daemon or the Cloud API, or call
-[`client.Features.Get(ctx)`](go-sdk/operations.md#check-what-your-deployment-serves)
-in Go. In the response's `actions` map, `served: true` means the target exposes
+to your local daemon or the Cloud API, or [check deployment features](sdk/operations.md#check-what-your-deployment-serves)
+with the SDK. In the response's `actions` map, `served: true` means the target exposes
 that action. Cloud checks your account permissions when you call the action.
 @y
 Send [`GET /v0/features`](__SUBDIR__/reference/api/sandboxes/latest/operations/getFeatures/)
-to your local daemon or the Cloud API, or call
-[`client.Features.Get(ctx)`](go-sdk/operations.md#check-what-your-deployment-serves)
-in Go. In the response's `actions` map, `served: true` means the target exposes
+to your local daemon or the Cloud API, or [check deployment features](sdk/operations.md#check-what-your-deployment-serves)
+with the SDK. In the response's `actions` map, `served: true` means the target exposes
 that action. Cloud checks your account permissions when you call the action.
 @z
 
@@ -117,6 +117,8 @@ that action. Cloud checks your account permissions when you call the action.
 - To create a Cloud schedule, check `schedule.create`. To list schedules,
   check `schedule.list`.
 - To exchange a Docker identity token in Cloud, check `identity.exchange`.
+- To manage approved domains, check `secretapproveddomain.get` and
+  `secretapproveddomain.replace`.
 - To delete a stored secret locally, check `secret.delete`. For supported
   secret types, look for `secret_types` on `secret.create` for stored secrets
   or on `sandbox.create` for inline secrets.
@@ -130,6 +132,8 @@ that action. Cloud checks your account permissions when you call the action.
 - To create a Cloud schedule, check `schedule.create`. To list schedules,
   check `schedule.list`.
 - To exchange a Docker identity token in Cloud, check `identity.exchange`.
+- To manage approved domains, check `secretapproveddomain.get` and
+  `secretapproveddomain.replace`.
 - To delete a stored secret locally, check `secret.delete`. For supported
   secret types, look for `secret_types` on `secret.create` for stored secrets
   or on `sandbox.create` for inline secrets.
